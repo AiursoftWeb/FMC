@@ -319,7 +319,7 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
 
 ## Documentation
 
-The [application configuration](src/Aiursoft.FMC/appsettings.json) documents the available settings. The [shared file manifest](ninja.yaml) identifies files maintained across derived applications.
+The [v1 architecture specification](docs/ARCHITECTURE-V1.md) defines the double-entry ledger core, three-layer budget model, hardware lifecycle, and AI Agent safety boundaries. The [application configuration](src/Aiursoft.FMC/appsettings.json) documents the available settings. The [shared file manifest](ninja.yaml) identifies files maintained across derived applications.
 
 ## How to contribute
 
