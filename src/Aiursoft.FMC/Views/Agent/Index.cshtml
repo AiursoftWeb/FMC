@@ -1,0 +1,52 @@
+@model Aiursoft.FMC.Models.AgentViewModels.AgentIndexViewModel
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Finance AI Assistant"]</h3>
+        <div class="text-muted small">@Localizer["Draft-only conversational assistant powered by AgentKit. Queries live posted ledger metrics and prepares balanced draft vouchers for accountant review."]</div>
+    </div>
+</div>
+
+@if (!Model.Configured)
+{
+    <div class="alert alert-info" role="status">
+        @Localizer["The finance AI assistant is not configured yet. Set Finance AI Agent Endpoint and Model in Global Settings."]
+    </div>
+}
+
+<div class="card" id="fmc-agent-page"
+     data-send="@Url.Action("SendMessage", "Agent")"
+     data-status="@Url.Action("Status", "Agent")"
+     data-cancel="@Url.Action("Cancel", "Agent")"
+     data-thinking="@Localizer["Querying ledger tools and drafting response…"]"
+     data-tools-prefix="@Localizer["Tools"]"
+     data-error="@Localizer["Request failed. Please retry."]">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">@Localizer["Draft-Only Ledger Assistant"]</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="fmc-agent-new-btn">@Localizer["New Conversation"]</button>
+    </div>
+    <div class="card-body d-flex flex-column" style="min-height: 55vh;">
+        <div id="fmc-agent-messages" class="flex-grow-1 overflow-auto mb-3 p-2 border rounded bg-body-tertiary" style="max-height: 52vh;" aria-live="polite">
+            <div class="text-muted small p-3" id="fmc-agent-empty">
+                @Localizer["Try asking: \"Show my overdue receivables\", \"Summarize project budget variance\", or \"Draft a pre-sales travel reimbursement of 1200 CNY\"."]
+            </div>
+        </div>
+        <div id="fmc-agent-status" class="small text-muted mb-2" role="status"></div>
+        <form id="fmc-agent-form" class="d-flex gap-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <textarea id="fmc-agent-input" class="form-control" rows="2" maxlength="2000" placeholder="@Localizer["Ask a project finance question or describe an expense / invoice to draft…"]" required disabled="@(!Model.Configured)"></textarea>
+            <button type="submit" class="btn btn-primary" id="fmc-agent-send-btn" disabled="@(!Model.Configured)">@Localizer["Send"]</button>
+            <button type="button" class="btn btn-outline-secondary d-none" id="fmc-agent-cancel-btn">@Localizer["Stop"]</button>
+        </form>
+    </div>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/agent-widget.js" asp-append-version="true"></script>
+}

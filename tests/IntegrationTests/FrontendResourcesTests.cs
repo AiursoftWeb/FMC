@@ -23,6 +23,11 @@ public class FrontendResourcesTests : TestBase
     [DataRow("jobs.js")]
     [DataRow("delete-account.js")]
     [DataRow("system.js")]
+    [DataRow("money-input.js")]
+    [DataRow("attachment-preview.js")]
+    [DataRow("voucher-editor.js")]
+    [DataRow("voucher-attachment-upload.js")]
+    [DataRow("agent-widget.js")]
     public async Task ServesExternalCommonScripts(string scriptName)
     {
         var response = await Http.GetAsync($"/scripts/{scriptName}");

@@ -1,3 +1,5 @@
+using Aiursoft.AgentKit;
+using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.Canon.TaskQueue;
 using Aiursoft.Canon.BackgroundJobs;
@@ -8,6 +10,7 @@ using Aiursoft.FMC.Configuration;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.FMC.InMemory;
 using Aiursoft.FMC.MySql;
+using Aiursoft.FMC.Services.Agents;
 using Aiursoft.FMC.Services.Authentication;
 using Aiursoft.FMC.Services.BackgroundJobs;
 using Aiursoft.FMC.Sqlite;
@@ -52,8 +55,17 @@ public class Startup : IWebStartup
         // Services
         services.AddMemoryCache();
         services.AddHttpClient();
+        services.AddHttpClient(OpenAiCompatibleAgentModelClient.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(90));
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
+
+        // Unified AgentKit runtime (Draft-Only Finance AI Assistant)
+        services.AddScoped<OpenAiCompatibleAgentModelClient>();
+        services.AddScoped<IAgentModelClient>(sp => sp.GetRequiredService<OpenAiCompatibleAgentModelClient>());
+        services.AddScoped<IAgentRunner>(sp => AgentRunnerFactory.CreateBounded(sp.GetRequiredService<IAgentModelClient>()));
+        services.AddScoped<IFinanceAgentToolCatalog, FinanceAgentToolCatalog>();
+        services.AddScoped<IFinanceAgentTurnExecutor, FinanceAgentTurnExecutor>();
+        services.AddSingleton<FinanceConversationService>();
 
         // Background job infrastructure
         services.AddTaskQueueEngine();

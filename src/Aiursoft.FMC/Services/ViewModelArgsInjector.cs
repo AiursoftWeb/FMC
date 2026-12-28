@@ -81,6 +81,20 @@ public class ViewModelArgsInjector(
         _ = localizer["Register"];
     
         _ = localizer["Delete Account"];
+        _ = localizer["Finance"];
+        _ = localizer["Project Operations"];
+        _ = localizer["Project Portfolio"];
+        _ = localizer["Project Finance Dashboard"];
+        _ = localizer["Project Details"];
+        _ = localizer["Receivables & Payables"];
+        _ = localizer["Ledger & Vouchers"];
+        _ = localizer["Vouchers & Review Queue"];
+        _ = localizer["Voucher Details"];
+        _ = localizer["Quick Voucher Template"];
+        _ = localizer["New Manual Voucher Draft"];
+        _ = localizer["Hardware & Fixed Assets"];
+        _ = localizer["AI Assistant"];
+        _ = localizer["Finance AI Assistant"];
     }
 
     public void InjectSimple(

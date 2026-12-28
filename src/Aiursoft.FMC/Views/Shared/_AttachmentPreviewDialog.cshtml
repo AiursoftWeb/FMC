@@ -1,0 +1,15 @@
+<dialog class="rounded border-0 shadow p-0" id="fmc-attachment-preview-dialog" aria-labelledby="fmc-attachment-preview-title">
+    <div class="card mb-0" style="width:min(90vw,70rem);height:min(90vh,52rem)">
+        <div class="card-header d-flex align-items-center">
+            <h2 class="h5 mb-0" id="fmc-attachment-preview-title">@Localizer["Attachment Preview"]</h2>
+            <button type="button" class="btn-close ms-auto" data-fmc-preview-close aria-label="@Localizer["Close preview"]"></button>
+        </div>
+        <div class="card-body p-0">
+            <iframe class="w-100 border-0" title="@Localizer["Attachment Preview"]" style="height:calc(min(90vh,52rem) - 4rem)" data-fmc-preview-frame></iframe>
+        </div>
+    </div>
+</dialog>
+<div id="fmc-attachment-preview-loc" class="d-none"
+     data-fallback-title="@Localizer["Attachment Preview"]"
+     data-unavailable="@Localizer["The original file is unavailable or cannot be previewed inline. Use download instead."]"
+     data-failed="@Localizer["The original file could not be previewed."]"></div>

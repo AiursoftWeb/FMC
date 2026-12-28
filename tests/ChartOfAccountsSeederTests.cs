@@ -1,0 +1,108 @@
+using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Ledger;
+using Aiursoft.FMC.Sqlite;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+namespace Aiursoft.FMC.Tests;
+
+[TestClass]
+public class ChartOfAccountsSeederTests
+{
+    private SqliteConnection _connection = null!;
+    private SqliteContext _db = null!;
+
+    [TestInitialize]
+    public async Task Init()
+    {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        await _connection.OpenAsync();
+        var options = new DbContextOptionsBuilder<SqliteContext>()
+            .UseSqlite(_connection)
+            .Options;
+        _db = new SqliteContext(options);
+        await _db.Database.EnsureCreatedAsync();
+    }
+
+    [TestCleanup]
+    public async Task Cleanup()
+    {
+        await _db.DisposeAsync();
+        await _connection.DisposeAsync();
+    }
+
+    [TestMethod]
+    public async Task SeedAsync_IsIdempotent_AndSeeds27SmallEnterpriseAccountsIncludingPrepayments()
+    {
+        var seeder = new ChartOfAccountsSeeder(_db);
+
+        var firstAdded = await seeder.SeedAsync();
+        var secondAdded = await seeder.SeedAsync();
+
+        Assert.AreEqual(27, firstAdded);
+        Assert.AreEqual(0, secondAdded);
+
+        var accounts = await _db.Accounts.OrderBy(a => a.Code).ToListAsync();
+        Assert.HasCount(27, accounts);
+
+        var prepayments = accounts.Single(a => a.Code == StandardAccountCodes.Prepayments);
+        Assert.AreEqual(AccountCategory.Asset, prepayments.Category);
+        Assert.AreEqual(EntryDirection.Debit, prepayments.NormalBalance);
+        Assert.IsFalse(prepayments.AllowNegativeBalance);
+
+        var inventory = accounts.Single(a => a.Code == StandardAccountCodes.Inventory);
+        Assert.IsFalse(inventory.AllowNegativeBalance);
+    }
+
+    [TestMethod]
+    public async Task SqliteSchema_EnforcesUniqueConstraintsOnCoreEntities()
+    {
+        var seeder = new ChartOfAccountsSeeder(_db);
+        await seeder.SeedAsync();
+
+        _db.Accounts.Add(new Account
+        {
+            Code = StandardAccountCodes.Bank,
+            Name = "Duplicate Bank",
+            Category = AccountCategory.Asset,
+            NormalBalance = EntryDirection.Debit,
+            ParentId = null
+        });
+
+        await Assert.ThrowsExactlyAsync<DbUpdateException>(() => _db.SaveChangesAsync());
+        _db.ChangeTracker.Clear();
+
+        _db.ProjectTags.Add(new ProjectTag
+        {
+            Code = "PRJ-001",
+            Name = "Project One",
+            ManagerUserId = null
+        });
+        await _db.SaveChangesAsync();
+
+        _db.ProjectTags.Add(new ProjectTag
+        {
+            Code = "PRJ-001",
+            Name = "Duplicate Code",
+            ManagerUserId = null
+        });
+        await Assert.ThrowsExactlyAsync<DbUpdateException>(() => _db.SaveChangesAsync());
+        _db.ChangeTracker.Clear();
+
+        _db.AccountingPeriodLocks.Add(new AccountingPeriodLock
+        {
+            Period = "2026-12",
+            IsClosed = true,
+            ClosedByUserId = null
+        });
+        await _db.SaveChangesAsync();
+
+        _db.AccountingPeriodLocks.Add(new AccountingPeriodLock
+        {
+            Period = "2026-12",
+            IsClosed = false,
+            ClosedByUserId = null
+        });
+        await Assert.ThrowsExactlyAsync<DbUpdateException>(() => _db.SaveChangesAsync());
+    }
+}

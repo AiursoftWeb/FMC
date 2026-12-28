@@ -12,6 +12,11 @@ public class SettingsMap
     public const string Icp = "Icp";
     public const string DummyNumber = "DummyNumber";
     public const string DummyChoice = "DummyChoice";
+    public const string EnforceMakerCheckerSeparation = "EnforceMakerCheckerSeparation";
+    public const string OpenAiAgentInstance = "OpenAiAgentInstance";
+    public const string OpenAiAgentModel = "OpenAiAgentModel";
+    public const string OpenAiAgentApiToken = "OpenAiAgentApiToken";
+    public const string OpenAiAgentCustomInstruction = "OpenAiAgentCustomInstruction";
 
     public class FakeLocalizer
     {
@@ -93,6 +98,46 @@ public class SettingsMap
                 { "A", "Option A" },
                 { "B", "Option B" }
             }
+        },
+        new GlobalSettingDefinition
+        {
+            Key = EnforceMakerCheckerSeparation,
+            Name = Localizer["Enforce Maker-Checker Separation"],
+            Description = Localizer["When enabled, the accountant posting a voucher must be a different user from the draft creator."],
+            Type = SettingType.Bool,
+            DefaultValue = "False"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentInstance,
+            Name = Localizer["Finance AI Agent Endpoint"],
+            Description = Localizer["OpenAI-compatible chat completions URL for the FMC draft-only AI assistant."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentModel,
+            Name = Localizer["Finance AI Agent Model"],
+            Description = Localizer["Model identifier used by the FMC AI assistant."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentApiToken,
+            Name = Localizer["Finance AI Agent API Token"],
+            Description = Localizer["Bearer API token for the FMC AI assistant model endpoint."],
+            Type = SettingType.Secret,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentCustomInstruction,
+            Name = Localizer["Finance AI Custom Instruction"],
+            Description = Localizer["Optional supplemental guidance appended to the FMC AI assistant system prompt."],
+            Type = SettingType.Text,
+            DefaultValue = ""
         }
     };
 }

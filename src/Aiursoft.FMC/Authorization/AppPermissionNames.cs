@@ -26,4 +26,13 @@ public static class AppPermissionNames
     public const string CanRebootThisApp = nameof(CanRebootThisApp);
     public const string CanViewBackgroundJobs = nameof(CanViewBackgroundJobs);
     public const string CanManageGlobalSettings = nameof(CanManageGlobalSettings);
+
+    // FMC Finance & Project Operations
+    public const string CanViewProjectFinance = nameof(CanViewProjectFinance);
+    public const string CanManageProjects = nameof(CanManageProjects);
+    public const string CanCreateVoucherDrafts = nameof(CanCreateVoucherDrafts);
+    public const string CanPostVouchers = nameof(CanPostVouchers);
+    public const string CanManageAssets = nameof(CanManageAssets);
+    public const string CanUseFinanceAgent = nameof(CanUseFinanceAgent);
+    public const string CanViewConfidentialPayroll = nameof(CanViewConfidentialPayroll);
 }

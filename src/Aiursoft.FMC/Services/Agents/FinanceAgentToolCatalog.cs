@@ -1,0 +1,402 @@
+using Aiursoft.AgentKit;
+using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Assets;
+using Aiursoft.FMC.Services.Ledger;
+using Aiursoft.FMC.Services.Projects;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.FMC.Services.Agents;
+
+public sealed record FinanceAgentUserContext(
+    string UserId,
+    bool CanViewProjectFinance,
+    bool CanManageProjects,
+    bool CanCreateVoucherDrafts,
+    bool CanManageAssets,
+    int? CurrentProjectTagId = null,
+    string? CurrentProjectTitle = null);
+
+public interface IFinanceAgentToolCatalog
+{
+    IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext);
+}
+
+public sealed class FinanceAgentToolCatalog(
+    TemplateDbContext db,
+    ProjectFinanceQueryService financeQuery,
+    ProjectManagementService projectManagement,
+    VoucherService voucherService,
+    AssetRegisterService assetService,
+    TrialBalanceService trialBalance) : IFinanceAgentToolCatalog
+{
+    public IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext)
+    {
+        var tools = new List<IAgentTool>();
+
+        if (userContext.CanViewProjectFinance)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_project_portfolio",
+                    "Query project portfolio metrics (contract, budget forecast, actual cost, receivables, overdue, margin, cash net flow) from the posted ledger. Never returns individual payroll details.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mineOnly": { "type": "boolean", "description": "Filter only projects managed by the current user." },
+                        "stage": { "type": "string", "enum": ["Lead", "Won", "Completed", "Lost", "Internal"] },
+                        "search": { "type": "string", "description": "Optional search keyword on code, name, customer, or contract no." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var mineOnly = args.Value<bool?>("mineOnly") ?? false;
+                    ProjectStage? stage = Enum.TryParse<ProjectStage>(args.Value<string>("stage"), true, out var parsedStage) ? parsedStage : null;
+                    var search = args.Value<string>("search");
+                    var items = await financeQuery.GetPortfolioAsync(userContext.UserId, mineOnly, stage, search, cancellationToken: ct);
+                    return JToken.FromObject(new { count = items.Count, projects = items });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_project_summary",
+                    "Get full single-project financial dashboard metrics, three-layer budget summary, and alerts from the posted ledger.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer", "description": "ProjectTag Id." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var id = args.Value<int>("projectTagId");
+                    var report = await financeQuery.GetProjectDashboardAsync(id, ct);
+                    return JToken.FromObject(new
+                    {
+                        report.ProjectTagId,
+                        report.Code,
+                        report.Name,
+                        Stage = report.Stage.ToString(),
+                        report.CustomerName,
+                        report.ExternalContractNo,
+                        report.ContractAmount,
+                        report.SpendingCap,
+                        report.BudgetBaseline,
+                        report.BudgetRevisionDelta,
+                        report.BudgetForecast,
+                        report.BudgetAvailable,
+                        report.BudgetUtilizationPercent,
+                        report.RecognizedRevenue,
+                        report.InvoicedTotal,
+                        report.OutstandingReceivable,
+                        report.OverdueReceivable,
+                        report.CashReceived,
+                        report.PrepaymentOpen,
+                        report.OutstandingPayable,
+                        report.CashPaid,
+                        report.ActualCost,
+                        report.PendingDraftCost,
+                        report.GrossMargin,
+                        report.GrossMarginPercent,
+                        report.CashNetFlow,
+                        Anomalies = report.Anomalies
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_budget_variance",
+                    "Inspect project budget baseline vs forecast revisions vs actual spend, SpendingCap alerts, and procurement unit-price anomalies (>5%).",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var id = args.Value<int>("projectTagId");
+                    var variance = await projectManagement.EvaluateBudgetAnomaliesAsync(id, ct);
+                    return JToken.FromObject(variance);
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_open_balances",
+                    "Query open Receivables (1122), Payables (2202), or Supplier Prepayments (1123), including overdue days.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["kind"],
+                      "properties": {
+                        "kind": { "type": "string", "enum": ["Receivables1122", "Payables2202", "Prepayments1123"] },
+                        "projectTagId": { "type": "integer" },
+                        "overdueOnly": { "type": "boolean" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    if (!Enum.TryParse<OpenBalanceKind>(args.Value<string>("kind"), true, out var kind))
+                    {
+                        return JToken.FromObject(new { error = "Invalid kind. Use Receivables1122, Payables2202, or Prepayments1123." });
+                    }
+                    var projectTagId = args.Value<int?>("projectTagId");
+                    var overdueOnly = args.Value<bool?>("overdueOnly") ?? false;
+                    var items = await financeQuery.GetOpenBalancesAsync(kind, projectTagId, overdueOnly, ct);
+                    return JToken.FromObject(new
+                    {
+                        kind = kind.ToString(),
+                        count = items.Count,
+                        totalOutstanding = items.Sum(x => x.OutstandingAmount),
+                        items
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_trial_balance",
+                    "Query deterministic statutory trial balance (opening, period debit/credit, ending, balance verification) for a YYYY-MM period.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["period"],
+                      "properties": {
+                        "period": { "type": "string", "description": "Accounting period in YYYY-MM format." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var period = args.Value<string>("period") ?? DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM");
+                    var tb = await trialBalance.GetTrialBalanceAsync(period, ct);
+                    return JToken.FromObject(tb);
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "list_accounts_and_assets",
+                    "List enabled statutory chart-of-accounts entries and hardware/fixed-asset cards.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var projectTagId = args.Value<int?>("projectTagId");
+                    var accounts = await db.Accounts
+                        .Where(a => a.IsEnabled)
+                        .OrderBy(a => a.Code)
+                        .Select(a => new { a.Id, a.Code, a.Name, Category = a.Category.ToString(), NormalBalance = a.NormalBalance.ToString() })
+                        .ToListAsync(ct);
+                    var assets = await assetService.ListAssetsAsync(state: null, projectTagId: projectTagId, cancellationToken: ct);
+                    return JToken.FromObject(new
+                    {
+                        accounts,
+                        assets = assets.Select(a => new
+                        {
+                            a.Id,
+                            a.Name,
+                            a.SpecOrSerial,
+                            a.Quantity,
+                            a.UnitCost,
+                            State = a.State.ToString(),
+                            a.ProjectTagId,
+                            a.AccumulatedDepreciation
+                        })
+                    });
+                }));
+        }
+
+        // Draft-Only write boundary (NEVER registers Post, Reverse, ClosePeriod, or Payroll tools)
+        if (userContext.CanCreateVoucherDrafts)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_voucher_draft",
+                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Returns voucher WordNo, Id, and any duplicate invoice warnings.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["template", "voucherDate", "amount", "summary"],
+                      "properties": {
+                        "template": {
+                          "type": "string",
+                          "enum": [
+                            "ProjectRevenueRecognition",
+                            "CustomerCollection",
+                            "PreSalesReimbursement",
+                            "PrepaidRentUpfront",
+                            "PrepaidRentAmortization",
+                            "HardwarePurchaseToInventory",
+                            "SupplierPrepayment",
+                            "SupplierInvoiceOffset",
+                            "SupplierFinalPayment"
+                          ]
+                        },
+                        "voucherDate": { "type": "string", "description": "YYYY-MM-DD" },
+                        "amount": { "type": "number", "description": "Positive monetary amount in CNY" },
+                        "summary": { "type": "string" },
+                        "projectTagId": { "type": "integer" },
+                        "counterparty": { "type": "string" },
+                        "dueDate": { "type": "string", "description": "Optional YYYY-MM-DD" },
+                        "invoiceNo": { "type": "string" },
+                        "taxAmount": { "type": "number" },
+                        "prepaymentOffsetAmount": { "type": "number" },
+                        "paidByEmployeeAdvance": { "type": "boolean" },
+                        "chargeToInventory": { "type": "boolean" },
+                        "expenseAccountCode": { "type": "string" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    if (!Enum.TryParse<VoucherTemplateKind>(args.Value<string>("template"), true, out var template))
+                    {
+                        return JToken.FromObject(new { error = "Unsupported template name." });
+                    }
+
+                    if (!DateOnly.TryParse(args.Value<string>("voucherDate"), out var voucherDate))
+                    {
+                        return JToken.FromObject(new { error = "Invalid voucherDate. Expected YYYY-MM-DD." });
+                    }
+
+                    DateOnly? dueDate = DateOnly.TryParse(args.Value<string>("dueDate"), out var parsedDue) ? parsedDue : null;
+                    var request = new VoucherTemplateRequest(
+                        Template: template,
+                        VoucherDate: voucherDate,
+                        Amount: args.Value<decimal>("amount"),
+                        Summary: args.Value<string>("summary") ?? string.Empty,
+                        ProjectTagId: args.Value<int?>("projectTagId"),
+                        Counterparty: args.Value<string>("counterparty"),
+                        DueDate: dueDate,
+                        InvoiceNo: args.Value<string>("invoiceNo"),
+                        TaxAmount: args.Value<decimal?>("taxAmount") ?? 0m,
+                        PrepaymentOffsetAmount: args.Value<decimal?>("prepaymentOffsetAmount") ?? 0m,
+                        PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
+                        ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
+                        ExpenseAccountCode: args.Value<string>("expenseAccountCode"),
+                        SourceType: VoucherSourceType.AiDraft);
+
+                    var result = await voucherService.CreateFromTemplateAsync(request, userContext.UserId, ct);
+                    return JToken.FromObject(new
+                    {
+                        voucherId = result.Voucher.Id,
+                        wordNo = result.Voucher.WordNo,
+                        status = result.Voucher.Status.ToString(),
+                        sourceType = result.Voucher.SourceType.ToString(),
+                        detailUrl = $"/Vouchers/Details/{result.Voucher.Id}",
+                        warnings = result.Warnings
+                    });
+                }));
+        }
+
+        if (userContext.CanManageProjects)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_budget_revision_draft",
+                    "Append a forward-looking forecast revision to an existing ProjectBudgetLine without modifying the locked baseline.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectBudgetLineId", "effectiveDate", "deltaAmount", "reason"],
+                      "properties": {
+                        "projectBudgetLineId": { "type": "integer" },
+                        "effectiveDate": { "type": "string", "description": "YYYY-MM-DD" },
+                        "deltaAmount": { "type": "number" },
+                        "newForecastUnitPrice": { "type": "number" },
+                        "reason": { "type": "string" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    if (!DateOnly.TryParse(args.Value<string>("effectiveDate"), out var effDate))
+                    {
+                        return JToken.FromObject(new { error = "Invalid effectiveDate. Expected YYYY-MM-DD." });
+                    }
+
+                    var rev = await projectManagement.AddBudgetRevisionAsync(
+                        new CreateBudgetRevisionRequest(
+                            args.Value<int>("projectBudgetLineId"),
+                            effDate,
+                            args.Value<decimal>("deltaAmount"),
+                            args.Value<decimal?>("newForecastUnitPrice"),
+                            args.Value<string>("reason") ?? string.Empty),
+                        userContext.UserId,
+                        expectedProjectTagId: null,
+                        cancellationToken: ct);
+                    return JToken.FromObject(new { revisionId = rev.Id, rev.ProjectBudgetLineId, rev.DeltaAmount, rev.Reason });
+                }));
+        }
+
+        if (userContext.CanManageAssets)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "register_asset_draft",
+                    "Register purchased hardware into InInventory linked to a purchase voucher id.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["name", "quantity", "unitCost", "purchaseVoucherId"],
+                      "properties": {
+                        "name": { "type": "string" },
+                        "specOrSerial": { "type": "string" },
+                        "quantity": { "type": "integer" },
+                        "unitCost": { "type": "number" },
+                        "purchaseVoucherId": { "type": "integer" },
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var asset = await assetService.RegisterInventoryItemAsync(
+                        new RegisterInventoryItemRequest(
+                            args.Value<string>("name") ?? string.Empty,
+                            args.Value<string>("specOrSerial"),
+                            args.Value<int>("quantity"),
+                            args.Value<decimal>("unitCost"),
+                            args.Value<int>("purchaseVoucherId"),
+                            args.Value<int?>("projectTagId")),
+                        ct);
+                    return JToken.FromObject(new { assetId = asset.Id, asset.Name, State = asset.State.ToString(), asset.Quantity, asset.UnitCost });
+                }));
+        }
+
+        return tools;
+    }
+
+    private sealed class DelegateAgentTool(
+        ToolDefinition definition,
+        Func<JToken, CancellationToken, Task<JToken>> handler) : IAgentTool
+    {
+        public ToolDefinition Definition { get; } = definition;
+
+        public async ValueTask<JToken> ExecuteAsync(JToken arguments, CancellationToken cancellationToken)
+        {
+            try
+            {
+                return await handler(arguments, cancellationToken);
+            }
+            catch (AccountingInvariantException ex)
+            {
+                return JToken.FromObject(new { errorCode = ex.Code, error = ex.Message });
+            }
+        }
+    }
+}

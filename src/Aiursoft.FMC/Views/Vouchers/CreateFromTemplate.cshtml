@@ -1,0 +1,105 @@
+@using Aiursoft.FMC.Services.Ledger
+@model Aiursoft.FMC.Models.VouchersViewModels.CreateFromTemplateViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Quick Voucher Template"]</h3>
+        <div class="text-muted small">@Localizer["Generates a balanced double-entry draft voucher ready for accountant posting."]</div>
+    </div>
+    <div class="col-auto">
+        <a asp-action="Create" class="btn btn-sm btn-outline-secondary">@Localizer["Switch to Manual Multi-Line Entry"]</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="CreateFromTemplate" method="post" data-money-confirm data-money-confirm-title="@Localizer["Confirm draft voucher amounts"]">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Template" class="form-label">@Localizer["Template"]</label>
+                    <select asp-for="Template" class="form-select">
+                        <option value="@VoucherTemplateKind.ProjectRevenueRecognition">@Localizer["1. Project Revenue Recognition (Dr 1122 / Cr 5001 + 2221)"]</option>
+                        <option value="@VoucherTemplateKind.CustomerCollection">@Localizer["2. Customer Payment Collection (Dr 1002 / Cr 1122)"]</option>
+                        <option value="@VoucherTemplateKind.PreSalesReimbursement">@Localizer["3. Expense / Pre-Sales Reimbursement (Dr Expense / Cr 1002 or 2241)"]</option>
+                        <option value="@VoucherTemplateKind.PrepaidRentUpfront">@Localizer["4. Annual Prepaid Rent Upfront (Dr 1801 / Cr 1002)"]</option>
+                        <option value="@VoucherTemplateKind.PrepaidRentAmortization">@Localizer["5. Monthly Rent Amortization (Dr 5602 / Cr 1801)"]</option>
+                        <option value="@VoucherTemplateKind.HardwarePurchaseToInventory">@Localizer["6. Hardware Purchase to Inventory (Dr 1405 / Cr 1002)"]</option>
+                        <option value="@VoucherTemplateKind.SupplierPrepayment">@Localizer["7. Supplier Prepayment (Dr 1123 / Cr 1002)"]</option>
+                        <option value="@VoucherTemplateKind.SupplierInvoiceOffset">@Localizer["8. Supplier Acceptance & Prepayment Offset (Dr 4001/1405 / Cr 1123 + 2202)"]</option>
+                        <option value="@VoucherTemplateKind.SupplierFinalPayment">@Localizer["9. Supplier Final Payable Settlement (Dr 2202 / Cr 1002)"]</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="VoucherDate" class="form-label">@Localizer["Voucher Date"]</label>
+                    <input asp-for="VoucherDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Amount" class="form-label">@Localizer["Amount (CNY)"]</label>
+                    <input asp-for="Amount" type="text" class="form-control" data-money-input data-currency="CNY" data-money-label="@Localizer["Amount (CNY)"]" />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Summary" class="form-label">@Localizer["Summary"]</label>
+                    <input asp-for="Summary" class="form-control" placeholder="@Localizer["Concise business summary (e.g. Phase 1 delivery invoice)"]" />
+                    <span asp-validation-for="Summary" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ProjectTagId" class="form-label">@Localizer["Project Tag"]</label>
+                    <select asp-for="ProjectTagId" class="form-select">
+                        <option value="">@Localizer["Company-wide (No project tag)"]</option>
+                        @foreach (var p in Model.Projects)
+                        {
+                            <option value="@p.Id">@p.Code — @p.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Counterparty" class="form-label">@Localizer["Counterparty"]</label>
+                    <input asp-for="Counterparty" class="form-control" placeholder="@Localizer["Customer, supplier, or employee"]" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="InvoiceNo" class="form-label">@Localizer["Invoice No."]</label>
+                    <input asp-for="InvoiceNo" class="form-control" placeholder="@Localizer["Invoice number (duplicate-checked)"]" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DueDate" class="form-label">@Localizer["Due Date"]</label>
+                    <input asp-for="DueDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="TaxAmount" class="form-label">@Localizer["Tax Amount (CNY)"]</label>
+                    <input asp-for="TaxAmount" type="text" class="form-control" data-money-input data-currency="CNY" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PrepaymentOffsetAmount" class="form-label">@Localizer["Prepayment Offset (CNY)"]</label>
+                    <input asp-for="PrepaymentOffsetAmount" type="text" class="form-control" data-money-input data-currency="CNY" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ExpenseAccountCode" class="form-label">@Localizer["Expense Account"]</label>
+                    <select asp-for="ExpenseAccountCode" class="form-select">
+                        @foreach (var acc in Model.ExpenseAccounts)
+                        {
+                            <option value="@acc.Code">@acc.Code — @acc.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input asp-for="PaidByEmployeeAdvance" class="form-check-input" />
+                        <label asp-for="PaidByEmployeeAdvance" class="form-check-label">@Localizer["Paid personally by employee (payable to employee)"]</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input asp-for="ChargeToInventory" class="form-check-input" />
+                        <label asp-for="ChargeToInventory" class="form-check-label">@Localizer["Charge to inventory (1405) instead of project cost (4001)"]</label>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">@Localizer["Create Draft Voucher"]</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>

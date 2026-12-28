@@ -1,0 +1,214 @@
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.VouchersViewModels.VoucherDetailsViewModel
+@{
+    var v = Model.Voucher;
+    var statusBadge = v.Status switch
+    {
+        VoucherStatus.Draft => "bg-warning text-dark",
+        VoucherStatus.Posted => "bg-success",
+        VoucherStatus.Reversed => "bg-secondary",
+        _ => "bg-light text-dark"
+    };
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <div class="d-flex align-items-center gap-2">
+            <h3 class="mb-0">@v.WordNo</h3>
+            <span class="badge @statusBadge">@EnumLocalizer.Localize(v.Status)</span>
+            <span class="badge bg-light text-dark">@EnumLocalizer.Localize(v.SourceType)</span>
+        </div>
+        <div class="text-muted small mt-1">
+            @Localizer["Period"]: @v.AccountingPeriod · @Localizer["Date"]: @v.VoucherDate.ToString("yyyy-MM-dd") · @Localizer["Created By"]: @v.CreatedByUser.DisplayName
+            @if (v.PostedByUser is not null)
+            {
+                <span> · @Localizer["Posted By"]: @v.PostedByUser.DisplayName</span>
+            }
+            @if (v.ReversedVoucher is not null)
+            {
+                <span> · @Localizer["Linked Reversal"]: <a asp-action="Details" asp-route-id="@v.ReversedVoucher.Id">@v.ReversedVoucher.WordNo</a></span>
+            }
+        </div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        @if (v.Status == VoucherStatus.Draft && Model.CanPostVouchers)
+        {
+            <form asp-action="Post" asp-route-id="@v.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-success" disabled="@(!Model.IsBalanced)">@Localizer["Post to Ledger"]</button>
+            </form>
+        }
+        @if (v.Status == VoucherStatus.Draft && Model.CanEditDraft)
+        {
+            <form asp-action="DeleteDraft" asp-route-id="@v.Id" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger">@Localizer["Delete Draft"]</button>
+            </form>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Back to List"]</a>
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Warning"] is string warning) { <div class="alert alert-warning" role="alert">@warning</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+@if (!Model.IsBalanced)
+{
+    <div class="alert alert-danger" role="alert">
+        @Localizer["Debit total (¥{0}) does not equal credit total (¥{1}). Posting is blocked until balanced.", Model.TotalDebit.ToString("N2"), Model.TotalCredit.ToString("N2")]
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-header"><h5 class="card-title mb-0">@v.Summary</h5></div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>@Localizer["Account"]</th>
+                    <th>@Localizer["Project"]</th>
+                    <th>@Localizer["Counterparty"]</th>
+                    <th>@Localizer["Invoice / Due Date"]</th>
+                    <th>@Localizer["Memo"]</th>
+                    <th class="text-end">@Localizer["Debit"]</th>
+                    <th class="text-end">@Localizer["Credit"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in v.Entries.OrderBy(e => e.LineNo))
+                {
+                    <tr>
+                        <td>@line.LineNo</td>
+                        <td><strong>@line.Account.Code</strong> @line.Account.Name</td>
+                        <td>
+                            @if (line.ProjectTag is not null)
+                            {
+                                <a asp-controller="Projects" asp-action="Dashboard" asp-route-id="@line.ProjectTag.Id">@line.ProjectTag.Code — @line.ProjectTag.Name</a>
+                            }
+                            else
+                            {
+                                <span>—</span>
+                            }
+                        </td>
+                        <td>@(line.Counterparty ?? "—")</td>
+                        <td class="small">
+                            @(line.InvoiceNo ?? "—")
+                            @if (line.DueDate.HasValue)
+                            {
+                                <div class="text-muted">@Localizer["Due"]: @line.DueDate.Value.ToString("yyyy-MM-dd")</div>
+                            }
+                        </td>
+                        <td class="small">@(line.Memo ?? "—")</td>
+                        <td class="text-end">@(line.Direction == EntryDirection.Debit ? $"¥{line.Amount:N2}" : "")</td>
+                        <td class="text-end">@(line.Direction == EntryDirection.Credit ? $"¥{line.Amount:N2}" : "")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-light fw-bold">
+                    <td colspan="6" class="text-end">@Localizer["Totals"]</td>
+                    <td class="text-end">¥@Model.TotalDebit.ToString("N2")</td>
+                    <td class="text-end">¥@Model.TotalCredit.ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header"><h5 class="card-title mb-0">@Localizer["Original Evidence Attachments (Vault)"]</h5></div>
+            <div class="card-body">
+                @if (!v.Attachments.Any())
+                {
+                    <p class="text-muted small mb-3">@Localizer["No original invoices, bank slips, or contracts attached yet."]</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush mb-3">
+                        @foreach (var att in v.Attachments)
+                        {
+                            <li class="list-group-item d-flex align-items-center justify-content-between px-0">
+                                <div>
+                                    <strong>@att.FileName</strong>
+                                    <span class="badge bg-light text-dark ms-1">@EnumLocalizer.Localize(att.Kind)</span>
+                                    <div class="small text-muted">SHA-256: @att.Sha256[..Math.Min(16, att.Sha256.Length)]…</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-primary"
+                                            data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.Id })"
+                                            data-fmc-preview-title="@att.FileName">
+                                        @Localizer["Preview"]
+                                    </button>
+                                    <a asp-action="Attachment" asp-route-attachmentId="@att.Id" asp-route-download="true" class="btn btn-sm btn-outline-secondary">@Localizer["Download"]</a>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                @if (Model.CanEditDraft && !string.IsNullOrWhiteSpace(Model.AttachmentUploadEndpoint))
+                {
+                    <form asp-action="AttachEvidence" asp-route-id="@v.Id" method="post" class="border-top pt-3">
+                        <div class="mb-2">
+                            <label class="form-label small">@Localizer["Upload Invoice / Receipt / Bank Slip (PDF, PNG, JPG, OFD)"]</label>
+                            <input type="file" id="voucher-vault-file-input" class="form-control form-control-sm"
+                                   data-upload-url="@Model.AttachmentUploadEndpoint"
+                                   data-upload-failed="@Localizer["File upload failed."]"
+                                   accept=".pdf,.png,.jpg,.jpeg,.webp,.ofd" />
+                        </div>
+                        <input type="hidden" name="storagePath" id="voucher-vault-storage-path" />
+                        <input type="hidden" name="fileName" id="voucher-vault-file-name" />
+                        <div class="row g-2 align-items-center">
+                            <div class="col-6">
+                                <select name="kind" class="form-select form-select-sm">
+                                    @foreach (var kind in Enum.GetValues<AttachmentKind>())
+                                    {
+                                        <option value="@kind">@EnumLocalizer.Localize(kind)</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" id="voucher-vault-save-btn" class="btn btn-sm btn-primary w-100" disabled>@Localizer["Link Uploaded Evidence"]</button>
+                            </div>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (v.Status == VoucherStatus.Posted && v.SourceType != VoucherSourceType.Reversal && Model.CanPostVouchers)
+    {
+        <div class="col-lg-6">
+            <div class="card h-100 border-danger">
+                <div class="card-header"><h5 class="card-title mb-0 text-danger">@Localizer["Reverse Posted Voucher"]</h5></div>
+                <div class="card-body">
+                    <p class="small text-muted">@Localizer["Posted vouchers are immutable. To correct an error, generate an offsetting reversing voucher."]</p>
+                    <form asp-action="Reverse" asp-route-id="@v.Id" method="post" class="row g-2">
+                        <div class="col-md-5">
+                            <label class="form-label small">@Localizer["Reversal Date"]</label>
+                            <input name="reversalDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" required class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label small">@Localizer["Reason (Required)"]</label>
+                            <input name="reason" required maxlength="400" class="form-control form-control-sm" placeholder="@Localizer["Explain why this voucher is being reversed"]" />
+                        </div>
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="btn btn-sm btn-danger">@Localizer["Create Reversing Voucher"]</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/voucher-attachment-upload.js" asp-append-version="true"></script>
+}

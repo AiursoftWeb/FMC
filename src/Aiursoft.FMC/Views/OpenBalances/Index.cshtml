@@ -1,0 +1,152 @@
+@using Aiursoft.FMC.Services.Ledger
+@using Aiursoft.FMC.Services.Projects
+@model Aiursoft.FMC.Models.OpenBalancesViewModels.OpenBalancesIndexViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Receivables, Payables & Prepayments"]</h3>
+        <div class="text-muted small">@Localizer["Live open balances derived directly from posted double-entry ledger lines (1122 / 2202 / 1123)."]</div>
+    </div>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveKind == OpenBalanceKind.Receivables1122 ? "active" : "")"
+           asp-action="Index" asp-route-kind="@OpenBalanceKind.Receivables1122" asp-route-projectTagId="@Model.SelectedProjectTagId">
+            @Localizer["Receivables (1122)"]
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveKind == OpenBalanceKind.Payables2202 ? "active" : "")"
+           asp-action="Index" asp-route-kind="@OpenBalanceKind.Payables2202" asp-route-projectTagId="@Model.SelectedProjectTagId">
+            @Localizer["Payables (2202)"]
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveKind == OpenBalanceKind.Prepayments1123 ? "active" : "")"
+           asp-action="Index" asp-route-kind="@OpenBalanceKind.Prepayments1123" asp-route-projectTagId="@Model.SelectedProjectTagId">
+            @Localizer["Supplier Prepayments (1123)"]
+        </a>
+    </li>
+</ul>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Total Outstanding"]</div><div class="h3 mb-0">¥@Model.TotalOutstanding.ToString("N2")</div></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Overdue Amount"]</div><div class="h3 mb-0 @(Model.TotalOverdue > 0 ? "text-danger" : "")">¥@Model.TotalOverdue.ToString("N2")</div></div></div></div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <form method="get" asp-action="Index" class="row g-2 align-items-center">
+                <input type="hidden" name="kind" value="@Model.ActiveKind" />
+                <div class="col-7">
+                    <select name="projectTagId" class="form-select form-select-sm">
+                        <option value="">@Localizer["All Projects"]</option>
+                        @foreach (var p in Model.Projects)
+                        {
+                            <option value="@p.Id" selected="@(Model.SelectedProjectTagId == p.Id)">@p.Code — @p.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="overdueOnly" value="true" id="overdueOnlyChk" checked="@Model.OverdueOnly" />
+                        <label class="form-check-label small" for="overdueOnlyChk">@Localizer["Overdue"]</label>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-sm btn-primary">@Localizer["Apply"]</button>
+                </div>
+            </form>
+        </div></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Counterparty"]</th>
+                    <th>@Localizer["Project"]</th>
+                    <th>@Localizer["Invoice No."]</th>
+                    <th>@Localizer["Due Date"]</th>
+                    <th class="text-end">@Localizer["Original"]</th>
+                    <th class="text-end">@Localizer["Settled"]</th>
+                    <th class="text-end">@Localizer["Outstanding"]</th>
+                    <th>@Localizer["Latest Voucher"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Items.Any())
+                {
+                    <tr><td colspan="9" class="text-center text-muted py-4">@Localizer["No open balances found."]</td></tr>
+                }
+                @foreach (var item in Model.Items)
+                {
+                    var settleTemplate = Model.ActiveKind switch
+                    {
+                        OpenBalanceKind.Receivables1122 => VoucherTemplateKind.CustomerCollection,
+                        OpenBalanceKind.Payables2202 => VoucherTemplateKind.SupplierFinalPayment,
+                        _ => VoucherTemplateKind.SupplierInvoiceOffset
+                    };
+                    <tr class="@(item.IsOverdue ? "table-danger" : "")">
+                        <td><strong>@item.Counterparty</strong></td>
+                        <td>
+                            @if (item.ProjectTagId.HasValue)
+                            {
+                                <a asp-controller="Projects" asp-action="Dashboard" asp-route-id="@item.ProjectTagId">@item.ProjectCode — @item.ProjectName</a>
+                            }
+                            else
+                            {
+                                <span>—</span>
+                            }
+                        </td>
+                        <td>@(item.InvoiceNo ?? "—")</td>
+                        <td>
+                            @(item.EarliestDueDate?.ToString("yyyy-MM-dd") ?? "—")
+                            @if (item.IsOverdue)
+                            {
+                                <span class="badge bg-danger ms-1">@Localizer["{0}d overdue", item.OverdueDays]</span>
+                            }
+                        </td>
+                        <td class="text-end">¥@item.OriginalAmount.ToString("N2")</td>
+                        <td class="text-end">¥@item.SettledAmount.ToString("N2")</td>
+                        <td class="text-end fw-bold">¥@item.OutstandingAmount.ToString("N2")</td>
+                        <td>
+                            @if (item.LatestVoucherId.HasValue)
+                            {
+                                <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@item.LatestVoucherId">@item.LatestWordNo</a>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (Model.CanCreateVoucherDrafts)
+                            {
+                                <a asp-controller="Vouchers"
+                                   asp-action="CreateFromTemplate"
+                                   asp-route-template="@settleTemplate"
+                                   asp-route-projectTagId="@item.ProjectTagId"
+                                   asp-route-counterparty="@item.Counterparty"
+                                   asp-route-invoiceNo="@item.InvoiceNo"
+                                   asp-route-amount="@item.OutstandingAmount"
+                                   class="btn btn-sm btn-outline-primary">
+                                    @if (Model.ActiveKind == OpenBalanceKind.Receivables1122)
+                                    {
+                                        @Localizer["Record Collection"]
+                                    }
+                                    else if (Model.ActiveKind == OpenBalanceKind.Payables2202)
+                                    {
+                                        @Localizer["Record Payment"]
+                                    }
+                                    else
+                                    {
+                                        @Localizer["Offset Invoice"]
+                                    }
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

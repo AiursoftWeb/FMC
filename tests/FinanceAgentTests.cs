@@ -1,0 +1,173 @@
+using Aiursoft.AgentKit;
+using Aiursoft.AgentKit.AgentRunner;
+using Aiursoft.AgentKit.Messages;
+using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Agents;
+using Aiursoft.FMC.Services.Assets;
+using Aiursoft.FMC.Services.Ledger;
+using Aiursoft.FMC.Services.Projects;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.FMC.Tests;
+
+[TestClass]
+public class FinanceAgentTests
+{
+    private sealed class ScriptedModelClient(Func<AgentModelRequest, int, AgentModelResponse> handler) : IAgentModelClient
+    {
+        private int _callCount;
+
+        public ValueTask<AgentModelResponse> CompleteAsync(AgentModelRequest request, CancellationToken cancellationToken)
+        {
+            _callCount++;
+            return ValueTask.FromResult(handler(request, _callCount));
+        }
+    }
+
+    [TestMethod]
+    public async Task ToolCatalog_EnforcesRbacAndNeverExposesPostReverseLockOrPayrollTools()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        var pm = new ProjectManagementService(h.Db);
+        var query = new ProjectFinanceQueryService(h.Db, pm);
+        var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance);
+
+        // Full-permission user still must NEVER receive Post, Reverse, ClosePeriod, or Payroll tools
+        var fullTools = catalog.BuildTools(new FinanceAgentUserContext(
+            h.MakerUser.Id,
+            CanViewProjectFinance: true,
+            CanManageProjects: true,
+            CanCreateVoucherDrafts: true,
+            CanManageAssets: true));
+        var fullNames = fullTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        Assert.Contains("query_project_portfolio", fullNames);
+        Assert.Contains("query_project_summary", fullNames);
+        Assert.Contains("query_budget_variance", fullNames);
+        Assert.Contains("query_open_balances", fullNames);
+        Assert.Contains("query_trial_balance", fullNames);
+        Assert.Contains("create_voucher_draft", fullNames);
+        Assert.Contains("create_budget_revision_draft", fullNames);
+        Assert.Contains("register_asset_draft", fullNames);
+
+        Assert.IsFalse(fullNames.Any(n => n.Contains("post", StringComparison.OrdinalIgnoreCase)));
+        Assert.IsFalse(fullNames.Any(n => n.Contains("reverse", StringComparison.OrdinalIgnoreCase)));
+        Assert.IsFalse(fullNames.Any(n => n.Contains("close_period", StringComparison.OrdinalIgnoreCase) || n.Contains("lock", StringComparison.OrdinalIgnoreCase)));
+        Assert.IsFalse(fullNames.Any(n => n.Contains("payroll", StringComparison.OrdinalIgnoreCase)));
+
+        // Read-only viewer gets only deterministic query tools, zero draft-creation tools
+        var readOnlyTools = catalog.BuildTools(new FinanceAgentUserContext(
+            h.MakerUser.Id,
+            CanViewProjectFinance: true,
+            CanManageProjects: false,
+            CanCreateVoucherDrafts: false,
+            CanManageAssets: false));
+        var readOnlyNames = readOnlyTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.Contains("query_project_summary", readOnlyNames);
+        Assert.DoesNotContain("create_voucher_draft", readOnlyNames);
+        Assert.DoesNotContain("create_budget_revision_draft", readOnlyNames);
+        Assert.DoesNotContain("register_asset_draft", readOnlyNames);
+    }
+
+    [TestMethod]
+    public async Task BoundedAgentRunner_QueriesLiveLedgerAndCreatesStrictAiDraftWithDuplicateWarning()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(100000m, new DateOnly(2026, 12, 1));
+
+        var pm = new ProjectManagementService(h.Db);
+        var query = new ProjectFinanceQueryService(h.Db, pm);
+        var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance);
+
+        var project = await pm.CreateProjectAsync(new UpsertProjectTagRequest(
+            "PRJ-AI-01", "AI Copilot Integration", "#0ea5e9", ProjectStage.Won, "Beta Corp", null, h.MakerUser.Id, 90000m, 30000m));
+
+        // Book real posted revenue + invoice FP-EXIST-01
+        var rev = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.ProjectRevenueRecognition,
+                new DateOnly(2026, 12, 5),
+                45000m,
+                "Initial milestone",
+                ProjectTagId: project.Id,
+                Counterparty: "Beta Corp",
+                InvoiceNo: "FP-EXIST-01"),
+            h.MakerUser.Id);
+        await h.Vouchers.PostVoucherAsync(rev.Voucher.Id, h.CheckerUser.Id);
+
+        JToken? capturedSummaryOutput = null;
+        JToken? capturedDraftOutput = null;
+
+        var fakeModel = new ScriptedModelClient((req, turn) =>
+        {
+            if (turn == 1)
+            {
+                // Turn 1: model invokes deterministic query tool and draft creation tool (with duplicate invoice no)
+                return new AgentModelResponse(
+                [
+                    new ToolCallBlock(new ToolCall("call-1", "query_project_summary", JObject.FromObject(new { projectTagId = project.Id }))),
+                    new ToolCallBlock(new ToolCall("call-2", "create_voucher_draft", JObject.FromObject(new
+                    {
+                        template = "PreSalesReimbursement",
+                        voucherDate = "2026-12-12",
+                        amount = 1500m,
+                        summary = "Client onsite dinner",
+                        projectTagId = project.Id,
+                        counterparty = "Beta Corp",
+                        invoiceNo = "FP-EXIST-01"
+                    })))
+                ], AgentFinishReason.ToolCalls);
+            }
+
+            // Capture tool outputs fed back to model on turn 2
+            var toolResults = req.Transcript
+                .Where(m => m.Role == TranscriptRole.Tool)
+                .SelectMany(m => m.ToolResults)
+                .ToDictionary(r => r.CallId, r => r.Output);
+            capturedSummaryOutput = toolResults["call-1"];
+            capturedDraftOutput = toolResults["call-2"];
+
+            var wordNo = capturedDraftOutput?["wordNo"]?.Value<string>() ?? "unknown";
+            return new AgentModelResponse(
+                [new TextBlock($"Project PRJ-AI-01 has 45,000.00 recognized revenue. Created draft {wordNo} awaiting accountant posting.")],
+                AgentFinishReason.Stop);
+        });
+
+        var runner = AgentRunnerFactory.CreateBounded(fakeModel);
+        var executor = new FinanceAgentTurnExecutor(runner, catalog, h.GlobalSettings);
+
+        var result = await executor.ExecuteTurnAsync(
+            "Check this project and draft a 1500 CNY dinner reimbursement on invoice FP-EXIST-01",
+            history: [],
+            userContext: new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true, project.Id, "PRJ-AI-01 — AI Copilot Integration"),
+            culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, result.Outcome);
+        Assert.Contains("45,000.00", result.Answer);
+        Assert.IsNotNull(capturedSummaryOutput);
+        Assert.AreEqual(45000m, capturedSummaryOutput["RecognizedRevenue"]!.Value<decimal>());
+
+        // Verify AI-created voucher is strictly Draft + AiDraft and surfaced the duplicate invoice warning
+        Assert.IsNotNull(capturedDraftOutput);
+        Assert.AreEqual("Draft", capturedDraftOutput["status"]!.Value<string>());
+        Assert.AreEqual("AiDraft", capturedDraftOutput["sourceType"]!.Value<string>());
+        var warnings = capturedDraftOutput["warnings"] as JArray;
+        Assert.IsNotNull(warnings);
+        Assert.IsTrue(warnings.Any(w => w["Code"]?.Value<string>() == "DuplicateInvoiceNo"));
+
+        var createdVoucherId = capturedDraftOutput["voucherId"]!.Value<int>();
+        var dbVoucher = await h.Db.Vouchers.SingleAsync(v => v.Id == createdVoucherId);
+        Assert.AreEqual(VoucherStatus.Draft, dbVoucher.Status);
+        Assert.AreEqual(VoucherSourceType.AiDraft, dbVoucher.SourceType);
+
+        // Posted project actual cost must still be 0 (AI draft did NOT auto-post!)
+        var postCheck = await query.GetProjectDashboardAsync(project.Id);
+        Assert.AreEqual(0m, postCheck.ActualCost);
+        Assert.AreEqual(1500m, postCheck.PendingDraftCost);
+    }
+}

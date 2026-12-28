@@ -66,7 +66,28 @@ public class AppPermissions
                 localizer["Allows viewing the background job dashboard and managing jobs."]),
             new(AppPermissionNames.CanManageGlobalSettings,
                 localizer["Manage Global Settings"],
-                localizer["Allows viewing and modifying global application settings."])
+                localizer["Allows viewing and modifying global application settings."]),
+            new(AppPermissionNames.CanViewProjectFinance,
+                localizer["View Project Finance"],
+                localizer["Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking."]),
+            new(AppPermissionNames.CanManageProjects,
+                localizer["Manage Projects and Budgets"],
+                localizer["Allows creating and updating project tags, baseline budget lines, and forecast budget revisions."]),
+            new(AppPermissionNames.CanCreateVoucherDrafts,
+                localizer["Create Voucher Drafts"],
+                localizer["Allows creating and editing draft accounting vouchers and uploading original evidence attachments."]),
+            new(AppPermissionNames.CanPostVouchers,
+                localizer["Post and Reverse Vouchers"],
+                localizer["Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods."]),
+            new(AppPermissionNames.CanManageAssets,
+                localizer["Manage Hardware and Fixed Assets"],
+                localizer["Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts."]),
+            new(AppPermissionNames.CanUseFinanceAgent,
+                localizer["Use Finance AI Assistant"],
+                localizer["Allows querying project finance metrics and creating draft vouchers through the AI assistant."]),
+            new(AppPermissionNames.CanViewConfidentialPayroll,
+                localizer["View Confidential Payroll"],
+                localizer["Allows accessing confidential payroll slips and individual employee payroll ledger lines."])
         ];
         return allPermission;
     }
