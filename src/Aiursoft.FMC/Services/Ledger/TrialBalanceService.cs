@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.FMC.Services.Ledger;
 
+// ReSharper disable NotAccessedPositionalProperty.Global
 public sealed record TrialBalanceRow(
     int AccountId,
     string AccountCode,
@@ -23,6 +24,7 @@ public sealed record TrialBalanceReport(
     decimal TotalEndingDebit,
     decimal TotalEndingCredit,
     bool IsBalanced);
+// ReSharper restore NotAccessedPositionalProperty.Global
 
 public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
 {

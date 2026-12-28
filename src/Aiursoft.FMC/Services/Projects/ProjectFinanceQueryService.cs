@@ -12,6 +12,7 @@ public enum OpenBalanceKind
     Prepayments1123 = 3
 }
 
+// ReSharper disable NotAccessedPositionalProperty.Global
 public sealed record ProjectPortfolioItem(
     int ProjectTagId,
     string Code,
@@ -115,6 +116,7 @@ public sealed record OpenBalanceItem(
     decimal OutstandingAmount,
     int? LatestVoucherId,
     string? LatestWordNo);
+// ReSharper restore NotAccessedPositionalProperty.Global
 
 public class ProjectFinanceQueryService(
     TemplateDbContext db,

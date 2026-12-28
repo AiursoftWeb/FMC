@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using Aiursoft.FMC.Configuration;
 using Aiursoft.FMC.Entities;
@@ -16,7 +17,7 @@ public class VoucherService(
 {
     public const int MaxWordNoRetries = 5;
 
-    public static string FormatPeriod(DateOnly date) => date.ToString("yyyy-MM");
+    public static string FormatPeriod(DateOnly date) => date.ToString("yyyy-MM", CultureInfo.InvariantCulture);
 
     public async Task<VoucherOperationResult> CreateDraftAsync(
         CreateVoucherDraftRequest request,
@@ -475,8 +476,6 @@ public class VoucherService(
             throw new AccountingInvariantException("ReversalReasonRequired", "A reversal reason is required.");
         }
 
-        await using var tx = await BeginTransactionIfSupportedAsync(cancellationToken);
-
         var original = await db.Vouchers
                            .Include(v => v.Entries)
                            .FirstOrDefaultAsync(v => v.Id == voucherId, cancellationToken)
@@ -526,11 +525,6 @@ public class VoucherService(
         if (summaryText.Length > 500)
         {
             summaryText = summaryText[..500];
-        }
-
-        if (tx is not null)
-        {
-            await tx.DisposeAsync();
         }
 
         for (var attempt = 0; attempt < MaxWordNoRetries; attempt++)

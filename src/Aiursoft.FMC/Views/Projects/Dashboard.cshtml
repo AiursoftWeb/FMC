@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
 @using Aiursoft.FMC.Services.Ledger
@@ -62,26 +63,26 @@
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Contract Amount"]</div>
-            <div class="h3 mb-1">@(d.ContractAmount.HasValue ? $"¥{d.ContractAmount.Value:N2}" : "—")</div>
-            <div class="small text-muted">@Localizer["Recognized Revenue"]: ¥@d.RecognizedRevenue.ToString("N2")</div>
+            <div class="h3 mb-1">@(d.ContractAmount.HasValue ? $"¥{d.ContractAmount.Value.ToString("N2", CultureInfo.InvariantCulture)}" : "—")</div>
+            <div class="small text-muted">@Localizer["Recognized Revenue"]: ¥@d.RecognizedRevenue.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Budget Forecast vs Baseline"]</div>
-            <div class="h3 mb-1">¥@d.BudgetForecast.ToString("N2")</div>
-            <div class="small text-muted">@Localizer["Baseline"] ¥@d.BudgetBaseline.ToString("N2") · @Localizer["Revisions"] @(d.BudgetRevisionDelta >= 0 ? "+" : "")¥@d.BudgetRevisionDelta.ToString("N2")</div>
+            <div class="h3 mb-1">¥@d.BudgetForecast.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Baseline"] ¥@d.BudgetBaseline.ToString("N2", CultureInfo.InvariantCulture) · @Localizer["Revisions"] @(d.BudgetRevisionDelta >= 0 ? "+" : "")¥@d.BudgetRevisionDelta.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Actual Cost (Posted)"]</div>
-            <div class="h3 mb-1">¥@d.ActualCost.ToString("N2")</div>
+            <div class="h3 mb-1">¥@d.ActualCost.ToString("N2", CultureInfo.InvariantCulture)</div>
             <div class="small text-muted">
-                @Localizer["Pending Drafts"]: ¥@d.PendingDraftCost.ToString("N2")
+                @Localizer["Pending Drafts"]: ¥@d.PendingDraftCost.ToString("N2", CultureInfo.InvariantCulture)
                 @if (d.SpendingCap.HasValue)
                 {
-                    <span> · @Localizer["Cap"] ¥@d.SpendingCap.Value.ToString("N2")</span>
+                    <span> · @Localizer["Cap"] ¥@d.SpendingCap.Value.ToString("N2", CultureInfo.InvariantCulture)</span>
                 }
             </div>
         </div></div>
@@ -89,36 +90,36 @@
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Gross Margin"]</div>
-            <div class="h3 mb-1 @(d.GrossMargin < 0 ? "text-danger" : "text-success")">¥@d.GrossMargin.ToString("N2")</div>
-            <div class="small text-muted">@Localizer["Margin Rate"]: @(d.GrossMarginPercent.HasValue ? $"{d.GrossMarginPercent.Value:N2}%" : "—")</div>
+            <div class="h3 mb-1 @(d.GrossMargin < 0 ? "text-danger" : "text-success")">¥@d.GrossMargin.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Margin Rate"]: @(d.GrossMarginPercent.HasValue ? $"{d.GrossMarginPercent.Value.ToString("N2", CultureInfo.InvariantCulture)}%" : "—")</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Outstanding Receivable (1122)"]</div>
-            <div class="h3 mb-1">¥@d.OutstandingReceivable.ToString("N2")</div>
-            <div class="small @(d.OverdueReceivable > 0 ? "text-danger fw-bold" : "text-muted")">@Localizer["Overdue"]: ¥@d.OverdueReceivable.ToString("N2")</div>
+            <div class="h3 mb-1">¥@d.OutstandingReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small @(d.OverdueReceivable > 0 ? "text-danger fw-bold" : "text-muted")">@Localizer["Overdue"]: ¥@d.OverdueReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Cash Received"]</div>
-            <div class="h3 mb-1">¥@d.CashReceived.ToString("N2")</div>
-            <div class="small text-muted">@Localizer["Invoiced"]: ¥@d.InvoicedTotal.ToString("N2")</div>
+            <div class="h3 mb-1">¥@d.CashReceived.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Invoiced"]: ¥@d.InvoicedTotal.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Prepayment (1123) & Payable (2202)"]</div>
-            <div class="h3 mb-1">¥@d.OutstandingPayable.ToString("N2")</div>
-            <div class="small text-muted">@Localizer["Open Prepayment"]: ¥@d.PrepaymentOpen.ToString("N2") · @Localizer["Cash Paid"]: ¥@d.CashPaid.ToString("N2")</div>
+            <div class="h3 mb-1">¥@d.OutstandingPayable.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Open Prepayment"]: ¥@d.PrepaymentOpen.ToString("N2", CultureInfo.InvariantCulture) · @Localizer["Cash Paid"]: ¥@d.CashPaid.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
             <div class="text-muted small">@Localizer["Cash Net Flow"]</div>
-            <div class="h3 mb-1 @(d.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@d.CashNetFlow.ToString("N2")</div>
-            <div class="small text-muted">@Localizer["Budget Available"]: ¥@d.BudgetAvailable.ToString("N2")</div>
+            <div class="h3 mb-1 @(d.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@d.CashNetFlow.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Budget Available"]: ¥@d.BudgetAvailable.ToString("N2", CultureInfo.InvariantCulture)</div>
         </div></div>
     </div>
 </div>
@@ -160,14 +161,14 @@
                             @foreach (var rev in line.Revisions)
                             {
                                 <div class="small text-muted">
-                                    [@rev.EffectiveDate.ToString("yyyy-MM-dd")] @(rev.DeltaAmount >= 0 ? "+" : "")¥@rev.DeltaAmount.ToString("N2") — @rev.Reason (@rev.CreatedByName)
+                                    [@rev.EffectiveDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)] @(rev.DeltaAmount >= 0 ? "+" : "")¥@rev.DeltaAmount.ToString("N2", CultureInfo.InvariantCulture) — @rev.Reason (@rev.CreatedByName)
                                 </div>
                             }
                         </td>
-                        <td class="text-end">@line.PlannedQuantity.ToString("N2") × ¥@line.PlannedUnitPrice.ToString("N2")</td>
-                        <td class="text-end">¥@line.BaselineAmount.ToString("N2")</td>
-                        <td class="text-end">@(line.RevisionDeltaTotal >= 0 ? "+" : "")¥@line.RevisionDeltaTotal.ToString("N2")</td>
-                        <td class="text-end fw-bold">¥@line.ForecastAmount.ToString("N2")</td>
+                        <td class="text-end">@line.PlannedQuantity.ToString("N2", CultureInfo.InvariantCulture) × ¥@line.PlannedUnitPrice.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@line.BaselineAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">@(line.RevisionDeltaTotal >= 0 ? "+" : "")¥@line.RevisionDeltaTotal.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end fw-bold">¥@line.ForecastAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
                         <td>
                             @if (line.LockedAtUtc.HasValue)
                             {
@@ -226,7 +227,7 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <input name="EffectiveDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" required class="form-control form-control-sm" />
+                                <input name="EffectiveDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
                             </div>
                             <div class="col-md-4">
                                 <input name="DeltaAmount" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" data-money-allow-negative="true" placeholder="@Localizer["Delta (+/-)"]" />
@@ -278,7 +279,7 @@
                                     {
                                         <span class="text-muted">@Localizer["Aggregated"]</span>
                                     }
-                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd")</div>
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
                                 </td>
                                 <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
                                 <td class="small">
@@ -289,7 +290,7 @@
                                         <button type="button" class="btn btn-link btn-sm p-0 me-2" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button>
                                     }
                                 </td>
-                                <td class="text-end">¥@t.Amount.ToString("N2")</td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
                             </tr>
                         }
                     </tbody>
@@ -327,7 +328,7 @@
                                     {
                                         <span class="text-muted">@Localizer["Aggregated"]</span>
                                     }
-                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd")</div>
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
                                 </td>
                                 <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
                                 <td class="small">
@@ -338,7 +339,7 @@
                                         <button type="button" class="btn btn-link btn-sm p-0 me-2" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button>
                                     }
                                 </td>
-                                <td class="text-end">¥@t.Amount.ToString("N2")</td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
                             </tr>
                         }
                     </tbody>
@@ -372,7 +373,7 @@
                                     {
                                         <span class="text-muted">@Localizer["Aggregated"]</span>
                                     }
-                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd")</div>
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
                                 </td>
                                 <td class="small">@t.AccountCode @t.AccountName</td>
                                 <td class="small">
@@ -382,7 +383,7 @@
                                         <div><button type="button" class="btn btn-link btn-sm p-0" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button></div>
                                     }
                                 </td>
-                                <td class="text-end">¥@t.Amount.ToString("N2")</td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
                             </tr>
                         }
                     </tbody>
@@ -410,7 +411,7 @@
                                 <td><a asp-controller="Vouchers" asp-action="Details" asp-route-id="@t.VoucherId">@t.WordNo</a></td>
                                 <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
                                 <td class="small">@t.Summary</td>
-                                <td class="text-end">¥@t.Amount.ToString("N2")</td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
                             </tr>
                         }
                     </tbody>

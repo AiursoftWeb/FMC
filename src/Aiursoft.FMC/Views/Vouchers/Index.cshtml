@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
 @inject EnumLocalizer EnumLocalizer
@@ -83,7 +84,7 @@
                     };
                     <tr>
                         <td><strong>@v.WordNo</strong></td>
-                        <td>@v.VoucherDate.ToString("yyyy-MM-dd")</td>
+                        <td>@v.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
                         <td>
                             @v.Summary
                             @if (v.Attachments.Any())
@@ -92,7 +93,7 @@
                             }
                         </td>
                         <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(v.SourceType)</span></td>
-                        <td class="text-end">¥@debit.ToString("N2")</td>
+                        <td class="text-end">¥@debit.ToString("N2", CultureInfo.InvariantCulture)</td>
                         <td><span class="badge @badge">@EnumLocalizer.Localize(v.Status)</span></td>
                         <td class="small">@v.CreatedByUser.DisplayName</td>
                         <td class="text-end">
@@ -112,7 +113,7 @@
         <div class="card-body">
             <form asp-action="TogglePeriodLock" method="post" class="row g-2 align-items-center mb-3">
                 <div class="col-md-3">
-                    <input name="period" required pattern="\d{4}-\d{2}" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM")" class="form-control form-control-sm" placeholder="YYYY-MM" />
+                    <input name="period" required pattern="\d{4}-\d{2}" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM", CultureInfo.InvariantCulture)" class="form-control form-control-sm" placeholder="YYYY-MM" />
                 </div>
                 <div class="col-auto">
                     <button type="submit" name="close" value="true" class="btn btn-sm btn-danger">@Localizer["Lock Period"]</button>

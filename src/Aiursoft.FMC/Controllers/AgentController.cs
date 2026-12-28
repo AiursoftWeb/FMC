@@ -52,7 +52,7 @@ public class AgentController(
     [HttpPost]
     [ValidateAntiForgeryToken]
     [LimitPerMin(60)]
-    public async Task<IActionResult> SendMessage([FromBody] SendMessageRequest input)
+    public async Task<IActionResult> SendMessage([FromBody] SendMessageRequest? input)
     {
         if (input is null || string.IsNullOrWhiteSpace(input.Message) || input.Message.Length > 2000)
         {
@@ -72,17 +72,12 @@ public class AgentController(
 
         var canViewProjectFinance = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewProjectFinance)).Succeeded;
         int? verifiedProjectTagId = null;
-        string? verifiedProjectTitle = null;
         if (canViewProjectFinance && input.CurrentProjectTagId.HasValue)
         {
-            var project = await db.ProjectTags
-                .Where(p => p.Id == input.CurrentProjectTagId.Value)
-                .Select(p => new { p.Id, p.Code, p.Name })
-                .FirstOrDefaultAsync();
-            if (project is not null)
+            var exists = await db.ProjectTags.AnyAsync(p => p.Id == input.CurrentProjectTagId.Value);
+            if (exists)
             {
-                verifiedProjectTagId = project.Id;
-                verifiedProjectTitle = $"{project.Code} — {project.Name}";
+                verifiedProjectTagId = input.CurrentProjectTagId.Value;
             }
         }
 
@@ -92,8 +87,7 @@ public class AgentController(
             CanManageProjects: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageProjects)).Succeeded,
             CanCreateVoucherDrafts: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateVoucherDrafts)).Succeeded,
             CanManageAssets: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageAssets)).Succeeded,
-            CurrentProjectTagId: verifiedProjectTagId,
-            CurrentProjectTitle: verifiedProjectTitle);
+            CurrentProjectTagId: verifiedProjectTagId);
 
         var admission = conversations.Send(userContext, input.Message, input.ConversationId, CultureInfo.CurrentUICulture.Name);
         if (admission.Error == "NotFound")

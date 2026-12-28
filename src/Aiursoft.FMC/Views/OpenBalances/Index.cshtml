@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Services.Ledger
 @using Aiursoft.FMC.Services.Projects
 @model Aiursoft.FMC.Models.OpenBalancesViewModels.OpenBalancesIndexViewModel
@@ -31,8 +32,8 @@
 </ul>
 
 <div class="row g-3 mb-3">
-    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Total Outstanding"]</div><div class="h3 mb-0">¥@Model.TotalOutstanding.ToString("N2")</div></div></div></div>
-    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Overdue Amount"]</div><div class="h3 mb-0 @(Model.TotalOverdue > 0 ? "text-danger" : "")">¥@Model.TotalOverdue.ToString("N2")</div></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Total Outstanding"]</div><div class="h3 mb-0">¥@Model.TotalOutstanding.ToString("N2", CultureInfo.InvariantCulture)</div></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">@Localizer["Overdue Amount"]</div><div class="h3 mb-0 @(Model.TotalOverdue > 0 ? "text-danger" : "")">¥@Model.TotalOverdue.ToString("N2", CultureInfo.InvariantCulture)</div></div></div></div>
     <div class="col-md-4">
         <div class="card"><div class="card-body">
             <form method="get" asp-action="Index" class="row g-2 align-items-center">
@@ -103,15 +104,15 @@
                         </td>
                         <td>@(item.InvoiceNo ?? "—")</td>
                         <td>
-                            @(item.EarliestDueDate?.ToString("yyyy-MM-dd") ?? "—")
+                            @(item.EarliestDueDate.HasValue ? item.EarliestDueDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "—")
                             @if (item.IsOverdue)
                             {
                                 <span class="badge bg-danger ms-1">@Localizer["{0}d overdue", item.OverdueDays]</span>
                             }
                         </td>
-                        <td class="text-end">¥@item.OriginalAmount.ToString("N2")</td>
-                        <td class="text-end">¥@item.SettledAmount.ToString("N2")</td>
-                        <td class="text-end fw-bold">¥@item.OutstandingAmount.ToString("N2")</td>
+                        <td class="text-end">¥@item.OriginalAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@item.SettledAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end fw-bold">¥@item.OutstandingAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
                         <td>
                             @if (item.LatestVoucherId.HasValue)
                             {

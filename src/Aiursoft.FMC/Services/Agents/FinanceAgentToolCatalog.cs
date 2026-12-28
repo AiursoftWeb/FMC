@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AgentKit;
 using Aiursoft.FMC.Entities;
 using Aiursoft.FMC.Services.Assets;
@@ -14,8 +15,7 @@ public sealed record FinanceAgentUserContext(
     bool CanManageProjects,
     bool CanCreateVoucherDrafts,
     bool CanManageAssets,
-    int? CurrentProjectTagId = null,
-    string? CurrentProjectTitle = null);
+    int? CurrentProjectTagId = null);
 
 public interface IFinanceAgentToolCatalog
 {
@@ -104,7 +104,7 @@ public sealed class FinanceAgentToolCatalog(
                         report.GrossMargin,
                         report.GrossMarginPercent,
                         report.CashNetFlow,
-                        Anomalies = report.Anomalies
+                        report.Anomalies
                     });
                 }));
 
@@ -176,7 +176,7 @@ public sealed class FinanceAgentToolCatalog(
                     """)),
                 async (args, ct) =>
                 {
-                    var period = args.Value<string>("period") ?? DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM");
+                    var period = args.Value<string>("period") ?? DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM", CultureInfo.InvariantCulture);
                     var tb = await trialBalance.GetTrialBalanceAsync(period, ct);
                     return JToken.FromObject(tb);
                 }));
@@ -268,12 +268,12 @@ public sealed class FinanceAgentToolCatalog(
                         return JToken.FromObject(new { error = "Unsupported template name." });
                     }
 
-                    if (!DateOnly.TryParse(args.Value<string>("voucherDate"), out var voucherDate))
+                    if (!DateOnly.TryParse(args.Value<string>("voucherDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var voucherDate))
                     {
                         return JToken.FromObject(new { error = "Invalid voucherDate. Expected YYYY-MM-DD." });
                     }
 
-                    DateOnly? dueDate = DateOnly.TryParse(args.Value<string>("dueDate"), out var parsedDue) ? parsedDue : null;
+                    DateOnly? dueDate = DateOnly.TryParse(args.Value<string>("dueDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDue) ? parsedDue : null;
                     var request = new VoucherTemplateRequest(
                         Template: template,
                         VoucherDate: voucherDate,
@@ -324,7 +324,7 @@ public sealed class FinanceAgentToolCatalog(
                     """)),
                 async (args, ct) =>
                 {
-                    if (!DateOnly.TryParse(args.Value<string>("effectiveDate"), out var effDate))
+                    if (!DateOnly.TryParse(args.Value<string>("effectiveDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var effDate))
                     {
                         return JToken.FromObject(new { error = "Invalid effectiveDate. Expected YYYY-MM-DD." });
                     }

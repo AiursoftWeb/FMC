@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
 @inject EnumLocalizer EnumLocalizer
@@ -111,36 +112,36 @@
                         </td>
                         <td><span class="badge @stageBadge">@EnumLocalizer.Localize(p.Stage)</span></td>
                         <td class="small">@(p.ManagerDisplayName ?? "—")</td>
-                        <td class="text-end">@(p.ContractAmount.HasValue ? $"¥{p.ContractAmount.Value:N2}" : "—")</td>
+                        <td class="text-end">@(p.ContractAmount.HasValue ? $"¥{p.ContractAmount.Value.ToString("N2", CultureInfo.InvariantCulture)}" : "—")</td>
                         <td class="text-end">
-                            ¥@p.BudgetForecast.ToString("N2")
+                            ¥@p.BudgetForecast.ToString("N2", CultureInfo.InvariantCulture)
                             @if (p.BudgetUtilizationPercent.HasValue)
                             {
-                                <div class="small text-muted">@p.BudgetUtilizationPercent.Value.ToString("N1")%</div>
+                                <div class="small text-muted">@p.BudgetUtilizationPercent.Value.ToString("N1", CultureInfo.InvariantCulture)%</div>
                             }
                         </td>
                         <td class="text-end">
-                            ¥@p.ActualCost.ToString("N2")
+                            ¥@p.ActualCost.ToString("N2", CultureInfo.InvariantCulture)
                             @if (p.PendingDraftCost > 0)
                             {
-                                <div class="small text-warning">+¥@p.PendingDraftCost.ToString("N2") @Localizer["draft"]</div>
+                                <div class="small text-warning">+¥@p.PendingDraftCost.ToString("N2", CultureInfo.InvariantCulture) @Localizer["draft"]</div>
                             }
                         </td>
                         <td class="text-end">
-                            ¥@p.OutstandingReceivable.ToString("N2")
+                            ¥@p.OutstandingReceivable.ToString("N2", CultureInfo.InvariantCulture)
                             @if (p.OverdueReceivable > 0)
                             {
-                                <div class="small text-danger">@Localizer["Overdue"]: ¥@p.OverdueReceivable.ToString("N2")</div>
+                                <div class="small text-danger">@Localizer["Overdue"]: ¥@p.OverdueReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
                             }
                         </td>
                         <td class="text-end">
-                            ¥@p.GrossMargin.ToString("N2")
+                            ¥@p.GrossMargin.ToString("N2", CultureInfo.InvariantCulture)
                             @if (p.GrossMarginPercent.HasValue)
                             {
-                                <div class="small text-muted">@p.GrossMarginPercent.Value.ToString("N1")%</div>
+                                <div class="small text-muted">@p.GrossMarginPercent.Value.ToString("N1", CultureInfo.InvariantCulture)%</div>
                             }
                         </td>
-                        <td class="text-end @(p.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@p.CashNetFlow.ToString("N2")</td>
+                        <td class="text-end @(p.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@p.CashNetFlow.ToString("N2", CultureInfo.InvariantCulture)</td>
                         <td class="text-center">
                             @if (p.AlertCount > 0)
                             {

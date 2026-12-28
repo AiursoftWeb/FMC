@@ -132,8 +132,7 @@ public class FinanceAgentTests
 
             var wordNo = capturedDraftOutput?["wordNo"]?.Value<string>() ?? "unknown";
             return new AgentModelResponse(
-                [new TextBlock($"Project PRJ-AI-01 has 45,000.00 recognized revenue. Created draft {wordNo} awaiting accountant posting.")],
-                AgentFinishReason.Stop);
+                [new TextBlock($"Project PRJ-AI-01 has 45,000.00 recognized revenue. Created draft {wordNo} awaiting accountant posting.")]);
         });
 
         var runner = AgentRunnerFactory.CreateBounded(fakeModel);
@@ -142,7 +141,7 @@ public class FinanceAgentTests
         var result = await executor.ExecuteTurnAsync(
             "Check this project and draft a 1500 CNY dinner reimbursement on invoice FP-EXIST-01",
             history: [],
-            userContext: new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true, project.Id, "PRJ-AI-01 — AI Copilot Integration"),
+            userContext: new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true, project.Id),
             culture: "zh-CN",
             onToolEvent: null,
             cancellationToken: CancellationToken.None);

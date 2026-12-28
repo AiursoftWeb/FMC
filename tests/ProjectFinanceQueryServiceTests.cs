@@ -32,7 +32,7 @@ public class ProjectFinanceQueryServiceTests
         // 1. Three-layer budget: baseline -> lock -> forward revision
         var hwLine = await pmService.AddBudgetLineAsync(new CreateBudgetLineRequest(
             project.Id, BudgetCategory.Hardware, "GPU Server", 2m, 20000m));
-        var travelLine = await pmService.AddBudgetLineAsync(new CreateBudgetLineRequest(
+        _ = await pmService.AddBudgetLineAsync(new CreateBudgetLineRequest(
             project.Id, BudgetCategory.Travel, "On-site Travel", 1m, 10000m));
         var lockedCount = await pmService.LockBaselineAsync(project.Id);
         Assert.AreEqual(2, lockedCount);

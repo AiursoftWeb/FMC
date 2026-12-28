@@ -43,6 +43,7 @@ public sealed record BudgetLineSummary(
     DateTime? LockedAtUtc,
     IReadOnlyList<BudgetRevisionSummary> Revisions);
 
+// ReSharper disable NotAccessedPositionalProperty.Global
 public sealed record BudgetRevisionSummary(
     int Id,
     DateOnly EffectiveDate,
@@ -73,6 +74,7 @@ public sealed record ProjectBudgetVarianceReport(
     decimal? UtilizationPercent,
     IReadOnlyList<BudgetLineSummary> Lines,
     IReadOnlyList<ProjectBudgetAnomaly> Anomalies);
+// ReSharper restore NotAccessedPositionalProperty.Global
 
 public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
 {

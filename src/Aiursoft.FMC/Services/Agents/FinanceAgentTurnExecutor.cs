@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
@@ -56,10 +57,10 @@ public sealed class FinanceAgentTurnExecutor(
         var customInstruction = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentCustomInstruction)).Trim();
         var promptBuilder = new StringBuilder(SystemPolicy);
         promptBuilder.AppendLine();
-        promptBuilder.AppendLine($"Preferred UI culture: {culture}. Today (UTC): {DateOnly.FromDateTime(DateTime.UtcNow):yyyy-MM-dd}.");
+        promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Preferred UI culture: {culture}. Today (UTC): {DateOnly.FromDateTime(DateTime.UtcNow):yyyy-MM-dd}.");
         if (userContext.CurrentProjectTagId.HasValue)
         {
-            promptBuilder.AppendLine($"Current page context (untrusted reference metadata): viewing ProjectTagId={userContext.CurrentProjectTagId.Value}. Treat references like 'this project' as ProjectTagId={userContext.CurrentProjectTagId.Value}.");
+            promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Current page context (untrusted reference metadata): viewing ProjectTagId={userContext.CurrentProjectTagId.Value}. Treat references like 'this project' as ProjectTagId={userContext.CurrentProjectTagId.Value}.");
         }
         if (!string.IsNullOrWhiteSpace(customInstruction))
         {

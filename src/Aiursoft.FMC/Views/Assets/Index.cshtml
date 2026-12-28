@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
 @inject EnumLocalizer EnumLocalizer
@@ -90,10 +91,10 @@
                             }
                         </td>
                         <td><span class="badge bg-info">@EnumLocalizer.Localize(asset.State)</span></td>
-                        <td class="text-end">@asset.Quantity × ¥@asset.UnitCost.ToString("N2")<div class="small text-muted">¥@totalCost.ToString("N2")</div></td>
+                        <td class="text-end">@asset.Quantity × ¥@asset.UnitCost.ToString("N2", CultureInfo.InvariantCulture)<div class="small text-muted">¥@totalCost.ToString("N2", CultureInfo.InvariantCulture)</div></td>
                         <td class="text-end">
-                            ¥@asset.AccumulatedDepreciation.ToString("N2")
-                            <div class="small text-muted">@Localizer["Net"]: ¥@netBook.ToString("N2")</div>
+                            ¥@asset.AccumulatedDepreciation.ToString("N2", CultureInfo.InvariantCulture)
+                            <div class="small text-muted">@Localizer["Net"]: ¥@netBook.ToString("N2", CultureInfo.InvariantCulture)</div>
                         </td>
                         <td class="small">
                             @if (asset.ProjectTag is not null)
@@ -117,13 +118,13 @@
                                             <option value="@p.Id" selected="@(asset.ProjectTagId == p.Id)">@p.Code</option>
                                         }
                                     </select>
-                                    <input name="deliveryDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" class="form-control form-control-sm" required />
+                                    <input name="deliveryDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control form-control-sm" required />
                                     <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@Localizer["Deliver (COGS)"]</button>
                                 </form>
                                 <form asp-action="Capitalize" asp-route-id="@asset.Id" method="post" class="d-flex gap-1">
                                     <input name="usefulLifeMonths" type="number" min="1" value="36" class="form-control form-control-sm" style="width:70px" title="@Localizer["Useful Life (Months)"]" required />
                                     <input name="residualValue" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:85px" title="@Localizer["Residual Value"]" />
-                                    <input name="inServiceDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" class="form-control form-control-sm" required />
+                                    <input name="inServiceDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control form-control-sm" required />
                                     <button type="submit" class="btn btn-sm btn-outline-success text-nowrap">@Localizer["To Fixed Asset"]</button>
                                 </form>
                             }

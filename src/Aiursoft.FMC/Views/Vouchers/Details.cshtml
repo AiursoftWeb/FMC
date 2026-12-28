@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
 @inject EnumLocalizer EnumLocalizer
@@ -21,7 +22,7 @@
             <span class="badge bg-light text-dark">@EnumLocalizer.Localize(v.SourceType)</span>
         </div>
         <div class="text-muted small mt-1">
-            @Localizer["Period"]: @v.AccountingPeriod · @Localizer["Date"]: @v.VoucherDate.ToString("yyyy-MM-dd") · @Localizer["Created By"]: @v.CreatedByUser.DisplayName
+            @Localizer["Period"]: @v.AccountingPeriod · @Localizer["Date"]: @v.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) · @Localizer["Created By"]: @v.CreatedByUser.DisplayName
             @if (v.PostedByUser is not null)
             {
                 <span> · @Localizer["Posted By"]: @v.PostedByUser.DisplayName</span>
@@ -56,7 +57,7 @@
 @if (!Model.IsBalanced)
 {
     <div class="alert alert-danger" role="alert">
-        @Localizer["Debit total (¥{0}) does not equal credit total (¥{1}). Posting is blocked until balanced.", Model.TotalDebit.ToString("N2"), Model.TotalCredit.ToString("N2")]
+        @Localizer["Debit total (¥{0}) does not equal credit total (¥{1}). Posting is blocked until balanced.", Model.TotalDebit.ToString("N2", CultureInfo.InvariantCulture), Model.TotalCredit.ToString("N2", CultureInfo.InvariantCulture)]
     </div>
 }
 
@@ -97,20 +98,20 @@
                             @(line.InvoiceNo ?? "—")
                             @if (line.DueDate.HasValue)
                             {
-                                <div class="text-muted">@Localizer["Due"]: @line.DueDate.Value.ToString("yyyy-MM-dd")</div>
+                                <div class="text-muted">@Localizer["Due"]: @line.DueDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
                             }
                         </td>
                         <td class="small">@(line.Memo ?? "—")</td>
-                        <td class="text-end">@(line.Direction == EntryDirection.Debit ? $"¥{line.Amount:N2}" : "")</td>
-                        <td class="text-end">@(line.Direction == EntryDirection.Credit ? $"¥{line.Amount:N2}" : "")</td>
+                        <td class="text-end">@(line.Direction == EntryDirection.Debit ? $"¥{line.Amount.ToString("N2", CultureInfo.InvariantCulture)}" : "")</td>
+                        <td class="text-end">@(line.Direction == EntryDirection.Credit ? $"¥{line.Amount.ToString("N2", CultureInfo.InvariantCulture)}" : "")</td>
                     </tr>
                 }
             </tbody>
             <tfoot>
                 <tr class="table-light fw-bold">
                     <td colspan="6" class="text-end">@Localizer["Totals"]</td>
-                    <td class="text-end">¥@Model.TotalDebit.ToString("N2")</td>
-                    <td class="text-end">¥@Model.TotalCredit.ToString("N2")</td>
+                    <td class="text-end">¥@Model.TotalDebit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    <td class="text-end">¥@Model.TotalCredit.ToString("N2", CultureInfo.InvariantCulture)</td>
                 </tr>
             </tfoot>
         </table>
@@ -192,7 +193,7 @@
                     <form asp-action="Reverse" asp-route-id="@v.Id" method="post" class="row g-2">
                         <div class="col-md-5">
                             <label class="form-label small">@Localizer["Reversal Date"]</label>
-                            <input name="reversalDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" required class="form-control form-control-sm" />
+                            <input name="reversalDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
                         </div>
                         <div class="col-md-7">
                             <label class="form-label small">@Localizer["Reason (Required)"]</label>
