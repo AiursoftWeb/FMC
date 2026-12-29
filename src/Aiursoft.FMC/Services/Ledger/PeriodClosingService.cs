@@ -37,7 +37,7 @@ public class PeriodClosingService(
         var entries = new List<VoucherEntryDraftInput>();
         decimal netProfitCredit = 0m;
 
-        foreach (var group in pnlBalances.GroupBy(x => new { x.AccountId, x.Code, x.Name }).OrderBy(g => g.Key.Code))
+        foreach (var group in pnlBalances.GroupBy(x => new { x.AccountId, x.Code, x.Name }).OrderBy(g => g.Key.Code, StringComparer.Ordinal))
         {
             var debit = group.Where(x => x.Direction == EntryDirection.Debit).Sum(x => x.Total);
             var credit = group.Where(x => x.Direction == EntryDirection.Credit).Sum(x => x.Total);
