@@ -35,6 +35,7 @@ public class GlobalSettingsController(GlobalSettingsService settingsService) : C
                 Description = definition.Description,
                 Type = definition.Type,
                 DefaultValue = definition.DefaultValue,
+                Placeholder = definition.Placeholder,
                 ChoiceOptions = definition.ChoiceOptions,
                 // Secrets must never be sent back to the browser after they are saved.
                 Value = definition.Type == SettingType.Secret ? string.Empty : value,

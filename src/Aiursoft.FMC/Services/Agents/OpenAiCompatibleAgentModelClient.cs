@@ -18,6 +18,27 @@ public sealed class OpenAiCompatibleAgentModelClient(
 {
     public const string HttpClientName = "FmcAgentModel";
 
+    public static string NormalizeChatCompletionsEndpoint(string endpoint)
+    {
+        var trimmed = endpoint.Trim();
+        if (!Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
+        {
+            return trimmed;
+        }
+
+        var path = uri.AbsolutePath.TrimEnd('/');
+        if (path.EndsWith("/v1", StringComparison.OrdinalIgnoreCase))
+        {
+            var builder = new UriBuilder(uri)
+            {
+                Path = path + "/chat/completions"
+            };
+            return builder.Uri.ToString();
+        }
+
+        return trimmed;
+    }
+
     private static readonly JsonSerializerSettings JsonSettings = new()
     {
         ContractResolver = new DefaultContractResolver { NamingStrategy = new SnakeCaseNamingStrategy() },
@@ -27,7 +48,8 @@ public sealed class OpenAiCompatibleAgentModelClient(
     public async ValueTask<AgentModelResponse> CompleteAsync(AgentModelRequest request, CancellationToken cancellationToken)
     {
         var model = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentModel)).Trim();
-        var endpoint = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance)).Trim();
+        var rawEndpoint = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance)).Trim();
+        var endpoint = NormalizeChatCompletionsEndpoint(rawEndpoint);
         var token = await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentApiToken);
         cancellationToken.ThrowIfCancellationRequested();
 

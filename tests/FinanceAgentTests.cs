@@ -26,6 +26,17 @@ public class FinanceAgentTests
     }
 
     [TestMethod]
+    [DataRow("https://api.openai.com/v1", "https://api.openai.com/v1/chat/completions")]
+    [DataRow("https://api.openai.com/v1/", "https://api.openai.com/v1/chat/completions")]
+    [DataRow("https://api.openai.com/v1/chat/completions", "https://api.openai.com/v1/chat/completions")]
+    [DataRow("http://localhost:11434/v1", "http://localhost:11434/v1/chat/completions")]
+    [DataRow("https://proxy.example.com/custom/chat", "https://proxy.example.com/custom/chat")]
+    public void NormalizeChatCompletionsEndpoint_AppendsPathOnlyWhenEndingWithV1(string input, string expected)
+    {
+        Assert.AreEqual(expected, OpenAiCompatibleAgentModelClient.NormalizeChatCompletionsEndpoint(input));
+    }
+
+    [TestMethod]
     public async Task ToolCatalog_EnforcesRbacAndNeverExposesPostReverseLockOrPayrollTools()
     {
         await using var h = await SqliteFinanceTestHarness.CreateAsync();

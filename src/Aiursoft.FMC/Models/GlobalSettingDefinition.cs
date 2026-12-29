@@ -10,6 +10,7 @@ public class GlobalSettingDefinition
     public required string Description { get; init; }
     public required SettingType Type { get; init; }
     public required string DefaultValue { get; init; }
+    public string? Placeholder { get; init; }
     public Dictionary<string, string>? ChoiceOptions { get; init; }
     
     // File upload settings (for SettingType.File)

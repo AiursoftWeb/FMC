@@ -1,3 +1,5 @@
+using System.Globalization;
+using Aiursoft.FMC.Configuration;
 using Aiursoft.FMC.Entities;
 using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.Scanner.Abstractions;
@@ -76,7 +78,9 @@ public sealed record ProjectBudgetVarianceReport(
     IReadOnlyList<ProjectBudgetAnomaly> Anomalies);
 // ReSharper restore NotAccessedPositionalProperty.Global
 
-public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
+public class ProjectManagementService(
+    TemplateDbContext db,
+    GlobalSettingsService? globalSettings = null) : IScopedDependency
 {
     public const decimal ProcurementVarianceThresholdPercent = 5.0m;
 
@@ -413,11 +417,13 @@ public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
             }
         }
 
-        // Total forecast overrun check (> 5% threshold)
+        var varianceThreshold = await GetVarianceThresholdPercentAsync();
+
+        // Total forecast overrun check (> configured threshold, default 5%)
         if (forecastTotal > 0 && actualCost > forecastTotal)
         {
             var variancePct = decimal.Round((actualCost - forecastTotal) / forecastTotal * 100m, 2);
-            if (variancePct > ProcurementVarianceThresholdPercent)
+            if (variancePct > varianceThreshold)
             {
                 anomalies.Add(new ProjectBudgetAnomaly(
                     "BudgetForecastOverrun",
@@ -429,7 +435,7 @@ public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
             }
         }
 
-        // Hardware unit-price procurement variance check (Template 8: > 5% vs planned/forecast unit price)
+        // Hardware unit-price procurement variance check (Template 8: > configured threshold vs planned/forecast unit price)
         var hardwareLines = lineSummaries.Where(l => l.Category == BudgetCategory.Hardware).ToList();
         if (hardwareLines.Count > 0)
         {
@@ -452,7 +458,7 @@ public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
                 if (referenceUnitPrice > 0 && asset.UnitCost > referenceUnitPrice)
                 {
                     var variancePct = decimal.Round((asset.UnitCost - referenceUnitPrice) / referenceUnitPrice * 100m, 2);
-                    if (variancePct > ProcurementVarianceThresholdPercent)
+                    if (variancePct > varianceThreshold)
                     {
                         anomalies.Add(new ProjectBudgetAnomaly(
                             "HardwareUnitPriceVariance",
@@ -483,6 +489,22 @@ public class ProjectManagementService(TemplateDbContext db) : IScopedDependency
             utilization,
             lineSummaries,
             anomalies);
+    }
+
+    private async Task<decimal> GetVarianceThresholdPercentAsync()
+    {
+        if (globalSettings is null)
+        {
+            return ProcurementVarianceThresholdPercent;
+        }
+
+        var raw = await globalSettings.GetSettingValueAsync(SettingsMap.ProcurementVarianceAlertPercent);
+        if (decimal.TryParse(raw, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed) && parsed >= 0m)
+        {
+            return parsed;
+        }
+
+        return ProcurementVarianceThresholdPercent;
     }
 
     private static string NormalizeColor(string? hex)
