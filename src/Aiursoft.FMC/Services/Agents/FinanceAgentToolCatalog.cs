@@ -245,13 +245,15 @@ public sealed class FinanceAgentToolCatalog(
                 }));
         }
 
-        // Draft-Only write boundary (NEVER registers Post, Reverse, ClosePeriod, or Payroll tools)
+        // Draft-Only write boundary: ALL database-mutating tools MUST declare requiresApproval: true
+        // so AgentKit pauses at a checkpoint until the signed-in user explicitly approves execution.
+        // NEVER registers Post, Reverse, ClosePeriod, or Payroll tools.
         if (userContext.CanCreateVoucherDrafts)
         {
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "create_voucher_draft",
-                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Returns voucher WordNo, Id, and any duplicate invoice warnings.",
+                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Requires explicit user approval before writing to the database. Returns voucher WordNo, Id, and any duplicate invoice warnings.",
                     JObject.Parse("""
                     {
                       "type": "object",
@@ -287,7 +289,8 @@ public sealed class FinanceAgentToolCatalog(
                         "expenseAccountCode": { "type": "string" }
                       }
                     }
-                    """)),
+                    """),
+                    requiresApproval: true),
                 async (args, ct) =>
                 {
                     if (!Enum.TryParse<VoucherTemplateKind>(args.Value<string>("template"), true, out var template))
@@ -337,7 +340,7 @@ public sealed class FinanceAgentToolCatalog(
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "create_budget_revision_draft",
-                    "Append a forward-looking forecast revision to an existing ProjectBudgetLine without modifying the locked baseline.",
+                    "Append a forward-looking forecast revision to an existing ProjectBudgetLine without modifying the locked baseline. Requires explicit user approval before writing to the database.",
                     JObject.Parse("""
                     {
                       "type": "object",
@@ -350,7 +353,8 @@ public sealed class FinanceAgentToolCatalog(
                         "reason": { "type": "string" }
                       }
                     }
-                    """)),
+                    """),
+                    requiresApproval: true),
                 async (args, ct) =>
                 {
                     if (!DateOnly.TryParse(args.Value<string>("effectiveDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var effDate))
@@ -377,7 +381,7 @@ public sealed class FinanceAgentToolCatalog(
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "register_asset_draft",
-                    "Register purchased hardware into InInventory linked to a purchase voucher id.",
+                    "Register purchased hardware into InInventory linked to a purchase voucher id. Requires explicit user approval before writing to the database.",
                     JObject.Parse("""
                     {
                       "type": "object",
@@ -391,7 +395,8 @@ public sealed class FinanceAgentToolCatalog(
                         "projectTagId": { "type": "integer" }
                       }
                     }
-                    """)),
+                    """),
+                    requiresApproval: true),
                 async (args, ct) =>
                 {
                     var asset = await assetService.RegisterInventoryItemAsync(

@@ -5,6 +5,7 @@ using Aiursoft.AgentKit.Messages;
 using Aiursoft.FMC.Configuration;
 using Aiursoft.FMC.Services.Ledger;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.FMC.Services.Agents;
 
@@ -14,11 +15,18 @@ public sealed record FinanceAgentToolTraceItem(
     string? ArgumentsSummary = null,
     string? Error = null);
 
+public sealed record PendingToolApprovalItem(
+    string CallId,
+    string ToolName,
+    IReadOnlyDictionary<string, string> Arguments);
+
 public sealed record FinanceAgentTurnResult(
     string Answer,
     AgentRunOutcome Outcome,
     IReadOnlyList<TranscriptMessage> Transcript,
-    IReadOnlyList<FinanceAgentToolTraceItem> ToolTraces);
+    IReadOnlyList<FinanceAgentToolTraceItem> ToolTraces,
+    AgentRunCheckpoint? Checkpoint = null,
+    IReadOnlyList<PendingToolApprovalItem>? PendingApprovals = null);
 
 public interface IFinanceAgentTurnExecutor
 {
@@ -30,10 +38,19 @@ public interface IFinanceAgentTurnExecutor
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
         Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null);
+
+    Task<FinanceAgentTurnResult> ResolveApprovalAsync(
+        AgentRunCheckpoint checkpoint,
+        string callId,
+        ApprovalDecision decision,
+        FinanceAgentUserContext userContext,
+        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
+        CancellationToken cancellationToken,
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null);
 }
 
 public sealed class FinanceAgentTurnExecutor(
-    IAgentRunner runner,
+    IResumableAgentRunner runner,
     IFinanceAgentToolCatalog toolCatalog,
     GlobalSettingsService settings,
     OpenAiCompatibleAgentModelClient? streamingModelClient = null) : IFinanceAgentTurnExecutor
@@ -43,9 +60,9 @@ public sealed class FinanceAgentTurnExecutor(
     private const string SystemPolicy =
         "You are the Aiursoft FMC (Finance Management for China) conversational finance assistant aligned with China's Accounting Standards for Small Enterprises. " +
         "STRICT GUARDRAILS: " +
-        "1. Draft-Only Write Boundary: You may ONLY create drafts using create_voucher_draft, create_budget_revision_draft, or register_asset_draft. You CANNOT post vouchers, reverse vouchers, close accounting periods, or inspect individual payroll slips. Always inform the user that created drafts await human accountant review and posting. " +
+        "1. Draft-Only & User-Approved Write Boundary: You may ONLY propose database writes via create_voucher_draft, create_budget_revision_draft, or register_asset_draft. Every write tool requires explicit user approval before executing; you CANNOT post vouchers, reverse vouchers, close accounting periods, or inspect individual payroll slips. If a user rejects a proposed write, respect the rejection and ask how they would like to adjust it. " +
         "2. Deterministic Ledger Queries: NEVER perform mental math or fabricate financial numbers. Always call the deterministic query tools (query_project_portfolio, query_project_summary, query_budget_variance, query_open_balances, query_trial_balance, query_cash_runway, list_accounts_and_assets) before answering financial figures. " +
-        "3. Structured Slot-Filling: Before creating a draft when required details are missing, ask concise clarifying questions: " +
+        "3. Structured Slot-Filling: Before proposing a draft when required details are missing, ask concise clarifying questions: " +
         "(a) Hardware purchases: confirm intended purpose (InInventory vs FixedAsset vs Project-Dedicated) and check budget variance; " +
         "(b) Meals / Travel / Reimbursements: ask whether tied to an active Lead or Won project tag and whether paid by employee advance or company transfer; " +
         "(c) Invoicing / Collections: confirm customer, project tag, due date, and invoice number. " +
@@ -84,11 +101,64 @@ public sealed class FinanceAgentTurnExecutor(
 
         var tools = toolCatalog.BuildTools(userContext);
         var traces = new List<FinanceAgentToolTraceItem>();
+        var options = BuildRunOptions(tools, traces, onToolEvent);
+
+        streamingModelClient?.ConfigureTextDeltaObserver(onTextDelta);
+        try
+        {
+            var runResult = await runner.RunAsync(new AgentRunRequest(messages, tools, options), cancellationToken);
+            return BuildTurnResult(runResult, traces);
+        }
+        finally
+        {
+            streamingModelClient?.ConfigureTextDeltaObserver(null);
+        }
+    }
+
+    public async Task<FinanceAgentTurnResult> ResolveApprovalAsync(
+        AgentRunCheckpoint checkpoint,
+        string callId,
+        ApprovalDecision decision,
+        FinanceAgentUserContext userContext,
+        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
+        CancellationToken cancellationToken,
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null)
+    {
+        var tools = toolCatalog.BuildTools(userContext);
+        var traces = new List<FinanceAgentToolTraceItem>();
+        var options = BuildRunOptions(tools, traces, onToolEvent);
+
+        streamingModelClient?.ConfigureTextDeltaObserver(onTextDelta);
+        try
+        {
+            var runResult = await runner.ResolveAsync(checkpoint, tools, callId, decision, options, cancellationToken);
+            return BuildTurnResult(runResult, traces);
+        }
+        finally
+        {
+            streamingModelClient?.ConfigureTextDeltaObserver(null);
+        }
+    }
+
+    private static AgentRunOptions BuildRunOptions(
+        IReadOnlyList<IAgentTool> tools,
+        List<FinanceAgentToolTraceItem> traces,
+        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent)
+    {
+        var approvalRequiredTools = tools
+            .Where(t => t.Definition.RequiresApproval)
+            .Select(t => t.Definition.Name)
+            .ToHashSet(StringComparer.Ordinal);
         var traceSync = new object();
 
-        var options = new AgentRunOptions(
+        return new AgentRunOptions(
             MaxConcurrency: 1,
             MaxIterations: MaxIterations,
+            ApprovalMode: ApprovalBatchMode.Checkpointed,
+            Approver: (call, _) => ValueTask.FromResult(
+                approvalRequiredTools.Contains(call.Name)
+                    ? ApprovalDecision.Defer
+                    : ApprovalDecision.Execute),
             Observer: async (evt, ct) =>
             {
                 FinanceAgentToolTraceItem? item = null;
@@ -104,7 +174,13 @@ public sealed class FinanceAgentTurnExecutor(
                 }
                 else if (evt.Kind == AgentRunEventKind.ToolExecutionCompleted && !string.IsNullOrWhiteSpace(evt.ToolName))
                 {
-                    var status = evt.ToolOutcome == ToolOutcome.Succeeded ? "Succeeded" : "Failed";
+                    var status = evt.ToolOutcome switch
+                    {
+                        ToolOutcome.Succeeded => "Succeeded",
+                        ToolOutcome.Deferred => "Deferred",
+                        ToolOutcome.Rejected => "Rejected",
+                        _ => "Failed"
+                    };
                     item = new FinanceAgentToolTraceItem(evt.ToolName, status, Error: evt.Error);
                 }
 
@@ -120,24 +196,52 @@ public sealed class FinanceAgentTurnExecutor(
                     }
                 }
             });
+    }
 
-        streamingModelClient?.ConfigureTextDeltaObserver(onTextDelta);
-        try
+    private static FinanceAgentTurnResult BuildTurnResult(
+        AgentRunResult runResult,
+        IReadOnlyList<FinanceAgentToolTraceItem> traces)
+    {
+        var answer = string.IsNullOrWhiteSpace(runResult.FinalText)
+            ? (runResult.Failure?.Message ?? string.Empty)
+            : runResult.FinalText;
+
+        var savedHistory = runResult.Transcript
+            .Where(m => m.Role != TranscriptRole.System)
+            .ToArray();
+
+        IReadOnlyList<PendingToolApprovalItem>? pendingApprovals = null;
+        if (runResult.Outcome == AgentRunOutcome.ApprovalDeferred && runResult.PendingCalls.Count > 0)
         {
-            var runResult = await runner.RunAsync(new AgentRunRequest(messages, tools, options), cancellationToken);
-            var answer = string.IsNullOrWhiteSpace(runResult.FinalText)
-                ? (runResult.Failure?.Message ?? "Unable to generate a response.")
-                : runResult.FinalText;
-
-            var savedHistory = runResult.Transcript
-                .Where(m => m.Role != TranscriptRole.System)
+            pendingApprovals = runResult.PendingCalls
+                .Select(call => new PendingToolApprovalItem(
+                    call.Id,
+                    call.Name,
+                    FormatArguments(call.Arguments)))
                 .ToArray();
+        }
 
-            return new FinanceAgentTurnResult(answer, runResult.Outcome, savedHistory, traces);
-        }
-        finally
+        return new FinanceAgentTurnResult(
+            answer,
+            runResult.Outcome,
+            savedHistory,
+            traces,
+            runResult.Checkpoint,
+            pendingApprovals);
+    }
+
+    private static IReadOnlyDictionary<string, string> FormatArguments(JToken args)
+    {
+        var dict = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (args is JObject obj)
         {
-            streamingModelClient?.ConfigureTextDeltaObserver(null);
+            foreach (var prop in obj.Properties())
+            {
+                dict[prop.Name] = prop.Value.Type == JTokenType.String
+                    ? prop.Value.Value<string>() ?? string.Empty
+                    : prop.Value.ToString(Formatting.None);
+            }
         }
+        return dict;
     }
 }

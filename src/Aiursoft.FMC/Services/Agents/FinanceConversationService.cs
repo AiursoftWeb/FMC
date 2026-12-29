@@ -16,6 +16,7 @@ public sealed record FinanceConversationSnapshot(
     string State,
     IReadOnlyList<FinanceConversationMessage> Messages,
     IReadOnlyList<FinanceAgentToolTraceItem> ActiveTools,
+    IReadOnlyList<PendingToolApprovalItem> PendingApprovals,
     string? ErrorMessage,
     long Version,
     string? StreamingText = null);
@@ -39,7 +40,7 @@ public sealed record FinanceConversationSubscription(
 
 /// <summary>
 /// Process-local, user-scoped finance AI conversation manager backed by AgentKit BoundedAgentRunner
-/// with SSE live streaming (delta + tool observability events) and polling fallback.
+/// with checkpointed user approval for all database-mutating tools, SSE live streaming, and polling fallback.
 /// </summary>
 public sealed class FinanceConversationService(
     IServiceScopeFactory scopeFactory,
@@ -87,10 +88,19 @@ public sealed class FinanceConversationService(
                 return new(null, "Busy");
             }
 
+            if (conv.State == "AwaitingApproval" && conv.PendingApprovals.Count > 0)
+            {
+                return new(null, "AwaitingApproval");
+            }
+
             conv.IsRunning = true;
             conv.State = "Running";
             conv.ErrorMessage = null;
             conv.ActiveTools.Clear();
+            conv.TurnToolTraces.Clear();
+            conv.PendingApprovals.Clear();
+            conv.PendingCheckpoint = null;
+            conv.PendingUserContext = userContext;
             conv.StreamingBuffer.Clear();
             conv.Messages.Add(new FinanceConversationMessage("user", message.Trim()));
             conv.Version++;
@@ -101,52 +111,144 @@ public sealed class FinanceConversationService(
             PublishLocked(conv, new FinanceStreamEvent("snapshot"));
         }
 
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                using var scope = scopeFactory.CreateScope();
-                var executor = scope.ServiceProvider.GetRequiredService<IFinanceAgentTurnExecutor>();
-                var result = await executor.ExecuteTurnAsync(
-                    message,
-                    historySnapshot,
-                    userContext,
-                    culture,
-                    onToolEvent: (evt, _) =>
-                    {
-                        lock (conv.Sync)
-                        {
-                            conv.ActiveTools.Add(evt);
-                            conv.Version++;
-                            PublishLocked(conv, new FinanceStreamEvent("snapshot"));
-                        }
-                        return ValueTask.CompletedTask;
-                    },
-                    cancellationToken: turnCts.Token,
-                    onTextDelta: (delta, reset, _) =>
-                    {
-                        lock (conv.Sync)
-                        {
-                            if (reset)
-                            {
-                                conv.StreamingBuffer.Clear();
-                            }
-                            if (!string.IsNullOrEmpty(delta))
-                            {
-                                conv.StreamingBuffer.Append(delta);
-                            }
-                            PublishLocked(conv, new FinanceStreamEvent("delta", delta, reset));
-                        }
-                        return ValueTask.CompletedTask;
-                    });
+        _ = Task.Run(() => RunTurnInBackgroundAsync(
+            conv,
+            turnCts,
+            (executor, onTool, onDelta, ct) =>
+                executor.ExecuteTurnAsync(message, historySnapshot, userContext, culture, onTool, ct, onDelta)),
+            CancellationToken.None);
 
-                lock (conv.Sync)
+        return new(conv.Id, null);
+    }
+
+    public FinanceConversationAdmission ResolveApproval(
+        string userId,
+        Guid conversationId,
+        string callId,
+        ApprovalDecision decision)
+    {
+        if (string.IsNullOrWhiteSpace(callId))
+        {
+            return new(null, "InvalidCallId");
+        }
+
+        if (!_conversations.TryGetValue(conversationId, out var conv) ||
+            !string.Equals(conv.OwnerUserId, userId, StringComparison.Ordinal))
+        {
+            return new(null, "NotFound");
+        }
+
+        CancellationTokenSource turnCts;
+        AgentRunCheckpoint checkpoint;
+        FinanceAgentUserContext userContext;
+        lock (conv.Sync)
+        {
+            if (conv.IsRunning)
+            {
+                return new(null, "Busy");
+            }
+
+            if (conv.State != "AwaitingApproval" ||
+                conv.PendingCheckpoint is null ||
+                conv.PendingUserContext is null ||
+                !conv.PendingApprovals.Any(p => string.Equals(p.CallId, callId, StringComparison.Ordinal)))
+            {
+                return new(null, "NoPendingApproval");
+            }
+
+            checkpoint = conv.PendingCheckpoint;
+            userContext = conv.PendingUserContext;
+            conv.PendingCheckpoint = null;
+            conv.PendingApprovals.RemoveAll(p => string.Equals(p.CallId, callId, StringComparison.Ordinal));
+            conv.IsRunning = true;
+            conv.State = "Running";
+            conv.ErrorMessage = null;
+            conv.StreamingBuffer.Clear();
+            conv.Version++;
+            conv.UpdatedAt = DateTimeOffset.UtcNow;
+            turnCts = CancellationTokenSource.CreateLinkedTokenSource(_shutdownCts.Token);
+            conv.ActiveTurnCts = turnCts;
+            PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+        }
+
+        _ = Task.Run(() => RunTurnInBackgroundAsync(
+            conv,
+            turnCts,
+            (executor, onTool, onDelta, ct) =>
+                executor.ResolveApprovalAsync(checkpoint, callId, decision, userContext, onTool, ct, onDelta)),
+            CancellationToken.None);
+
+        return new(conv.Id, null);
+    }
+
+    private async Task RunTurnInBackgroundAsync(
+        ConversationState conv,
+        CancellationTokenSource turnCts,
+        Func<
+            IFinanceAgentTurnExecutor,
+            Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>,
+            Func<string, bool, CancellationToken, ValueTask>,
+            CancellationToken,
+            Task<FinanceAgentTurnResult>> invoke)
+    {
+        try
+        {
+            using var scope = scopeFactory.CreateScope();
+            var executor = scope.ServiceProvider.GetRequiredService<IFinanceAgentTurnExecutor>();
+            var result = await invoke(
+                executor,
+                (evt, _) =>
+                {
+                    lock (conv.Sync)
+                    {
+                        conv.ActiveTools.Add(evt);
+                        conv.TurnToolTraces.Add(evt);
+                        conv.Version++;
+                        PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+                    }
+                    return ValueTask.CompletedTask;
+                },
+                (delta, reset, _) =>
+                {
+                    lock (conv.Sync)
+                    {
+                        if (reset)
+                        {
+                            conv.StreamingBuffer.Clear();
+                        }
+                        if (!string.IsNullOrEmpty(delta))
+                        {
+                            conv.StreamingBuffer.Append(delta);
+                        }
+                        PublishLocked(conv, new FinanceStreamEvent("delta", delta, reset));
+                    }
+                    return ValueTask.CompletedTask;
+                },
+                turnCts.Token);
+
+            lock (conv.Sync)
+            {
+                conv.StreamingBuffer.Clear();
+                if (result.Outcome == AgentRunOutcome.ApprovalDeferred &&
+                    result.Checkpoint is not null &&
+                    result.PendingApprovals is { Count: > 0 })
+                {
+                    conv.PendingCheckpoint = result.Checkpoint;
+                    conv.PendingApprovals.Clear();
+                    conv.PendingApprovals.AddRange(result.PendingApprovals);
+                    conv.State = "AwaitingApproval";
+                }
+                else
                 {
                     conv.Transcript = result.Transcript.ToList();
-                    conv.StreamingBuffer.Clear();
+                    conv.PendingCheckpoint = null;
+                    conv.PendingApprovals.Clear();
                     if (result.Outcome == AgentRunOutcome.Completed)
                     {
-                        conv.Messages.Add(new FinanceConversationMessage("assistant", result.Answer, result.ToolTraces));
+                        var answer = string.IsNullOrWhiteSpace(result.Answer)
+                            ? "Completed."
+                            : result.Answer;
+                        conv.Messages.Add(new FinanceConversationMessage("assistant", answer, conv.TurnToolTraces.ToArray()));
                         conv.State = "Completed";
                     }
                     else if (result.Outcome == AgentRunOutcome.Cancelled)
@@ -158,48 +260,51 @@ public sealed class FinanceConversationService(
                         conv.State = "Error";
                         conv.ErrorMessage = result.Outcome.ToString();
                     }
-                    conv.Version++;
-                    conv.UpdatedAt = DateTimeOffset.UtcNow;
-                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
                 }
-            }
-            catch (OperationCanceledException)
-            {
-                lock (conv.Sync)
-                {
-                    conv.StreamingBuffer.Clear();
-                    conv.State = "Cancelled";
-                    conv.Version++;
-                    conv.UpdatedAt = DateTimeOffset.UtcNow;
-                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.LogWarning(ex, "FMC agent conversation {ConversationId} failed.", conv.Id);
-                lock (conv.Sync)
-                {
-                    conv.StreamingBuffer.Clear();
-                    conv.State = "Error";
-                    conv.ErrorMessage = "ModelFailure";
-                    conv.Version++;
-                    conv.UpdatedAt = DateTimeOffset.UtcNow;
-                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
-                }
-            }
-            finally
-            {
-                lock (conv.Sync)
-                {
-                    conv.IsRunning = false;
-                    conv.ActiveTurnCts?.Dispose();
-                    conv.ActiveTurnCts = null;
-                    CompleteSubscribersLocked(conv);
-                }
-            }
-        }, CancellationToken.None);
 
-        return new(conv.Id, null);
+                conv.Version++;
+                conv.UpdatedAt = DateTimeOffset.UtcNow;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            lock (conv.Sync)
+            {
+                conv.StreamingBuffer.Clear();
+                conv.PendingCheckpoint = null;
+                conv.PendingApprovals.Clear();
+                conv.State = "Cancelled";
+                conv.Version++;
+                conv.UpdatedAt = DateTimeOffset.UtcNow;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "FMC agent conversation {ConversationId} failed.", conv.Id);
+            lock (conv.Sync)
+            {
+                conv.StreamingBuffer.Clear();
+                conv.PendingCheckpoint = null;
+                conv.PendingApprovals.Clear();
+                conv.State = "Error";
+                conv.ErrorMessage = "ModelFailure";
+                conv.Version++;
+                conv.UpdatedAt = DateTimeOffset.UtcNow;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+            }
+        }
+        finally
+        {
+            lock (conv.Sync)
+            {
+                conv.IsRunning = false;
+                conv.ActiveTurnCts?.Dispose();
+                conv.ActiveTurnCts = null;
+                CompleteSubscribersLocked(conv);
+            }
+        }
     }
 
     public FinanceConversationSubscription? Subscribe(string userId, Guid conversationId)
@@ -265,7 +370,7 @@ public sealed class FinanceConversationService(
                         c.State,
                         c.UpdatedAt,
                         c.Messages.Count(m => m.Role == "user"),
-                        c.IsRunning);
+                        c.IsRunning || c.State == "AwaitingApproval");
                 }
             })
             .OrderByDescending(c => c.UpdatedAt)
@@ -285,6 +390,14 @@ public sealed class FinanceConversationService(
             if (conv.IsRunning)
             {
                 conv.State = "Cancelling";
+                conv.Version++;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+            }
+            else if (conv.State == "AwaitingApproval")
+            {
+                conv.PendingCheckpoint = null;
+                conv.PendingApprovals.Clear();
+                conv.State = "Cancelled";
                 conv.Version++;
                 PublishLocked(conv, new FinanceStreamEvent("snapshot"));
             }
@@ -316,6 +429,7 @@ public sealed class FinanceConversationService(
             conv.State,
             conv.Messages.ToArray(),
             conv.ActiveTools.ToArray(),
+            conv.PendingApprovals.ToArray(),
             conv.ErrorMessage,
             conv.Version,
             conv.IsRunning && conv.StreamingBuffer.Length > 0 ? conv.StreamingBuffer.ToString() : null);
@@ -389,6 +503,10 @@ public sealed class FinanceConversationService(
         public List<FinanceConversationMessage> Messages { get; } = [];
         public List<TranscriptMessage> Transcript { get; set; } = [];
         public List<FinanceAgentToolTraceItem> ActiveTools { get; } = [];
+        public List<FinanceAgentToolTraceItem> TurnToolTraces { get; } = [];
+        public List<PendingToolApprovalItem> PendingApprovals { get; } = [];
+        public AgentRunCheckpoint? PendingCheckpoint { get; set; }
+        public FinanceAgentUserContext? PendingUserContext { get; set; }
         public StringBuilder StreamingBuffer { get; } = new();
         public List<Channel<FinanceStreamEvent>> Subscribers { get; } = [];
         public CancellationTokenSource? ActiveTurnCts { get; set; }

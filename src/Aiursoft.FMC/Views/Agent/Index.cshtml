@@ -41,6 +41,7 @@
             </div>
         </div>
         <div id="fmc-agent-messages" class="fmc-assistant-messages" aria-live="polite"></div>
+        <div id="fmc-agent-approvals" class="fmc-assistant-approvals" hidden aria-live="polite"></div>
         <div id="fmc-agent-live" class="fmc-assistant-live" hidden aria-live="polite"></div>
     </div>
 
@@ -51,6 +52,8 @@
           data-send="@Url.Action("SendMessage", "Agent")"
           data-status="@Url.Action("Status", "Agent")"
           data-stream="@Url.Action("Stream", "Agent")"
+          data-approve="@Url.Action("Approve", "Agent")"
+          data-reject="@Url.Action("Reject", "Agent")"
           data-cancel="@Url.Action("Cancel", "Agent")"
           data-conversations="@Url.Action("Conversations", "Agent")"
           data-delete="@Url.Action("Delete", "Agent")"
@@ -61,7 +64,12 @@
           data-retry="@Localizer["Retry"]"
           data-copy="@Localizer["Copy"]"
           data-copied="@Localizer["Copied"]"
-          data-tools-summary="@Localizer["Tool calls ({0})", "{0}"]">
+          data-tools-summary="@Localizer["Tool calls ({0})", "{0}"]"
+          data-approval-title="@Localizer["Approval Required: Database Write"]"
+          data-approval-hint="@Localizer["Review the parameters below before allowing the assistant to write this record."]"
+          data-approval-approve="@Localizer["Approve & Execute"]"
+          data-approval-reject="@Localizer["Reject"]"
+          data-awaiting-approval="@Localizer["Waiting for your approval above before continuing."]">
         @Html.AntiForgeryToken()
         <div class="fmc-assistant-input-wrap">
             <label for="fmc-agent-input" class="visually-hidden">@Localizer["Question"]</label>

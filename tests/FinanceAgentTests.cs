@@ -73,6 +73,25 @@ public class FinanceAgentTests
         Assert.IsFalse(fullNames.Any(n => n.Contains("close_period", StringComparison.OrdinalIgnoreCase) || n.Contains("lock", StringComparison.OrdinalIgnoreCase)));
         Assert.IsFalse(fullNames.Any(n => n.Contains("payroll", StringComparison.OrdinalIgnoreCase)));
 
+        // Every database-mutating tool MUST require explicit user approval; read-only tools execute automatically
+        var writeToolNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "create_voucher_draft",
+            "create_budget_revision_draft",
+            "register_asset_draft"
+        };
+        foreach (var tool in fullTools)
+        {
+            if (writeToolNames.Contains(tool.Definition.Name))
+            {
+                Assert.IsTrue(tool.Definition.RequiresApproval, $"Write tool '{tool.Definition.Name}' must require user approval.");
+            }
+            else
+            {
+                Assert.IsFalse(tool.Definition.RequiresApproval, $"Read-only tool '{tool.Definition.Name}' should not require approval.");
+            }
+        }
+
         // Read-only viewer gets only deterministic query tools, zero draft-creation or executive tools
         var readOnlyTools = catalog.BuildTools(new FinanceAgentUserContext(
             h.MakerUser.Id,
@@ -157,19 +176,56 @@ public class FinanceAgentTests
 
         var runner = AgentRunnerFactory.CreateBounded(fakeModel);
         var executor = new FinanceAgentTurnExecutor(runner, catalog, h.GlobalSettings);
+        var userContext = new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true, project.Id);
 
-        var result = await executor.ExecuteTurnAsync(
+        // Step 1: Turn 1 runs read-only query automatically, DEFERS write tool at checkpoint -> ZERO AI drafts in DB yet!
+        var deferredResult = await executor.ExecuteTurnAsync(
             "Check this project and draft a 1500 CNY dinner reimbursement on invoice FP-EXIST-01",
             history: [],
-            userContext: new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true, project.Id),
+            userContext: userContext,
             culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, deferredResult.Outcome);
+        Assert.IsNotNull(deferredResult.Checkpoint);
+        Assert.IsNotNull(deferredResult.PendingApprovals);
+        Assert.HasCount(1, deferredResult.PendingApprovals);
+        Assert.AreEqual("call-2", deferredResult.PendingApprovals[0].CallId);
+        Assert.AreEqual("create_voucher_draft", deferredResult.PendingApprovals[0].ToolName);
+        Assert.AreEqual(1500m, decimal.Parse(deferredResult.PendingApprovals[0].Arguments["amount"], System.Globalization.CultureInfo.InvariantCulture));
+        Assert.AreEqual(0, await h.Db.Vouchers.CountAsync(v => v.SourceType == VoucherSourceType.AiDraft));
+
+        // Step 2: Rejecting a cloned checkpoint writes NOTHING to the database
+        var rejectModel = new ScriptedModelClient((_, _) =>
+            new AgentModelResponse([new TextBlock("Understood, I did not create the draft voucher.")]));
+        var rejectExecutor = new FinanceAgentTurnExecutor(AgentRunnerFactory.CreateBounded(rejectModel), catalog, h.GlobalSettings);
+        var rejectedResult = await rejectExecutor.ResolveApprovalAsync(
+            deferredResult.Checkpoint.DeepCopy(),
+            "call-2",
+            ApprovalDecision.Reject,
+            userContext,
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, rejectedResult.Outcome);
+        Assert.Contains("did not create", rejectedResult.Answer);
+        Assert.AreEqual(0, await h.Db.Vouchers.CountAsync(v => v.SourceType == VoucherSourceType.AiDraft));
+
+        // Step 3: Approving the checkpoint executes create_voucher_draft, creates AiDraft, and returns duplicate warning
+        var result = await executor.ResolveApprovalAsync(
+            deferredResult.Checkpoint,
+            "call-2",
+            ApprovalDecision.Execute,
+            userContext,
             onToolEvent: null,
             cancellationToken: CancellationToken.None);
 
         Assert.AreEqual(AgentRunOutcome.Completed, result.Outcome);
         Assert.Contains("45,000.00", result.Answer);
-        Assert.IsTrue(result.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Proposed" && !string.IsNullOrWhiteSpace(t.ArgumentsSummary)));
-        Assert.IsTrue(result.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Succeeded"));
+        Assert.IsTrue(deferredResult.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Proposed" && !string.IsNullOrWhiteSpace(t.ArgumentsSummary)));
+        Assert.IsTrue(deferredResult.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Succeeded"));
+        Assert.IsTrue(result.ToolTraces.Any(t => t.ToolName == "create_voucher_draft" && t.Status == "Succeeded"));
         Assert.IsNotNull(capturedSummaryOutput);
         Assert.AreEqual(45000m, capturedSummaryOutput["RecognizedRevenue"]!.Value<decimal>());
 

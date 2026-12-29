@@ -152,6 +152,7 @@
         const viewport = config.viewportEl;
         const welcome = config.welcomeEl;
         const messagesEl = config.messagesEl;
+        const approvalsEl = config.approvalsEl;
         const liveEl = config.liveEl;
         const statusEl = config.statusEl;
         const sendBtn = config.sendBtn;
@@ -159,6 +160,7 @@
 
         let conversationId = config.initialConversationId || null;
         let busy = false;
+        let awaitingApproval = false;
         let generation = 0;
         let version = -1;
         let pollTimer = null;
@@ -185,7 +187,9 @@
 
         function syncWelcomeVisibility() {
             if (!welcome) return;
-            const hasContent = messagesEl.children.length > 0 || (liveEl && !liveEl.hidden);
+            const hasContent = messagesEl.children.length > 0
+                || (approvalsEl && !approvalsEl.hidden)
+                || (liveEl && !liveEl.hidden);
             welcome.hidden = hasContent;
         }
 
@@ -203,8 +207,124 @@
         }
 
         function updateButtons() {
-            if (sendBtn) sendBtn.disabled = busy || input.disabled || input.value.trim().length === 0;
+            if (sendBtn) sendBtn.disabled = busy || awaitingApproval || input.disabled || input.value.trim().length === 0;
             if (stopBtn) stopBtn.hidden = !busy;
+        }
+
+        function renderPendingApprovals(approvals) {
+            if (!approvalsEl) return;
+            approvalsEl.replaceChildren();
+            if (!Array.isArray(approvals) || approvals.length === 0) {
+                approvalsEl.hidden = true;
+                awaitingApproval = false;
+                updateButtons();
+                syncWelcomeVisibility();
+                return;
+            }
+
+            awaitingApproval = true;
+            updateButtons();
+
+            for (const item of approvals) {
+                const callId = readField(item, "callId", "CallId") || "";
+                const toolName = readField(item, "toolName", "ToolName") || "write_tool";
+                const args = readField(item, "arguments", "Arguments") || {};
+
+                const card = document.createElement("div");
+                card.className = "fmc-approval-card";
+
+                const head = document.createElement("div");
+                head.className = "fmc-approval-head";
+                const titleSpan = document.createElement("span");
+                titleSpan.textContent = form.dataset.approvalTitle || "Approval Required: Database Write";
+                const toolCode = document.createElement("code");
+                toolCode.textContent = toolName;
+                head.append(titleSpan, toolCode);
+
+                const hint = document.createElement("div");
+                hint.className = "fmc-approval-hint";
+                hint.textContent = form.dataset.approvalHint || "Review the parameters below before allowing this write.";
+
+                const table = document.createElement("table");
+                table.className = "fmc-approval-params";
+                const tbody = document.createElement("tbody");
+                for (const [key, val] of Object.entries(args)) {
+                    const tr = document.createElement("tr");
+                    const th = document.createElement("th");
+                    th.textContent = key;
+                    const td = document.createElement("td");
+                    td.textContent = String(val ?? "");
+                    tr.append(th, td);
+                    tbody.appendChild(tr);
+                }
+                table.appendChild(tbody);
+
+                const actions = document.createElement("div");
+                actions.className = "fmc-approval-actions";
+
+                const approveBtn = document.createElement("button");
+                approveBtn.type = "button";
+                approveBtn.className = "btn btn-sm btn-success";
+                approveBtn.textContent = form.dataset.approvalApprove || "Approve & Execute";
+
+                const rejectBtn = document.createElement("button");
+                rejectBtn.type = "button";
+                rejectBtn.className = "btn btn-sm btn-outline-danger";
+                rejectBtn.textContent = form.dataset.approvalReject || "Reject";
+
+                approveBtn.addEventListener("click", () => {
+                    approveBtn.disabled = true;
+                    rejectBtn.disabled = true;
+                    void submitApproval(callId, true);
+                });
+                rejectBtn.addEventListener("click", () => {
+                    approveBtn.disabled = true;
+                    rejectBtn.disabled = true;
+                    void submitApproval(callId, false);
+                });
+
+                actions.append(approveBtn, rejectBtn);
+                card.append(head, hint, table, actions);
+                approvalsEl.appendChild(card);
+            }
+
+            approvalsEl.hidden = false;
+            syncWelcomeVisibility();
+            scrollToBottom(true);
+        }
+
+        async function submitApproval(callId, approve) {
+            if (!conversationId || !callId) return;
+            const endpoint = approve ? form.dataset.approve : form.dataset.reject;
+            if (!endpoint) return;
+
+            const currentGen = ++generation;
+            setStatusBanner("", false);
+            setBusy(true, false);
+            renderLiveActivity([]);
+
+            try {
+                const token = getCsrfToken();
+                const resp = await fetch(endpoint, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...(token ? { RequestVerificationToken: token } : {})
+                    },
+                    body: JSON.stringify({ conversationId, callId })
+                });
+                const payload = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    throw new Error(readField(payload, "errorMessage", "ErrorMessage") || form.dataset.error);
+                }
+                if (!openStream(currentGen)) {
+                    await poll(currentGen);
+                }
+            } catch (err) {
+                setBusy(false, false);
+                setStatusBanner(err.message || form.dataset.error, false);
+            }
         }
 
         function setBusy(nextBusy, cancelling) {
@@ -406,9 +526,11 @@
 
             const state = readField(data, "state", "State");
             const activeTools = readField(data, "activeTools", "ActiveTools");
+            const pendingApprovals = readField(data, "pendingApprovals", "PendingApprovals") || [];
             const snapStreamText = readField(data, "streamingText", "StreamingText");
 
             if (state === "Running" || state === "Cancelling") {
+                renderPendingApprovals([]);
                 setStatusBanner("", false);
                 setBusy(true, state === "Cancelling");
                 renderLiveActivity(activeTools);
@@ -419,6 +541,17 @@
                 return true;
             }
 
+            if (state === "AwaitingApproval") {
+                clearStreamingBubble();
+                closeStream();
+                setBusy(false, false);
+                renderPendingApprovals(pendingApprovals);
+                setStatusBanner("", false);
+                config.onTurnFinished?.(wasBusy, state);
+                return false;
+            }
+
+            renderPendingApprovals([]);
             clearStreamingBubble();
             closeStream();
             setBusy(false, false);
@@ -546,6 +679,7 @@
             const currentGen = ++generation;
             closeStream();
             clearStreamingBubble();
+            renderPendingApprovals([]);
             window.clearTimeout(pollTimer);
             conversationId = targetId || null;
             version = -1;
@@ -616,6 +750,7 @@
             viewportEl: document.getElementById("fmc-agent-viewport"),
             welcomeEl: document.getElementById("fmc-agent-welcome"),
             messagesEl: document.getElementById("fmc-agent-messages"),
+            approvalsEl: document.getElementById("fmc-agent-approvals"),
             liveEl: document.getElementById("fmc-agent-live"),
             statusEl: document.getElementById("fmc-agent-status"),
             sendBtn: document.getElementById("fmc-agent-send-btn"),
@@ -684,6 +819,7 @@
             viewportEl: document.getElementById("fmc-assistant-viewport"),
             welcomeEl: document.getElementById("fmc-assistant-welcome"),
             messagesEl: document.getElementById("fmc-assistant-messages"),
+            approvalsEl: document.getElementById("fmc-assistant-approvals"),
             liveEl: document.getElementById("fmc-assistant-live"),
             statusEl: document.getElementById("fmc-assistant-status"),
             sendBtn: document.getElementById("fmc-assistant-send"),

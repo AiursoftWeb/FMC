@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using Aiursoft.AgentKit;
 using Aiursoft.FMC.Authorization;
 using Aiursoft.FMC.Configuration;
 using Aiursoft.FMC.Entities;
@@ -105,9 +106,59 @@ public class AgentController(
 
         if (admission.Error is not null)
         {
-            var msg = admission.Error == "Busy"
-                ? localizer["A response is already in progress for this conversation."].Value
-                : localizer["The request could not be started."].Value;
+            var msg = admission.Error switch
+            {
+                "Busy" => localizer["A response is already in progress for this conversation."].Value,
+                "AwaitingApproval" => localizer["Please approve or reject the pending database action before sending a new message."].Value,
+                _ => localizer["The request could not be started."].Value
+            };
+            return StatusCode(admission.Error == "Busy" ? 429 : 400, new { errorMessage = msg });
+        }
+
+        return Json(new { conversationId = admission.ConversationId });
+    }
+
+    public sealed record ApprovalDecisionRequest(Guid ConversationId, string CallId);
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [LimitPerMin(60)]
+    public IActionResult Approve([FromBody] ApprovalDecisionRequest? input) =>
+        ResolveToolApproval(input, ApprovalDecision.Execute);
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [LimitPerMin(60)]
+    public IActionResult Reject([FromBody] ApprovalDecisionRequest? input) =>
+        ResolveToolApproval(input, ApprovalDecision.Reject);
+
+    private IActionResult ResolveToolApproval(ApprovalDecisionRequest? input, ApprovalDecision decision)
+    {
+        if (input is null || input.ConversationId == Guid.Empty || string.IsNullOrWhiteSpace(input.CallId))
+        {
+            return BadRequest(new { errorMessage = localizer["Invalid approval request."].Value });
+        }
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        var admission = conversations.ResolveApproval(userId, input.ConversationId, input.CallId, decision);
+        if (admission.Error == "NotFound")
+        {
+            return NotFound();
+        }
+
+        if (admission.Error is not null)
+        {
+            var msg = admission.Error switch
+            {
+                "Busy" => localizer["A response is already in progress for this conversation."].Value,
+                "NoPendingApproval" => localizer["This approval request has already been resolved or expired."].Value,
+                _ => localizer["Could not apply the approval decision."].Value
+            };
             return StatusCode(admission.Error == "Busy" ? 429 : 400, new { errorMessage = msg });
         }
 
@@ -301,6 +352,12 @@ public class AgentController(
                 status = t.Status,
                 argumentsSummary = t.ArgumentsSummary,
                 error = t.Error
+            }).ToArray(),
+            pendingApprovals = snapshot.PendingApprovals.Select(p => new
+            {
+                callId = p.CallId,
+                toolName = p.ToolName,
+                arguments = p.Arguments
             }).ToArray(),
             errorMessage = localizedError
         };

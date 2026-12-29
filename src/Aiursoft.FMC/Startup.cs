@@ -59,10 +59,11 @@ public class Startup : IWebStartup
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
 
-        // Unified AgentKit runtime (Draft-Only Finance AI Assistant)
+        // Unified AgentKit runtime (Draft-Only Finance AI Assistant with checkpointed write approvals)
         services.AddScoped<OpenAiCompatibleAgentModelClient>();
         services.AddScoped<IAgentModelClient>(sp => sp.GetRequiredService<OpenAiCompatibleAgentModelClient>());
-        services.AddScoped<IAgentRunner>(sp => AgentRunnerFactory.CreateBounded(sp.GetRequiredService<IAgentModelClient>()));
+        services.AddScoped<IResumableAgentRunner>(sp => AgentRunnerFactory.CreateBounded(sp.GetRequiredService<IAgentModelClient>()));
+        services.AddScoped<IAgentRunner>(sp => sp.GetRequiredService<IResumableAgentRunner>());
         services.AddScoped<IFinanceAgentToolCatalog, FinanceAgentToolCatalog>();
         services.AddScoped<IFinanceAgentTurnExecutor, FinanceAgentTurnExecutor>();
         services.AddSingleton<FinanceConversationService>();
