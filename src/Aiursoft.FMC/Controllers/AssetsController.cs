@@ -20,6 +20,7 @@ public class AssetsController(
     TemplateDbContext db,
     AssetRegisterService assetService,
     IAuthorizationService authorizationService,
+    FinanceMessageLocalizer messageLocalizer,
     IStringLocalizer<AssetsController> localizer) : Controller
 {
     [HttpGet]
@@ -95,7 +96,7 @@ public class AssetsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index));
@@ -123,7 +124,7 @@ public class AssetsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index));
@@ -149,10 +150,14 @@ public class AssetsController(
         {
             var result = await assetService.CapitalizeToFixedAssetAsync(id, usefulLifeMonths, residualValue, inServiceDate, userId, cancellationToken);
             TempData["Success"] = localizer["Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
+            if (result.Warnings is { Count: > 0 })
+            {
+                TempData["Warning"] = string.Join(" | ", result.Warnings);
+            }
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index));
@@ -181,7 +186,7 @@ public class AssetsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index));
@@ -213,7 +218,7 @@ public class AssetsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index));

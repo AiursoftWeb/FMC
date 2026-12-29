@@ -23,6 +23,10 @@ public static class StandardAccountCodes
     public const string UnearnedRevenue = "2203";
     public const string EmployeePayrollPayable = "2211";
     public const string TaxesPayable = "2221";
+    public const string VatInputTax = "222101";
+    public const string VatOutputTax = "222102";
+    public const string PersonalIncomeTaxPayable = "222103";
+    public const string CorporateIncomeTaxPayable = "222104";
     public const string OtherPayables = "2241";
 
     public const string PaidInCapital = "3001";
@@ -48,13 +52,14 @@ public sealed record PresetAccountDefinition(
     string Name,
     AccountCategory Category,
     EntryDirection NormalBalance,
-    bool AllowNegativeBalance = false);
+    bool AllowNegativeBalance = false,
+    string? ParentCode = null);
 
 public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
 {
     public static readonly IReadOnlyList<PresetAccountDefinition> Presets =
     [
-        // Asset (12 accounts: cash/inventory/fixed/intangible/deferred disallow negative; current receivables/prepayments allow contra/reclassification)
+        // Asset (12 accounts)
         new(StandardAccountCodes.Cash, "库存现金", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.Bank, "银行存款", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.AccountsReceivable, "应收账款", AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: true),
@@ -68,11 +73,15 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
         new(StandardAccountCodes.AccumulatedAmortization, "累计摊销", AccountCategory.Asset, EntryDirection.Credit),
         new(StandardAccountCodes.LongTermDeferredExpenses, "长期待摊费用", AccountCategory.Asset, EntryDirection.Debit),
 
-        // Liability (5 accounts: payables/unearned/taxes allow contra/reclassification; payroll payable stays guarded)
+        // Liability (5 top-level + 4 statutory tax sub-accounts under 2221 per 财会〔2016〕22号)
         new(StandardAccountCodes.AccountsPayable, "应付账款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
         new(StandardAccountCodes.UnearnedRevenue, "预收账款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
         new(StandardAccountCodes.EmployeePayrollPayable, "应付职工薪酬", AccountCategory.Liability, EntryDirection.Credit),
         new(StandardAccountCodes.TaxesPayable, "应交税费", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
+        new(StandardAccountCodes.VatInputTax, "应交税费—应交增值税（进项税额）", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true, ParentCode: StandardAccountCodes.TaxesPayable),
+        new(StandardAccountCodes.VatOutputTax, "应交税费—应交增值税（销项税额）", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true, ParentCode: StandardAccountCodes.TaxesPayable),
+        new(StandardAccountCodes.PersonalIncomeTaxPayable, "应交税费—应交个人所得税", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true, ParentCode: StandardAccountCodes.TaxesPayable),
+        new(StandardAccountCodes.CorporateIncomeTaxPayable, "应交税费—应交企业所得税", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true, ParentCode: StandardAccountCodes.TaxesPayable),
         new(StandardAccountCodes.OtherPayables, "其他应付款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
 
         // Equity (3 accounts)
@@ -83,7 +92,7 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
         // Cost (1 account)
         new(StandardAccountCodes.ProjectFulfillmentCost, "生产成本（项目履约成本）", AccountCategory.Cost, EntryDirection.Debit),
 
-        // Revenue & Expense / P&L (10 accounts, including 5301/5403/5711 per Small Enterprise Accounting Standards)
+        // Revenue & Expense / P&L (10 accounts)
         new(StandardAccountCodes.PrimaryOperatingRevenue, "主营业务收入", AccountCategory.Revenue, EntryDirection.Credit),
         new(StandardAccountCodes.OtherOperatingRevenue, "其他业务收入", AccountCategory.Revenue, EntryDirection.Credit),
         new(StandardAccountCodes.NonOperatingIncome, "营业外收入", AccountCategory.Revenue, EntryDirection.Credit),
@@ -103,11 +112,12 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
 
         var added = 0;
         var updated = false;
-        foreach (var preset in Presets)
+
+        // Pass 1: Top-level accounts (ParentCode == null)
+        foreach (var preset in Presets.Where(p => p.ParentCode is null))
         {
             if (existingByCode.TryGetValue(preset.Code, out var existing))
             {
-                // Keep system preset negative-balance guard aligned with accounting standards on upgrade
                 if (existing.IsSystemPreset && existing.AllowNegativeBalance != preset.AllowNegativeBalance)
                 {
                     existing.AllowNegativeBalance = preset.AllowNegativeBalance;
@@ -116,7 +126,7 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
                 continue;
             }
 
-            db.Accounts.Add(new Account
+            var entity = new Account
             {
                 Code = preset.Code,
                 Name = preset.Name,
@@ -126,16 +136,57 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
                 IsEnabled = true,
                 IsSystemPreset = true,
                 AllowNegativeBalance = preset.AllowNegativeBalance
-            });
+            };
+            db.Accounts.Add(entity);
+            existingByCode[preset.Code] = entity;
             added++;
         }
 
         if (added > 0 || updated)
         {
             await db.SaveChangesAsync(cancellationToken);
+            updated = false;
         }
 
-        return added;
+        // Pass 2: Child sub-accounts linked via ParentId
+        var addedChildren = 0;
+        foreach (var preset in Presets.Where(p => p.ParentCode is not null))
+        {
+            var parentId = existingByCode.TryGetValue(preset.ParentCode!, out var parent) ? parent.Id : (int?)null;
+            if (existingByCode.TryGetValue(preset.Code, out var existing))
+            {
+                if (existing.IsSystemPreset &&
+                    (existing.AllowNegativeBalance != preset.AllowNegativeBalance || existing.ParentId != parentId))
+                {
+                    existing.AllowNegativeBalance = preset.AllowNegativeBalance;
+                    existing.ParentId = parentId;
+                    updated = true;
+                }
+                continue;
+            }
+
+            var child = new Account
+            {
+                Code = preset.Code,
+                Name = preset.Name,
+                Category = preset.Category,
+                NormalBalance = preset.NormalBalance,
+                ParentId = parentId,
+                IsEnabled = true,
+                IsSystemPreset = true,
+                AllowNegativeBalance = preset.AllowNegativeBalance
+            };
+            db.Accounts.Add(child);
+            existingByCode[preset.Code] = child;
+            addedChildren++;
+        }
+
+        if (addedChildren > 0 || updated)
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        return added + addedChildren;
     }
 
     public async Task<Dictionary<string, Account>> GetByCodesAsync(

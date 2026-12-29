@@ -20,6 +20,7 @@ public class ReportsController(
     PeriodClosingService periodClosing,
     ComplianceExportService complianceExport,
     IAuthorizationService authorizationService,
+    FinanceMessageLocalizer messageLocalizer,
     IStringLocalizer<ReportsController> localizer) : Controller
 {
     [HttpGet]
@@ -153,7 +154,7 @@ public class ReportsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(IncomeStatement), new { period = normalized });
         }
     }
@@ -184,7 +185,7 @@ public class ReportsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(IncomeStatement), new { period = decPeriod });
         }
     }
@@ -214,7 +215,7 @@ public class ReportsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction("Dashboard", "Projects", new { id = projectTagId });
         }
     }

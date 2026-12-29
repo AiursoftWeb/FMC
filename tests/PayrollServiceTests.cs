@@ -72,12 +72,12 @@ public class PayrollServiceTests
         Assert.HasCount(1, jimmySlips);
         Assert.AreEqual(slip1.Id, jimmySlips[0].Id);
 
-        // Generate and post Template 3 Payout Draft: Dr 2211 35,000 / Cr 1002 27,300 + Cr 2221 2,400 + Cr 2241 5,300
+        // Generate and post Template 3 Payout Draft: Dr 2211 35,000 / Cr 1002 27,300 + Cr 222103 2,400 + Cr 2241 5,300
         var payoutDraft = await payrollService.GeneratePayoutVoucherDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id);
         var postedPayout = await h.Vouchers.PostVoucherAsync(payoutDraft.Id, h.CheckerUser.Id);
         Assert.AreEqual(35000m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable).Amount);
         Assert.AreEqual(27300m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.Bank).Amount);
-        Assert.AreEqual(2400m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.TaxesPayable).Amount);
+        Assert.AreEqual(2400m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.PersonalIncomeTaxPayable).Amount);
         Assert.AreEqual(5300m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.OtherPayables).Amount);
 
         // Duplicate payout in the same period is strictly blocked

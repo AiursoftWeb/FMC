@@ -105,6 +105,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Payroll"];
         _ = localizer["Manage Payroll Slips"];
         _ = localizer["My Payroll Slips"];
+        _ = localizer["Chart of Accounts"];
     }
 
     public void InjectSimple(

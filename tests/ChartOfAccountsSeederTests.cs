@@ -32,24 +32,41 @@ public class ChartOfAccountsSeederTests
     }
 
     [TestMethod]
-    public async Task SeedAsync_IsIdempotent_AndSeeds31SmallEnterpriseAccountsWithCompliantGuards()
+    public async Task SeedAsync_IsIdempotent_AndSeeds35SmallEnterpriseAccountsWithTaxSubAccounts()
     {
         var seeder = new ChartOfAccountsSeeder(_db);
 
         var firstAdded = await seeder.SeedAsync();
         var secondAdded = await seeder.SeedAsync();
 
-        Assert.AreEqual(31, firstAdded);
+        Assert.AreEqual(35, firstAdded);
         Assert.AreEqual(0, secondAdded);
 
         var accounts = await _db.Accounts.OrderBy(a => a.Code).ToListAsync();
-        Assert.HasCount(31, accounts);
+        Assert.HasCount(35, accounts);
 
-        // Statutory accounts added per Small Enterprise Accounting Standards
-        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.FixedAssetLiquidation));
-        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.NonOperatingIncome));
-        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.TaxesAndSurcharges));
-        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.NonOperatingExpenses));
+        // Statutory accounts & 2221 tax sub-accounts linked via ParentId
+        var taxParent = accounts.Single(a => a.Code == StandardAccountCodes.TaxesPayable);
+        Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.VatInputTax).ParentId);
+        Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.VatOutputTax).ParentId);
+        Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.PersonalIncomeTaxPayable).ParentId);
+        Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.CorporateIncomeTaxPayable).ParentId);
+
+        // Custom sub-account management enforces parent prefix and protects system presets
+        var mgr = new AccountManagementService(_db);
+        var customSub = await mgr.CreateAccountAsync(new CreateSubAccountRequest(
+            "222105", "应交税费—待转销项税额", taxParent.Id, AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true));
+        Assert.AreEqual(taxParent.Id, customSub.ParentId);
+        Assert.IsFalse(customSub.IsSystemPreset);
+
+        var prefixEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            mgr.CreateAccountAsync(new CreateSubAccountRequest(
+                "999901", "Bad prefix", taxParent.Id, AccountCategory.Liability, EntryDirection.Credit, true)));
+        Assert.AreEqual("SubAccountCodePrefixMismatch", prefixEx.Code);
+
+        var disablePresetEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            mgr.SetEnabledAsync(taxParent.Id, false));
+        Assert.AreEqual("CannotDisablePresetAccount", disablePresetEx.Code);
 
         // Current receivables/payables/prepayments allow contra/reclassification; cash/inventory/fixed assets remain guarded
         Assert.IsTrue(accounts.Single(a => a.Code == StandardAccountCodes.AccountsReceivable).AllowNegativeBalance);
@@ -98,7 +115,8 @@ public class ChartOfAccountsSeederTests
         {
             Period = "2026-12",
             IsClosed = true,
-            ClosedByUserId = null
+            ClosedByUserId = null,
+            ReopenedByUserId = null
         });
         await _db.SaveChangesAsync();
 
@@ -106,7 +124,8 @@ public class ChartOfAccountsSeederTests
         {
             Period = "2026-12",
             IsClosed = false,
-            ClosedByUserId = null
+            ClosedByUserId = null,
+            ReopenedByUserId = null
         });
         await Assert.ThrowsExactlyAsync<DbUpdateException>(() => _db.SaveChangesAsync());
     }

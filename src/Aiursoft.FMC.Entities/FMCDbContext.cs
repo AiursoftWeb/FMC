@@ -155,6 +155,10 @@ public abstract class TemplateDbContext(DbContextOptions options) : IdentityDbCo
                 .WithMany()
                 .HasForeignKey(e => e.ClosedByUserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.ReopenedByUser)
+                .WithMany()
+                .HasForeignKey(e => e.ReopenedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 

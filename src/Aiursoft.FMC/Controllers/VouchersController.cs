@@ -23,6 +23,7 @@ public class VouchersController(
     FileDeliveryPolicy deliveryPolicy,
     ImageProcessingService imageProcessing,
     IAuthorizationService authorizationService,
+    FinanceMessageLocalizer messageLocalizer,
     IStringLocalizer<VouchersController> localizer) : Controller
 {
     [HttpGet]
@@ -57,6 +58,8 @@ public class VouchersController(
         }
         var draftCount = await draftQuery.CountAsync(cancellationToken);
         var locks = await db.AccountingPeriodLocks
+            .Include(l => l.ClosedByUser)
+            .Include(l => l.ReopenedByUser)
             .OrderByDescending(l => l.Period)
             .Take(24)
             .ToListAsync(cancellationToken);
@@ -155,14 +158,14 @@ public class VouchersController(
             TempData["Success"] = localizer["Draft voucher {0} created. Review details and submit for accountant posting.", result.Voucher.WordNo].Value;
             if (result.Warnings.Count > 0)
             {
-                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(w => w.Message));
+                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(messageLocalizer.Localize));
             }
 
             return RedirectToAction(nameof(Details), new { id = result.Voucher.Id });
         }
         catch (AccountingInvariantException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, messageLocalizer.Localize(ex));
             model.Projects = await LoadProjectsAsync(cancellationToken);
             model.ExpenseAccounts = await LoadExpenseAccountsAsync(cancellationToken);
             return this.StackView(model);
@@ -247,13 +250,13 @@ public class VouchersController(
             TempData["Success"] = localizer["Manual draft voucher {0} created.", result.Voucher.WordNo].Value;
             if (result.Warnings.Count > 0)
             {
-                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(w => w.Message));
+                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(messageLocalizer.Localize));
             }
             return RedirectToAction(nameof(Details), new { id = result.Voucher.Id });
         }
         catch (AccountingInvariantException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, messageLocalizer.Localize(ex));
             model.Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken);
             model.Projects = await LoadProjectsAsync(cancellationToken);
             return this.StackView(model);
@@ -327,12 +330,12 @@ public class VouchersController(
             TempData["Success"] = localizer["Attachment linked to draft voucher."].Value;
             if (warnings.Count > 0)
             {
-                TempData["Warning"] = string.Join(" | ", warnings.Select(w => w.Message));
+                TempData["Warning"] = string.Join(" | ", warnings.Select(messageLocalizer.Localize));
             }
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
         catch (ArgumentException ex)
         {
@@ -433,10 +436,14 @@ public class VouchersController(
         {
             var posted = await voucherService.PostVoucherAsync(id, userId, cancellationToken);
             TempData["Success"] = localizer["Voucher {0} posted to the general ledger.", posted.WordNo].Value;
+            if (posted.SourceType is VoucherSourceType.Manual or VoucherSourceType.AiDraft && !posted.Attachments.Any())
+            {
+                TempData["Warning"] = localizer["Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract.", posted.WordNo].Value;
+            }
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -470,7 +477,7 @@ public class VouchersController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(Details), new { id });
         }
     }
@@ -493,7 +500,7 @@ public class VouchersController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(Details), new { id });
         }
     }
@@ -519,6 +526,7 @@ public class VouchersController(
     public async Task<IActionResult> TogglePeriodLock(
         string period,
         bool close,
+        string? reopenReason = null,
         CancellationToken cancellationToken = default)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -542,13 +550,13 @@ public class VouchersController(
                     return Forbid();
                 }
 
-                await voucherService.ReopenPeriodAsync(period, cancellationToken);
+                await voucherService.ReopenPeriodAsync(period, reopenReason ?? string.Empty, userId, cancellationToken);
                 TempData["Success"] = localizer["Accounting period {0} has been reopened.", period].Value;
             }
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index), new { period });

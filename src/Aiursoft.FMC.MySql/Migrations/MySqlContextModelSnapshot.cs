@@ -94,12 +94,25 @@ namespace Aiursoft.FMC.MySql.Migrations
                         .HasMaxLength(7)
                         .HasColumnType("varchar(7)");
 
+                    b.Property<string>("ReopenReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("ReopenedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReopenedByUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ClosedByUserId");
 
                     b.HasIndex("Period")
                         .IsUnique();
+
+                    b.HasIndex("ReopenedByUserId");
 
                     b.ToTable("AccountingPeriodLocks");
                 });
@@ -801,7 +814,14 @@ namespace Aiursoft.FMC.MySql.Migrations
                         .HasForeignKey("ClosedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Aiursoft.FMC.Entities.User", "ReopenedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReopenedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ClosedByUser");
+
+                    b.Navigation("ReopenedByUser");
                 });
 
             modelBuilder.Entity("Aiursoft.FMC.Entities.AssetRegisterItem", b =>

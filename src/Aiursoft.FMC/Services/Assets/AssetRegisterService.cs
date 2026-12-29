@@ -185,7 +185,14 @@ public class AssetRegisterService(
         item.StateChangedVoucherId = draftResult.Voucher.Id;
         await db.SaveChangesAsync(cancellationToken);
 
-        return new AssetTransitionResult(item, draftResult.Voucher);
+        // Article 60 of Enterprise Income Tax Implementation Regulations: minimum tax useful life is 36 months for electronics (60 months for office equipment/furniture)
+        var warnings = new List<string>();
+        if (usefulLifeMonths < 36)
+        {
+            warnings.Add($"Useful life ({usefulLifeMonths} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences.");
+        }
+
+        return new AssetTransitionResult(item, draftResult.Voucher, warnings);
     }
 
     public async Task<AssetTransitionResult> DisposeFixedAssetAsync(
@@ -252,11 +259,15 @@ public class AssetRegisterService(
                 StandardAccountCodes.FixedAssets,
                 StandardAccountCodes.AccumulatedDepreciation,
                 StandardAccountCodes.FixedAssetLiquidation,
+                StandardAccountCodes.VatOutputTax,
                 StandardAccountCodes.TaxesPayable,
                 StandardAccountCodes.NonOperatingIncome,
                 StandardAccountCodes.NonOperatingExpenses
             ],
             cancellationToken);
+        var vatOutputAcc = accounts.TryGetValue(StandardAccountCodes.VatOutputTax, out var vo)
+            ? vo
+            : accounts[StandardAccountCodes.TaxesPayable];
 
         // Per Article 34 of China's Accounting Standards for Small Enterprises:
         // 1) Transfer cost & accumulated depreciation via 1606 固定资产清理
@@ -281,7 +292,7 @@ public class AssetRegisterService(
                 item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Disposal salvage proceeds received (gross)"));
             if (vatAmount > 0m)
             {
-                entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, vatAmount,
+                entries.Add(new(vatOutputAcc.Id, EntryDirection.Credit, vatAmount,
                     item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Output/simplified VAT on fixed-asset disposal"));
             }
             if (netProceeds > 0m)

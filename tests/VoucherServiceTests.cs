@@ -255,12 +255,19 @@ public class VoucherServiceTests
             h.Vouchers.ReverseVoucherAsync(postedInNov.Voucher.Id, new DateOnly(2026, 11, 25), "Cannot reverse into closed period", h.CheckerUser.Id));
         Assert.AreEqual("PeriodClosed", revEx.Code);
 
-        // Reopening preserves historical ClosedByUserId and ClosedAtUtc for audit trail
-        var reopened = await h.Vouchers.ReopenPeriodAsync("2026-11");
+        // Reopening without a reason is blocked; with a reason it preserves historical ClosedByUserId/ClosedAtUtc and records full reopen audit
+        var noReasonEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.ReopenPeriodAsync("2026-11", "", h.CheckerUser.Id));
+        Assert.AreEqual("ReopenReasonRequired", noReasonEx.Code);
+
+        var reopened = await h.Vouchers.ReopenPeriodAsync("2026-11", "Late audit adjustment", h.MakerUser.Id);
         Assert.IsNotNull(reopened);
         Assert.IsFalse(reopened.IsClosed);
         Assert.AreEqual(h.CheckerUser.Id, reopened.ClosedByUserId);
         Assert.IsNotNull(reopened.ClosedAtUtc);
+        Assert.AreEqual(h.MakerUser.Id, reopened.ReopenedByUserId);
+        Assert.IsNotNull(reopened.ReopenedAtUtc);
+        Assert.AreEqual("Late audit adjustment", reopened.ReopenReason);
 
         // Reversal date earlier than original voucher date is strictly blocked
         var backdateRevEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
@@ -474,7 +481,7 @@ public class VoucherServiceTests
             new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 4), 10000m, "General VAT buy", TaxAmount: 1300m, IsInputVatDeductible: true),
             h.MakerUser.Id);
         Assert.AreEqual(10000m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.Inventory).Amount);
-        Assert.AreEqual(1300m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.TaxesPayable && e.Direction == EntryDirection.Debit).Amount);
+        Assert.AreEqual(1300m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.VatInputTax && e.Direction == EntryDirection.Debit).Amount);
         Assert.AreEqual(11300m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.Bank).Amount);
 
         await h.GlobalSettings.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "SmallScale");
@@ -482,7 +489,7 @@ public class VoucherServiceTests
             new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 5), 10000m, "SmallScale VAT buy", TaxAmount: 1300m, IsInputVatDeductible: true),
             h.MakerUser.Id);
         Assert.AreEqual(11300m, smallBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.Inventory).Amount);
-        Assert.IsFalse(smallBuy.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable));
+        Assert.IsFalse(smallBuy.Voucher.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.TaxesPayable, StringComparison.Ordinal)));
 
         // 3. Cross-year TrialBalance resets P&L (5xxx) opening to 0 AND rolls unclosed prior-year P&L into 3103 so IsBalanced stays true!
         var rev2026 = await h.Vouchers.CreateFromTemplateAsync(

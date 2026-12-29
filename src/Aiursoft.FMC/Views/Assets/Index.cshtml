@@ -136,8 +136,10 @@
                                     <input name="period" value="@Model.CurrentPeriod" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:105px" required />
                                     <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@Localizer["Depreciate Month"]</button>
                                 </form>
-                                <form asp-action="Dispose" asp-route-id="@asset.Id" method="post">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Dispose"]</button>
+                                <form asp-action="Dispose" asp-route-id="@asset.Id" method="post" class="d-flex gap-1">
+                                    <input name="disposalProceeds" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:95px" title="@Localizer["Gross Disposal Proceeds (CNY)"]" placeholder="@Localizer["Proceeds"]" />
+                                    <input name="disposalVatAmount" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:80px" title="@Localizer["Disposal VAT (CNY)"]" placeholder="@Localizer["VAT"]" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap">@Localizer["Dispose"]</button>
                                 </form>
                             }
                             else

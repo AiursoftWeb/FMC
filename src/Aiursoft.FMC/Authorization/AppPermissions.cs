@@ -102,7 +102,10 @@ public class AppPermissions
                 localizer["Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts."]),
             new(AppPermissionNames.CanReopenClosedPeriod,
                 localizer["Reopen Closed Accounting Periods"],
-                localizer["Allows senior finance administrators to reopen a previously locked accounting period."])
+                localizer["Allows senior finance administrators to reopen a previously locked accounting period."]),
+            new(AppPermissionNames.CanManageAccounts,
+                localizer["Manage Chart of Accounts"],
+                localizer["Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts."])
         ];
         return allPermission;
     }

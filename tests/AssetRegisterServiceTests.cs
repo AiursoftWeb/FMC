@@ -60,11 +60,13 @@ public class AssetRegisterServiceTests
         var postedClientLaptop = await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForClient.Id);
         Assert.AreEqual(AssetLifecycleState.DeliveredToProject, postedClientLaptop.State);
 
-        // Path B: InInventory -> FixedAsset (2-month useful life, 2,000 residual -> 5,000/month)
+        // Path B: InInventory -> FixedAsset (2-month useful life < 36 emits statutory tax-life warning; 2,000 residual -> 5,000/month)
         var cap = await assetService.CapitalizeToFixedAssetAsync(
             laptopForOffice.Id, usefulLifeMonths: 2, residualValue: 2000m,
             inServiceDate: new DateOnly(2026, 10, 18), actorUserId: h.MakerUser.Id);
         Assert.AreEqual(AssetLifecycleState.InInventory, cap.Asset.State);
+        Assert.IsNotNull(cap.Warnings);
+        Assert.IsNotEmpty(cap.Warnings);
         await h.Vouchers.PostVoucherAsync(cap.GeneratedDraftVoucher!.Id, h.CheckerUser.Id);
         var fixedLaptop = await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForOffice.Id);
         Assert.AreEqual(AssetLifecycleState.FixedAsset, fixedLaptop.State);
@@ -115,7 +117,7 @@ public class AssetRegisterServiceTests
         var disposeRes = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 6), h.MakerUser.Id, disposalProceeds: 550m, disposalVatAmount: 50m);
         Assert.IsNotNull(disposeRes.GeneratedDraftVoucher);
         Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssetLiquidation));
-        Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable && e.Direction == EntryDirection.Credit && e.Amount == 50m));
+        Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.VatOutputTax && e.Direction == EntryDirection.Credit && e.Amount == 50m));
         Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.NonOperatingExpenses && e.Amount == 1500m));
         Assert.IsFalse(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.AdministrativeExpenses));
 

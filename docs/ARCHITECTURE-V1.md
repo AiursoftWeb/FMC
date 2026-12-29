@@ -55,7 +55,7 @@ erDiagram
 | --- | --- | --- |
 | **`AssetRegisterItem`** (库存与固定资产卡片) | `Id`, `Name`, `SpecOrSerial`?, `Quantity`, `UnitCost`, `State` (`InInventory` / `DeliveredToProject` / `FixedAsset` / `Disposed`), `PurchaseVoucherId`, `ProjectTagId`?, `UsefulLifeMonths`?, `ResidualValue`, `AccumulatedDepreciation`, `InServiceDate`?, `StateChangedVoucherId`? | Captures explicit hardware intended purpose (`用途`); enforces a strict one-way lifecycle driving COGS transfer and monthly fixed-asset depreciation. |
 | **`PayrollSlip`** (机密工资条) | `Id`, `AccountingPeriod` (`YYYY-MM`), `EmployeeUserId`?, `EmployeeName`, `GrossSalary`, `SocialSecurityPersonal`, `HousingFundPersonal`, `IncomeTax`, `NetSalary`, `CompanySocialSecurity`, `CompanyHousingFund`, `CapitalizationSplitJson`, `VoucherId`?, `IssuedAtUtc`? | Generates confidential employee payroll slips and lets the accountant generate multi-line capitalized salary vouchers via `CapitalizationSplitJson` (e.g. `[{"projectTagId": 1, "ratio": 0.6}]`). |
-| **`AccountingPeriodLock`** (期间锁账) | `Id`, `Period` (`YYYY-MM`, unique), `IsClosed`, `ClosedByUserId`?, `ClosedAtUtc`? | Locks closed monthly periods to prevent accidental edits or backdated postings into filed tax periods. |
+| **`AccountingPeriodLock`** (期间锁账) | `Id`, `Period` (`YYYY-MM`, unique), `IsClosed`, `ClosedByUserId`?, `ClosedAtUtc`?, `ReopenedByUserId`?, `ReopenedAtUtc`?, `ReopenReason`? | Locks closed monthly periods to prevent accidental edits or backdated postings into filed tax periods, and records full audit metadata if a closed period is reopened. |
 
 ---
 
@@ -73,9 +73,9 @@ erDiagram
 
 ---
 
-## 4. Preset Minimal Chart of Accounts (`《小企业会计准则》`, 31 Core Accounts)
+## 4. Preset Minimal Chart of Accounts (`《小企业会计准则》`, 35 Core Accounts incl. 2221 Tax Sub-Accounts)
 
-> Deployments can import their existing accounting software's Chart of Accounts or start directly from this 31-account baseline and enable/disable accounts as needed.
+> Deployments can import their existing accounting software's Chart of Accounts or start directly from this 35-account baseline (31 top-level accounts + 4 statutory `2221` tax sub-accounts: `222101` VAT Input, `222102` VAT Output, `222103` Personal Income Tax, `222104` Corporate Income Tax) and extend via `/Accounts/Index`.
 
 | Category | Code | Account Name | Normal Balance | Typical Usage |
 | --- | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ One-click export per accounting period (month / quarter / year) in standard **Ex
 - **v1.2 (Payroll Slips)**: `PayrollSlip` RBAC-isolated module + one-click capitalization split voucher generation.
 
 ### Accounting Parameters to Confirm Before Encoding Tax & Depreciation Rules
-1. **Chart of Accounts Alignment**: Import existing entity accounts or confirm the 31-account baseline in Section 4.
+1. **Chart of Accounts Alignment**: Import existing entity accounts or confirm the 35-account baseline in Section 4.
 2. **Taxpayer Status & VAT Rules**: Confirm entity taxpayer classification (**Small-Scale Taxpayer `小规模纳税人`** vs. **General Taxpayer `一般纳税人`**) and verify statutory input/output VAT deduction rules for sales invoicing, inventory, self-use fixed assets, and employee welfare before implementing tax-line automation.
 3. **WIP Project Cost Account**: Confirm whether active project cost accumulation uses `4001 生产成本` or `4101 劳务成本` and period-end carry-forward convention.
 4. **Fixed-Asset Depreciation Policy**: Confirm standard useful life (e.g., 36 months for electronics), salvage value rate (`0%` or `5%`), and start-month rule (month following capitalization).

@@ -131,6 +131,8 @@ public class VoucherService(
             StandardAccountCodes.LongTermDeferredExpenses,
             StandardAccountCodes.AccountsPayable,
             StandardAccountCodes.TaxesPayable,
+            StandardAccountCodes.VatInputTax,
+            StandardAccountCodes.VatOutputTax,
             StandardAccountCodes.OtherPayables,
             StandardAccountCodes.ProjectFulfillmentCost,
             StandardAccountCodes.PrimaryOperatingRevenue,
@@ -147,6 +149,7 @@ public class VoucherService(
         Account Need(string code) => accounts.TryGetValue(code, out var acc)
             ? acc
             : throw new AccountingInvariantException("MissingAccount", $"Required statutory account '{code}' was not found.");
+        Account NeedTaxSub(string subCode) => accounts.TryGetValue(subCode, out var sub) ? sub : Need(StandardAccountCodes.TaxesPayable);
 
         var taxpayerStatus = (await globalSettings.GetSettingValueAsync(SettingsMap.TaxpayerStatus)).Trim();
         var isGeneralTaxpayer = string.Equals(taxpayerStatus, "General", StringComparison.OrdinalIgnoreCase);
@@ -163,7 +166,7 @@ public class VoucherService(
                     request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Recognized revenue"));
                 if (request.TaxAmount > 0)
                 {
-                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Credit, request.TaxAmount,
+                    entries.Add(new(NeedTaxSub(StandardAccountCodes.VatOutputTax).Id, EntryDirection.Credit, request.TaxAmount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Output VAT"));
                 }
                 break;
@@ -196,7 +199,7 @@ public class VoucherService(
                 {
                     entries.Add(new(debitAccount.Id, EntryDirection.Debit, request.Amount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement (net of deductible input VAT)"));
-                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                    entries.Add(new(NeedTaxSub(StandardAccountCodes.VatInputTax).Id, EntryDirection.Debit, request.TaxAmount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer special invoice)"));
                 }
                 else
@@ -240,7 +243,7 @@ public class VoucherService(
                 {
                     entries.Add(new(Need(StandardAccountCodes.Inventory).Id, EntryDirection.Debit, request.Amount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Hardware purchased into inventory (net of VAT)"));
-                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                    entries.Add(new(NeedTaxSub(StandardAccountCodes.VatInputTax).Id, EntryDirection.Debit, request.TaxAmount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
                 }
                 else
@@ -275,7 +278,7 @@ public class VoucherService(
                 {
                     entries.Add(new(Need(debitCode).Id, EntryDirection.Debit, request.Amount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Accepted procurement / supplier invoice (net of VAT)"));
-                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                    entries.Add(new(NeedTaxSub(StandardAccountCodes.VatInputTax).Id, EntryDirection.Debit, request.TaxAmount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
                 }
                 else
@@ -842,7 +845,10 @@ public class VoucherService(
                 Period = period,
                 IsClosed = true,
                 ClosedByUserId = actorUserId,
-                ClosedAtUtc = DateTime.UtcNow
+                ClosedAtUtc = DateTime.UtcNow,
+                ReopenedByUserId = null,
+                ReopenedAtUtc = null,
+                ReopenReason = null
             };
             db.AccountingPeriodLocks.Add(existing);
         }
@@ -859,17 +865,29 @@ public class VoucherService(
 
     public async Task<AccountingPeriodLock?> ReopenPeriodAsync(
         string period,
+        string reason,
+        string actorUserId,
         CancellationToken cancellationToken = default)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(actorUserId);
         ValidatePeriodFormat(period);
+        if (string.IsNullOrWhiteSpace(reason))
+        {
+            throw new AccountingInvariantException("ReopenReasonRequired",
+                "A reason is required when reopening a closed accounting period for audit compliance.");
+        }
+
         var existing = await db.AccountingPeriodLocks.FirstOrDefaultAsync(p => p.Period == period, cancellationToken);
         if (existing is null)
         {
             return null;
         }
 
-        // Preserve historical ClosedByUserId and ClosedAtUtc for audit trail instead of erasing them
+        // Preserve historical ClosedByUserId and ClosedAtUtc while recording full reopen audit trail
         existing.IsClosed = false;
+        existing.ReopenedByUserId = actorUserId;
+        existing.ReopenedAtUtc = DateTime.UtcNow;
+        existing.ReopenReason = reason.Trim();
         await db.SaveChangesAsync(cancellationToken);
         return existing;
     }

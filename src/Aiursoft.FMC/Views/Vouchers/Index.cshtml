@@ -113,9 +113,15 @@
         <div class="card-header"><h5 class="card-title mb-0">@Localizer["Accounting Period Locks"]</h5></div>
         <div class="card-body">
             <form asp-action="TogglePeriodLock" method="post" class="row g-2 align-items-center mb-3">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <input name="period" required pattern="\d{4}-\d{2}" value="@ChinaCalendar.CurrentPeriod()" class="form-control form-control-sm" placeholder="YYYY-MM" />
                 </div>
+                @if (Model.CanReopenClosedPeriod)
+                {
+                    <div class="col-md-4">
+                        <input name="reopenReason" maxlength="500" class="form-control form-control-sm" placeholder="@Localizer["Reopen reason (required only when reopening)"]" />
+                    </div>
+                }
                 <div class="col-auto">
                     <button type="submit" name="close" value="true" class="btn btn-sm btn-danger">@Localizer["Lock Period"]</button>
                     @if (Model.CanReopenClosedPeriod)
@@ -129,7 +135,17 @@
                 <div class="d-flex flex-wrap gap-2">
                     @foreach (var pl in Model.PeriodLocks)
                     {
-                        <span class="badge @(pl.IsClosed ? "bg-danger" : "bg-success")">@pl.Period — @(pl.IsClosed ? Localizer["Closed"] : Localizer["Open"])</span>
+                        <span class="badge @(pl.IsClosed ? "bg-danger" : "bg-success")">
+                            @pl.Period — @(pl.IsClosed ? Localizer["Closed"] : Localizer["Open"])
+                            @if (pl.ClosedByUser is not null)
+                            {
+                                <span> (@Localizer["Closed by"] @pl.ClosedByUser.DisplayName)</span>
+                            }
+                            @if (!pl.IsClosed && pl.ReopenedByUser is not null && !string.IsNullOrWhiteSpace(pl.ReopenReason))
+                            {
+                                <span> · @Localizer["Reopened by"] @pl.ReopenedByUser.DisplayName: @pl.ReopenReason</span>
+                            }
+                        </span>
                     }
                 </div>
             }

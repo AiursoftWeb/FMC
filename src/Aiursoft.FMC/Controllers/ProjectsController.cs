@@ -21,6 +21,7 @@ public class ProjectsController(
     ProjectManagementService projectManagement,
     ProjectFinanceQueryService projectFinanceQuery,
     IAuthorizationService authorizationService,
+    FinanceMessageLocalizer messageLocalizer,
     IStringLocalizer<ProjectsController> localizer) : Controller
 {
     [HttpGet]
@@ -130,7 +131,7 @@ public class ProjectsController(
         }
         catch (AccountingInvariantException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, messageLocalizer.Localize(ex));
             model.AvailableManagers = await LoadManagersAsync(cancellationToken);
             return this.StackView(model);
         }
@@ -192,7 +193,7 @@ public class ProjectsController(
         }
         catch (AccountingInvariantException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, messageLocalizer.Localize(ex));
             model.AvailableManagers = await LoadManagersAsync(cancellationToken);
             return this.StackView(model);
         }
@@ -221,7 +222,7 @@ public class ProjectsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Dashboard), new { id });
@@ -275,7 +276,7 @@ public class ProjectsController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Dashboard), new { id });

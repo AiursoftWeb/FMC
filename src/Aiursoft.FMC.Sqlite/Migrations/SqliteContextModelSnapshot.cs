@@ -85,12 +85,25 @@ namespace Aiursoft.FMC.Sqlite.Migrations
                         .HasMaxLength(7)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ReopenReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ReopenedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReopenedByUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ClosedByUserId");
 
                     b.HasIndex("Period")
                         .IsUnique();
+
+                    b.HasIndex("ReopenedByUserId");
 
                     b.ToTable("AccountingPeriodLocks");
                 });
@@ -772,7 +785,14 @@ namespace Aiursoft.FMC.Sqlite.Migrations
                         .HasForeignKey("ClosedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Aiursoft.FMC.Entities.User", "ReopenedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReopenedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ClosedByUser");
+
+                    b.Navigation("ReopenedByUser");
                 });
 
             modelBuilder.Entity("Aiursoft.FMC.Entities.AssetRegisterItem", b =>

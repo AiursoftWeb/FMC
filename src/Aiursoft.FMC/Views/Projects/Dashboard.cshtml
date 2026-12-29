@@ -3,6 +3,7 @@
 @using Aiursoft.FMC.Services
 @using Aiursoft.FMC.Services.Ledger
 @inject EnumLocalizer EnumLocalizer
+@inject FinanceMessageLocalizer MessageLocalizer
 @model Aiursoft.FMC.Models.ProjectsViewModels.ProjectDashboardViewModel
 @{
     var d = Model.Dashboard;
@@ -59,7 +60,7 @@
 @foreach (var anomaly in d.Anomalies)
 {
     <div class="alert @(anomaly.Severity == "danger" ? "alert-danger" : "alert-warning")" role="alert">
-        <strong>@Localizer["Budget & Procurement Alert"]:</strong> @anomaly.Message
+        <strong>@Localizer["Budget & Procurement Alert"]:</strong> @MessageLocalizer.Localize(anomaly)
     </div>
 }
 

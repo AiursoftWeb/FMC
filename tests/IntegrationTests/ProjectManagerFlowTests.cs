@@ -173,5 +173,11 @@ public class ProjectManagerFlowTests : TestBase
 
         var mySlipsResp = await Http.GetAsync("/Payroll/MySlips");
         mySlipsResp.EnsureSuccessStatusCode();
+
+        var accountsResp = await Http.GetAsync("/Accounts/Index");
+        accountsResp.EnsureSuccessStatusCode();
+        var accountsHtml = await accountsResp.Content.ReadAsStringAsync();
+        Assert.Contains("222101", accountsHtml);
+        Assert.Contains("222103", accountsHtml);
     }
 }

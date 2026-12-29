@@ -20,6 +20,7 @@ public class PayrollController(
     TemplateDbContext db,
     PayrollService payrollService,
     IAuthorizationService authorizationService,
+    FinanceMessageLocalizer messageLocalizer,
     IStringLocalizer<PayrollController> localizer) : Controller
 {
     [HttpGet]
@@ -119,7 +120,7 @@ public class PayrollController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
         }
 
         return RedirectToAction(nameof(Index), new { period = input.AccountingPeriod });
@@ -144,7 +145,7 @@ public class PayrollController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(Index), new { period });
         }
     }
@@ -168,7 +169,7 @@ public class PayrollController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(Index), new { period });
         }
     }
@@ -192,7 +193,7 @@ public class PayrollController(
         }
         catch (AccountingInvariantException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = messageLocalizer.Localize(ex);
             return RedirectToAction(nameof(Index), new { period });
         }
     }

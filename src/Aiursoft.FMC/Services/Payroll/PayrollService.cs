@@ -232,10 +232,14 @@ public class PayrollService(
             [
                 StandardAccountCodes.EmployeePayrollPayable,
                 StandardAccountCodes.Bank,
+                StandardAccountCodes.PersonalIncomeTaxPayable,
                 StandardAccountCodes.TaxesPayable,
                 StandardAccountCodes.OtherPayables
             ],
             cancellationToken);
+        var iitAcc = accounts.TryGetValue(StandardAccountCodes.PersonalIncomeTaxPayable, out var iit)
+            ? iit
+            : accounts[StandardAccountCodes.TaxesPayable];
 
         var entries = new List<VoucherEntryDraftInput>
         {
@@ -248,7 +252,7 @@ public class PayrollService(
         }
         if (totalIncomeTax > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, totalIncomeTax, Memo: $"{payoutMarker} Withheld individual income tax"));
+            entries.Add(new(iitAcc.Id, EntryDirection.Credit, totalIncomeTax, Memo: $"{payoutMarker} Withheld individual income tax"));
         }
         if (totalPersonalBenefits > 0m)
         {

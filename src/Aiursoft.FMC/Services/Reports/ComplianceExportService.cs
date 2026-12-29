@@ -12,7 +12,8 @@ public class ComplianceExportService(
     TemplateDbContext db,
     TrialBalanceService trialBalanceService,
     StatutoryReportsService statutoryReports,
-    StorageService storageService) : IScopedDependency
+    StorageService storageService,
+    FinanceMessageLocalizer? messageLocalizer = null) : IScopedDependency
 {
     public async Task<byte[]> ExportComplianceWorkbookAsync(
         string startPeriod,
@@ -33,6 +34,8 @@ public class ComplianceExportService(
         var tb = await trialBalanceService.GetTrialBalanceAsync(end, cancellationToken);
         var income = await statutoryReports.GetIncomeStatementAsync(end, cancellationToken);
         var balanceSheet = await statutoryReports.GetBalanceSheetAsync(end, cancellationToken);
+
+        string LineLabel(string code, string fallback) => messageLocalizer?.LocalizeReportLine(code) ?? fallback;
 
         // Sheet 1: Voucher Journal
         var journalRows = journal.Select(line => (IReadOnlyList<XlsxCell>)
@@ -73,8 +76,8 @@ public class ComplianceExportService(
             ];
         }).ToList();
         tbRows.Add([
-            new("TOTAL"),
-            new(tb.IsBalanced ? "BALANCED (OK)" : "OUT OF BALANCE"),
+            new(messageLocalizer?.LabelTotal ?? "TOTAL"),
+            new(tb.IsBalanced ? (messageLocalizer?.LabelBalanced ?? "BALANCED (OK)") : (messageLocalizer?.LabelOutOfBalance ?? "OUT OF BALANCE")),
             new(string.Empty),
             new(string.Empty),
             new(string.Empty),
@@ -88,49 +91,84 @@ public class ComplianceExportService(
         var incomeRows = income.Lines.Select(l => (IReadOnlyList<XlsxCell>)
         [
             new(l.Code),
-            new(l.LabelKey),
+            new(LineLabel(l.Code, l.LabelKey)),
             new(l.PeriodAmount, IsNumeric: true),
             new(l.YearToDateAmount, IsNumeric: true)
         ]).ToList();
 
         // Sheet 4: Statutory Balance Sheet
         var bsRows = new List<IReadOnlyList<XlsxCell>>();
+        var assetLabel = messageLocalizer?.LabelAsset ?? "Asset";
+        var liabilityLabel = messageLocalizer?.LabelLiability ?? "Liability";
+        var equityLabel = messageLocalizer?.LabelEquity ?? "Equity";
         foreach (var l in balanceSheet.AssetLines)
         {
-            bsRows.Add([new("Asset"), new(l.Code), new(l.LabelKey), new(l.EndingBalance, IsNumeric: true)]);
+            bsRows.Add([new(assetLabel), new(l.Code), new(LineLabel(l.Code, l.LabelKey)), new(l.EndingBalance, IsNumeric: true)]);
         }
         foreach (var l in balanceSheet.LiabilityLines)
         {
-            bsRows.Add([new("Liability"), new(l.Code), new(l.LabelKey), new(l.EndingBalance, IsNumeric: true)]);
+            bsRows.Add([new(liabilityLabel), new(l.Code), new(LineLabel(l.Code, l.LabelKey)), new(l.EndingBalance, IsNumeric: true)]);
         }
         foreach (var l in balanceSheet.EquityLines)
         {
-            bsRows.Add([new("Equity"), new(l.Code), new(l.LabelKey), new(l.EndingBalance, IsNumeric: true)]);
+            bsRows.Add([new(equityLabel), new(l.Code), new(LineLabel(l.Code, l.LabelKey)), new(l.EndingBalance, IsNumeric: true)]);
         }
         bsRows.Add([
-            new("CHECK"),
+            new(messageLocalizer?.LabelCheck ?? "CHECK"),
             new("A=L+E"),
-            new(balanceSheet.IsBalanced ? "BALANCED (OK)" : "OUT OF BALANCE"),
+            new(balanceSheet.IsBalanced ? (messageLocalizer?.LabelBalanced ?? "BALANCED (OK)") : (messageLocalizer?.LabelOutOfBalance ?? "OUT OF BALANCE")),
             new(balanceSheet.TotalAssets - balanceSheet.TotalLiabilitiesAndEquity, IsNumeric: true)
         ]);
 
         return MinimalXlsxWriter.BuildWorkbook(
         [
             new XlsxSheet(
-                "Voucher Journal",
-                ["Date", "Voucher No.", "Summary", "Account Code", "Account Name", "Debit", "Credit", "Project", "Counterparty", "Invoice No.", "Attachments"],
+                messageLocalizer?.SheetVoucherJournal ?? "Voucher Journal",
+                [
+                    messageLocalizer?.HeaderDate ?? "Date",
+                    messageLocalizer?.HeaderVoucherNo ?? "Voucher No.",
+                    messageLocalizer?.HeaderSummary ?? "Summary",
+                    messageLocalizer?.HeaderAccountCode ?? "Account Code",
+                    messageLocalizer?.HeaderAccountName ?? "Account Name",
+                    messageLocalizer?.HeaderDebit ?? "Debit",
+                    messageLocalizer?.HeaderCredit ?? "Credit",
+                    messageLocalizer?.HeaderProject ?? "Project",
+                    messageLocalizer?.HeaderCounterparty ?? "Counterparty",
+                    messageLocalizer?.HeaderInvoiceNo ?? "Invoice No.",
+                    messageLocalizer?.HeaderAttachments ?? "Attachments"
+                ],
                 journalRows),
             new XlsxSheet(
-                "Trial Balance",
-                ["Code", "Account Name", "Category", "Normal", "Opening", "Period Debit", "Period Credit", "Ending Debit", "Ending Credit"],
+                messageLocalizer?.SheetTrialBalance ?? "Trial Balance",
+                [
+                    messageLocalizer?.HeaderAccountCode ?? "Code",
+                    messageLocalizer?.HeaderAccountName ?? "Account Name",
+                    messageLocalizer?.HeaderCategory ?? "Category",
+                    messageLocalizer?.HeaderNormal ?? "Normal",
+                    messageLocalizer?.HeaderOpening ?? "Opening",
+                    messageLocalizer?.HeaderPeriodDebit ?? "Period Debit",
+                    messageLocalizer?.HeaderPeriodCredit ?? "Period Credit",
+                    messageLocalizer?.HeaderEndingDebit ?? "Ending Debit",
+                    messageLocalizer?.HeaderEndingCredit ?? "Ending Credit"
+                ],
                 tbRows),
             new XlsxSheet(
-                "Income Statement",
-                ["Code", "Line Item", $"Period ({end})", $"YTD ({end[..4]})"],
+                messageLocalizer?.SheetIncomeStatement ?? "Income Statement",
+                [
+                    messageLocalizer?.HeaderAccountCode ?? "Code",
+                    messageLocalizer?.HeaderLineItem ?? "Line Item",
+                    messageLocalizer?.HeaderPeriodAmount(end) ?? $"Period ({end})",
+                    messageLocalizer?.HeaderYtdAmount(end[..4]) ?? $"YTD ({end[..4]})"
+                ],
                 incomeRows),
             new XlsxSheet(
-                "Balance Sheet",
-                ["Section", "Code", "Line Item", $"Ending ({end})"],
+                messageLocalizer?.SheetBalanceSheet ?? "Balance Sheet",
+                [
+                    messageLocalizer?.HeaderSection ?? "Section",
+                    messageLocalizer?.HeaderAccountCode ?? "Code",
+                    messageLocalizer?.HeaderLineItem ?? "Line Item",
+                    messageLocalizer?.HeaderEndingBalance(end) ?? $"Ending ({end})"
+                ],
                 bsRows)
         ]);
     }
