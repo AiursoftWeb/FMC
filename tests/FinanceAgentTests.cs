@@ -46,9 +46,10 @@ public class FinanceAgentTests
         var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
         var statutory = new StatutoryReportsService(h.Db);
         var executive = new ExecutiveReportService(h.Db, statutory, query);
-        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive);
+        var closing = new PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
 
-        // Full-permission user still must NEVER receive Post, Reverse, ClosePeriod, or Payroll tools
+        // Full-permission user still must NEVER receive Post, Reverse, Close/Lock Period, or Payroll tools
         var fullTools = catalog.BuildTools(new FinanceAgentUserContext(
             h.MakerUser.Id,
             CanViewProjectFinance: true,
@@ -64,21 +65,39 @@ public class FinanceAgentTests
         Assert.Contains("query_open_balances", fullNames);
         Assert.Contains("query_trial_balance", fullNames);
         Assert.Contains("query_cash_runway", fullNames);
-        Assert.Contains("create_voucher_draft", fullNames);
+        Assert.Contains("create_project_tag", fullNames);
+        Assert.Contains("update_project_tag", fullNames);
+        Assert.Contains("add_project_budget_line", fullNames);
+        Assert.Contains("lock_project_budget_baseline", fullNames);
         Assert.Contains("create_budget_revision_draft", fullNames);
+        Assert.Contains("create_voucher_draft", fullNames);
+        Assert.Contains("create_project_cogs_carry_forward_draft", fullNames);
         Assert.Contains("register_asset_draft", fullNames);
+        Assert.Contains("deliver_asset_to_project_draft", fullNames);
+        Assert.Contains("capitalize_asset_to_fixed_asset_draft", fullNames);
+        Assert.Contains("dispose_fixed_asset_draft", fullNames);
 
         Assert.IsFalse(fullNames.Any(n => n.Contains("post", StringComparison.OrdinalIgnoreCase)));
         Assert.IsFalse(fullNames.Any(n => n.Contains("reverse", StringComparison.OrdinalIgnoreCase)));
-        Assert.IsFalse(fullNames.Any(n => n.Contains("close_period", StringComparison.OrdinalIgnoreCase) || n.Contains("lock", StringComparison.OrdinalIgnoreCase)));
+        Assert.IsFalse(fullNames.Any(n => n.Contains("close_period", StringComparison.OrdinalIgnoreCase)
+                                          || n.Contains("reopen_period", StringComparison.OrdinalIgnoreCase)
+                                          || n.Contains("lock_period", StringComparison.OrdinalIgnoreCase)));
         Assert.IsFalse(fullNames.Any(n => n.Contains("payroll", StringComparison.OrdinalIgnoreCase)));
 
         // Every database-mutating tool MUST require explicit user approval; read-only tools execute automatically
         var writeToolNames = new HashSet<string>(StringComparer.Ordinal)
         {
-            "create_voucher_draft",
+            "create_project_tag",
+            "update_project_tag",
+            "add_project_budget_line",
+            "lock_project_budget_baseline",
             "create_budget_revision_draft",
-            "register_asset_draft"
+            "create_voucher_draft",
+            "create_project_cogs_carry_forward_draft",
+            "register_asset_draft",
+            "deliver_asset_to_project_draft",
+            "capitalize_asset_to_fixed_asset_draft",
+            "dispose_fixed_asset_draft"
         };
         foreach (var tool in fullTools)
         {
@@ -92,7 +111,7 @@ public class FinanceAgentTests
             }
         }
 
-        // Read-only viewer gets only deterministic query tools, zero draft-creation or executive tools
+        // Read-only viewer gets only deterministic query tools, zero write or executive tools
         var readOnlyTools = catalog.BuildTools(new FinanceAgentUserContext(
             h.MakerUser.Id,
             CanViewProjectFinance: true,
@@ -103,9 +122,7 @@ public class FinanceAgentTests
         var readOnlyNames = readOnlyTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         Assert.Contains("query_project_summary", readOnlyNames);
         Assert.DoesNotContain("query_cash_runway", readOnlyNames);
-        Assert.DoesNotContain("create_voucher_draft", readOnlyNames);
-        Assert.DoesNotContain("create_budget_revision_draft", readOnlyNames);
-        Assert.DoesNotContain("register_asset_draft", readOnlyNames);
+        Assert.IsFalse(readOnlyNames.Any(writeToolNames.Contains));
     }
 
     [TestMethod]
@@ -119,7 +136,8 @@ public class FinanceAgentTests
         var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
         var statutory = new StatutoryReportsService(h.Db);
         var executive = new ExecutiveReportService(h.Db, statutory, query);
-        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive);
+        var closing = new PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
 
         var project = await pm.CreateProjectAsync(new UpsertProjectTagRequest(
             "PRJ-AI-01", "AI Copilot Integration", "#0ea5e9", ProjectStage.Won, "Beta Corp", null, h.MakerUser.Id, 90000m, 30000m));
@@ -246,6 +264,92 @@ public class FinanceAgentTests
         var postCheck = await query.GetProjectDashboardAsync(project.Id);
         Assert.AreEqual(0m, postCheck.ActualCost);
         Assert.AreEqual(1500m, postCheck.PendingDraftCost);
+    }
+
+    [TestMethod]
+    public async Task AgentProjectLifecycle_CreateAddBudgetAndLockBaseline_AllRequireApprovalAndPersistCleanly()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        var pm = new ProjectManagementService(h.Db);
+        var query = new ProjectFinanceQueryService(h.Db, pm);
+        var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var statutory = new StatutoryReportsService(h.Db);
+        var executive = new ExecutiveReportService(h.Db, statutory, query);
+        var closing = new PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
+        var userContext = new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true);
+
+        int createdProjectId = 0;
+        var model = new ScriptedModelClient((req, turn) =>
+        {
+            if (turn == 1)
+            {
+                return new AgentModelResponse([
+                    new ToolCallBlock(new ToolCall("c-proj", "create_project_tag", JObject.FromObject(new
+                    {
+                        code = "PRJ-CHAT-01",
+                        name = "Chat Created Project",
+                        stage = "Won",
+                        customerName = "Delta Corp",
+                        contractAmount = 200000m,
+                        spendingCap = 120000m
+                    })))
+                ], AgentFinishReason.ToolCalls);
+            }
+            if (turn == 2)
+            {
+                var projOut = req.Transcript.Where(m => m.Role == TranscriptRole.Tool).SelectMany(m => m.ToolResults).Single(r => r.CallId == "c-proj").Output!;
+                createdProjectId = projOut["projectTagId"]!.Value<int>();
+                return new AgentModelResponse([
+                    new ToolCallBlock(new ToolCall("c-line", "add_project_budget_line", JObject.FromObject(new
+                    {
+                        projectTagId = createdProjectId,
+                        category = "Hardware",
+                        itemName = "GPU Node",
+                        plannedQuantity = 2,
+                        plannedUnitPrice = 30000m
+                    })))
+                ], AgentFinishReason.ToolCalls);
+            }
+            if (turn == 3)
+            {
+                return new AgentModelResponse([
+                    new ToolCallBlock(new ToolCall("c-lock", "lock_project_budget_baseline", JObject.FromObject(new
+                    {
+                        projectTagId = createdProjectId
+                    })))
+                ], AgentFinishReason.ToolCalls);
+            }
+            return new AgentModelResponse([new TextBlock("Created project, added budget line, and locked baseline.")]);
+        });
+
+        var executor = new FinanceAgentTurnExecutor(AgentRunnerFactory.CreateBounded(model), catalog, h.GlobalSettings);
+
+        // Turn 1 deferred -> project NOT created until approved
+        var step1 = await executor.ExecuteTurnAsync("Create PRJ-CHAT-01 with GPU Node budget and lock it", [], userContext, "zh-CN", null, CancellationToken.None);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, step1.Outcome);
+        Assert.AreEqual("create_project_tag", step1.PendingApprovals![0].ToolName);
+        Assert.AreEqual(0, await h.Db.ProjectTags.CountAsync());
+
+        // Approve create_project_tag -> proceeds to add_project_budget_line and defers again
+        var step2 = await executor.ResolveApprovalAsync(step1.Checkpoint!, "c-proj", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, step2.Outcome);
+        Assert.AreEqual("add_project_budget_line", step2.PendingApprovals![0].ToolName);
+        Assert.AreEqual(1, await h.Db.ProjectTags.CountAsync());
+        Assert.AreEqual(0, await h.Db.ProjectBudgetLines.CountAsync());
+
+        // Approve add_project_budget_line -> proceeds to lock_project_budget_baseline and defers again
+        var step3 = await executor.ResolveApprovalAsync(step2.Checkpoint!, "c-line", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, step3.Outcome);
+        Assert.AreEqual("lock_project_budget_baseline", step3.PendingApprovals![0].ToolName);
+        Assert.IsNull((await h.Db.ProjectBudgetLines.SingleAsync()).LockedAtUtc);
+
+        // Approve lock_project_budget_baseline -> baseline is now locked & turn completes
+        var step4 = await executor.ResolveApprovalAsync(step3.Checkpoint!, "c-lock", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
+        Assert.AreEqual(AgentRunOutcome.Completed, step4.Outcome);
+        var lockedLine = await h.Db.ProjectBudgetLines.SingleAsync();
+        Assert.IsNotNull(lockedLine.LockedAtUtc);
+        Assert.AreEqual(60000m, lockedLine.PlannedAmount);
     }
 
     [TestMethod]

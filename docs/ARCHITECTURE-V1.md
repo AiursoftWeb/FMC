@@ -159,7 +159,7 @@ erDiagram
 
 ## 7. AI Agent Interaction & Safety Guardrails
 
-1. **Draft-Only Write Boundary**: AI Agent tools may only create drafts (`create_voucher_draft`, `create_budget_revision_draft`, `register_asset_draft`). The AI Agent is **strictly forbidden** from directly posting (`Post`), locking periods (`ClosePeriod`), or reversing vouchers (`Reverse`). All drafts flow through a streamlined human accountant review queue.
+1. **Draft-Only & User-Approved Write Boundary**: AI Agent write tools cover full project/budget setup (`create_project_tag`, `update_project_tag`, `add_project_budget_line`, `lock_project_budget_baseline`, `create_budget_revision_draft`), draft voucher & COGS carry-forward creation (`create_voucher_draft`, `create_project_cogs_carry_forward_draft`), and hardware asset lifecycle drafts (`register_asset_draft`, `deliver_asset_to_project_draft`, `capitalize_asset_to_fixed_asset_draft`, `dispose_fixed_asset_draft`), with **every database-mutating tool requiring explicit checkpointed user approval** before execution. The AI Agent is **strictly forbidden** from directly posting (`Post`), locking/reopening accounting periods (`ClosePeriod` / `ReopenPeriod`), reversing vouchers (`Reverse`), or accessing confidential payroll slips. All ledger drafts flow through the human accountant review queue.
 2. **Structured Slot-Filling Prompts**:
    - **Hardware / Equipment Purchases**: Must ask and capture intended purpose (`InInventory` vs. `FixedAsset` vs. `Project-Dedicated`), then run a budget comparison check for procurement anomalies.
    - **Meals / Travel / Reimbursements**: Ask whether tied to an active `Lead`/`Won` `ProjectTag` and create an immediate reimbursement draft upon receipt.
