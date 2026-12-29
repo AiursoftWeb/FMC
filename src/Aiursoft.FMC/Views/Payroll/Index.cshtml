@@ -12,19 +12,24 @@
             <input name="period" value="@Model.SelectedPeriod" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:120px" />
             <button type="submit" class="btn btn-sm btn-primary">@Localizer["Filter"]</button>
         </form>
-        @if (Model.HasUnbookedSlips)
+        @if (Model.CanManagePayroll && Model.HasUnbookedSlips)
         {
             <form asp-action="GenerateAccrualVoucher" method="post" class="d-inline">
                 <input type="hidden" name="period" value="@Model.SelectedPeriod" />
                 <button type="submit" class="btn btn-sm btn-warning">@Localizer["Generate Accrual Draft (Split)"]</button>
             </form>
         }
-        @if (Model.Slips.Any())
+        @if (Model.CanManagePayroll && Model.Slips.Any())
         {
             <form asp-action="GeneratePayoutVoucher" method="post" class="d-inline">
                 <input type="hidden" name="period" value="@Model.SelectedPeriod" />
                 <input type="hidden" name="payDate" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
                 <button type="submit" class="btn btn-sm btn-outline-success">@Localizer["Generate Payout Draft"]</button>
+            </form>
+            <form asp-action="GenerateBenefitsRemittance" method="post" class="d-inline">
+                <input type="hidden" name="period" value="@Model.SelectedPeriod" />
+                <input type="hidden" name="payDate" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+                <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["Remit Social Security & Fund"]</button>
             </form>
         }
     </div>
@@ -33,6 +38,8 @@
 @if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
 @if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
 
+@if (Model.CanManagePayroll)
+{
 <div class="card mb-3">
     <div class="card-header"><h5 class="card-title mb-0">@Localizer["Add Monthly Payroll Slip"]</h5></div>
     <div class="card-body">
@@ -96,6 +103,7 @@
         </form>
     </div>
 </div>
+}
 
 <div class="card">
     <div class="table-responsive">

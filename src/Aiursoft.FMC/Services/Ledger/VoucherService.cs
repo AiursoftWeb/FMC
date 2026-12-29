@@ -191,12 +191,13 @@ public class VoucherService(
                     : StandardAccountCodes.Bank;
 
                 var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
-                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                // Input VAT deduction is permitted ONLY for General Taxpayers holding a valid deductible VAT special invoice (never catering/hospitality/welfare)
+                if (isGeneralTaxpayer && request.IsInputVatDeductible && request.TaxAmount > 0)
                 {
                     entries.Add(new(debitAccount.Id, EntryDirection.Debit, request.Amount,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement (net of input VAT)"));
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement (net of deductible input VAT)"));
                     entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer special invoice)"));
                 }
                 else
                 {
@@ -235,7 +236,7 @@ public class VoucherService(
             case VoucherTemplateKind.HardwarePurchaseToInventory:
             {
                 var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
-                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                if (isGeneralTaxpayer && request.IsInputVatDeductible && request.TaxAmount > 0)
                 {
                     entries.Add(new(Need(StandardAccountCodes.Inventory).Id, EntryDirection.Debit, request.Amount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Hardware purchased into inventory (net of VAT)"));
@@ -270,7 +271,7 @@ public class VoucherService(
                 var debitCode = request.ChargeToInventory
                     ? StandardAccountCodes.Inventory
                     : StandardAccountCodes.ProjectFulfillmentCost;
-                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                if (isGeneralTaxpayer && request.IsInputVatDeductible && request.TaxAmount > 0)
                 {
                     entries.Add(new(Need(debitCode).Id, EntryDirection.Debit, request.Amount,
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Accepted procurement / supplier invoice (net of VAT)"));
@@ -473,9 +474,11 @@ public class VoucherService(
                 // Invariant 3: Closed-period guard
                 await EnsurePeriodOpenAsync(voucher.AccountingPeriod, cancellationToken);
 
-                // Optional Maker-Checker separation (Jira/Jimmy SoD control)
+                // Optional Maker-Checker separation (exempts scheduled Depreciation system drafts so admins can review & post them)
                 var enforceSeparation = await globalSettings.GetBoolSettingAsync(SettingsMap.EnforceMakerCheckerSeparation);
-                if (enforceSeparation && string.Equals(voucher.CreatedByUserId, actorUserId, StringComparison.Ordinal))
+                if (enforceSeparation &&
+                    voucher.SourceType != VoucherSourceType.Depreciation &&
+                    string.Equals(voucher.CreatedByUserId, actorUserId, StringComparison.Ordinal))
                 {
                     throw new AccountingInvariantException("MakerCheckerViolation",
                         "Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator.");
@@ -514,6 +517,18 @@ public class VoucherService(
                 voucher.Status = VoucherStatus.Posted;
                 voucher.PostedByUserId = actorUserId;
                 voucher.PostedAtUtc = DateTime.UtcNow;
+
+                // Mark linked confidential payroll slips as officially issued strictly upon posting
+                if (voucher.SourceType == VoucherSourceType.Payroll)
+                {
+                    var linkedSlips = await db.PayrollSlips
+                        .Where(s => s.VoucherId == voucher.Id)
+                        .ToListAsync(cancellationToken);
+                    foreach (var slip in linkedSlips)
+                    {
+                        slip.IssuedAtUtc = voucher.PostedAtUtc;
+                    }
+                }
 
                 await db.SaveChangesAsync(cancellationToken);
                 if (tx is not null)
@@ -627,6 +642,19 @@ public class VoucherService(
 
                 // Revert linked asset register state and accumulated depreciation atomically with reversal
                 await RevertAssetLifecycleUpdatesOnReverseAsync(trackedOriginal, cancellationToken);
+
+                // Unbind linked payroll slips if a payroll accrual voucher is reversed so payroll can be re-accrued cleanly
+                if (trackedOriginal.SourceType == VoucherSourceType.Payroll)
+                {
+                    var linkedSlips = await db.PayrollSlips
+                        .Where(s => s.VoucherId == trackedOriginal.Id)
+                        .ToListAsync(cancellationToken);
+                    foreach (var slip in linkedSlips)
+                    {
+                        slip.VoucherId = null;
+                        slip.IssuedAtUtc = null;
+                    }
+                }
 
                 var reversalWordNo = await GenerateNextPostedWordNoAsync(reversalPeriod, cancellationToken);
                 var reversal = new Voucher
@@ -781,6 +809,29 @@ public class VoucherService(
         {
             throw new AccountingInvariantException("UnpostedDraftsExist",
                 $"Cannot close period {period} while unposted draft vouchers exist. Post or delete all drafts in {period} first.");
+        }
+
+        // Prevent skipping earlier open periods that contain voucher activity
+        var earlierPeriodsWithVouchers = await db.Vouchers
+            .Where(v => string.Compare(v.AccountingPeriod, period) < 0)
+            .Select(v => v.AccountingPeriod)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+        if (earlierPeriodsWithVouchers.Count > 0)
+        {
+            var closedEarlier = await db.AccountingPeriodLocks
+                .Where(l => earlierPeriodsWithVouchers.Contains(l.Period) && l.IsClosed)
+                .Select(l => l.Period)
+                .ToHashSetAsync(cancellationToken);
+            var openEarlier = earlierPeriodsWithVouchers
+                .Where(p => !closedEarlier.Contains(p))
+                .OrderBy(p => p, StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (openEarlier is not null)
+            {
+                throw new AccountingInvariantException("PriorPeriodNotClosed",
+                    $"Cannot close period {period} while earlier period {openEarlier} is still open. Close earlier periods in chronological order.");
+            }
         }
 
         var existing = await db.AccountingPeriodLocks.FirstOrDefaultAsync(p => p.Period == period, cancellationToken);

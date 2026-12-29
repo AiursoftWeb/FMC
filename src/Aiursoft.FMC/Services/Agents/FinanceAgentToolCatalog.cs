@@ -283,6 +283,7 @@ public sealed class FinanceAgentToolCatalog(
                         "paidByEmployeeAdvance": { "type": "boolean" },
                         "chargeToInventory": { "type": "boolean" },
                         "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
+                        "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, or welfare)." },
                         "expenseAccountCode": { "type": "string" }
                       }
                     }
@@ -314,6 +315,7 @@ public sealed class FinanceAgentToolCatalog(
                         PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
                         ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
                         IsLongTermOverOneYear: args.Value<bool?>("isLongTermOverOneYear") ?? false,
+                        IsInputVatDeductible: args.Value<bool?>("isInputVatDeductible") ?? false,
                         ExpenseAccountCode: args.Value<string>("expenseAccountCode"),
                         SourceType: VoucherSourceType.AiDraft);
 

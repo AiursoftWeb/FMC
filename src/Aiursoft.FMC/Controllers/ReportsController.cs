@@ -12,7 +12,7 @@ using Microsoft.Extensions.Localization;
 
 namespace Aiursoft.FMC.Controllers;
 
-[Authorize(Policy = AppPermissionNames.CanViewStatutoryReports)]
+[Authorize]
 [LimitPerMin]
 public class ReportsController(
     TrialBalanceService trialBalanceService,
@@ -23,6 +23,7 @@ public class ReportsController(
     IStringLocalizer<ReportsController> localizer) : Controller
 {
     [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanViewStatutoryReports)]
     [RenderInNavBar(
         NavGroupName = "Finance",
         NavGroupOrder = 1,
@@ -47,6 +48,7 @@ public class ReportsController(
     }
 
     [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanViewStatutoryReports)]
     [RenderInNavBar(
         NavGroupName = "Finance",
         NavGroupOrder = 1,
@@ -71,6 +73,7 @@ public class ReportsController(
     }
 
     [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanViewStatutoryReports)]
     [RenderInNavBar(
         NavGroupName = "Finance",
         NavGroupOrder = 1,
@@ -93,6 +96,7 @@ public class ReportsController(
     }
 
     [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanViewStatutoryReports)]
     [RenderInNavBar(
         NavGroupName = "Finance",
         NavGroupOrder = 1,
@@ -111,7 +115,7 @@ public class ReportsController(
         var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
         var canExport = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanExportCompliancePackage)).Succeeded;
 
-        var lines = await statutoryReports.GetVoucherJournalAsync(start, end, canViewPayroll, cancellationToken);
+        var lines = await statutoryReports.GetVoucherJournalAsync(start, end, canViewPayroll, cancellationToken: cancellationToken);
         return this.StackView(new VoucherJournalViewModel
         {
             StartPeriod = start,
@@ -151,6 +155,37 @@ public class ReportsController(
         {
             TempData["Error"] = ex.Message;
             return RedirectToAction(nameof(IncomeStatement), new { period = normalized });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanCreateVoucherDrafts)]
+    public async Task<IActionResult> GenerateYearEndDistributionDraft(int year, CancellationToken cancellationToken = default)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        var decPeriod = $"{year:D4}-12";
+        try
+        {
+            var draft = await periodClosing.GenerateYearEndProfitDistributionDraftAsync(year, userId, cancellationToken);
+            if (draft is null)
+            {
+                TempData["Success"] = localizer["Account 3103 has zero balance to distribute for year {0}.", year].Value;
+                return RedirectToAction(nameof(IncomeStatement), new { period = decPeriod });
+            }
+
+            TempData["Success"] = localizer["Year-end profit distribution draft {0} created.", draft.WordNo].Value;
+            return RedirectToAction("Details", "Vouchers", new { id = draft.Id });
+        }
+        catch (AccountingInvariantException ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(IncomeStatement), new { period = decPeriod });
         }
     }
 

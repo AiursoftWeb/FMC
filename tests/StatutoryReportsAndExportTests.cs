@@ -111,11 +111,32 @@ public class StatutoryReportsAndExportTests
         Assert.IsNotNull(closeDraft);
         await h.Vouchers.PostVoucherAsync(closeDraft.Id, h.CheckerUser.Id);
 
+        // CRITICAL: After P&L closing, Income Statement MUST STILL show pre-closing figures (never zeroed out!)
+        var incomeAfterClose = await statutory.GetIncomeStatementAsync("2026-12");
+        Assert.AreEqual(80000m, incomeAfterClose.PeriodOperatingRevenue);
+        Assert.AreEqual(35000m, incomeAfterClose.PeriodNetProfit);
+        Assert.AreEqual(35000m, incomeAfterClose.YtdNetProfit);
+
+        // Year-end profit distribution 3103 -> 3104 keeps Balance Sheet strictly balanced
+        var yearEndDraft = await closing.GenerateYearEndProfitDistributionDraftAsync(2026, h.CheckerUser.Id);
+        Assert.IsNotNull(yearEndDraft);
+        await h.Vouchers.PostVoucherAsync(yearEndDraft.Id, h.CheckerUser.Id);
+
         var bsAfter = await statutory.GetBalanceSheetAsync("2026-12");
         Assert.IsTrue(bsAfter.IsBalanced);
         Assert.AreEqual(335000m, bsAfter.TotalEquity);
 
-        // Verify Excel (.xlsx) workbook structure, 4 worksheets, and formula injection neutralization
+        // Verify AR/Unearned reclassification: customer overpayment on 1122 reclassifies to 2203 (liability) instead of negative AR
+        var overpay = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.CustomerCollection, new DateOnly(2026, 12, 28), 10000m, "Customer upfront overpayment", Counterparty: "Prepay Customer"),
+            h.MakerUser.Id);
+        await h.Vouchers.PostVoucherAsync(overpay.Voucher.Id, h.CheckerUser.Id);
+        var bsReclass = await statutory.GetBalanceSheetAsync("2026-12");
+        Assert.IsTrue(bsReclass.IsBalanced);
+        Assert.AreEqual(80000m, bsReclass.AssetLines.Single(l => l.Code == "1122").EndingBalance);
+        Assert.AreEqual(10000m, bsReclass.LiabilityLines.Single(l => l.Code == "2203").EndingBalance);
+
+        // Verify Excel (.xlsx) workbook structure, 4 worksheets, formula injection neutralization, and redacted payroll reconciliation
         var xlsxBytes = await exporter.ExportComplianceWorkbookAsync("2026-12", "2026-12", includeConfidentialPayroll: false);
         using (var xlsxStream = new MemoryStream(xlsxBytes))
         using (var xlsxZip = new ZipArchive(xlsxStream, ZipArchiveMode.Read))
@@ -131,6 +152,7 @@ public class StatutoryReportsAndExportTests
             var textValues = sheet1Xml.Descendants().Where(e => e.Name.LocalName == "t").Select(e => e.Value).ToList();
             Assert.IsTrue(textValues.Contains("'=SUM(A1:A2) Vendor delivery"));
             Assert.IsFalse(textValues.Any(v => v.Contains("Confidential Dec Payroll", StringComparison.Ordinal)));
+            Assert.IsTrue(textValues.Contains("Aggregated Payroll Entry (Confidential)"));
         }
 
         // Verify Attachments (.zip) layout YYYY-MM/<WordNo>/<OriginalFileName> and confidential payroll exclusion

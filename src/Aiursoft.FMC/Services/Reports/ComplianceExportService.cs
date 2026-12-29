@@ -23,7 +23,13 @@ public class ComplianceExportService(
         var start = StatutoryReportsService.NormalizePeriod(startPeriod);
         var end = StatutoryReportsService.NormalizePeriod(endPeriod);
 
-        var journal = await statutoryReports.GetVoucherJournalAsync(start, end, includeConfidentialPayroll, cancellationToken);
+        // Redact payroll personal details instead of omitting entries so Sheet 1 (Journal) reconciles 100% with Sheet 2-4
+        var journal = await statutoryReports.GetVoucherJournalAsync(
+            start,
+            end,
+            includeConfidentialPayroll,
+            redactPayrollInsteadOfOmitting: true,
+            cancellationToken: cancellationToken);
         var tb = await trialBalanceService.GetTrialBalanceAsync(end, cancellationToken);
         var income = await statutoryReports.GetIncomeStatementAsync(end, cancellationToken);
         var balanceSheet = await statutoryReports.GetBalanceSheetAsync(end, cancellationToken);
@@ -44,18 +50,28 @@ public class ComplianceExportService(
             new(line.AttachmentNames)
         ]).ToList();
 
-        // Sheet 2: Trial Balance with explicit footer balance verification row
-        var tbRows = tb.Rows.Select(r => (IReadOnlyList<XlsxCell>)
-        [
-            new(r.AccountCode),
-            new(r.AccountName),
-            new(r.Category.ToString()),
-            new(r.NormalBalance.ToString()),
-            new(r.OpeningBalance, IsNumeric: true),
-            new(r.PeriodDebit, IsNumeric: true),
-            new(r.PeriodCredit, IsNumeric: true),
-            new(r.EndingBalance, IsNumeric: true)
-        ]).ToList();
+        // Sheet 2: Trial Balance with explicit Ending Debit / Ending Credit columns and footer verification row
+        var tbRows = tb.Rows.Select(r =>
+        {
+            var endDebit = r.NormalBalance == EntryDirection.Debit
+                ? (r.EndingBalance >= 0 ? r.EndingBalance : 0m)
+                : (r.EndingBalance < 0 ? -r.EndingBalance : 0m);
+            var endCredit = r.NormalBalance == EntryDirection.Credit
+                ? (r.EndingBalance >= 0 ? r.EndingBalance : 0m)
+                : (r.EndingBalance < 0 ? -r.EndingBalance : 0m);
+            return (IReadOnlyList<XlsxCell>)
+            [
+                new(r.AccountCode),
+                new(r.AccountName),
+                new(r.Category.ToString()),
+                new(r.NormalBalance.ToString()),
+                new(r.OpeningBalance, IsNumeric: true),
+                new(r.PeriodDebit, IsNumeric: true),
+                new(r.PeriodCredit, IsNumeric: true),
+                new(endDebit, IsNumeric: true),
+                new(endCredit, IsNumeric: true)
+            ];
+        }).ToList();
         tbRows.Add([
             new("TOTAL"),
             new(tb.IsBalanced ? "BALANCED (OK)" : "OUT OF BALANCE"),
@@ -64,7 +80,8 @@ public class ComplianceExportService(
             new(string.Empty),
             new(tb.TotalPeriodDebit, IsNumeric: true),
             new(tb.TotalPeriodCredit, IsNumeric: true),
-            new(tb.TotalEndingDebit - tb.TotalEndingCredit, IsNumeric: true)
+            new(tb.TotalEndingDebit, IsNumeric: true),
+            new(tb.TotalEndingCredit, IsNumeric: true)
         ]);
 
         // Sheet 3: Statutory Income Statement
@@ -105,7 +122,7 @@ public class ComplianceExportService(
                 journalRows),
             new XlsxSheet(
                 "Trial Balance",
-                ["Code", "Account Name", "Category", "Normal", "Opening", "Period Debit", "Period Credit", "Ending"],
+                ["Code", "Account Name", "Category", "Normal", "Opening", "Period Debit", "Period Credit", "Ending Debit", "Ending Credit"],
                 tbRows),
             new XlsxSheet(
                 "Income Statement",

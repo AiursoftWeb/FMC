@@ -15,7 +15,8 @@ public sealed record RegisterInventoryItemRequest(
 
 public sealed record AssetTransitionResult(
     AssetRegisterItem Asset,
-    Voucher? GeneratedDraftVoucher);
+    Voucher? GeneratedDraftVoucher,
+    IReadOnlyList<string>? Warnings = null);
 
 public class AssetRegisterService(
     TemplateDbContext db,
@@ -192,11 +193,13 @@ public class AssetRegisterService(
         DateOnly disposalDate,
         string actorUserId,
         decimal disposalProceeds = 0m,
+        decimal disposalVatAmount = 0m,
         CancellationToken cancellationToken = default)
     {
-        if (disposalProceeds < 0m)
+        if (disposalProceeds < 0m || disposalVatAmount < 0m || disposalVatAmount > disposalProceeds)
         {
-            throw new AccountingInvariantException("InvalidDisposalProceeds", "Disposal proceeds cannot be negative.");
+            throw new AccountingInvariantException("InvalidDisposalProceeds",
+                "Disposal proceeds and VAT must be non-negative, and VAT cannot exceed gross proceeds.");
         }
 
         var item = await db.AssetRegisterItems
@@ -218,13 +221,38 @@ public class AssetRegisterService(
 
         var originalCost = decimal.Round(item.Quantity * item.UnitCost, 2, MidpointRounding.AwayFromZero);
         var netBookValue = decimal.Round(originalCost - item.AccumulatedDepreciation, 2, MidpointRounding.AwayFromZero);
-        var proceeds = decimal.Round(disposalProceeds, 2, MidpointRounding.AwayFromZero);
+        var grossProceeds = decimal.Round(disposalProceeds, 2, MidpointRounding.AwayFromZero);
+        var vatAmount = decimal.Round(disposalVatAmount, 2, MidpointRounding.AwayFromZero);
+        var netProceeds = decimal.Round(grossProceeds - vatAmount, 2, MidpointRounding.AwayFromZero);
+
+        // Article 30 compliance check: fixed assets disposed mid-month still require depreciation for the disposal month
+        var warnings = new List<string>();
+        var disposalPeriod = VoucherService.FormatPeriod(disposalDate);
+        if (item.InServiceDate.HasValue &&
+            new DateOnly(disposalDate.Year, disposalDate.Month, 1) > new DateOnly(item.InServiceDate.Value.Year, item.InServiceDate.Value.Month, 1) &&
+            (originalCost - item.ResidualValue - item.AccumulatedDepreciation) > 0m)
+        {
+            var assetMarker = $"[Asset#{item.Id}]";
+            var hasMonthDepreciation = await db.VoucherEntries.AnyAsync(
+                e => e.Voucher.AccountingPeriod == disposalPeriod &&
+                     e.Voucher.SourceType == VoucherSourceType.Depreciation &&
+                     e.Voucher.Status != VoucherStatus.Reversed &&
+                     e.Memo != null &&
+                     e.Memo.Contains(assetMarker),
+                cancellationToken);
+            if (!hasMonthDepreciation)
+            {
+                warnings.Add($"Per Article 30 of China's Small Enterprise Accounting Standards, depreciate '{item.Name}' for {disposalPeriod} before posting disposal.");
+            }
+        }
+
         var accounts = await coaSeeder.GetByCodesAsync(
             [
                 StandardAccountCodes.Bank,
                 StandardAccountCodes.FixedAssets,
                 StandardAccountCodes.AccumulatedDepreciation,
                 StandardAccountCodes.FixedAssetLiquidation,
+                StandardAccountCodes.TaxesPayable,
                 StandardAccountCodes.NonOperatingIncome,
                 StandardAccountCodes.NonOperatingExpenses
             ],
@@ -232,7 +260,7 @@ public class AssetRegisterService(
 
         // Per Article 34 of China's Accounting Standards for Small Enterprises:
         // 1) Transfer cost & accumulated depreciation via 1606 固定资产清理
-        // 2) Record any disposal proceeds to 1606, and close net gain/loss to 5301 营业外收入 / 5711 营业外支出 (never 5602 管理费用)
+        // 2) Record gross proceeds (1002), separate disposal VAT (2221), credit net proceeds to 1606, and close net gain/loss to 5301 / 5711
         var entries = new List<VoucherEntryDraftInput>();
         if (item.AccumulatedDepreciation > 0m)
         {
@@ -247,15 +275,23 @@ public class AssetRegisterService(
         entries.Add(new(accounts[StandardAccountCodes.FixedAssets].Id, EntryDirection.Credit, originalCost,
             item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Retire fixed asset original cost: {item.Name}"));
 
-        if (proceeds > 0m)
+        if (grossProceeds > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Debit, proceeds,
-                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Disposal salvage proceeds received"));
-            entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Credit, proceeds,
-                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Credit disposal proceeds to liquidation (1606)"));
+            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Debit, grossProceeds,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Disposal salvage proceeds received (gross)"));
+            if (vatAmount > 0m)
+            {
+                entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, vatAmount,
+                    item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Output/simplified VAT on fixed-asset disposal"));
+            }
+            if (netProceeds > 0m)
+            {
+                entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Credit, netProceeds,
+                    item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Credit net disposal proceeds to liquidation (1606)"));
+            }
         }
 
-        var netGainOrLoss = decimal.Round(proceeds - netBookValue, 2, MidpointRounding.AwayFromZero);
+        var netGainOrLoss = decimal.Round(netProceeds - netBookValue, 2, MidpointRounding.AwayFromZero);
         if (netGainOrLoss < 0m)
         {
             var loss = -netGainOrLoss;
@@ -284,7 +320,7 @@ public class AssetRegisterService(
         item.StateChangedVoucherId = draftResult.Voucher.Id;
         await db.SaveChangesAsync(cancellationToken);
 
-        return new AssetTransitionResult(item, draftResult.Voucher);
+        return new AssetTransitionResult(item, draftResult.Voucher, warnings);
     }
 
     public async Task<Voucher?> GenerateMonthlyDepreciationDraftAsync(

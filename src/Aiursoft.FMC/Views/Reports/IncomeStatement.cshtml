@@ -20,6 +20,13 @@
                 <input type="hidden" name="period" value="@r.Period" />
                 <button type="submit" class="btn btn-sm btn-outline-warning">@Localizer["Generate P&L Closing Draft"]</button>
             </form>
+            @if (r.Period.EndsWith("-12", StringComparison.Ordinal))
+            {
+                <form asp-action="GenerateYearEndDistributionDraft" method="post" class="d-inline">
+                    <input type="hidden" name="year" value="@r.Period[..4]" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Year-End Close 3103 → 3104"]</button>
+                </form>
+            }
         }
         @if (Model.CanExport)
         {

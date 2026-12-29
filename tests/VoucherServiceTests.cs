@@ -462,10 +462,16 @@ public class VoucherServiceTests
         var posted2 = await h.Vouchers.PostVoucherAsync(longTerm.Voucher.Id, h.CheckerUser.Id);
         Assert.AreEqual("记-202612-0002", posted2.WordNo);
 
-        // 2. TaxpayerStatus: General taxpayer splits input VAT to 2221; SmallScale folds VAT into asset/expense
+        // 2. TaxpayerStatus: General taxpayer splits input VAT ONLY when IsInputVatDeductible == true (protects catering/hospitality)
         await h.GlobalSettings.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "General");
+        var genNonDeductible = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.PreSalesReimbursement, new DateOnly(2026, 12, 4), 1000m, "Client dinner", TaxAmount: 60m, IsInputVatDeductible: false),
+            h.MakerUser.Id);
+        Assert.AreEqual(1060m, genNonDeductible.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.SellingExpenses).Amount);
+        Assert.IsFalse(genNonDeductible.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable));
+
         var genBuy = await h.Vouchers.CreateFromTemplateAsync(
-            new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 4), 10000m, "General VAT buy", TaxAmount: 1300m),
+            new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 4), 10000m, "General VAT buy", TaxAmount: 1300m, IsInputVatDeductible: true),
             h.MakerUser.Id);
         Assert.AreEqual(10000m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.Inventory).Amount);
         Assert.AreEqual(1300m, genBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.TaxesPayable && e.Direction == EntryDirection.Debit).Amount);
@@ -473,19 +479,30 @@ public class VoucherServiceTests
 
         await h.GlobalSettings.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "SmallScale");
         var smallBuy = await h.Vouchers.CreateFromTemplateAsync(
-            new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 5), 10000m, "SmallScale VAT buy", TaxAmount: 1300m),
+            new VoucherTemplateRequest(VoucherTemplateKind.HardwarePurchaseToInventory, new DateOnly(2026, 12, 5), 10000m, "SmallScale VAT buy", TaxAmount: 1300m, IsInputVatDeductible: true),
             h.MakerUser.Id);
         Assert.AreEqual(11300m, smallBuy.Voucher.Entries.Single(e => e.Account.Code == StandardAccountCodes.Inventory).Amount);
         Assert.IsFalse(smallBuy.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable));
 
-        // 3. Cross-year TrialBalance resets P&L (5xxx) opening balance to 0 in Jan 2027
+        // 3. Cross-year TrialBalance resets P&L (5xxx) opening to 0 AND rolls unclosed prior-year P&L into 3103 so IsBalanced stays true!
         var rev2026 = await h.Vouchers.CreateFromTemplateAsync(
             new VoucherTemplateRequest(VoucherTemplateKind.ProjectRevenueRecognition, new DateOnly(2026, 12, 10), 50000m, "2026 revenue"),
             h.MakerUser.Id);
         await h.Vouchers.PostVoucherAsync(rev2026.Voucher.Id, h.CheckerUser.Id);
 
         var tb2027Jan = await h.TrialBalance.GetTrialBalanceAsync("2027-01");
+        Assert.IsTrue(tb2027Jan.IsBalanced);
         var revRow2027 = tb2027Jan.Rows.FirstOrDefault(r => r.AccountCode == StandardAccountCodes.PrimaryOperatingRevenue);
         Assert.IsNull(revRow2027); // Zero opening & zero period movement -> not carried across year
+        var profitRollupRow = tb2027Jan.Rows.Single(r => r.AccountCode == StandardAccountCodes.CurrentYearProfit);
+        Assert.AreEqual(50000m, profitRollupRow.OpeningBalance);
+
+        // 4. Cannot close 2026-12 while earlier active period 2026-11 is still open
+        await h.Vouchers.DeleteDraftAsync(genNonDeductible.Voucher.Id);
+        await h.Vouchers.DeleteDraftAsync(genBuy.Voucher.Id);
+        await h.Vouchers.DeleteDraftAsync(smallBuy.Voucher.Id);
+        var skipPeriodEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.ClosePeriodAsync("2026-12", h.CheckerUser.Id));
+        Assert.AreEqual("PriorPeriodNotClosed", skipPeriodEx.Code);
     }
 }

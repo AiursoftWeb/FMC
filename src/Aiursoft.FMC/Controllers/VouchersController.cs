@@ -63,6 +63,7 @@ public class VouchersController(
 
         var canDraft = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateVoucherDrafts)).Succeeded;
         var canPost = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanPostVouchers)).Succeeded;
+        var canReopen = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReopenClosedPeriod)).Succeeded;
 
         return this.StackView(new VoucherIndexViewModel
         {
@@ -73,7 +74,8 @@ public class VouchersController(
             DraftCount = draftCount,
             PeriodLocks = locks,
             CanCreateVoucherDrafts = canDraft,
-            CanPostVouchers = canPost
+            CanPostVouchers = canPost,
+            CanReopenClosedPeriod = canReopen
         });
     }
 
@@ -145,6 +147,7 @@ public class VouchersController(
                     model.PaidByEmployeeAdvance,
                     model.ChargeToInventory,
                     model.IsLongTermOverOneYear,
+                    model.IsInputVatDeductible,
                     model.ExpenseAccountCode),
                 userId,
                 cancellationToken);

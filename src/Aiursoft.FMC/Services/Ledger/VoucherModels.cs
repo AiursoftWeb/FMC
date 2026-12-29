@@ -50,6 +50,7 @@ public sealed record VoucherTemplateRequest(
     bool PaidByEmployeeAdvance = false,
     bool ChargeToInventory = false,
     bool IsLongTermOverOneYear = false,
+    bool IsInputVatDeductible = false,
     string? ExpenseAccountCode = null,
     VoucherSourceType SourceType = VoucherSourceType.Manual);
 

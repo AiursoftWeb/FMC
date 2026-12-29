@@ -19,6 +19,7 @@ namespace Aiursoft.FMC.Controllers;
 public class PayrollController(
     TemplateDbContext db,
     PayrollService payrollService,
+    IAuthorizationService authorizationService,
     IStringLocalizer<PayrollController> localizer) : Controller
 {
     [HttpGet]
@@ -53,6 +54,7 @@ public class PayrollController(
             .OrderBy(p => p.Code)
             .Select(p => new PayrollProjectOption(p.Id, p.Code, p.Name))
             .ToListAsync(cancellationToken);
+        var canManage = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManagePayroll)).Succeeded;
 
         return this.StackView(new ManagePayrollViewModel
         {
@@ -60,7 +62,8 @@ public class PayrollController(
             Slips = slips,
             Users = users,
             Projects = projects,
-            HasUnbookedSlips = slips.Any(s => s.VoucherId == null)
+            HasUnbookedSlips = slips.Any(s => s.VoucherId == null),
+            CanManagePayroll = canManage
         });
     }
 
@@ -161,6 +164,30 @@ public class PayrollController(
         {
             var draft = await payrollService.GeneratePayoutVoucherDraftAsync(period, payDate ?? ChinaCalendar.Today(), userId, cancellationToken);
             TempData["Success"] = localizer["Payroll disbursement draft {0} created. Review and post in Vouchers.", draft.WordNo].Value;
+            return RedirectToAction("Details", "Vouchers", new { id = draft.Id });
+        }
+        catch (AccountingInvariantException ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(Index), new { period });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanManagePayroll)]
+    public async Task<IActionResult> GenerateBenefitsRemittance(string period, DateOnly? payDate, CancellationToken cancellationToken = default)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        try
+        {
+            var draft = await payrollService.GenerateBenefitsRemittanceDraftAsync(period, payDate ?? ChinaCalendar.Today(), userId, cancellationToken);
+            TempData["Success"] = localizer["Social security & housing fund remittance draft {0} created.", draft.WordNo].Value;
             return RedirectToAction("Details", "Vouchers", new { id = draft.Id });
         }
         catch (AccountingInvariantException ex)

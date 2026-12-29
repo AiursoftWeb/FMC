@@ -38,10 +38,13 @@ public class PayrollServiceTests
         Assert.AreEqual(15500m, slip1.NetSalary);
         Assert.AreEqual(11800m, slip2.NetSalary);
 
-        // Self-service isolation: each user only ever sees their own slips
-        var jimmySlips = await payrollService.ListMySlipsAsync(h.MakerUser.Id);
-        Assert.HasCount(1, jimmySlips);
-        Assert.AreEqual(slip1.Id, jimmySlips[0].Id);
+        // Employees must NOT see unposted/unissued draft payroll slips
+        Assert.IsEmpty(await payrollService.ListMySlipsAsync(h.MakerUser.Id));
+
+        // Cannot generate payout before accrual is created and posted
+        var notAccruedEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            payrollService.GeneratePayoutVoucherDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id));
+        Assert.AreEqual("PayrollNotAccruedOrPosted", notAccruedEx.Code);
 
         // Generate Template 3 Accrual Draft:
         // Employer cost Jimmy = 20,000 + 4,000 + 1,000 = 25,000 -> 60% = 15,000 to 4001 [Project A], 10,000 to 5602
@@ -51,16 +54,23 @@ public class PayrollServiceTests
         Assert.AreEqual(VoucherStatus.Draft, accrualDraft.Status);
         Assert.AreEqual(VoucherSourceType.Payroll, accrualDraft.SourceType);
 
+        // Still hidden from employee while accrual voucher is only Draft
+        Assert.IsEmpty(await payrollService.ListMySlipsAsync(h.MakerUser.Id));
+
         // Deleting an unposted payroll accrual draft releases PayrollSlip.VoucherId cleanly (zero FK crash)
         await h.Vouchers.DeleteDraftAsync(accrualDraft.Id);
         Assert.IsNull((await h.Db.PayrollSlips.SingleAsync(s => s.Id == slip1.Id)).VoucherId);
 
-        // Re-generate and post accrual draft
+        // Re-generate and post accrual draft -> now officially issued and visible ONLY to own employee
         var accrualDraft2 = await payrollService.GenerateAccrualVoucherDraftAsync("2026-12", h.CheckerUser.Id);
         var postedAccrual = await h.Vouchers.PostVoucherAsync(accrualDraft2.Id, h.CheckerUser.Id);
         Assert.AreEqual(15000m, postedAccrual.Entries.Single(e => e.Account.Code == StandardAccountCodes.ProjectFulfillmentCost).Amount);
         Assert.AreEqual(28800m, postedAccrual.Entries.Single(e => e.Account.Code == StandardAccountCodes.AdministrativeExpenses).Amount);
         Assert.AreEqual(43800m, postedAccrual.Entries.Single(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable).Amount);
+
+        var jimmySlips = await payrollService.ListMySlipsAsync(h.MakerUser.Id);
+        Assert.HasCount(1, jimmySlips);
+        Assert.AreEqual(slip1.Id, jimmySlips[0].Id);
 
         // Generate and post Template 3 Payout Draft: Dr 2211 35,000 / Cr 1002 27,300 + Cr 2221 2,400 + Cr 2241 5,300
         var payoutDraft = await payrollService.GeneratePayoutVoucherDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id);
@@ -69,5 +79,32 @@ public class PayrollServiceTests
         Assert.AreEqual(27300m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.Bank).Amount);
         Assert.AreEqual(2400m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.TaxesPayable).Amount);
         Assert.AreEqual(5300m, postedPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.OtherPayables).Amount);
+
+        // Duplicate payout in the same period is strictly blocked
+        var dupPayoutEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            payrollService.GeneratePayoutVoucherDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id));
+        Assert.AreEqual("DuplicatePayrollPayout", dupPayoutEx.Code);
+
+        // Generate and post Employer + Employee Social Security & Housing Fund Remittance Draft:
+        // Dr 2211 8,800 (4k+1k+3k+0.8k) + Dr 2241 5,300 (2k+1k+1.5k+0.8k) / Cr 1002 14,100 -> 2211 balance clears cleanly to 0!
+        var benefitsDraft = await payrollService.GenerateBenefitsRemittanceDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id);
+        await h.Vouchers.PostVoucherAsync(benefitsDraft.Id, h.CheckerUser.Id);
+        var tb = await h.TrialBalance.GetTrialBalanceAsync("2026-12");
+        Assert.AreEqual(0m, tb.Rows.Single(r => r.AccountCode == StandardAccountCodes.EmployeePayrollPayable).EndingBalance);
+
+        // Duplicate remittance blocked
+        var dupBenefitsEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            payrollService.GenerateBenefitsRemittanceDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id));
+        Assert.AreEqual("DuplicateBenefitsRemittance", dupBenefitsEx.Code);
+
+        // Reversing payroll accrual (on a fresh period) cleanly unbinds PayrollSlip.VoucherId & IssuedAtUtc so payroll can be re-accrued
+        var janSlip = await payrollService.CreateSlipAsync(new CreatePayrollSlipRequest(
+            "2027-01", h.MakerUser.Id, "Jimmy PM", 10000m, 0m, 0m, 0m, 0m, 0m, "[]"));
+        var janAccrual = await payrollService.GenerateAccrualVoucherDraftAsync("2027-01", h.CheckerUser.Id);
+        await h.Vouchers.PostVoucherAsync(janAccrual.Id, h.CheckerUser.Id);
+        await h.Vouchers.ReverseVoucherAsync(janAccrual.Id, new DateOnly(2027, 1, 31), "Wrong salary amount", h.CheckerUser.Id);
+        var unboundSlip = await h.Db.PayrollSlips.SingleAsync(s => s.Id == janSlip.Id);
+        Assert.IsNull(unboundSlip.VoucherId);
+        Assert.IsNull(unboundSlip.IssuedAtUtc);
     }
 }

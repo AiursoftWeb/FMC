@@ -72,11 +72,14 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var normalizedPeriod = NormalizePeriod(period);
         var yearStart = normalizedPeriod[..4] + "-01";
 
+        // Per Chinese statutory reporting rules, the Income Statement reflects pre-closing P&L activity
+        // and MUST exclude period-end closing vouchers transferring Revenue/Expense balances to 3103 本年利润.
         var entries = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
                         (e.Account.Category == AccountCategory.Revenue || e.Account.Category == AccountCategory.Expense) &&
                         string.Compare(e.Voucher.AccountingPeriod, yearStart) >= 0 &&
-                        string.Compare(e.Voucher.AccountingPeriod, normalizedPeriod) <= 0)
+                        string.Compare(e.Voucher.AccountingPeriod, normalizedPeriod) <= 0 &&
+                        !e.Voucher.Entries.Any(x => x.Account.Code == StandardAccountCodes.CurrentYearProfit))
             .Select(e => new
             {
                 e.Account.Code,
@@ -87,44 +90,65 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             })
             .ToListAsync(cancellationToken);
 
-        decimal SumNet(string code, bool ytd, EntryDirection normal)
+        static string MapIncomeBucket(string code, AccountCategory category)
+        {
+            if (code.StartsWith(StandardAccountCodes.PrimaryOperatingRevenue, StringComparison.Ordinal) ||
+                code.StartsWith(StandardAccountCodes.OtherOperatingRevenue, StringComparison.Ordinal))
+                return "REV";
+            if (code.StartsWith(StandardAccountCodes.PrimaryOperatingCost, StringComparison.Ordinal))
+                return "COGS";
+            if (code.StartsWith(StandardAccountCodes.TaxesAndSurcharges, StringComparison.Ordinal))
+                return "TAX_SUR";
+            if (code.StartsWith(StandardAccountCodes.SellingExpenses, StringComparison.Ordinal))
+                return "SELL";
+            if (code.StartsWith(StandardAccountCodes.AdministrativeExpenses, StringComparison.Ordinal))
+                return "ADMIN";
+            if (code.StartsWith(StandardAccountCodes.FinancialExpenses, StringComparison.Ordinal))
+                return "FIN";
+            if (code.StartsWith(StandardAccountCodes.NonOperatingIncome, StringComparison.Ordinal))
+                return "NONOP_IN";
+            if (code.StartsWith(StandardAccountCodes.NonOperatingExpenses, StringComparison.Ordinal))
+                return "NONOP_OUT";
+            if (code.StartsWith(StandardAccountCodes.IncomeTaxExpense, StringComparison.Ordinal))
+                return "CIT";
+            // Capture any custom/sub-account revenue or expense so Income Statement always reconciles with Balance Sheet
+            return category == AccountCategory.Revenue ? "NONOP_IN" : "NONOP_OUT";
+        }
+
+        decimal SumBucket(string bucket, bool ytd, EntryDirection normal)
         {
             var filtered = entries.Where(e =>
-                string.Equals(e.Code, code, StringComparison.Ordinal) &&
+                MapIncomeBucket(e.Code, e.Category) == bucket &&
                 (ytd || string.Equals(e.AccountingPeriod, normalizedPeriod, StringComparison.Ordinal)));
             return filtered.Sum(e => e.Direction == normal ? e.Amount : -e.Amount);
         }
 
         // Current period
-        var pRevPrimary = SumNet(StandardAccountCodes.PrimaryOperatingRevenue, false, EntryDirection.Credit);
-        var pRevOther = SumNet(StandardAccountCodes.OtherOperatingRevenue, false, EntryDirection.Credit);
-        var pOperatingRevenue = pRevPrimary + pRevOther;
-        var pOperatingCost = SumNet(StandardAccountCodes.PrimaryOperatingCost, false, EntryDirection.Debit);
-        var pTaxesSurcharges = SumNet(StandardAccountCodes.TaxesAndSurcharges, false, EntryDirection.Debit);
-        var pSelling = SumNet(StandardAccountCodes.SellingExpenses, false, EntryDirection.Debit);
-        var pAdmin = SumNet(StandardAccountCodes.AdministrativeExpenses, false, EntryDirection.Debit);
-        var pFinancial = SumNet(StandardAccountCodes.FinancialExpenses, false, EntryDirection.Debit);
+        var pOperatingRevenue = SumBucket("REV", false, EntryDirection.Credit);
+        var pOperatingCost = SumBucket("COGS", false, EntryDirection.Debit);
+        var pTaxesSurcharges = SumBucket("TAX_SUR", false, EntryDirection.Debit);
+        var pSelling = SumBucket("SELL", false, EntryDirection.Debit);
+        var pAdmin = SumBucket("ADMIN", false, EntryDirection.Debit);
+        var pFinancial = SumBucket("FIN", false, EntryDirection.Debit);
         var pOperatingProfit = pOperatingRevenue - pOperatingCost - pTaxesSurcharges - pSelling - pAdmin - pFinancial;
-        var pNonOpIncome = SumNet(StandardAccountCodes.NonOperatingIncome, false, EntryDirection.Credit);
-        var pNonOpExpense = SumNet(StandardAccountCodes.NonOperatingExpenses, false, EntryDirection.Debit);
+        var pNonOpIncome = SumBucket("NONOP_IN", false, EntryDirection.Credit);
+        var pNonOpExpense = SumBucket("NONOP_OUT", false, EntryDirection.Debit);
         var pProfitBeforeTax = pOperatingProfit + pNonOpIncome - pNonOpExpense;
-        var pIncomeTax = SumNet(StandardAccountCodes.IncomeTaxExpense, false, EntryDirection.Debit);
+        var pIncomeTax = SumBucket("CIT", false, EntryDirection.Debit);
         var pNetProfit = pProfitBeforeTax - pIncomeTax;
 
         // Year-to-date
-        var yRevPrimary = SumNet(StandardAccountCodes.PrimaryOperatingRevenue, true, EntryDirection.Credit);
-        var yRevOther = SumNet(StandardAccountCodes.OtherOperatingRevenue, true, EntryDirection.Credit);
-        var yOperatingRevenue = yRevPrimary + yRevOther;
-        var yOperatingCost = SumNet(StandardAccountCodes.PrimaryOperatingCost, true, EntryDirection.Debit);
-        var yTaxesSurcharges = SumNet(StandardAccountCodes.TaxesAndSurcharges, true, EntryDirection.Debit);
-        var ySelling = SumNet(StandardAccountCodes.SellingExpenses, true, EntryDirection.Debit);
-        var yAdmin = SumNet(StandardAccountCodes.AdministrativeExpenses, true, EntryDirection.Debit);
-        var yFinancial = SumNet(StandardAccountCodes.FinancialExpenses, true, EntryDirection.Debit);
+        var yOperatingRevenue = SumBucket("REV", true, EntryDirection.Credit);
+        var yOperatingCost = SumBucket("COGS", true, EntryDirection.Debit);
+        var yTaxesSurcharges = SumBucket("TAX_SUR", true, EntryDirection.Debit);
+        var ySelling = SumBucket("SELL", true, EntryDirection.Debit);
+        var yAdmin = SumBucket("ADMIN", true, EntryDirection.Debit);
+        var yFinancial = SumBucket("FIN", true, EntryDirection.Debit);
         var yOperatingProfit = yOperatingRevenue - yOperatingCost - yTaxesSurcharges - ySelling - yAdmin - yFinancial;
-        var yNonOpIncome = SumNet(StandardAccountCodes.NonOperatingIncome, true, EntryDirection.Credit);
-        var yNonOpExpense = SumNet(StandardAccountCodes.NonOperatingExpenses, true, EntryDirection.Debit);
+        var yNonOpIncome = SumBucket("NONOP_IN", true, EntryDirection.Credit);
+        var yNonOpExpense = SumBucket("NONOP_OUT", true, EntryDirection.Debit);
         var yProfitBeforeTax = yOperatingProfit + yNonOpIncome - yNonOpExpense;
-        var yIncomeTax = SumNet(StandardAccountCodes.IncomeTaxExpense, true, EntryDirection.Debit);
+        var yIncomeTax = SumBucket("CIT", true, EntryDirection.Debit);
         var yNetProfit = yProfitBeforeTax - yIncomeTax;
 
         var lines = new List<IncomeStatementLine>
@@ -162,26 +186,57 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
     {
         var normalizedPeriod = NormalizePeriod(period);
 
+        // Fetch entry-level counterparty for AR/AP reclassification per Small Enterprise Accounting Standards
         var booked = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
                         string.Compare(e.Voucher.AccountingPeriod, normalizedPeriod) <= 0)
-            .GroupBy(e => new { e.Account.Code, e.Account.Category, e.Direction })
-            .Select(g => new { g.Key.Code, g.Key.Category, g.Key.Direction, Total = g.Sum(x => x.Amount) })
+            .Select(e => new
+            {
+                e.Account.Code,
+                e.Account.Category,
+                e.Direction,
+                e.Amount,
+                Counterparty = e.Counterparty ?? string.Empty
+            })
             .ToListAsync(cancellationToken);
 
-        decimal DebitMinusCredit(string code) =>
-            booked.Where(x => x.Code == code && x.Direction == EntryDirection.Debit).Sum(x => x.Total) -
-            booked.Where(x => x.Code == code && x.Direction == EntryDirection.Credit).Sum(x => x.Total);
+        decimal DebitMinusCredit(string codePrefix) =>
+            booked.Where(x => x.Code.StartsWith(codePrefix, StringComparison.Ordinal) && x.Direction == EntryDirection.Debit).Sum(x => x.Amount) -
+            booked.Where(x => x.Code.StartsWith(codePrefix, StringComparison.Ordinal) && x.Direction == EntryDirection.Credit).Sum(x => x.Amount);
 
-        decimal CreditMinusDebit(string code) => -DebitMinusCredit(code);
+        decimal CreditMinusDebit(string codePrefix) => -DebitMinusCredit(codePrefix);
+
+        // Reclassify AR (1122) & Unearned Revenue (2203) by counterparty debit/credit balance per statutory presentation
+        decimal arReclassified = 0m;
+        decimal unearnedReclassified = 0m;
+        foreach (var group in booked
+                     .Where(x => x.Code.StartsWith(StandardAccountCodes.AccountsReceivable, StringComparison.Ordinal) ||
+                                 x.Code.StartsWith(StandardAccountCodes.UnearnedRevenue, StringComparison.Ordinal))
+                     .GroupBy(x => x.Counterparty.Trim(), StringComparer.OrdinalIgnoreCase))
+        {
+            var netDebit = group.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
+            if (netDebit >= 0m) arReclassified += netDebit;
+            else unearnedReclassified += -netDebit;
+        }
+
+        // Reclassify Prepayments (1123) & AP (2202) by counterparty debit/credit balance
+        decimal prepaymentsReclassified = 0m;
+        decimal apReclassified = 0m;
+        foreach (var group in booked
+                     .Where(x => x.Code.StartsWith(StandardAccountCodes.Prepayments, StringComparison.Ordinal) ||
+                                 x.Code.StartsWith(StandardAccountCodes.AccountsPayable, StringComparison.Ordinal))
+                     .GroupBy(x => x.Counterparty.Trim(), StringComparer.OrdinalIgnoreCase))
+        {
+            var netDebit = group.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
+            if (netDebit >= 0m) prepaymentsReclassified += netDebit;
+            else apReclassified += -netDebit;
+        }
 
         // Current Assets
         var cashAndBank = DebitMinusCredit(StandardAccountCodes.Cash) + DebitMinusCredit(StandardAccountCodes.Bank);
-        var ar = DebitMinusCredit(StandardAccountCodes.AccountsReceivable);
-        var prepayments = DebitMinusCredit(StandardAccountCodes.Prepayments);
         var otherAr = DebitMinusCredit(StandardAccountCodes.OtherReceivables);
         var inventoryAndWip = DebitMinusCredit(StandardAccountCodes.Inventory) + DebitMinusCredit(StandardAccountCodes.ProjectFulfillmentCost);
-        var totalCurrentAssets = cashAndBank + ar + prepayments + otherAr + inventoryAndWip;
+        var totalCurrentAssets = cashAndBank + arReclassified + prepaymentsReclassified + otherAr + inventoryAndWip;
 
         // Non-Current Assets
         var fixedAssetsNet = DebitMinusCredit(StandardAccountCodes.FixedAssets) - CreditMinusDebit(StandardAccountCodes.AccumulatedDepreciation);
@@ -189,54 +244,54 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var intangiblesNet = DebitMinusCredit(StandardAccountCodes.IntangibleAssets) - CreditMinusDebit(StandardAccountCodes.AccumulatedAmortization);
         var longTermDeferred = DebitMinusCredit(StandardAccountCodes.LongTermDeferredExpenses);
 
-        // Capture any custom asset/cost accounts outside the preset codes so balance sheet stays 100% faithful to the ledger
-        var knownAssetCodes = new HashSet<string>(StringComparer.Ordinal)
-        {
+        static bool MatchesAny(string code, string[] prefixes) =>
+            prefixes.Any(p => code.StartsWith(p, StringComparison.Ordinal));
+
+        string[] knownAssetPrefixes =
+        [
             StandardAccountCodes.Cash, StandardAccountCodes.Bank, StandardAccountCodes.AccountsReceivable,
             StandardAccountCodes.Prepayments, StandardAccountCodes.OtherReceivables, StandardAccountCodes.Inventory,
             StandardAccountCodes.ProjectFulfillmentCost, StandardAccountCodes.FixedAssets, StandardAccountCodes.AccumulatedDepreciation,
             StandardAccountCodes.FixedAssetLiquidation, StandardAccountCodes.IntangibleAssets, StandardAccountCodes.AccumulatedAmortization,
             StandardAccountCodes.LongTermDeferredExpenses
-        };
+        ];
         var otherCustomAssets = booked
-            .Where(x => (x.Category == AccountCategory.Asset || x.Category == AccountCategory.Cost) && !knownAssetCodes.Contains(x.Code))
-            .Sum(x => x.Direction == EntryDirection.Debit ? x.Total : -x.Total);
+            .Where(x => (x.Category == AccountCategory.Asset || x.Category == AccountCategory.Cost) && !MatchesAny(x.Code, knownAssetPrefixes))
+            .Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
 
         var totalNonCurrentAssets = fixedAssetsNet + fixedLiquidation + intangiblesNet + longTermDeferred + otherCustomAssets;
         var totalAssets = totalCurrentAssets + totalNonCurrentAssets;
 
         // Liabilities
-        var ap = CreditMinusDebit(StandardAccountCodes.AccountsPayable);
-        var unearned = CreditMinusDebit(StandardAccountCodes.UnearnedRevenue);
         var payrollPayable = CreditMinusDebit(StandardAccountCodes.EmployeePayrollPayable);
         var taxesPayable = CreditMinusDebit(StandardAccountCodes.TaxesPayable);
         var otherPayables = CreditMinusDebit(StandardAccountCodes.OtherPayables);
 
-        var knownLiabilityCodes = new HashSet<string>(StringComparer.Ordinal)
-        {
+        string[] knownLiabilityPrefixes =
+        [
             StandardAccountCodes.AccountsPayable, StandardAccountCodes.UnearnedRevenue,
             StandardAccountCodes.EmployeePayrollPayable, StandardAccountCodes.TaxesPayable,
             StandardAccountCodes.OtherPayables
-        };
+        ];
         var otherCustomLiabilities = booked
-            .Where(x => x.Category == AccountCategory.Liability && !knownLiabilityCodes.Contains(x.Code))
-            .Sum(x => x.Direction == EntryDirection.Credit ? x.Total : -x.Total);
-        var totalLiabilities = ap + unearned + payrollPayable + taxesPayable + otherPayables + otherCustomLiabilities;
+            .Where(x => x.Category == AccountCategory.Liability && !MatchesAny(x.Code, knownLiabilityPrefixes))
+            .Sum(x => x.Direction == EntryDirection.Credit ? x.Amount : -x.Amount);
+        var totalLiabilities = apReclassified + unearnedReclassified + payrollPayable + taxesPayable + otherPayables + otherCustomLiabilities;
 
         // Equity (includes unclosed cumulative P&L so Assets == Liabilities + Equity holds at all times)
         var paidInCapital = CreditMinusDebit(StandardAccountCodes.PaidInCapital);
         var closedProfitAccounts = CreditMinusDebit(StandardAccountCodes.CurrentYearProfit) + CreditMinusDebit(StandardAccountCodes.RetainedEarnings);
         var unclosedNetProfit = booked
             .Where(x => x.Category is AccountCategory.Revenue or AccountCategory.Expense)
-            .Sum(x => x.Direction == EntryDirection.Credit ? x.Total : -x.Total);
+            .Sum(x => x.Direction == EntryDirection.Credit ? x.Amount : -x.Amount);
 
-        var knownEquityCodes = new HashSet<string>(StringComparer.Ordinal)
-        {
+        string[] knownEquityPrefixes =
+        [
             StandardAccountCodes.PaidInCapital, StandardAccountCodes.CurrentYearProfit, StandardAccountCodes.RetainedEarnings
-        };
+        ];
         var otherCustomEquity = booked
-            .Where(x => x.Category == AccountCategory.Equity && !knownEquityCodes.Contains(x.Code))
-            .Sum(x => x.Direction == EntryDirection.Credit ? x.Total : -x.Total);
+            .Where(x => x.Category == AccountCategory.Equity && !MatchesAny(x.Code, knownEquityPrefixes))
+            .Sum(x => x.Direction == EntryDirection.Credit ? x.Amount : -x.Amount);
 
         var undistributedProfit = closedProfitAccounts + unclosedNetProfit;
         var totalEquity = paidInCapital + undistributedProfit + otherCustomEquity;
@@ -245,36 +300,48 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var assetLines = new List<BalanceSheetLine>
         {
             new("1001+1002", "Monetary Funds (Cash & Bank)", cashAndBank),
-            new("1122", "Accounts Receivable", ar),
-            new("1123", "Prepayments", prepayments),
+            new("1122", "Accounts Receivable", arReclassified),
+            new("1123", "Prepayments", prepaymentsReclassified),
             new("1221", "Other Receivables", otherAr),
             new("1405+4001", "Inventory & WIP Project Costs", inventoryAndWip),
             new("CA", "Total Current Assets", totalCurrentAssets, IsSubtotal: true),
             new("1601-1602", "Fixed Assets (Net Book Value)", fixedAssetsNet),
             new("1606", "Fixed Asset Liquidation", fixedLiquidation),
             new("1701-1702", "Intangible Assets (Net)", intangiblesNet),
-            new("1801", "Long-Term Deferred Expenses", longTermDeferred),
-            new("NCA", "Total Non-Current Assets", totalNonCurrentAssets, IsSubtotal: true),
-            new("ASSETS", "Total Assets", totalAssets, IsSubtotal: true)
+            new("1801", "Long-Term Deferred Expenses", longTermDeferred)
         };
+        if (otherCustomAssets != 0m)
+        {
+            assetLines.Add(new("OTHER-A", "Other Non-Current / Custom Assets", otherCustomAssets));
+        }
+        assetLines.Add(new("NCA", "Total Non-Current Assets", totalNonCurrentAssets, IsSubtotal: true));
+        assetLines.Add(new("ASSETS", "Total Assets", totalAssets, IsSubtotal: true));
 
         var liabilityLines = new List<BalanceSheetLine>
         {
-            new("2202", "Accounts Payable", ap),
-            new("2203", "Unearned Revenue (Customer Deposits)", unearned),
+            new("2202", "Accounts Payable", apReclassified),
+            new("2203", "Unearned Revenue (Customer Deposits)", unearnedReclassified),
             new("2211", "Employee Payroll Payable", payrollPayable),
             new("2221", "Taxes Payable", taxesPayable),
-            new("2241", "Other Payables", otherPayables),
-            new("LIAB", "Total Liabilities", totalLiabilities, IsSubtotal: true)
+            new("2241", "Other Payables", otherPayables)
         };
+        if (otherCustomLiabilities != 0m)
+        {
+            liabilityLines.Add(new("OTHER-L", "Other Custom Liabilities", otherCustomLiabilities));
+        }
+        liabilityLines.Add(new("LIAB", "Total Liabilities", totalLiabilities, IsSubtotal: true));
 
         var equityLines = new List<BalanceSheetLine>
         {
             new("3001", "Paid-In Capital", paidInCapital),
-            new("3103+3104", "Undistributed Profit (incl. Unclosed P&L)", undistributedProfit),
-            new("EQUITY", "Total Owner's Equity", totalEquity, IsSubtotal: true),
-            new("L+E", "Total Liabilities & Owner's Equity", totalLiabilitiesAndEquity, IsSubtotal: true)
+            new("3103+3104", "Undistributed Profit (incl. Unclosed P&L)", undistributedProfit)
         };
+        if (otherCustomEquity != 0m)
+        {
+            equityLines.Add(new("OTHER-E", "Other Custom Equity", otherCustomEquity));
+        }
+        equityLines.Add(new("EQUITY", "Total Owner's Equity", totalEquity, IsSubtotal: true));
+        equityLines.Add(new("L+E", "Total Liabilities & Owner's Equity", totalLiabilitiesAndEquity, IsSubtotal: true));
 
         return new BalanceSheetReport(
             normalizedPeriod,
@@ -294,6 +361,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         string startPeriod,
         string endPeriod,
         bool includeConfidentialPayroll,
+        bool redactPayrollInsteadOfOmitting = false,
         CancellationToken cancellationToken = default)
     {
         var start = NormalizePeriod(startPeriod);
@@ -311,7 +379,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             .Include(v => v.Attachments)
             .AsQueryable();
 
-        if (!includeConfidentialPayroll)
+        if (!includeConfidentialPayroll && !redactPayrollInsteadOfOmitting)
         {
             query = query.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
@@ -327,7 +395,12 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var lines = new List<VoucherJournalLine>();
         foreach (var v in vouchers)
         {
-            var attIndex = string.Join("; ", v.Attachments.Select(a => a.FileName));
+            var isPayroll = v.SourceType == VoucherSourceType.Payroll ||
+                            v.ReversedVoucher?.SourceType == VoucherSourceType.Payroll ||
+                            v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable);
+            var redact = !includeConfidentialPayroll && isPayroll;
+
+            var attIndex = redact ? string.Empty : string.Join("; ", v.Attachments.Select(a => a.FileName));
             foreach (var e in v.Entries.OrderBy(x => x.LineNo))
             {
                 lines.Add(new VoucherJournalLine(
@@ -336,16 +409,16 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
                     v.VoucherDate,
                     v.AccountingPeriod,
                     v.Status,
-                    v.Summary,
+                    redact ? "Aggregated Payroll Entry (Confidential)" : v.Summary,
                     e.LineNo,
                     e.Account.Code,
                     e.Account.Name,
                     e.Direction == EntryDirection.Debit ? e.Amount : 0m,
                     e.Direction == EntryDirection.Credit ? e.Amount : 0m,
                     e.ProjectTag?.Code,
-                    e.Counterparty,
-                    e.InvoiceNo,
-                    e.Memo,
+                    redact ? null : e.Counterparty,
+                    redact ? null : e.InvoiceNo,
+                    redact ? null : e.Memo,
                     attIndex));
             }
         }

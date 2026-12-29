@@ -193,6 +193,7 @@ public class AssetsController(
     public async Task<IActionResult> Dispose(
         int id,
         decimal disposalProceeds = 0m,
+        decimal disposalVatAmount = 0m,
         CancellationToken cancellationToken = default)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -203,8 +204,12 @@ public class AssetsController(
 
         try
         {
-            var result = await assetService.DisposeFixedAssetAsync(id, ChinaCalendar.Today(), userId, disposalProceeds, cancellationToken);
+            var result = await assetService.DisposeFixedAssetAsync(id, ChinaCalendar.Today(), userId, disposalProceeds, disposalVatAmount, cancellationToken);
             TempData["Success"] = localizer["Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
+            if (result.Warnings is { Count: > 0 })
+            {
+                TempData["Warning"] = string.Join(" | ", result.Warnings);
+            }
         }
         catch (AccountingInvariantException ex)
         {

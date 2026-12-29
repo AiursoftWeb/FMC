@@ -118,7 +118,10 @@
                 </div>
                 <div class="col-auto">
                     <button type="submit" name="close" value="true" class="btn btn-sm btn-danger">@Localizer["Lock Period"]</button>
-                    <button type="submit" name="close" value="false" class="btn btn-sm btn-outline-secondary">@Localizer["Reopen Period"]</button>
+                    @if (Model.CanReopenClosedPeriod)
+                    {
+                        <button type="submit" name="close" value="false" class="btn btn-sm btn-outline-secondary">@Localizer["Reopen Period"]</button>
+                    }
                 </div>
             </form>
             @if (Model.PeriodLocks.Any())

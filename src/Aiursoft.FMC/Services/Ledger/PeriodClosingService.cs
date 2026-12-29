@@ -85,6 +85,62 @@ public class PeriodClosingService(
     }
 
     /// <summary>
+    /// Year-end closing draft transferring 3103 本年利润 balance into 3104 利润分配 on Dec 31 of the specified fiscal year.
+    /// Returns null when 3103 already has a zero balance.
+    /// </summary>
+    public async Task<Voucher?> GenerateYearEndProfitDistributionDraftAsync(
+        int year,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var decPeriod = $"{year:D4}-12";
+        var yearEndDate = new DateOnly(year, 12, 31);
+        var accounts = await coaSeeder.GetByCodesAsync(
+            [StandardAccountCodes.CurrentYearProfit, StandardAccountCodes.RetainedEarnings],
+            cancellationToken);
+        var currentYearProfitAcc = accounts[StandardAccountCodes.CurrentYearProfit];
+        var retainedEarningsAcc = accounts[StandardAccountCodes.RetainedEarnings];
+
+        var entries3103 = await db.VoucherEntries
+            .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
+                        e.AccountId == currentYearProfitAcc.Id &&
+                        string.Compare(e.Voucher.AccountingPeriod, decPeriod) <= 0)
+            .Select(e => new { e.Direction, e.Amount })
+            .ToListAsync(cancellationToken);
+
+        var netCredit = decimal.Round(
+            entries3103.Sum(e => e.Direction == EntryDirection.Credit ? e.Amount : -e.Amount),
+            2,
+            MidpointRounding.AwayFromZero);
+
+        if (netCredit == 0m)
+        {
+            return null;
+        }
+
+        IReadOnlyList<VoucherEntryDraftInput> lines = netCredit > 0m
+            ? [
+                new(currentYearProfitAcc.Id, EntryDirection.Debit, netCredit, Memo: $"Year-end close {year} net profit"),
+                new(retainedEarningsAcc.Id, EntryDirection.Credit, netCredit, Memo: $"Transfer {year} net profit to retained earnings")
+            ]
+            : [
+                new(retainedEarningsAcc.Id, EntryDirection.Debit, -netCredit, Memo: $"Transfer {year} net loss to retained earnings"),
+                new(currentYearProfitAcc.Id, EntryDirection.Credit, -netCredit, Memo: $"Year-end close {year} net loss")
+            ];
+
+        var draft = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                yearEndDate,
+                $"Year-end profit distribution ({year}): 3103 本年利润 → 3104 利润分配",
+                VoucherSourceType.Manual,
+                lines),
+            actorUserId,
+            cancellationToken);
+
+        return draft.Voucher;
+    }
+
+    /// <summary>
     /// Generates a draft voucher carrying forward a project's WIP 4001 balance into statutory 5401 主营业务成本.
     /// </summary>
     public async Task<Voucher?> GenerateProjectCogsCarryForwardDraftAsync(

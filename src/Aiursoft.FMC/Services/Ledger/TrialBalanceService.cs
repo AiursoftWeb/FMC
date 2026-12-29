@@ -42,6 +42,7 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
             .Select(e => new
             {
                 e.AccountId,
+                e.Account.Category,
                 e.Direction,
                 e.Amount,
                 e.Voucher.AccountingPeriod
@@ -49,6 +50,17 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
             .ToListAsync(cancellationToken);
 
         var yearPrefix = period.Length >= 4 ? period[..4] : period;
+        var yearStart = yearPrefix + "-01";
+
+        // Prior-year unclosed P&L net credit balance is rolled into 3103/3104 opening equity so cross-year Trial Balance stays strictly balanced
+        var priorYearUnclosedPnlCredit = bookedEntries
+            .Where(e => (e.Category is AccountCategory.Revenue or AccountCategory.Expense) &&
+                        string.Compare(e.AccountingPeriod, yearStart, StringComparison.Ordinal) < 0)
+            .Sum(e => e.Direction == EntryDirection.Credit ? e.Amount : -e.Amount);
+
+        var profitRollupAccountId = accounts.FirstOrDefault(a => a.Code == StandardAccountCodes.CurrentYearProfit)?.Id
+                                    ?? accounts.FirstOrDefault(a => a.Code == StandardAccountCodes.RetainedEarnings)?.Id;
+
         var rows = new List<TrialBalanceRow>();
         decimal totalPeriodDebit = 0m;
         decimal totalPeriodCredit = 0m;
@@ -62,13 +74,13 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
 
             var priorDebit = bookedEntries
                 .Where(e => e.AccountId == account.Id &&
-                            (!isPnlAccount || e.AccountingPeriod.StartsWith(yearPrefix, StringComparison.Ordinal)) &&
+                            (!isPnlAccount || string.Compare(e.AccountingPeriod, yearStart, StringComparison.Ordinal) >= 0) &&
                             string.Compare(e.AccountingPeriod, period, StringComparison.Ordinal) < 0 &&
                             e.Direction == EntryDirection.Debit)
                 .Sum(e => e.Amount);
             var priorCredit = bookedEntries
                 .Where(e => e.AccountId == account.Id &&
-                            (!isPnlAccount || e.AccountingPeriod.StartsWith(yearPrefix, StringComparison.Ordinal)) &&
+                            (!isPnlAccount || string.Compare(e.AccountingPeriod, yearStart, StringComparison.Ordinal) >= 0) &&
                             string.Compare(e.AccountingPeriod, period, StringComparison.Ordinal) < 0 &&
                             e.Direction == EntryDirection.Credit)
                 .Sum(e => e.Amount);
@@ -84,12 +96,16 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
                             e.Direction == EntryDirection.Credit)
                 .Sum(e => e.Amount);
 
+            var rollupAdjustment = profitRollupAccountId.HasValue && account.Id == profitRollupAccountId.Value
+                ? priorYearUnclosedPnlCredit
+                : 0m;
+
             var opening = account.NormalBalance == EntryDirection.Debit
-                ? priorDebit - priorCredit
-                : priorCredit - priorDebit;
+                ? (priorDebit - priorCredit) - rollupAdjustment
+                : (priorCredit - priorDebit) + rollupAdjustment;
             var ending = account.NormalBalance == EntryDirection.Debit
-                ? (priorDebit + periodDebit) - (priorCredit + periodCredit)
-                : (priorCredit + periodCredit) - (priorDebit + periodDebit);
+                ? (priorDebit + periodDebit) - (priorCredit + periodCredit) - rollupAdjustment
+                : (priorCredit + periodCredit) - (priorDebit + periodDebit) + rollupAdjustment;
 
             if (opening == 0m && periodDebit == 0m && periodCredit == 0m && ending == 0m)
             {

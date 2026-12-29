@@ -173,11 +173,10 @@ public class PayrollService(
             actorUserId,
             cancellationToken);
 
-        var now = DateTime.UtcNow;
+        // IssuedAtUtc stays null while the accrual voucher is Draft; VoucherService.PostVoucherAsync sets IssuedAtUtc upon Posting.
         foreach (var slip in unbooked)
         {
             slip.VoucherId = draftResult.Voucher.Id;
-            slip.IssuedAtUtc ??= now;
         }
         await db.SaveChangesAsync(cancellationToken);
 
@@ -185,7 +184,8 @@ public class PayrollService(
     }
 
     /// <summary>
-    /// Template 3 (Payout): Generates the bank disbursement + tax/social-security withholding draft for a period's slips.
+    /// Template 3 (Payout): Generates the bank disbursement + tax/social-security withholding draft for a period's accrued slips.
+    /// Requires all slips in the period to be backed by a Posted accrual voucher and prevents duplicate payout drafts.
     /// </summary>
     public async Task<Voucher> GeneratePayoutVoucherDraftAsync(
         string period,
@@ -195,12 +195,32 @@ public class PayrollService(
     {
         var normalized = StatutoryReportsService.NormalizePeriod(period);
         var slips = await db.PayrollSlips
+            .Include(s => s.Voucher)
             .Where(s => s.AccountingPeriod == normalized)
             .ToListAsync(cancellationToken);
 
         if (slips.Count == 0)
         {
             throw new AccountingInvariantException("NoPayrollSlips", $"No payroll slips found for period {normalized}.");
+        }
+
+        if (slips.Any(s => s.Voucher is null || s.Voucher.Status != VoucherStatus.Posted))
+        {
+            throw new AccountingInvariantException("PayrollNotAccruedOrPosted",
+                $"All payroll slips for {normalized} must have a Posted accrual voucher before generating salary payout.");
+        }
+
+        var payoutMarker = $"[PayrollPayout:{normalized}]";
+        var payoutAlreadyExists = await db.VoucherEntries.AnyAsync(
+            e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
+                 e.Voucher.Status != VoucherStatus.Reversed &&
+                 e.Memo != null &&
+                 e.Memo.Contains(payoutMarker),
+            cancellationToken);
+        if (payoutAlreadyExists)
+        {
+            throw new AccountingInvariantException("DuplicatePayrollPayout",
+                $"A payroll payout voucher for {normalized} already exists.");
         }
 
         var totalGross = slips.Sum(s => s.GrossSalary);
@@ -219,26 +239,105 @@ public class PayrollService(
 
         var entries = new List<VoucherEntryDraftInput>
         {
-            new(accounts[StandardAccountCodes.EmployeePayrollPayable].Id, EntryDirection.Debit, totalGross, Memo: $"Payroll disbursement ({normalized})")
+            new(accounts[StandardAccountCodes.EmployeePayrollPayable].Id, EntryDirection.Debit, totalGross, Memo: $"{payoutMarker} Payroll disbursement")
         };
 
         if (totalNet > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Credit, totalNet, Memo: $"Net salary bank transfer ({normalized})"));
+            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Credit, totalNet, Memo: $"{payoutMarker} Net salary bank transfer"));
         }
         if (totalIncomeTax > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, totalIncomeTax, Memo: $"Withheld individual income tax ({normalized})"));
+            entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, totalIncomeTax, Memo: $"{payoutMarker} Withheld individual income tax"));
         }
         if (totalPersonalBenefits > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.OtherPayables].Id, EntryDirection.Credit, totalPersonalBenefits, Memo: $"Withheld employee social security & housing fund ({normalized})"));
+            entries.Add(new(accounts[StandardAccountCodes.OtherPayables].Id, EntryDirection.Credit, totalPersonalBenefits, Memo: $"{payoutMarker} Withheld employee social security & housing fund"));
         }
 
         var draft = await voucherService.CreateDraftAsync(
             new CreateVoucherDraftRequest(
                 payDate,
                 $"Payroll net disbursement & withholdings ({normalized})",
+                VoucherSourceType.Payroll,
+                entries),
+            actorUserId,
+            cancellationToken);
+
+        return draft.Voucher;
+    }
+
+    /// <summary>
+    /// Template 3 (Social Security &amp; Housing Fund Remittance): Settles employer-side benefits accrued on 2211
+    /// and employee-withheld benefits on 2241 via bank transfer, preventing permanent balances from stranding on 2211.
+    /// </summary>
+    public async Task<Voucher> GenerateBenefitsRemittanceDraftAsync(
+        string period,
+        DateOnly payDate,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var normalized = StatutoryReportsService.NormalizePeriod(period);
+        var slips = await db.PayrollSlips
+            .Include(s => s.Voucher)
+            .Where(s => s.AccountingPeriod == normalized)
+            .ToListAsync(cancellationToken);
+
+        if (slips.Count == 0)
+        {
+            throw new AccountingInvariantException("NoPayrollSlips", $"No payroll slips found for period {normalized}.");
+        }
+
+        if (slips.Any(s => s.Voucher is null || s.Voucher.Status != VoucherStatus.Posted))
+        {
+            throw new AccountingInvariantException("PayrollNotAccruedOrPosted",
+                $"All payroll slips for {normalized} must have a Posted accrual voucher before remitting social security and housing fund.");
+        }
+
+        var remittanceMarker = $"[PayrollBenefits:{normalized}]";
+        var alreadyExists = await db.VoucherEntries.AnyAsync(
+            e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
+                 e.Voucher.Status != VoucherStatus.Reversed &&
+                 e.Memo != null &&
+                 e.Memo.Contains(remittanceMarker),
+            cancellationToken);
+        if (alreadyExists)
+        {
+            throw new AccountingInvariantException("DuplicateBenefitsRemittance",
+                $"A social security & housing fund remittance voucher for {normalized} already exists.");
+        }
+
+        var companyBenefits = slips.Sum(s => s.CompanySocialSecurity + s.CompanyHousingFund);
+        var personalBenefits = slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal);
+        var totalRemittance = decimal.Round(companyBenefits + personalBenefits, 2, MidpointRounding.AwayFromZero);
+        if (totalRemittance <= 0m)
+        {
+            throw new AccountingInvariantException("NoBenefitsDue", $"No social security or housing fund amounts are due for {normalized}.");
+        }
+
+        var accounts = await coaSeeder.GetByCodesAsync(
+            [
+                StandardAccountCodes.EmployeePayrollPayable,
+                StandardAccountCodes.OtherPayables,
+                StandardAccountCodes.Bank
+            ],
+            cancellationToken);
+
+        var entries = new List<VoucherEntryDraftInput>();
+        if (companyBenefits > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.EmployeePayrollPayable].Id, EntryDirection.Debit, companyBenefits, Memo: $"{remittanceMarker} Employer social security & housing fund"));
+        }
+        if (personalBenefits > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.OtherPayables].Id, EntryDirection.Debit, personalBenefits, Memo: $"{remittanceMarker} Employee withheld social security & housing fund"));
+        }
+        entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Credit, totalRemittance, Memo: $"{remittanceMarker} Bank remittance to tax/benefit bureaus"));
+
+        var draft = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                payDate,
+                $"Social security & housing fund remittance ({normalized})",
                 VoucherSourceType.Payroll,
                 entries),
             actorUserId,
@@ -272,8 +371,9 @@ public class PayrollService(
         string employeeUserId,
         CancellationToken cancellationToken = default)
     {
+        // Employees only see officially issued (posted) payroll slips, never unapproved drafts
         return await db.PayrollSlips
-            .Where(s => s.EmployeeUserId == employeeUserId)
+            .Where(s => s.EmployeeUserId == employeeUserId && s.IssuedAtUtc != null)
             .OrderByDescending(s => s.AccountingPeriod)
             .ThenByDescending(s => s.Id)
             .ToListAsync(cancellationToken);

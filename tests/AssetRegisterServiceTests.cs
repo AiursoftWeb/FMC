@@ -110,10 +110,12 @@ public class AssetRegisterServiceTests
         Assert.AreEqual(AssetLifecycleState.FixedAsset, stillFixed.State);
         Assert.IsNull(stillFixed.StateChangedVoucherId);
 
-        // Dispose FixedAsset via statutory 1606 Liquidation -> 5711 Non-Operating Expense (never 5602 Administrative)
-        var disposeRes = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 6), h.MakerUser.Id, disposalProceeds: 500m);
+        // Dispose FixedAsset via statutory 1606 Liquidation -> 2221 Disposal VAT + 5711 Non-Operating Expense (never 5602)
+        // Net book value = 2,000; gross proceeds = 550 with 50 VAT -> net proceeds = 500 -> net loss = 1,500
+        var disposeRes = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 6), h.MakerUser.Id, disposalProceeds: 550m, disposalVatAmount: 50m);
         Assert.IsNotNull(disposeRes.GeneratedDraftVoucher);
         Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssetLiquidation));
+        Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable && e.Direction == EntryDirection.Credit && e.Amount == 50m));
         Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.NonOperatingExpenses && e.Amount == 1500m));
         Assert.IsFalse(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.AdministrativeExpenses));
 

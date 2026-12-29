@@ -20,6 +20,7 @@ public class VoucherIndexViewModel : UiStackLayoutViewModel
     public IReadOnlyList<AccountingPeriodLock> PeriodLocks { get; init; } = [];
     public bool CanCreateVoucherDrafts { get; init; }
     public bool CanPostVouchers { get; init; }
+    public bool CanReopenClosedPeriod { get; init; }
 }
 
 public class VoucherDetailsViewModel : UiStackLayoutViewModel
@@ -93,6 +94,9 @@ public class CreateFromTemplateViewModel : UiStackLayoutViewModel
 
     [Display(Name = "Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)")]
     public bool IsLongTermOverOneYear { get; set; }
+
+    [Display(Name = "Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)")]
+    public bool IsInputVatDeductible { get; set; }
 
     [Display(Name = "Expense Account")]
     public string? ExpenseAccountCode { get; set; } = StandardAccountCodes.SellingExpenses;

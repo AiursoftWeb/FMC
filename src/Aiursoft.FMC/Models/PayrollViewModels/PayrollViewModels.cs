@@ -17,6 +17,7 @@ public class ManagePayrollViewModel : UiStackLayoutViewModel
     public IReadOnlyList<PayrollUserOption> Users { get; init; } = [];
     public IReadOnlyList<PayrollProjectOption> Projects { get; init; } = [];
     public bool HasUnbookedSlips { get; init; }
+    public bool CanManagePayroll { get; init; }
 }
 
 public class MyPayrollViewModel : UiStackLayoutViewModel

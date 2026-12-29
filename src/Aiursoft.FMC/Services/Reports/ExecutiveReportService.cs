@@ -134,12 +134,14 @@ public class ExecutiveReportService(
         var totalProjectContribution = projectContribs.Sum(p => p.ContributionMargin);
 
         var yearStart = targetPeriod[..4] + "-01";
+        // Exclude period-end closing vouchers (containing 3103) so unallocated overhead stays accurate after P&L closing
         var unallocatedOverheadEntries = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
                         e.ProjectTagId == null &&
                         OverheadCodes.Contains(e.Account.Code) &&
                         string.Compare(e.Voucher.AccountingPeriod, yearStart) >= 0 &&
-                        string.Compare(e.Voucher.AccountingPeriod, targetPeriod) <= 0)
+                        string.Compare(e.Voucher.AccountingPeriod, targetPeriod) <= 0 &&
+                        !e.Voucher.Entries.Any(x => x.Account.Code == StandardAccountCodes.CurrentYearProfit))
             .Select(e => new { e.Direction, e.Amount })
             .ToListAsync(cancellationToken);
         var unallocatedOverhead = unallocatedOverheadEntries.Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount);
