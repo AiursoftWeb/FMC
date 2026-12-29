@@ -533,6 +533,12 @@ public class VouchersController(
             }
             else
             {
+                var canReopen = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReopenClosedPeriod)).Succeeded;
+                if (!canReopen)
+                {
+                    return Forbid();
+                }
+
                 await voucherService.ReopenPeriodAsync(period, cancellationToken);
                 TempData["Success"] = localizer["Accounting period {0} has been reopened.", period].Value;
             }

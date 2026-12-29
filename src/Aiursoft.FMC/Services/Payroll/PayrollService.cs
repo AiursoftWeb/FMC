@@ -1,0 +1,343 @@
+using System.Globalization;
+using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Ledger;
+using Aiursoft.Scanner.Abstractions;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
+
+namespace Aiursoft.FMC.Services.Payroll;
+
+public sealed record PayrollCapitalizationSplit(int ProjectTagId, decimal Ratio);
+
+public sealed record CreatePayrollSlipRequest(
+    string AccountingPeriod,
+    string? EmployeeUserId,
+    string EmployeeName,
+    decimal GrossSalary,
+    decimal SocialSecurityPersonal,
+    decimal HousingFundPersonal,
+    decimal IncomeTax,
+    decimal CompanySocialSecurity,
+    decimal CompanyHousingFund,
+    string? CapitalizationSplitJson);
+
+public class PayrollService(
+    TemplateDbContext db,
+    ChartOfAccountsSeeder coaSeeder,
+    VoucherService voucherService) : IScopedDependency
+{
+    public async Task<PayrollSlip> CreateSlipAsync(
+        CreatePayrollSlipRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var period = StatutoryReportsService.NormalizePeriod(request.AccountingPeriod);
+        if (string.IsNullOrWhiteSpace(request.EmployeeName))
+        {
+            throw new AccountingInvariantException("EmployeeNameRequired", "Employee name is required.");
+        }
+
+        if (request.GrossSalary <= 0m ||
+            request.SocialSecurityPersonal < 0m ||
+            request.HousingFundPersonal < 0m ||
+            request.IncomeTax < 0m ||
+            request.CompanySocialSecurity < 0m ||
+            request.CompanyHousingFund < 0m)
+        {
+            throw new AccountingInvariantException("InvalidPayrollAmounts", "Gross salary must be positive and deduction/benefit fields cannot be negative.");
+        }
+
+        var netSalary = decimal.Round(
+            request.GrossSalary - request.SocialSecurityPersonal - request.HousingFundPersonal - request.IncomeTax,
+            2,
+            MidpointRounding.AwayFromZero);
+        if (netSalary < 0m)
+        {
+            throw new AccountingInvariantException("NegativeNetSalary", "Deductions and income tax cannot exceed gross salary.");
+        }
+
+        var normalizedSplitJson = await ValidateAndNormalizeSplitsAsync(request.CapitalizationSplitJson, cancellationToken);
+
+        var slip = new PayrollSlip
+        {
+            AccountingPeriod = period,
+            EmployeeUserId = string.IsNullOrWhiteSpace(request.EmployeeUserId) ? null : request.EmployeeUserId.Trim(),
+            EmployeeName = request.EmployeeName.Trim(),
+            GrossSalary = decimal.Round(request.GrossSalary, 2, MidpointRounding.AwayFromZero),
+            SocialSecurityPersonal = decimal.Round(request.SocialSecurityPersonal, 2, MidpointRounding.AwayFromZero),
+            HousingFundPersonal = decimal.Round(request.HousingFundPersonal, 2, MidpointRounding.AwayFromZero),
+            IncomeTax = decimal.Round(request.IncomeTax, 2, MidpointRounding.AwayFromZero),
+            NetSalary = netSalary,
+            CompanySocialSecurity = decimal.Round(request.CompanySocialSecurity, 2, MidpointRounding.AwayFromZero),
+            CompanyHousingFund = decimal.Round(request.CompanyHousingFund, 2, MidpointRounding.AwayFromZero),
+            CapitalizationSplitJson = normalizedSplitJson,
+            VoucherId = null,
+            IssuedAtUtc = null
+        };
+
+        db.PayrollSlips.Add(slip);
+        await db.SaveChangesAsync(cancellationToken);
+        return slip;
+    }
+
+    /// <summary>
+    /// Template 3 (Accrual): Aggregates all unbooked PayrollSlips in the period into a single cross-project
+    /// capitalized payroll accrual draft voucher without exposing individual salaries in project debit lines.
+    /// </summary>
+    public async Task<Voucher> GenerateAccrualVoucherDraftAsync(
+        string period,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var normalized = StatutoryReportsService.NormalizePeriod(period);
+        var unbooked = await db.PayrollSlips
+            .Where(s => s.AccountingPeriod == normalized && s.VoucherId == null)
+            .OrderBy(s => s.Id)
+            .ToListAsync(cancellationToken);
+
+        if (unbooked.Count == 0)
+        {
+            throw new AccountingInvariantException("NoUnbookedPayrollSlips", $"No unbooked payroll slips found for period {normalized}.");
+        }
+
+        var accounts = await coaSeeder.GetByCodesAsync(
+            [
+                StandardAccountCodes.ProjectFulfillmentCost,
+                StandardAccountCodes.AdministrativeExpenses,
+                StandardAccountCodes.EmployeePayrollPayable
+            ],
+            cancellationToken);
+
+        var projectTotals = new Dictionary<int, decimal>();
+        decimal adminTotal = 0m;
+        decimal totalPayrollCost = 0m;
+
+        foreach (var slip in unbooked)
+        {
+            var employerTotalCost = decimal.Round(
+                slip.GrossSalary + slip.CompanySocialSecurity + slip.CompanyHousingFund,
+                2,
+                MidpointRounding.AwayFromZero);
+            totalPayrollCost += employerTotalCost;
+
+            var splits = ParseSplits(slip.CapitalizationSplitJson);
+            decimal allocated = 0m;
+            foreach (var split in splits)
+            {
+                var share = decimal.Round(employerTotalCost * split.Ratio, 2, MidpointRounding.AwayFromZero);
+                if (share <= 0m) continue;
+                allocated += share;
+                projectTotals[split.ProjectTagId] = projectTotals.GetValueOrDefault(split.ProjectTagId) + share;
+            }
+
+            var remainder = decimal.Round(employerTotalCost - allocated, 2, MidpointRounding.AwayFromZero);
+            if (remainder > 0m)
+            {
+                adminTotal += remainder;
+            }
+        }
+
+        var entries = new List<VoucherEntryDraftInput>();
+        foreach (var (projectId, amount) in projectTotals.OrderBy(kv => kv.Key))
+        {
+            entries.Add(new(
+                accounts[StandardAccountCodes.ProjectFulfillmentCost].Id,
+                EntryDirection.Debit,
+                amount,
+                ProjectTagId: projectId,
+                Memo: $"Aggregated capitalized labor ({normalized})"));
+        }
+
+        if (adminTotal > 0m)
+        {
+            entries.Add(new(
+                accounts[StandardAccountCodes.AdministrativeExpenses].Id,
+                EntryDirection.Debit,
+                adminTotal,
+                Memo: $"Internal / unallocated payroll expense ({normalized})"));
+        }
+
+        entries.Add(new(
+            accounts[StandardAccountCodes.EmployeePayrollPayable].Id,
+            EntryDirection.Credit,
+            totalPayrollCost,
+            Memo: $"Accrued confidential payroll ({normalized}, {unbooked.Count} employee(s))"));
+
+        var periodStart = DateOnly.ParseExact(normalized + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var periodEnd = periodStart.AddMonths(1).AddDays(-1);
+        var draftResult = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                periodEnd,
+                $"Payroll accrual & project capitalization split ({normalized})",
+                VoucherSourceType.Payroll,
+                entries),
+            actorUserId,
+            cancellationToken);
+
+        var now = DateTime.UtcNow;
+        foreach (var slip in unbooked)
+        {
+            slip.VoucherId = draftResult.Voucher.Id;
+            slip.IssuedAtUtc ??= now;
+        }
+        await db.SaveChangesAsync(cancellationToken);
+
+        return draftResult.Voucher;
+    }
+
+    /// <summary>
+    /// Template 3 (Payout): Generates the bank disbursement + tax/social-security withholding draft for a period's slips.
+    /// </summary>
+    public async Task<Voucher> GeneratePayoutVoucherDraftAsync(
+        string period,
+        DateOnly payDate,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var normalized = StatutoryReportsService.NormalizePeriod(period);
+        var slips = await db.PayrollSlips
+            .Where(s => s.AccountingPeriod == normalized)
+            .ToListAsync(cancellationToken);
+
+        if (slips.Count == 0)
+        {
+            throw new AccountingInvariantException("NoPayrollSlips", $"No payroll slips found for period {normalized}.");
+        }
+
+        var totalGross = slips.Sum(s => s.GrossSalary);
+        var totalNet = slips.Sum(s => s.NetSalary);
+        var totalIncomeTax = slips.Sum(s => s.IncomeTax);
+        var totalPersonalBenefits = slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal);
+
+        var accounts = await coaSeeder.GetByCodesAsync(
+            [
+                StandardAccountCodes.EmployeePayrollPayable,
+                StandardAccountCodes.Bank,
+                StandardAccountCodes.TaxesPayable,
+                StandardAccountCodes.OtherPayables
+            ],
+            cancellationToken);
+
+        var entries = new List<VoucherEntryDraftInput>
+        {
+            new(accounts[StandardAccountCodes.EmployeePayrollPayable].Id, EntryDirection.Debit, totalGross, Memo: $"Payroll disbursement ({normalized})")
+        };
+
+        if (totalNet > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Credit, totalNet, Memo: $"Net salary bank transfer ({normalized})"));
+        }
+        if (totalIncomeTax > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.TaxesPayable].Id, EntryDirection.Credit, totalIncomeTax, Memo: $"Withheld individual income tax ({normalized})"));
+        }
+        if (totalPersonalBenefits > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.OtherPayables].Id, EntryDirection.Credit, totalPersonalBenefits, Memo: $"Withheld employee social security & housing fund ({normalized})"));
+        }
+
+        var draft = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                payDate,
+                $"Payroll net disbursement & withholdings ({normalized})",
+                VoucherSourceType.Payroll,
+                entries),
+            actorUserId,
+            cancellationToken);
+
+        return draft.Voucher;
+    }
+
+    public async Task<IReadOnlyList<PayrollSlip>> ListAllSlipsAsync(
+        string? period = null,
+        CancellationToken cancellationToken = default)
+    {
+        var query = db.PayrollSlips
+            .Include(s => s.EmployeeUser)
+            .Include(s => s.Voucher)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(period))
+        {
+            var normalized = StatutoryReportsService.NormalizePeriod(period);
+            query = query.Where(s => s.AccountingPeriod == normalized);
+        }
+
+        return await query
+            .OrderByDescending(s => s.AccountingPeriod)
+            .ThenBy(s => s.EmployeeName)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<PayrollSlip>> ListMySlipsAsync(
+        string employeeUserId,
+        CancellationToken cancellationToken = default)
+    {
+        return await db.PayrollSlips
+            .Where(s => s.EmployeeUserId == employeeUserId)
+            .OrderByDescending(s => s.AccountingPeriod)
+            .ThenByDescending(s => s.Id)
+            .ToListAsync(cancellationToken);
+    }
+
+    private async Task<string> ValidateAndNormalizeSplitsAsync(string? rawJson, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(rawJson))
+        {
+            return "[]";
+        }
+
+        var splits = ParseSplits(rawJson);
+        if (splits.Count == 0)
+        {
+            return "[]";
+        }
+
+        decimal totalRatio = 0m;
+        var projectIds = new HashSet<int>();
+        foreach (var split in splits)
+        {
+            if (split.ProjectTagId <= 0 || split.Ratio <= 0m || split.Ratio > 1m)
+            {
+                throw new AccountingInvariantException("InvalidCapitalizationSplit",
+                    "Each capitalization split must have a valid ProjectTagId and a ratio strictly between 0 and 1.");
+            }
+            if (!projectIds.Add(split.ProjectTagId))
+            {
+                throw new AccountingInvariantException("DuplicateSplitProject", "Duplicate ProjectTagId in capitalization split.");
+            }
+            totalRatio += split.Ratio;
+        }
+
+        if (totalRatio > 1.0m)
+        {
+            throw new AccountingInvariantException("CapitalizationRatioExceeded",
+                $"Total capitalization split ratio ({totalRatio:0.####}) cannot exceed 1.0.");
+        }
+
+        var validCount = await db.ProjectTags.CountAsync(p => projectIds.Contains(p.Id), cancellationToken);
+        if (validCount != projectIds.Count)
+        {
+            throw new AccountingInvariantException("InvalidProjectTag", "One or more projectTagId values in CapitalizationSplitJson do not exist.");
+        }
+
+        return JsonConvert.SerializeObject(splits);
+    }
+
+    private static List<PayrollCapitalizationSplit> ParseSplits(string? rawJson)
+    {
+        if (string.IsNullOrWhiteSpace(rawJson))
+        {
+            return [];
+        }
+
+        try
+        {
+            return JsonConvert.DeserializeObject<List<PayrollCapitalizationSplit>>(rawJson) ?? [];
+        }
+        catch (JsonException)
+        {
+            throw new AccountingInvariantException("InvalidCapitalizationSplitJson",
+                "CapitalizationSplitJson must be a valid JSON array like [{\"projectTagId\":1,\"ratio\":0.6}].");
+        }
+    }
+}

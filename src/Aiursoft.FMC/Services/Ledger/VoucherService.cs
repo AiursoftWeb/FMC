@@ -425,6 +425,15 @@ public class VoucherService(
             }
         }
 
+        // Release any payroll slip linkage if an unposted payroll accrual draft is discarded
+        var linkedSlips = await db.PayrollSlips
+            .Where(s => s.VoucherId == voucherId)
+            .ToListAsync(cancellationToken);
+        foreach (var slip in linkedSlips)
+        {
+            slip.VoucherId = null;
+        }
+
         var entries = await db.VoucherEntries.Where(e => e.VoucherId == voucherId).ToListAsync(cancellationToken);
         var attachments = await db.VoucherAttachments.Where(a => a.VoucherId == voucherId).ToListAsync(cancellationToken);
         db.VoucherEntries.RemoveRange(entries);

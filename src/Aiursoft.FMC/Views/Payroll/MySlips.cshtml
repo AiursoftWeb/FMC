@@ -1,0 +1,43 @@
+@using System.Globalization
+@model Aiursoft.FMC.Models.PayrollViewModels.MyPayrollViewModel
+
+<div class="row mb-3">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["My Payroll Slips"]</h3>
+        <div class="text-muted small">@Localizer["Private self-service view showing only your own payroll records."]</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Period"]</th>
+                    <th class="text-end">@Localizer["Gross Salary"]</th>
+                    <th class="text-end">@Localizer["Social Security (Personal)"]</th>
+                    <th class="text-end">@Localizer["Housing Fund (Personal)"]</th>
+                    <th class="text-end">@Localizer["Income Tax"]</th>
+                    <th class="text-end">@Localizer["Net Salary"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Slips.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">@Localizer["No payroll slips have been issued to your account yet."]</td></tr>
+                }
+                @foreach (var s in Model.Slips)
+                {
+                    <tr>
+                        <td><strong>@s.AccountingPeriod</strong></td>
+                        <td class="text-end">¥@s.GrossSalary.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@s.SocialSecurityPersonal.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@s.HousingFundPersonal.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@s.IncomeTax.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end fw-bold text-success">¥@s.NetSalary.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

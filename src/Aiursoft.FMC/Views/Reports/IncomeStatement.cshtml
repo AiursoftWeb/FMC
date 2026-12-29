@@ -1,0 +1,74 @@
+@using System.Globalization
+@model Aiursoft.FMC.Models.ReportsViewModels.IncomeStatementViewModel
+@{
+    var r = Model.Report;
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Statutory Income Statement"]</h3>
+        <div class="text-muted small">@Localizer["Aligned with China's Accounting Standards for Small Enterprises ({0}).", r.Period]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        <form method="get" asp-action="IncomeStatement" class="d-flex gap-2 align-items-center">
+            <input name="period" value="@r.Period" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:120px" />
+            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Query"]</button>
+        </form>
+        @if (Model.CanCreateClosingDraft)
+        {
+            <form asp-action="GenerateProfitClosingDraft" method="post" class="d-inline">
+                <input type="hidden" name="period" value="@r.Period" />
+                <button type="submit" class="btn btn-sm btn-outline-warning">@Localizer["Generate P&L Closing Draft"]</button>
+            </form>
+        }
+        @if (Model.CanExport)
+        {
+            <a asp-action="ExportExcel" asp-route-startPeriod="@r.Period" asp-route-endPeriod="@r.Period" class="btn btn-sm btn-outline-success">@Localizer["Export .xlsx"]</a>
+        }
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Account Ref"]</th>
+                    <th>@Localizer["Line Item"]</th>
+                    <th class="text-end">@Localizer["Current Period ({0})", r.Period]</th>
+                    <th class="text-end">@Localizer["Year-to-Date ({0})", r.Period[..4]]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var line in r.Lines)
+                {
+                    var label = line.Code switch
+                    {
+                        "5001+5051" => Localizer["Operating Revenue"],
+                        "5401" => Localizer["Less: Operating Cost"],
+                        "5403" => Localizer["Less: Taxes and Surcharges"],
+                        "5601" => Localizer["Less: Selling Expenses"],
+                        "5602" => Localizer["Less: Administrative Expenses"],
+                        "5603" => Localizer["Less: Financial Expenses"],
+                        "OP" => Localizer["Operating Profit"],
+                        "5301" => Localizer["Add: Non-Operating Income"],
+                        "5711" => Localizer["Less: Non-Operating Expenses"],
+                        "PBT" => Localizer["Profit Before Tax"],
+                        "5801" => Localizer["Less: Income Tax Expense"],
+                        "NP" => Localizer["Net Profit"],
+                        _ => Localizer["Other"]
+                    };
+                    <tr class="@(line.IsSubtotal ? "table-light fw-bold" : "")">
+                        <td class="small text-muted">@line.Code</td>
+                        <td>@label</td>
+                        <td class="text-end">¥@line.PeriodAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@line.YearToDateAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

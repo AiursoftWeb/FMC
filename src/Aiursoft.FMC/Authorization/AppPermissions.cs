@@ -87,7 +87,22 @@ public class AppPermissions
                 localizer["Allows querying project finance metrics and creating draft vouchers through the AI assistant."]),
             new(AppPermissionNames.CanViewConfidentialPayroll,
                 localizer["View Confidential Payroll"],
-                localizer["Allows accessing confidential payroll slips and individual employee payroll ledger lines."])
+                localizer["Allows accessing confidential payroll slips and individual employee payroll ledger lines."]),
+            new(AppPermissionNames.CanViewStatutoryReports,
+                localizer["View Statutory Financial Reports"],
+                localizer["Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal."]),
+            new(AppPermissionNames.CanExportCompliancePackage,
+                localizer["Export Compliance Audit Package"],
+                localizer["Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)."]),
+            new(AppPermissionNames.CanViewExecutiveDashboard,
+                localizer["View Executive Cash Runway Dashboard"],
+                localizer["Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools."]),
+            new(AppPermissionNames.CanManagePayroll,
+                localizer["Manage Confidential Payroll Slips"],
+                localizer["Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts."]),
+            new(AppPermissionNames.CanReopenClosedPeriod,
+                localizer["Reopen Closed Accounting Periods"],
+                localizer["Allows senior finance administrators to reopen a previously locked accounting period."])
         ];
         return allPermission;
     }

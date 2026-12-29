@@ -1,0 +1,134 @@
+using System.Globalization;
+using Aiursoft.FMC.Entities;
+using Aiursoft.Scanner.Abstractions;
+using Microsoft.EntityFrameworkCore;
+
+namespace Aiursoft.FMC.Services.Ledger;
+
+public class PeriodClosingService(
+    TemplateDbContext db,
+    ChartOfAccountsSeeder coaSeeder,
+    VoucherService voucherService) : IScopedDependency
+{
+    /// <summary>
+    /// Generates a period-end P&amp;L closing draft transferring all Revenue/Expense balances in the period to 3103 本年利润.
+    /// Returns null when all P&amp;L accounts already have zero net movement in the period.
+    /// </summary>
+    public async Task<Voucher?> GenerateProfitClosingDraftAsync(
+        string period,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var normalized = StatutoryReportsService.NormalizePeriod(period);
+        var periodStart = DateOnly.ParseExact(normalized + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var periodEnd = periodStart.AddMonths(1).AddDays(-1);
+
+        var accounts = await coaSeeder.GetByCodesAsync([StandardAccountCodes.CurrentYearProfit], cancellationToken);
+        var profitAccount = accounts[StandardAccountCodes.CurrentYearProfit];
+
+        var pnlBalances = await db.VoucherEntries
+            .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
+                        e.Voucher.AccountingPeriod == normalized &&
+                        (e.Account.Category == AccountCategory.Revenue || e.Account.Category == AccountCategory.Expense))
+            .GroupBy(e => new { e.AccountId, e.Account.Code, e.Account.Name, e.Direction })
+            .Select(g => new { g.Key.AccountId, g.Key.Code, g.Key.Name, g.Key.Direction, Total = g.Sum(x => x.Amount) })
+            .ToListAsync(cancellationToken);
+
+        var entries = new List<VoucherEntryDraftInput>();
+        decimal netProfitCredit = 0m;
+
+        foreach (var group in pnlBalances.GroupBy(x => new { x.AccountId, x.Code, x.Name }).OrderBy(g => g.Key.Code))
+        {
+            var debit = group.Where(x => x.Direction == EntryDirection.Debit).Sum(x => x.Total);
+            var credit = group.Where(x => x.Direction == EntryDirection.Credit).Sum(x => x.Total);
+            var netCredit = decimal.Round(credit - debit, 2, MidpointRounding.AwayFromZero);
+
+            if (netCredit > 0m)
+            {
+                // Close credit balance by debiting the revenue/income account
+                entries.Add(new(group.Key.AccountId, EntryDirection.Debit, netCredit, Memo: $"Close {group.Key.Code} to 3103"));
+                netProfitCredit += netCredit;
+            }
+            else if (netCredit < 0m)
+            {
+                // Close debit balance by crediting the expense/cost account
+                var amt = -netCredit;
+                entries.Add(new(group.Key.AccountId, EntryDirection.Credit, amt, Memo: $"Close {group.Key.Code} to 3103"));
+                netProfitCredit -= amt;
+            }
+        }
+
+        if (entries.Count == 0)
+        {
+            return null;
+        }
+
+        if (netProfitCredit > 0m)
+        {
+            entries.Add(new(profitAccount.Id, EntryDirection.Credit, netProfitCredit, Memo: $"Period {normalized} net profit transfer"));
+        }
+        else if (netProfitCredit < 0m)
+        {
+            entries.Add(new(profitAccount.Id, EntryDirection.Debit, -netProfitCredit, Memo: $"Period {normalized} net loss transfer"));
+        }
+
+        var draft = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                periodEnd,
+                $"Period-end P&L closing ({normalized}) to 3103 本年利润",
+                VoucherSourceType.Manual,
+                entries),
+            actorUserId,
+            cancellationToken);
+
+        return draft.Voucher;
+    }
+
+    /// <summary>
+    /// Generates a draft voucher carrying forward a project's WIP 4001 balance into statutory 5401 主营业务成本.
+    /// </summary>
+    public async Task<Voucher?> GenerateProjectCogsCarryForwardDraftAsync(
+        int projectTagId,
+        DateOnly voucherDate,
+        string actorUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var project = await db.ProjectTags.FirstOrDefaultAsync(p => p.Id == projectTagId, cancellationToken)
+                      ?? throw new AccountingInvariantException("ProjectNotFound", "Project tag not found.");
+
+        var wipEntries = await db.VoucherEntries
+            .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
+                        e.ProjectTagId == projectTagId &&
+                        e.Account.Code == StandardAccountCodes.ProjectFulfillmentCost)
+            .Select(e => new { e.Direction, e.Amount })
+            .ToListAsync(cancellationToken);
+
+        var wipBalance = decimal.Round(
+            wipEntries.Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount),
+            2,
+            MidpointRounding.AwayFromZero);
+
+        if (wipBalance <= 0m)
+        {
+            return null;
+        }
+
+        var accounts = await coaSeeder.GetByCodesAsync(
+            [StandardAccountCodes.PrimaryOperatingCost, StandardAccountCodes.ProjectFulfillmentCost],
+            cancellationToken);
+
+        var draft = await voucherService.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                voucherDate,
+                $"Carry forward WIP project fulfillment cost to COGS for {project.Code}",
+                VoucherSourceType.Manual,
+                [
+                    new(accounts[StandardAccountCodes.PrimaryOperatingCost].Id, EntryDirection.Debit, wipBalance, project.Id, project.CustomerName, Memo: $"COGS recognition for {project.Code}"),
+                    new(accounts[StandardAccountCodes.ProjectFulfillmentCost].Id, EntryDirection.Credit, wipBalance, project.Id, project.CustomerName, Memo: $"Clear 4001 WIP for {project.Code}")
+                ]),
+            actorUserId,
+            cancellationToken);
+
+        return draft.Voucher;
+    }
+}

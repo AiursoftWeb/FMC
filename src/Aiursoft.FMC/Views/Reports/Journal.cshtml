@@ -1,0 +1,73 @@
+@using System.Globalization
+@model Aiursoft.FMC.Models.ReportsViewModels.VoucherJournalViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Chronological Voucher Journal"]</h3>
+        <div class="text-muted small">@Localizer["Posted ledger entries from {0} to {1}.", Model.StartPeriod, Model.EndPeriod]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        <form method="get" asp-action="Journal" class="d-flex gap-2 align-items-center">
+            <input name="startPeriod" value="@Model.StartPeriod" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:115px" />
+            <span>→</span>
+            <input name="endPeriod" value="@Model.EndPeriod" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:115px" />
+            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Query"]</button>
+        </form>
+        @if (Model.CanExport)
+        {
+            <a asp-action="ExportExcel" asp-route-startPeriod="@Model.StartPeriod" asp-route-endPeriod="@Model.EndPeriod" class="btn btn-sm btn-outline-success">@Localizer["Export .xlsx"]</a>
+            <a asp-action="ExportAttachmentsZip" asp-route-startPeriod="@Model.StartPeriod" asp-route-endPeriod="@Model.EndPeriod" class="btn btn-sm btn-outline-secondary">@Localizer["Attachments .zip"]</a>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Date"]</th>
+                    <th>@Localizer["Voucher No."]</th>
+                    <th>@Localizer["Summary"]</th>
+                    <th>@Localizer["Account"]</th>
+                    <th>@Localizer["Project / Counterparty"]</th>
+                    <th>@Localizer["Invoice / Files"]</th>
+                    <th class="text-end">@Localizer["Debit"]</th>
+                    <th class="text-end">@Localizer["Credit"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Lines.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">@Localizer["No posted voucher entries in this period range."]</td></tr>
+                }
+                @foreach (var l in Model.Lines)
+                {
+                    <tr>
+                        <td class="text-nowrap">@l.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        <td class="text-nowrap"><a asp-controller="Vouchers" asp-action="Details" asp-route-id="@l.VoucherId">@l.WordNo</a></td>
+                        <td class="small">@l.Summary</td>
+                        <td class="small"><strong>@l.AccountCode</strong> @l.AccountName</td>
+                        <td class="small">
+                            @(l.ProjectCode ?? "—")
+                            @if (!string.IsNullOrWhiteSpace(l.Counterparty)) { <span> · @l.Counterparty</span> }
+                        </td>
+                        <td class="small text-muted">
+                            @(l.InvoiceNo ?? "")
+                            @if (!string.IsNullOrWhiteSpace(l.AttachmentNames)) { <div>@l.AttachmentNames</div> }
+                        </td>
+                        <td class="text-end">@(l.DebitAmount > 0 ? $"¥{l.DebitAmount.ToString("N2", CultureInfo.InvariantCulture)}" : "")</td>
+                        <td class="text-end">@(l.CreditAmount > 0 ? $"¥{l.CreditAmount.ToString("N2", CultureInfo.InvariantCulture)}" : "")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-light fw-bold">
+                    <td colspan="6" class="text-end">@Localizer["Journal Totals"]</td>
+                    <td class="text-end">¥@Model.TotalDebit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    <td class="text-end">¥@Model.TotalCredit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

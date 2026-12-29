@@ -34,6 +34,10 @@
             <a asp-controller="Vouchers" asp-action="CreateFromTemplate" asp-route-projectTagId="@d.ProjectTagId" class="btn btn-sm btn-primary">
                 <i class="align-middle me-1" data-lucide="file-plus"></i> @Localizer["Record Project Voucher"]
             </a>
+            <form asp-controller="Reports" asp-action="CarryForwardProjectCogs" method="post" class="d-inline">
+                <input type="hidden" name="projectTagId" value="@d.ProjectTagId" />
+                <button type="submit" class="btn btn-sm btn-outline-warning">@Localizer["Carry Forward 4001 → 5401"]</button>
+            </form>
         }
         @if (Model.CanManageProjects)
         {

@@ -1,0 +1,121 @@
+@using System.Globalization
+@model Aiursoft.FMC.Models.ReportsViewModels.BalanceSheetViewModel
+@{
+    var r = Model.Report;
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Statutory Balance Sheet"]</h3>
+        <div class="text-muted small">@Localizer["As of end of period {0} (Small Enterprise Accounting Standards).", r.Period]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        <form method="get" asp-action="BalanceSheet" class="d-flex gap-2 align-items-center">
+            <input name="period" value="@r.Period" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:120px" />
+            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Query"]</button>
+        </form>
+        @if (Model.CanExport)
+        {
+            <a asp-action="ExportExcel" asp-route-startPeriod="@r.Period" asp-route-endPeriod="@r.Period" class="btn btn-sm btn-outline-success">@Localizer["Export .xlsx"]</a>
+        }
+    </div>
+</div>
+
+<div class="alert @(r.IsBalanced ? "alert-success" : "alert-danger")" role="status">
+    @if (r.IsBalanced)
+    {
+        <strong>@Localizer["Accounting Equation Verified"]:</strong>
+        <span>@Localizer["Total Assets (¥{0}) = Total Liabilities & Equity (¥{1}).", r.TotalAssets.ToString("N2", CultureInfo.InvariantCulture), r.TotalLiabilitiesAndEquity.ToString("N2", CultureInfo.InvariantCulture)]</span>
+    }
+    else
+    {
+        <strong>@Localizer["Balance Sheet Imbalance"]:</strong>
+        <span>@Localizer["Assets ¥{0} vs Liabilities & Equity ¥{1}.", r.TotalAssets.ToString("N2", CultureInfo.InvariantCulture), r.TotalLiabilitiesAndEquity.ToString("N2", CultureInfo.InvariantCulture)]</span>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header"><h5 class="card-title mb-0">@Localizer["Assets"]</h5></div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>@Localizer["Code"]</th><th>@Localizer["Item"]</th><th class="text-end">@Localizer["Ending Balance"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var line in r.AssetLines)
+                        {
+                            var label = line.Code switch
+                            {
+                                "1001+1002" => Localizer["Monetary Funds (Cash & Bank)"],
+                                "1122" => Localizer["Accounts Receivable"],
+                                "1123" => Localizer["Prepayments"],
+                                "1221" => Localizer["Other Receivables"],
+                                "1405+4001" => Localizer["Inventory & WIP Project Costs"],
+                                "CA" => Localizer["Total Current Assets"],
+                                "1601-1602" => Localizer["Fixed Assets (Net Book Value)"],
+                                "1606" => Localizer["Fixed Asset Liquidation"],
+                                "1701-1702" => Localizer["Intangible Assets (Net)"],
+                                "1801" => Localizer["Long-Term Deferred Expenses"],
+                                "NCA" => Localizer["Total Non-Current Assets"],
+                                "ASSETS" => Localizer["Total Assets"],
+                                _ => Localizer["Other"]
+                            };
+                            <tr class="@(line.IsSubtotal ? "table-light fw-bold" : "")">
+                                <td class="small text-muted">@line.Code</td>
+                                <td>@label</td>
+                                <td class="text-end">¥@line.EndingBalance.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header"><h5 class="card-title mb-0">@Localizer["Liabilities & Owner's Equity"]</h5></div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>@Localizer["Code"]</th><th>@Localizer["Item"]</th><th class="text-end">@Localizer["Ending Balance"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var line in r.LiabilityLines)
+                        {
+                            var label = line.Code switch
+                            {
+                                "2202" => Localizer["Accounts Payable"],
+                                "2203" => Localizer["Unearned Revenue (Customer Deposits)"],
+                                "2211" => Localizer["Employee Payroll Payable"],
+                                "2221" => Localizer["Taxes Payable"],
+                                "2241" => Localizer["Other Payables"],
+                                "LIAB" => Localizer["Total Liabilities"],
+                                _ => Localizer["Other"]
+                            };
+                            <tr class="@(line.IsSubtotal ? "table-light fw-bold" : "")">
+                                <td class="small text-muted">@line.Code</td>
+                                <td>@label</td>
+                                <td class="text-end">¥@line.EndingBalance.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                        @foreach (var line in r.EquityLines)
+                        {
+                            var label = line.Code switch
+                            {
+                                "3001" => Localizer["Paid-In Capital"],
+                                "3103+3104" => Localizer["Undistributed Profit (incl. Unclosed P&L)"],
+                                "EQUITY" => Localizer["Total Owner's Equity"],
+                                "L+E" => Localizer["Total Liabilities & Owner's Equity"],
+                                _ => Localizer["Other"]
+                            };
+                            <tr class="@(line.IsSubtotal ? "table-light fw-bold" : "")">
+                                <td class="small text-muted">@line.Code</td>
+                                <td>@label</td>
+                                <td class="text-end">¥@line.EndingBalance.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

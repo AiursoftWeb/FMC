@@ -137,5 +137,41 @@ public class ProjectManagerFlowTests : TestBase
         var assetsHtml = await (await Http.GetAsync("/Assets/Index")).Content.ReadAsStringAsync();
         Assert.Contains("Edge Server", assetsHtml);
         Assert.Contains("DELL-01", assetsHtml);
+
+        // 6. Verify Statutory Reports, Compliance Export (.xlsx & .zip), Executive Cash Runway, and Payroll Views render cleanly
+        var tbResp = await Http.GetAsync("/Reports/TrialBalance?period=2026-12");
+        tbResp.EnsureSuccessStatusCode();
+        Assert.Contains("Trial Balance Verified", await tbResp.Content.ReadAsStringAsync());
+
+        var isResp = await Http.GetAsync("/Reports/IncomeStatement?period=2026-12");
+        isResp.EnsureSuccessStatusCode();
+        Assert.Contains("80,000.00", await isResp.Content.ReadAsStringAsync());
+
+        var bsResp = await Http.GetAsync("/Reports/BalanceSheet?period=2026-12");
+        bsResp.EnsureSuccessStatusCode();
+        Assert.Contains("Accounting Equation Verified", await bsResp.Content.ReadAsStringAsync());
+
+        var journalResp = await Http.GetAsync("/Reports/Journal?startPeriod=2026-12&endPeriod=2026-12");
+        journalResp.EnsureSuccessStatusCode();
+
+        var xlsxResp = await Http.GetAsync("/Reports/ExportExcel?startPeriod=2026-12&endPeriod=2026-12");
+        xlsxResp.EnsureSuccessStatusCode();
+        Assert.AreEqual("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", xlsxResp.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await xlsxResp.Content.ReadAsByteArrayAsync()).Length);
+
+        var zipResp = await Http.GetAsync("/Reports/ExportAttachmentsZip?startPeriod=2026-12&endPeriod=2026-12");
+        zipResp.EnsureSuccessStatusCode();
+        Assert.AreEqual("application/zip", zipResp.Content.Headers.ContentType?.MediaType);
+
+        var execResp = await Http.GetAsync("/Executive/Index?period=2026-12");
+        execResp.EnsureSuccessStatusCode();
+        Assert.Contains("Executive Decision", await execResp.Content.ReadAsStringAsync());
+
+        var payrollAdminResp = await Http.GetAsync("/Payroll/Index?period=2026-12");
+        payrollAdminResp.EnsureSuccessStatusCode();
+        Assert.Contains("Confidential Payroll Slips", await payrollAdminResp.Content.ReadAsStringAsync());
+
+        var mySlipsResp = await Http.GetAsync("/Payroll/MySlips");
+        mySlipsResp.EnsureSuccessStatusCode();
     }
 }

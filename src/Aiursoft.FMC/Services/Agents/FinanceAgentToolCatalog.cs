@@ -4,6 +4,7 @@ using Aiursoft.FMC.Entities;
 using Aiursoft.FMC.Services.Assets;
 using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.FMC.Services.Projects;
+using Aiursoft.FMC.Services.Reports;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 
@@ -15,7 +16,8 @@ public sealed record FinanceAgentUserContext(
     bool CanManageProjects,
     bool CanCreateVoucherDrafts,
     bool CanManageAssets,
-    int? CurrentProjectTagId = null);
+    int? CurrentProjectTagId = null,
+    bool CanViewExecutiveDashboard = false);
 
 public interface IFinanceAgentToolCatalog
 {
@@ -28,7 +30,8 @@ public sealed class FinanceAgentToolCatalog(
     ProjectManagementService projectManagement,
     VoucherService voucherService,
     AssetRegisterService assetService,
-    TrialBalanceService trialBalance) : IFinanceAgentToolCatalog
+    TrialBalanceService trialBalance,
+    ExecutiveReportService executiveReports) : IFinanceAgentToolCatalog
 {
     public IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext)
     {
@@ -217,6 +220,28 @@ public sealed class FinanceAgentToolCatalog(
                             a.AccumulatedDepreciation
                         })
                     });
+                }));
+        }
+
+        if (userContext.CanViewExecutiveDashboard)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_cash_runway",
+                    "Query executive cash runway metrics (available 1001+1002 cash, trailing 3-month average net burn, runway months, company net profit vs project contributions vs unallocated overhead, and 30-day AR maturity schedule).",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "period": { "type": "string", "description": "Optional YYYY-MM period (defaults to current China Standard Time month)." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var period = args.Value<string>("period");
+                    var report = await executiveReports.GetExecutiveDashboardAsync(period, ct);
+                    return JToken.FromObject(report);
                 }));
         }
 

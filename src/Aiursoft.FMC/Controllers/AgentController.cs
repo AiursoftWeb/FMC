@@ -87,7 +87,8 @@ public class AgentController(
             CanManageProjects: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageProjects)).Succeeded,
             CanCreateVoucherDrafts: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateVoucherDrafts)).Succeeded,
             CanManageAssets: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageAssets)).Succeeded,
-            CurrentProjectTagId: verifiedProjectTagId);
+            CurrentProjectTagId: verifiedProjectTagId,
+            CanViewExecutiveDashboard: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewExecutiveDashboard)).Succeeded);
 
         var admission = conversations.Send(userContext, input.Message, input.ConversationId, CultureInfo.CurrentUICulture.Name);
         if (admission.Error == "NotFound")

@@ -95,6 +95,16 @@ public class ViewModelArgsInjector(
         _ = localizer["Hardware & Fixed Assets"];
         _ = localizer["AI Assistant"];
         _ = localizer["Finance AI Assistant"];
+        _ = localizer["Reports & Compliance"];
+        _ = localizer["Trial Balance"];
+        _ = localizer["Income Statement"];
+        _ = localizer["Balance Sheet"];
+        _ = localizer["Voucher Journal"];
+        _ = localizer["Executive Decision"];
+        _ = localizer["Cash Runway & Executive"];
+        _ = localizer["Payroll"];
+        _ = localizer["Manage Payroll Slips"];
+        _ = localizer["My Payroll Slips"];
     }
 
     public void InjectSimple(

@@ -6,6 +6,7 @@ using Aiursoft.FMC.Services.Agents;
 using Aiursoft.FMC.Services.Assets;
 using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.FMC.Services.Projects;
+using Aiursoft.FMC.Services.Reports;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 
@@ -43,7 +44,9 @@ public class FinanceAgentTests
         var pm = new ProjectManagementService(h.Db);
         var query = new ProjectFinanceQueryService(h.Db, pm);
         var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
-        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance);
+        var statutory = new StatutoryReportsService(h.Db);
+        var executive = new ExecutiveReportService(h.Db, statutory, query);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive);
 
         // Full-permission user still must NEVER receive Post, Reverse, ClosePeriod, or Payroll tools
         var fullTools = catalog.BuildTools(new FinanceAgentUserContext(
@@ -51,7 +54,8 @@ public class FinanceAgentTests
             CanViewProjectFinance: true,
             CanManageProjects: true,
             CanCreateVoucherDrafts: true,
-            CanManageAssets: true));
+            CanManageAssets: true,
+            CanViewExecutiveDashboard: true));
         var fullNames = fullTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         Assert.Contains("query_project_portfolio", fullNames);
@@ -59,6 +63,7 @@ public class FinanceAgentTests
         Assert.Contains("query_budget_variance", fullNames);
         Assert.Contains("query_open_balances", fullNames);
         Assert.Contains("query_trial_balance", fullNames);
+        Assert.Contains("query_cash_runway", fullNames);
         Assert.Contains("create_voucher_draft", fullNames);
         Assert.Contains("create_budget_revision_draft", fullNames);
         Assert.Contains("register_asset_draft", fullNames);
@@ -68,15 +73,17 @@ public class FinanceAgentTests
         Assert.IsFalse(fullNames.Any(n => n.Contains("close_period", StringComparison.OrdinalIgnoreCase) || n.Contains("lock", StringComparison.OrdinalIgnoreCase)));
         Assert.IsFalse(fullNames.Any(n => n.Contains("payroll", StringComparison.OrdinalIgnoreCase)));
 
-        // Read-only viewer gets only deterministic query tools, zero draft-creation tools
+        // Read-only viewer gets only deterministic query tools, zero draft-creation or executive tools
         var readOnlyTools = catalog.BuildTools(new FinanceAgentUserContext(
             h.MakerUser.Id,
             CanViewProjectFinance: true,
             CanManageProjects: false,
             CanCreateVoucherDrafts: false,
-            CanManageAssets: false));
+            CanManageAssets: false,
+            CanViewExecutiveDashboard: false));
         var readOnlyNames = readOnlyTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         Assert.Contains("query_project_summary", readOnlyNames);
+        Assert.DoesNotContain("query_cash_runway", readOnlyNames);
         Assert.DoesNotContain("create_voucher_draft", readOnlyNames);
         Assert.DoesNotContain("create_budget_revision_draft", readOnlyNames);
         Assert.DoesNotContain("register_asset_draft", readOnlyNames);
@@ -91,7 +98,9 @@ public class FinanceAgentTests
         var pm = new ProjectManagementService(h.Db);
         var query = new ProjectFinanceQueryService(h.Db, pm);
         var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
-        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance);
+        var statutory = new StatutoryReportsService(h.Db);
+        var executive = new ExecutiveReportService(h.Db, statutory, query);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive);
 
         var project = await pm.CreateProjectAsync(new UpsertProjectTagRequest(
             "PRJ-AI-01", "AI Copilot Integration", "#0ea5e9", ProjectStage.Won, "Beta Corp", null, h.MakerUser.Id, 90000m, 30000m));

@@ -35,4 +35,9 @@ public static class AppPermissionNames
     public const string CanManageAssets = nameof(CanManageAssets);
     public const string CanUseFinanceAgent = nameof(CanUseFinanceAgent);
     public const string CanViewConfidentialPayroll = nameof(CanViewConfidentialPayroll);
+    public const string CanViewStatutoryReports = nameof(CanViewStatutoryReports);
+    public const string CanExportCompliancePackage = nameof(CanExportCompliancePackage);
+    public const string CanViewExecutiveDashboard = nameof(CanViewExecutiveDashboard);
+    public const string CanManagePayroll = nameof(CanManagePayroll);
+    public const string CanReopenClosedPeriod = nameof(CanReopenClosedPeriod);
 }
