@@ -120,8 +120,9 @@
                                 }
                                 else
                                 {
+                                    var placeholderText = string.IsNullOrEmpty(item.Placeholder) ? null : SettingsLocalizer[item.Placeholder].Value;
                                     <div class="input-group input-group-sm">
-                                        <input type="text" name="Value" value="@item.Value" placeholder="@item.Placeholder" class="form-control" />
+                                        <input type="text" name="Value" value="@item.Value" placeholder="@placeholderText" class="form-control" />
                                         <button class="btn btn-outline-secondary" type="submit">@Localizer["Save"]</button>
                                     </div>
                                 }

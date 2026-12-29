@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.UiStack.Layout;
 
 namespace Aiursoft.FMC.Models.AssetsViewModels;
@@ -16,7 +16,7 @@ public class AssetIndexViewModel : UiStackLayoutViewModel
     public AssetLifecycleState? SelectedState { get; init; }
     public IReadOnlyList<AssetProjectOption> Projects { get; init; } = [];
     public IReadOnlyList<AssetVoucherOption> RecentVouchers { get; init; } = [];
-    public string CurrentPeriod { get; init; } = DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM", CultureInfo.InvariantCulture);
+    public string CurrentPeriod { get; init; } = ChinaCalendar.CurrentPeriod();
     public bool CanManageAssets { get; init; }
 }
 

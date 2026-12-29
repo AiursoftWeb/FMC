@@ -491,7 +491,7 @@ public class ProjectManagementService(
             anomalies);
     }
 
-    private async Task<decimal> GetVarianceThresholdPercentAsync()
+    public async Task<decimal> GetVarianceThresholdPercentAsync()
     {
         if (globalSettings is null)
         {

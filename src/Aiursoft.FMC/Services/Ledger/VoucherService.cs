@@ -48,12 +48,13 @@ public class VoucherService(
             await using var tx = await BeginTransactionIfSupportedAsync(cancellationToken);
             try
             {
-                var wordNo = await GenerateNextWordNoAsync(period, cancellationToken);
+                // Allocate a temporary draft identifier; sequential statutory WordNo (记-YYYYMM-XXXX) is issued strictly on Post to prevent gaps.
+                var draftNo = GenerateDraftWordNo();
                 var voucher = new Voucher
                 {
                     AccountingPeriod = period,
                     VoucherDate = request.VoucherDate,
-                    WordNo = wordNo,
+                    WordNo = draftNo,
                     Summary = request.Summary.Trim(),
                     Status = VoucherStatus.Draft,
                     SourceType = request.SourceType,
@@ -147,6 +148,9 @@ public class VoucherService(
             ? acc
             : throw new AccountingInvariantException("MissingAccount", $"Required statutory account '{code}' was not found.");
 
+        var taxpayerStatus = (await globalSettings.GetSettingValueAsync(SettingsMap.TaxpayerStatus)).Trim();
+        var isGeneralTaxpayer = string.Equals(taxpayerStatus, "General", StringComparison.OrdinalIgnoreCase);
+
         var entries = new List<VoucherEntryDraftInput>();
         switch (request.Template)
         {
@@ -185,34 +189,68 @@ public class VoucherService(
                 var creditCode = request.PaidByEmployeeAdvance
                     ? StandardAccountCodes.OtherPayables
                     : StandardAccountCodes.Bank;
-                entries.Add(new(debitAccount.Id, EntryDirection.Debit, request.Amount,
-                    request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement"));
-                entries.Add(new(Need(creditCode).Id, EntryDirection.Credit, request.Amount,
+
+                var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
+                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                {
+                    entries.Add(new(debitAccount.Id, EntryDirection.Debit, request.Amount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement (net of input VAT)"));
+                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
+                }
+                else
+                {
+                    entries.Add(new(debitAccount.Id, EntryDirection.Debit, grossTotal,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement"));
+                }
+                entries.Add(new(Need(creditCode).Id, EntryDirection.Credit, grossTotal,
                     request.ProjectTagId, request.Counterparty, request.PaidByEmployeeAdvance ? request.DueDate : null, request.InvoiceNo,
                     request.PaidByEmployeeAdvance ? "Payable to employee" : "Direct company bank payment"));
                 break;
             }
             case VoucherTemplateKind.PrepaidRentUpfront:
-                entries.Add(new(Need(StandardAccountCodes.LongTermDeferredExpenses).Id, EntryDirection.Debit, request.Amount,
-                    request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Prepaid multi-period rent"));
+            {
+                // Article 43 of China's Accounting Standards for Small Enterprises: 1801 is strictly for amortization > 1 year; <= 1 year uses current asset 1123.
+                var prepaidCode = request.IsLongTermOverOneYear
+                    ? StandardAccountCodes.LongTermDeferredExpenses
+                    : StandardAccountCodes.Prepayments;
+                entries.Add(new(Need(prepaidCode).Id, EntryDirection.Debit, request.Amount,
+                    request.ProjectTagId, request.Counterparty, null, request.InvoiceNo,
+                    request.IsLongTermOverOneYear ? "Long-term prepaid rent (>1 year)" : "Short-term prepaid rent (<=1 year)"));
                 entries.Add(new(Need(StandardAccountCodes.Bank).Id, EntryDirection.Credit, request.Amount,
                     request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Bank disbursement"));
                 break;
-
+            }
             case VoucherTemplateKind.PrepaidRentAmortization:
+            {
+                var prepaidCode = request.IsLongTermOverOneYear
+                    ? StandardAccountCodes.LongTermDeferredExpenses
+                    : StandardAccountCodes.Prepayments;
                 entries.Add(new(Need(StandardAccountCodes.AdministrativeExpenses).Id, EntryDirection.Debit, request.Amount,
                     request.ProjectTagId, request.Counterparty, null, null, "Monthly rent amortization"));
-                entries.Add(new(Need(StandardAccountCodes.LongTermDeferredExpenses).Id, EntryDirection.Credit, request.Amount,
+                entries.Add(new(Need(prepaidCode).Id, EntryDirection.Credit, request.Amount,
                     request.ProjectTagId, request.Counterparty, null, null, "Amortization credit"));
                 break;
-
+            }
             case VoucherTemplateKind.HardwarePurchaseToInventory:
-                entries.Add(new(Need(StandardAccountCodes.Inventory).Id, EntryDirection.Debit, request.Amount,
-                    request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Hardware purchased into inventory"));
-                entries.Add(new(Need(StandardAccountCodes.Bank).Id, EntryDirection.Credit, request.Amount,
+            {
+                var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
+                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                {
+                    entries.Add(new(Need(StandardAccountCodes.Inventory).Id, EntryDirection.Debit, request.Amount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Hardware purchased into inventory (net of VAT)"));
+                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
+                }
+                else
+                {
+                    entries.Add(new(Need(StandardAccountCodes.Inventory).Id, EntryDirection.Debit, grossTotal,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Hardware purchased into inventory"));
+                }
+                entries.Add(new(Need(StandardAccountCodes.Bank).Id, EntryDirection.Credit, grossTotal,
                     request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Supplier bank payment"));
                 break;
-
+            }
             case VoucherTemplateKind.SupplierPrepayment:
                 entries.Add(new(Need(StandardAccountCodes.Prepayments).Id, EntryDirection.Debit, request.Amount,
                     request.ProjectTagId, request.Counterparty, request.DueDate, request.InvoiceNo, "Supplier upfront prepayment"));
@@ -222,7 +260,8 @@ public class VoucherService(
 
             case VoucherTemplateKind.SupplierInvoiceOffset:
             {
-                if (request.PrepaymentOffsetAmount > request.Amount)
+                var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
+                if (request.PrepaymentOffsetAmount > grossTotal)
                 {
                     throw new AccountingInvariantException("PrepaymentOffsetExceeded",
                         "Prepayment offset amount cannot exceed total accepted invoice amount.");
@@ -231,8 +270,18 @@ public class VoucherService(
                 var debitCode = request.ChargeToInventory
                     ? StandardAccountCodes.Inventory
                     : StandardAccountCodes.ProjectFulfillmentCost;
-                entries.Add(new(Need(debitCode).Id, EntryDirection.Debit, request.Amount,
-                    request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Accepted procurement / supplier invoice"));
+                if (isGeneralTaxpayer && request.TaxAmount > 0)
+                {
+                    entries.Add(new(Need(debitCode).Id, EntryDirection.Debit, request.Amount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Accepted procurement / supplier invoice (net of VAT)"));
+                    entries.Add(new(Need(StandardAccountCodes.TaxesPayable).Id, EntryDirection.Debit, request.TaxAmount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer)"));
+                }
+                else
+                {
+                    entries.Add(new(Need(debitCode).Id, EntryDirection.Debit, grossTotal,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Accepted procurement / supplier invoice"));
+                }
 
                 if (request.PrepaymentOffsetAmount > 0)
                 {
@@ -240,7 +289,7 @@ public class VoucherService(
                         request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Offset supplier prepayment"));
                 }
 
-                var remainingPayable = decimal.Round(request.Amount - request.PrepaymentOffsetAmount, 2, MidpointRounding.AwayFromZero);
+                var remainingPayable = decimal.Round(grossTotal - request.PrepaymentOffsetAmount, 2, MidpointRounding.AwayFromZero);
                 if (remainingPayable > 0)
                 {
                     entries.Add(new(Need(StandardAccountCodes.AccountsPayable).Id, EntryDirection.Credit, remainingPayable,
@@ -299,11 +348,7 @@ public class VoucherService(
 
         voucher.VoucherDate = request.VoucherDate;
         voucher.Summary = request.Summary.Trim();
-        if (!string.Equals(voucher.AccountingPeriod, newPeriod, StringComparison.Ordinal))
-        {
-            voucher.AccountingPeriod = newPeriod;
-            voucher.WordNo = await GenerateNextWordNoAsync(newPeriod, cancellationToken);
-        }
+        voucher.AccountingPeriod = newPeriod;
 
         var existingEntries = await db.VoucherEntries
             .Where(e => e.VoucherId == voucher.Id)
@@ -365,16 +410,19 @@ public class VoucherService(
 
         await using var tx = await BeginTransactionIfSupportedAsync(cancellationToken);
 
-        // Release any pending state-transition draft linkage cleanly if the transition draft is discarded
+        // Release any pending state-transition or disposal draft linkage cleanly (both InInventory and FixedAsset cards)
         var pendingTransitionAssets = await db.AssetRegisterItems
-            .Where(a => a.StateChangedVoucherId == voucherId && a.State == AssetLifecycleState.InInventory)
+            .Where(a => a.StateChangedVoucherId == voucherId)
             .ToListAsync(cancellationToken);
         foreach (var asset in pendingTransitionAssets)
         {
             asset.StateChangedVoucherId = null;
-            asset.UsefulLifeMonths = null;
-            asset.ResidualValue = 0m;
-            asset.InServiceDate = null;
+            if (asset.State == AssetLifecycleState.InInventory)
+            {
+                asset.UsefulLifeMonths = null;
+                asset.ResidualValue = 0m;
+                asset.InServiceDate = null;
+            }
         }
 
         var entries = await db.VoucherEntries.Where(e => e.VoucherId == voucherId).ToListAsync(cancellationToken);
@@ -396,71 +444,88 @@ public class VoucherService(
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(actorUserId);
 
-        await using var tx = await BeginTransactionIfSupportedAsync(cancellationToken);
-
-        var voucher = await db.Vouchers
-                          .Include(v => v.Entries)
-                          .ThenInclude(e => e.Account)
-                          .FirstOrDefaultAsync(v => v.Id == voucherId, cancellationToken)
-                      ?? throw new AccountingInvariantException("VoucherNotFound", "Voucher not found.");
-
-        if (voucher.Status != VoucherStatus.Draft)
+        for (var attempt = 0; attempt < MaxWordNoRetries; attempt++)
         {
-            throw new AccountingInvariantException("VoucherAlreadyPosted",
-                "Only draft vouchers can be posted.");
+            await using var tx = await BeginTransactionIfSupportedAsync(cancellationToken);
+            try
+            {
+                var voucher = await db.Vouchers
+                                  .Include(v => v.Entries)
+                                  .ThenInclude(e => e.Account)
+                                  .FirstOrDefaultAsync(v => v.Id == voucherId, cancellationToken)
+                              ?? throw new AccountingInvariantException("VoucherNotFound", "Voucher not found.");
+
+                if (voucher.Status != VoucherStatus.Draft)
+                {
+                    throw new AccountingInvariantException("VoucherAlreadyPosted",
+                        "Only draft vouchers can be posted.");
+                }
+
+                // Invariant 3: Closed-period guard
+                await EnsurePeriodOpenAsync(voucher.AccountingPeriod, cancellationToken);
+
+                // Optional Maker-Checker separation (Jira/Jimmy SoD control)
+                var enforceSeparation = await globalSettings.GetBoolSettingAsync(SettingsMap.EnforceMakerCheckerSeparation);
+                if (enforceSeparation && string.Equals(voucher.CreatedByUserId, actorUserId, StringComparison.Ordinal))
+                {
+                    throw new AccountingInvariantException("MakerCheckerViolation",
+                        "Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator.");
+                }
+
+                // Invariant 1: Strict Debit/Credit Balance on Posting
+                var entries = voucher.Entries.ToList();
+                if (entries.Count < 2)
+                {
+                    throw new AccountingInvariantException("InsufficientEntries",
+                        "A voucher must have at least two entries before posting.");
+                }
+
+                if (entries.Any(e => e.Amount <= 0))
+                {
+                    throw new AccountingInvariantException("NonPositiveEntryAmount",
+                        "Every voucher entry amount must be strictly greater than zero.");
+                }
+
+                var debitSum = entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
+                var creditSum = entries.Where(e => e.Direction == EntryDirection.Credit).Sum(e => e.Amount);
+                if (debitSum <= 0 || debitSum != creditSum)
+                {
+                    throw new AccountingInvariantException("UnbalancedVoucher",
+                        $"Debit total ({debitSum:N2}) must strictly equal credit total ({creditSum:N2}) and be greater than zero.");
+                }
+
+                // Invariant 4: Negative-balance / over-amortization prevention for accounts with AllowNegativeBalance == false
+                await EnsureNoForbiddenNegativeBalancesAsync(entries, cancellationToken);
+
+                // Synchronize linked hardware asset transitions & depreciation strictly on posting (Invariant 6 & 4)
+                await ApplyAssetLifecycleUpdatesOnPostAsync(voucher, entries, cancellationToken);
+
+                // Issue sequential statutory voucher number strictly on posting so deleted drafts never leave gaps
+                voucher.WordNo = await GenerateNextPostedWordNoAsync(voucher.AccountingPeriod, cancellationToken);
+                voucher.Status = VoucherStatus.Posted;
+                voucher.PostedByUserId = actorUserId;
+                voucher.PostedAtUtc = DateTime.UtcNow;
+
+                await db.SaveChangesAsync(cancellationToken);
+                if (tx is not null)
+                {
+                    await tx.CommitAsync(cancellationToken);
+                }
+
+                return await GetVoucherByIdAsync(voucher.Id, cancellationToken)
+                       ?? throw new InvalidOperationException("Posted voucher could not be reloaded.");
+            }
+            catch (DbUpdateException) when (attempt + 1 < MaxWordNoRetries)
+            {
+                if (tx is not null)
+                {
+                    await tx.RollbackAsync(cancellationToken);
+                }
+                db.ChangeTracker.Clear();
+            }
         }
 
-        // Invariant 3: Closed-period guard
-        await EnsurePeriodOpenAsync(voucher.AccountingPeriod, cancellationToken);
-
-        // Optional Maker-Checker separation (Jira/Jimmy SoD control)
-        var enforceSeparation = await globalSettings.GetBoolSettingAsync(SettingsMap.EnforceMakerCheckerSeparation);
-        if (enforceSeparation && string.Equals(voucher.CreatedByUserId, actorUserId, StringComparison.Ordinal))
-        {
-            throw new AccountingInvariantException("MakerCheckerViolation",
-                "Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator.");
-        }
-
-        // Invariant 1: Strict Debit/Credit Balance on Posting
-        var entries = voucher.Entries.ToList();
-        if (entries.Count < 2)
-        {
-            throw new AccountingInvariantException("InsufficientEntries",
-                "A voucher must have at least two entries before posting.");
-        }
-
-        if (entries.Any(e => e.Amount <= 0))
-        {
-            throw new AccountingInvariantException("NonPositiveEntryAmount",
-                "Every voucher entry amount must be strictly greater than zero.");
-        }
-
-        var debitSum = entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
-        var creditSum = entries.Where(e => e.Direction == EntryDirection.Credit).Sum(e => e.Amount);
-        if (debitSum <= 0 || debitSum != creditSum)
-        {
-            throw new AccountingInvariantException("UnbalancedVoucher",
-                $"Debit total ({debitSum:N2}) must strictly equal credit total ({creditSum:N2}) and be greater than zero.");
-        }
-
-        // Invariant 4: Negative-balance / over-amortization prevention for accounts with AllowNegativeBalance == false
-        await EnsureNoForbiddenNegativeBalancesAsync(entries, cancellationToken);
-
-        // Synchronize linked hardware asset transitions & depreciation strictly on posting (Invariant 6 & 4)
-        await ApplyAssetLifecycleUpdatesOnPostAsync(voucher, entries, cancellationToken);
-
-        voucher.Status = VoucherStatus.Posted;
-        voucher.PostedByUserId = actorUserId;
-        voucher.PostedAtUtc = DateTime.UtcNow;
-
-        await db.SaveChangesAsync(cancellationToken);
-        if (tx is not null)
-        {
-            await tx.CommitAsync(cancellationToken);
-        }
-
-        return await GetVoucherByIdAsync(voucher.Id, cancellationToken)
-               ?? throw new InvalidOperationException("Posted voucher could not be reloaded.");
+        throw new AccountingInvariantException("WordNoConflict", "Failed to allocate a unique statutory voucher number after retries.");
     }
 
     public async Task<Voucher> ReverseVoucherAsync(
@@ -499,6 +564,12 @@ public class VoucherService(
                 "A reversing voucher cannot be reversed again.");
         }
 
+        if (reversalDate < original.VoucherDate)
+        {
+            throw new AccountingInvariantException("ReversalDateBeforeOriginal",
+                $"Reversal date ({reversalDate:yyyy-MM-dd}) cannot be earlier than the original voucher date ({original.VoucherDate:yyyy-MM-dd}).");
+        }
+
         var reversalPeriod = FormatPeriod(reversalDate);
         await EnsurePeriodOpenAsync(reversalPeriod, cancellationToken);
 
@@ -507,6 +578,9 @@ public class VoucherService(
         var accountMap = await db.Accounts
             .Where(a => originalAccountIds.Contains(a.Id))
             .ToDictionaryAsync(a => a.Id, cancellationToken);
+
+        // Validate asset-register reversal preconditions before ledger negative-balance checks so callers get precise asset guidance
+        await ValidateAssetReversalPreconditionsAsync(original, originalEntries, accountMap, cancellationToken);
 
         // Invariant 4: Verify reversing entries will not violate AllowNegativeBalance or contra-asset bounds
         var simulatedReversalEntries = originalEntries.Select(entry => new VoucherEntry
@@ -534,6 +608,7 @@ public class VoucherService(
             {
                 var trackedOriginal = await db.Vouchers
                     .Include(v => v.Entries)
+                        .ThenInclude(e => e.Account)
                     .FirstAsync(v => v.Id == voucherId, cancellationToken);
                 if (trackedOriginal.Status == VoucherStatus.Reversed)
                 {
@@ -541,7 +616,10 @@ public class VoucherService(
                         "This voucher has already been reversed.");
                 }
 
-                var reversalWordNo = await GenerateNextWordNoAsync(reversalPeriod, cancellationToken);
+                // Revert linked asset register state and accumulated depreciation atomically with reversal
+                await RevertAssetLifecycleUpdatesOnReverseAsync(trackedOriginal, cancellationToken);
+
+                var reversalWordNo = await GenerateNextPostedWordNoAsync(reversalPeriod, cancellationToken);
                 var reversal = new Voucher
                 {
                     AccountingPeriod = reversalPeriod,
@@ -687,6 +765,15 @@ public class VoucherService(
         CancellationToken cancellationToken = default)
     {
         ValidatePeriodFormat(period);
+
+        var hasUnpostedDrafts = await db.Vouchers
+            .AnyAsync(v => v.AccountingPeriod == period && v.Status == VoucherStatus.Draft, cancellationToken);
+        if (hasUnpostedDrafts)
+        {
+            throw new AccountingInvariantException("UnpostedDraftsExist",
+                $"Cannot close period {period} while unposted draft vouchers exist. Post or delete all drafts in {period} first.");
+        }
+
         var existing = await db.AccountingPeriodLocks.FirstOrDefaultAsync(p => p.Period == period, cancellationToken);
         if (existing is null)
         {
@@ -721,9 +808,8 @@ public class VoucherService(
             return null;
         }
 
+        // Preserve historical ClosedByUserId and ClosedAtUtc for audit trail instead of erasing them
         existing.IsClosed = false;
-        existing.ClosedByUserId = null;
-        existing.ClosedAtUtc = null;
         await db.SaveChangesAsync(cancellationToken);
         return existing;
     }
@@ -808,9 +894,14 @@ public class VoucherService(
         {
             if (asset.State == AssetLifecycleState.InInventory)
             {
-                if (entries.Any(e => e.Account.Code == StandardAccountCodes.PrimaryOperatingCost && e.Direction == EntryDirection.Debit))
+                var cogsEntry = entries.FirstOrDefault(e => e.Account.Code == StandardAccountCodes.PrimaryOperatingCost && e.Direction == EntryDirection.Debit);
+                if (cogsEntry is not null)
                 {
                     asset.State = AssetLifecycleState.DeliveredToProject;
+                    if (cogsEntry.ProjectTagId.HasValue)
+                    {
+                        asset.ProjectTagId = cogsEntry.ProjectTagId;
+                    }
                 }
                 else if (entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Debit))
                 {
@@ -861,6 +952,145 @@ public class VoucherService(
                 asset.AccumulatedDepreciation = decimal.Round(asset.AccumulatedDepreciation + depEntry.Amount, 2, MidpointRounding.AwayFromZero);
             }
         }
+    }
+
+    private async Task ValidateAssetReversalPreconditionsAsync(
+        Voucher original,
+        IReadOnlyList<VoucherEntry> originalEntries,
+        IReadOnlyDictionary<int, Account> accountMap,
+        CancellationToken cancellationToken)
+    {
+        var linkedAssets = await FindAssetsForVoucherAsync(original.Id, originalEntries, cancellationToken);
+        var isCapitalization = originalEntries.Any(e =>
+            accountMap.TryGetValue(e.AccountId, out var acc) &&
+            acc.Code == StandardAccountCodes.FixedAssets &&
+            e.Direction == EntryDirection.Debit);
+
+        if (isCapitalization)
+        {
+            foreach (var asset in linkedAssets)
+            {
+                if (asset.State == AssetLifecycleState.Disposed)
+                {
+                    throw new AccountingInvariantException("CannotReverseCapitalizationOfDisposedAsset",
+                        $"Cannot reverse capitalization voucher for disposed asset '{asset.Name}'. Reverse the disposal voucher first.");
+                }
+
+                if (asset.AccumulatedDepreciation > 0m)
+                {
+                    throw new AccountingInvariantException("CannotReverseCapitalizationWithDepreciation",
+                        $"Cannot reverse capitalization voucher for '{asset.Name}' while accumulated depreciation ({asset.AccumulatedDepreciation:N2}) is posted. Reverse its depreciation vouchers first.");
+                }
+            }
+        }
+
+        if (original.SourceType == VoucherSourceType.Depreciation)
+        {
+            foreach (var asset in linkedAssets)
+            {
+                if (asset.State == AssetLifecycleState.Disposed)
+                {
+                    throw new AccountingInvariantException("CannotReverseDepreciationOfDisposedAsset",
+                        $"Cannot reverse depreciation for disposed asset '{asset.Name}'. Reverse the disposal voucher first.");
+                }
+            }
+        }
+    }
+
+    private async Task RevertAssetLifecycleUpdatesOnReverseAsync(
+        Voucher original,
+        CancellationToken cancellationToken)
+    {
+        var entries = original.Entries.ToList();
+        var linkedAssets = await FindAssetsForVoucherAsync(original.Id, entries, cancellationToken);
+
+        var isCapitalization = entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Debit);
+        var isDelivery = entries.Any(e => e.Account.Code == StandardAccountCodes.PrimaryOperatingCost && e.Direction == EntryDirection.Debit);
+        var isDisposal = entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Credit);
+
+        foreach (var asset in linkedAssets)
+        {
+            if (isCapitalization && asset.State == AssetLifecycleState.FixedAsset)
+            {
+                if (asset.AccumulatedDepreciation > 0m)
+                {
+                    throw new AccountingInvariantException("CannotReverseCapitalizationWithDepreciation",
+                        $"Cannot reverse capitalization voucher for '{asset.Name}' while accumulated depreciation ({asset.AccumulatedDepreciation:N2}) is posted. Reverse its depreciation vouchers first.");
+                }
+
+                asset.State = AssetLifecycleState.InInventory;
+                if (asset.StateChangedVoucherId == original.Id)
+                {
+                    asset.StateChangedVoucherId = null;
+                }
+                asset.UsefulLifeMonths = null;
+                asset.ResidualValue = 0m;
+                asset.InServiceDate = null;
+            }
+            else if (isDelivery && asset.State == AssetLifecycleState.DeliveredToProject)
+            {
+                asset.State = AssetLifecycleState.InInventory;
+                if (asset.StateChangedVoucherId == original.Id)
+                {
+                    asset.StateChangedVoucherId = null;
+                }
+            }
+            else if (isDisposal && asset.State == AssetLifecycleState.Disposed)
+            {
+                asset.State = AssetLifecycleState.FixedAsset;
+                if (asset.StateChangedVoucherId == original.Id)
+                {
+                    asset.StateChangedVoucherId = null;
+                }
+            }
+        }
+
+        if (original.SourceType == VoucherSourceType.Depreciation)
+        {
+            var depCreditEntries = entries
+                .Where(e => e.Account.Code == StandardAccountCodes.AccumulatedDepreciation && e.Direction == EntryDirection.Credit)
+                .ToList();
+
+            foreach (var depEntry in depCreditEntries)
+            {
+                var assetId = ParseAssetIdFromMemo(depEntry.Memo);
+                if (!assetId.HasValue)
+                {
+                    continue;
+                }
+
+                var asset = await db.AssetRegisterItems.FirstOrDefaultAsync(a => a.Id == assetId.Value, cancellationToken);
+                if (asset is null)
+                {
+                    continue;
+                }
+
+                if (asset.State == AssetLifecycleState.Disposed)
+                {
+                    throw new AccountingInvariantException("CannotReverseDepreciationOfDisposedAsset",
+                        $"Cannot reverse depreciation for disposed asset '{asset.Name}'. Reverse the disposal voucher first.");
+                }
+
+                asset.AccumulatedDepreciation = Math.Max(0m, decimal.Round(asset.AccumulatedDepreciation - depEntry.Amount, 2, MidpointRounding.AwayFromZero));
+            }
+        }
+    }
+
+    private async Task<List<AssetRegisterItem>> FindAssetsForVoucherAsync(
+        int voucherId,
+        IReadOnlyList<VoucherEntry> entries,
+        CancellationToken cancellationToken)
+    {
+        var memoAssetIds = entries
+            .Select(e => ParseAssetIdFromMemo(e.Memo))
+            .Where(id => id.HasValue)
+            .Select(id => id!.Value)
+            .Distinct()
+            .ToArray();
+
+        return await db.AssetRegisterItems
+            .Where(a => a.StateChangedVoucherId == voucherId || memoAssetIds.Contains(a.Id))
+            .ToListAsync(cancellationToken);
     }
 
     private static int? ParseAssetIdFromMemo(string? memo)
@@ -1092,12 +1322,16 @@ public class VoucherService(
         return warnings;
     }
 
-    private async Task<string> GenerateNextWordNoAsync(string period, CancellationToken cancellationToken)
+    private static string GenerateDraftWordNo() => $"草-{Guid.NewGuid():N}"[..10].ToUpperInvariant();
+
+    private async Task<string> GenerateNextPostedWordNoAsync(string period, CancellationToken cancellationToken)
     {
         var compactPeriod = period.Replace("-", string.Empty);
         var prefix = $"记-{compactPeriod}-";
         var existingWordNos = await db.Vouchers
-            .Where(v => v.AccountingPeriod == period && v.WordNo.StartsWith(prefix))
+            .Where(v => v.AccountingPeriod == period &&
+                        v.Status != VoucherStatus.Draft &&
+                        v.WordNo.StartsWith(prefix))
             .Select(v => v.WordNo)
             .ToListAsync(cancellationToken);
 

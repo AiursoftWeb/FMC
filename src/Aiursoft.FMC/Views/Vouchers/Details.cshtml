@@ -1,6 +1,7 @@
 @using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Ledger
 @inject EnumLocalizer EnumLocalizer
 @model Aiursoft.FMC.Models.VouchersViewModels.VoucherDetailsViewModel
 @{
@@ -156,11 +157,11 @@
                 {
                     <form asp-action="AttachEvidence" asp-route-id="@v.Id" method="post" class="border-top pt-3">
                         <div class="mb-2">
-                            <label class="form-label small">@Localizer["Upload Invoice / Receipt / Bank Slip (PDF, PNG, JPG, OFD)"]</label>
+                            <label class="form-label small">@Localizer["Upload Invoice / Receipt / Bank Slip (PDF, OFD, XML, PNG, JPG)"]</label>
                             <input type="file" id="voucher-vault-file-input" class="form-control form-control-sm"
                                    data-upload-url="@Model.AttachmentUploadEndpoint"
                                    data-upload-failed="@Localizer["File upload failed."]"
-                                   accept=".pdf,.png,.jpg,.jpeg,.webp,.ofd" />
+                                   accept=".pdf,.png,.jpg,.jpeg,.webp,.ofd,.xml" />
                         </div>
                         <input type="hidden" name="storagePath" id="voucher-vault-storage-path" />
                         <input type="hidden" name="fileName" id="voucher-vault-file-name" />
@@ -193,7 +194,7 @@
                     <form asp-action="Reverse" asp-route-id="@v.Id" method="post" class="row g-2">
                         <div class="col-md-5">
                             <label class="form-label small">@Localizer["Reversal Date"]</label>
-                            <input name="reversalDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
+                            <input name="reversalDate" type="date" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
                         </div>
                         <div class="col-md-7">
                             <label class="form-label small">@Localizer["Reason (Required)"]</label>

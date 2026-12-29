@@ -49,6 +49,7 @@ public sealed record VoucherTemplateRequest(
     decimal PrepaymentOffsetAmount = 0m,
     bool PaidByEmployeeAdvance = false,
     bool ChargeToInventory = false,
+    bool IsLongTermOverOneYear = false,
     string? ExpenseAccountCode = null,
     VoucherSourceType SourceType = VoucherSourceType.Manual);
 

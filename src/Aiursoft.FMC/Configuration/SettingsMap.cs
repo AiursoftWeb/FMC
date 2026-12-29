@@ -140,7 +140,7 @@ public class SettingsMap
             Description = Localizer["Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)."],
             Type = SettingType.Text,
             DefaultValue = "",
-            Placeholder = "Prefer concise Chinese summaries with CNY amounts."
+            Placeholder = Localizer["Prefer concise Chinese summaries with CNY amounts."]
         }
     };
 }

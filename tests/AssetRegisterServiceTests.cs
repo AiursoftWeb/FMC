@@ -102,11 +102,38 @@ public class AssetRegisterServiceTests
             assetService.GenerateMonthlyDepreciationDraftAsync(laptopForOffice.Id, "2027-01", h.MakerUser.Id));
         Assert.AreEqual("OverDepreciationForbidden", overDepEx.Code);
 
-        // Dispose FixedAsset creates balanced disposal draft and transitions to Disposed upon posting
-        var disposeRes = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 5), h.MakerUser.Id);
+        // Dispose FixedAsset draft can be deleted cleanly without FK crash
+        var discardedDispose = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 5), h.MakerUser.Id);
+        Assert.IsNotNull(discardedDispose.GeneratedDraftVoucher);
+        await h.Vouchers.DeleteDraftAsync(discardedDispose.GeneratedDraftVoucher.Id);
+        var stillFixed = await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForOffice.Id);
+        Assert.AreEqual(AssetLifecycleState.FixedAsset, stillFixed.State);
+        Assert.IsNull(stillFixed.StateChangedVoucherId);
+
+        // Dispose FixedAsset via statutory 1606 Liquidation -> 5711 Non-Operating Expense (never 5602 Administrative)
+        var disposeRes = await assetService.DisposeFixedAssetAsync(laptopForOffice.Id, new DateOnly(2027, 1, 6), h.MakerUser.Id, disposalProceeds: 500m);
         Assert.IsNotNull(disposeRes.GeneratedDraftVoucher);
+        Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssetLiquidation));
+        Assert.IsTrue(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.NonOperatingExpenses && e.Amount == 1500m));
+        Assert.IsFalse(disposeRes.GeneratedDraftVoucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.AdministrativeExpenses));
+
         await h.Vouchers.PostVoucherAsync(disposeRes.GeneratedDraftVoucher.Id, h.CheckerUser.Id);
         var disposed = await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForOffice.Id);
         Assert.AreEqual(AssetLifecycleState.Disposed, disposed.State);
+
+        // Reversing disposal voucher reverts state cleanly back to FixedAsset; reversing depreciation reverts AccumulatedDepreciation
+        await h.Vouchers.ReverseVoucherAsync(disposeRes.GeneratedDraftVoucher.Id, new DateOnly(2027, 1, 7), "Reversal test", h.CheckerUser.Id);
+        var revertedToFixed = await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForOffice.Id);
+        Assert.AreEqual(AssetLifecycleState.FixedAsset, revertedToFixed.State);
+        Assert.IsNull(revertedToFixed.StateChangedVoucherId);
+
+        // Reversing capitalization while depreciation is still posted must be blocked
+        var capRevBlocked = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.ReverseVoucherAsync(cap.GeneratedDraftVoucher.Id, new DateOnly(2027, 1, 8), "Blocked while depreciated", h.CheckerUser.Id));
+        Assert.AreEqual("CannotReverseCapitalizationWithDepreciation", capRevBlocked.Code);
+
+        // Reversing depreciation reduces AccumulatedDepreciation back to 5,000
+        await h.Vouchers.ReverseVoucherAsync(dep2.Id, new DateOnly(2027, 1, 8), "Reverse Dec depreciation", h.CheckerUser.Id);
+        Assert.AreEqual(5000m, (await h.Db.AssetRegisterItems.SingleAsync(a => a.Id == laptopForOffice.Id)).AccumulatedDepreciation);
     }
 }

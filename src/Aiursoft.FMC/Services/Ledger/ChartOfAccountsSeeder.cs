@@ -14,6 +14,7 @@ public static class StandardAccountCodes
     public const string Inventory = "1405";
     public const string FixedAssets = "1601";
     public const string AccumulatedDepreciation = "1602";
+    public const string FixedAssetLiquidation = "1606";
     public const string IntangibleAssets = "1701";
     public const string AccumulatedAmortization = "1702";
     public const string LongTermDeferredExpenses = "1801";
@@ -32,10 +33,13 @@ public static class StandardAccountCodes
 
     public const string PrimaryOperatingRevenue = "5001";
     public const string OtherOperatingRevenue = "5051";
+    public const string NonOperatingIncome = "5301";
     public const string PrimaryOperatingCost = "5401";
+    public const string TaxesAndSurcharges = "5403";
     public const string SellingExpenses = "5601";
     public const string AdministrativeExpenses = "5602";
     public const string FinancialExpenses = "5603";
+    public const string NonOperatingExpenses = "5711";
     public const string IncomeTaxExpense = "5801";
 }
 
@@ -50,25 +54,26 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
 {
     public static readonly IReadOnlyList<PresetAccountDefinition> Presets =
     [
-        // Asset (11 accounts, including 1123 Prepayments)
+        // Asset (12 accounts: cash/inventory/fixed/intangible/deferred disallow negative; current receivables/prepayments allow contra/reclassification)
         new(StandardAccountCodes.Cash, "库存现金", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.Bank, "银行存款", AccountCategory.Asset, EntryDirection.Debit),
-        new(StandardAccountCodes.AccountsReceivable, "应收账款", AccountCategory.Asset, EntryDirection.Debit),
-        new(StandardAccountCodes.Prepayments, "预付账款", AccountCategory.Asset, EntryDirection.Debit),
-        new(StandardAccountCodes.OtherReceivables, "其他应收款", AccountCategory.Asset, EntryDirection.Debit),
+        new(StandardAccountCodes.AccountsReceivable, "应收账款", AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: true),
+        new(StandardAccountCodes.Prepayments, "预付账款", AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: true),
+        new(StandardAccountCodes.OtherReceivables, "其他应收款", AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: true),
         new(StandardAccountCodes.Inventory, "库存商品", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.FixedAssets, "固定资产", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.AccumulatedDepreciation, "累计折旧", AccountCategory.Asset, EntryDirection.Credit),
+        new(StandardAccountCodes.FixedAssetLiquidation, "固定资产清理", AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: true),
         new(StandardAccountCodes.IntangibleAssets, "无形资产", AccountCategory.Asset, EntryDirection.Debit),
         new(StandardAccountCodes.AccumulatedAmortization, "累计摊销", AccountCategory.Asset, EntryDirection.Credit),
         new(StandardAccountCodes.LongTermDeferredExpenses, "长期待摊费用", AccountCategory.Asset, EntryDirection.Debit),
 
-        // Liability (5 accounts)
-        new(StandardAccountCodes.AccountsPayable, "应付账款", AccountCategory.Liability, EntryDirection.Credit),
-        new(StandardAccountCodes.UnearnedRevenue, "预收账款", AccountCategory.Liability, EntryDirection.Credit),
+        // Liability (5 accounts: payables/unearned/taxes allow contra/reclassification; payroll payable stays guarded)
+        new(StandardAccountCodes.AccountsPayable, "应付账款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
+        new(StandardAccountCodes.UnearnedRevenue, "预收账款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
         new(StandardAccountCodes.EmployeePayrollPayable, "应付职工薪酬", AccountCategory.Liability, EntryDirection.Credit),
         new(StandardAccountCodes.TaxesPayable, "应交税费", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
-        new(StandardAccountCodes.OtherPayables, "其他应付款", AccountCategory.Liability, EntryDirection.Credit),
+        new(StandardAccountCodes.OtherPayables, "其他应付款", AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: true),
 
         // Equity (3 accounts)
         new(StandardAccountCodes.PaidInCapital, "实收资本", AccountCategory.Equity, EntryDirection.Credit),
@@ -78,27 +83,36 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
         // Cost (1 account)
         new(StandardAccountCodes.ProjectFulfillmentCost, "生产成本（项目履约成本）", AccountCategory.Cost, EntryDirection.Debit),
 
-        // Revenue & Expense / P&L (7 accounts)
+        // Revenue & Expense / P&L (10 accounts, including 5301/5403/5711 per Small Enterprise Accounting Standards)
         new(StandardAccountCodes.PrimaryOperatingRevenue, "主营业务收入", AccountCategory.Revenue, EntryDirection.Credit),
         new(StandardAccountCodes.OtherOperatingRevenue, "其他业务收入", AccountCategory.Revenue, EntryDirection.Credit),
+        new(StandardAccountCodes.NonOperatingIncome, "营业外收入", AccountCategory.Revenue, EntryDirection.Credit),
         new(StandardAccountCodes.PrimaryOperatingCost, "主营业务成本", AccountCategory.Expense, EntryDirection.Debit),
+        new(StandardAccountCodes.TaxesAndSurcharges, "税金及附加", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.SellingExpenses, "销售费用", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.AdministrativeExpenses, "管理费用", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.FinancialExpenses, "财务费用", AccountCategory.Expense, EntryDirection.Debit, AllowNegativeBalance: true),
+        new(StandardAccountCodes.NonOperatingExpenses, "营业外支出", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.IncomeTaxExpense, "所得税费用", AccountCategory.Expense, EntryDirection.Debit)
     ];
 
     public async Task<int> SeedAsync(CancellationToken cancellationToken = default)
     {
-        var existingCodes = await db.Accounts
-            .Select(a => a.Code)
-            .ToHashSetAsync(cancellationToken);
+        var existingByCode = await db.Accounts
+            .ToDictionaryAsync(a => a.Code, StringComparer.Ordinal, cancellationToken);
 
         var added = 0;
+        var updated = false;
         foreach (var preset in Presets)
         {
-            if (existingCodes.Contains(preset.Code))
+            if (existingByCode.TryGetValue(preset.Code, out var existing))
             {
+                // Keep system preset negative-balance guard aligned with accounting standards on upgrade
+                if (existing.IsSystemPreset && existing.AllowNegativeBalance != preset.AllowNegativeBalance)
+                {
+                    existing.AllowNegativeBalance = preset.AllowNegativeBalance;
+                    updated = true;
+                }
                 continue;
             }
 
@@ -116,7 +130,7 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
             added++;
         }
 
-        if (added > 0)
+        if (added > 0 || updated)
         {
             await db.SaveChangesAsync(cancellationToken);
         }

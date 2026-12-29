@@ -119,7 +119,7 @@ public class AssetsController(
         try
         {
             var result = await assetService.DeliverToProjectAsync(id, projectTagId, deliveryDate, userId, cancellationToken);
-            TempData["Success"] = localizer["Hardware delivered to project. COGS draft voucher {0} created for review.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
+            TempData["Success"] = localizer["Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
         }
         catch (AccountingInvariantException ex)
         {
@@ -148,7 +148,7 @@ public class AssetsController(
         try
         {
             var result = await assetService.CapitalizeToFixedAssetAsync(id, usefulLifeMonths, residualValue, inServiceDate, userId, cancellationToken);
-            TempData["Success"] = localizer["Hardware capitalized as fixed asset. Draft voucher {0} created for review.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
+            TempData["Success"] = localizer["Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
         }
         catch (AccountingInvariantException ex)
         {
@@ -190,7 +190,10 @@ public class AssetsController(
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Policy = AppPermissionNames.CanManageAssets)]
-    public async Task<IActionResult> Dispose(int id, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Dispose(
+        int id,
+        decimal disposalProceeds = 0m,
+        CancellationToken cancellationToken = default)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
@@ -200,8 +203,8 @@ public class AssetsController(
 
         try
         {
-            var result = await assetService.DisposeFixedAssetAsync(id, DateOnly.FromDateTime(DateTime.UtcNow), userId, cancellationToken);
-            TempData["Success"] = localizer["Fixed asset disposal draft voucher {0} created. State updates upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
+            var result = await assetService.DisposeFixedAssetAsync(id, ChinaCalendar.Today(), userId, disposalProceeds, cancellationToken);
+            TempData["Success"] = localizer["Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
         }
         catch (AccountingInvariantException ex)
         {

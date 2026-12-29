@@ -89,9 +89,9 @@
     </div>
     <div class="col-md-3">
         <div class="card h-100"><div class="card-body">
-            <div class="text-muted small">@Localizer["Gross Margin"]</div>
+            <div class="text-muted small">@Localizer["Project Contribution Margin"]</div>
             <div class="h3 mb-1 @(d.GrossMargin < 0 ? "text-danger" : "text-success")">¥@d.GrossMargin.ToString("N2", CultureInfo.InvariantCulture)</div>
-            <div class="small text-muted">@Localizer["Margin Rate"]: @(d.GrossMarginPercent.HasValue ? $"{d.GrossMarginPercent.Value.ToString("N2", CultureInfo.InvariantCulture)}%" : "—")</div>
+            <div class="small text-muted">@Localizer["Management basis (revenue less WIP, COGS & tagged expenses)"]: @(d.GrossMarginPercent.HasValue ? $"{d.GrossMarginPercent.Value.ToString("N2", CultureInfo.InvariantCulture)}%" : "—")</div>
         </div></div>
     </div>
     <div class="col-md-3">
@@ -227,7 +227,7 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <input name="EffectiveDate" type="date" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
+                                <input name="EffectiveDate" type="date" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
                             </div>
                             <div class="col-md-4">
                                 <input name="DeltaAmount" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" data-money-allow-negative="true" placeholder="@Localizer["Delta (+/-)"]" />
@@ -375,9 +375,25 @@
                                     }
                                     <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
                                 </td>
-                                <td class="small">@t.AccountCode @t.AccountName</td>
                                 <td class="small">
-                                    @t.Summary
+                                    @if (t.IsAggregatedPayroll)
+                                    {
+                                        <span>@t.AccountCode @Localizer["Project Fulfillment Cost"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@t.AccountCode @t.AccountName</span>
+                                    }
+                                </td>
+                                <td class="small">
+                                    @if (t.IsAggregatedPayroll)
+                                    {
+                                        @Localizer["Aggregated Capitalized Project Labor (Confidential)"]
+                                    }
+                                    else
+                                    {
+                                        @t.Summary
+                                    }
                                     @foreach (var att in t.Attachments)
                                     {
                                         <div><button type="button" class="btn btn-link btn-sm p-0" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button></div>

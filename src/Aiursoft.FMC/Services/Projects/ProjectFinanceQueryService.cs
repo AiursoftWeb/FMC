@@ -55,7 +55,8 @@ public sealed record ProjectVoucherTraceItem(
     DateOnly? DueDate,
     string? InvoiceNo,
     string? Memo,
-    IReadOnlyList<ProjectAttachmentTrace> Attachments);
+    IReadOnlyList<ProjectAttachmentTrace> Attachments,
+    bool IsAggregatedPayroll = false);
 
 public sealed record ProjectAttachmentTrace(
     int AttachmentId,
@@ -217,7 +218,9 @@ public class ProjectFinanceQueryService(
             })
             .ToListAsync(cancellationToken);
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = ChinaCalendar.Today();
+        var varianceThreshold = await projectManagement.GetVarianceThresholdPercentAsync();
+        var varianceMultiplier = 1m + varianceThreshold / 100m;
         var results = new List<ProjectPortfolioItem>(projects.Count);
 
         foreach (var project in projects)
@@ -253,7 +256,7 @@ public class ProjectFinanceQueryService(
             var alerts = 0;
             if (overdueAr > 0) alerts++;
             if (project.SpendingCap.HasValue && (actualCost + pendingDraftCost) > project.SpendingCap.Value) alerts++;
-            if (forecast > 0 && actualCost > forecast * 1.05m) alerts++;
+            if (forecast > 0 && actualCost > forecast * varianceMultiplier) alerts++;
 
             results.Add(new ProjectPortfolioItem(
                 project.Id,
@@ -305,6 +308,8 @@ public class ProjectFinanceQueryService(
             .Include(e => e.Account)
             .Include(e => e.Voucher)
                 .ThenInclude(v => v.Attachments)
+            .Include(e => e.Voucher)
+                .ThenInclude(v => v.ReversedVoucher)
             .OrderByDescending(e => e.Voucher.VoucherDate)
             .ThenByDescending(e => e.VoucherId)
             .ThenBy(e => e.LineNo)
@@ -319,7 +324,7 @@ public class ProjectFinanceQueryService(
         var activePostedMetrics = activePostedEntries.Select(e => new EntryMetricRow(
             projectTagId, e.Account.Code, e.Voucher.Status, e.Voucher.SourceType, e.Direction, e.Amount, e.Counterparty, e.DueDate, e.InvoiceNo)).ToList();
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = ChinaCalendar.Today();
         var revenue = SumCreditNet(bookedMetrics, RevenueAccountCodes);
         // Invoiced total reflects active billed AR debits (does not drop when the customer pays)
         var invoicedTotal = activePostedEntries
@@ -358,10 +363,15 @@ public class ProjectFinanceQueryService(
             e.Memo,
             e.Voucher.Attachments.Select(a => new ProjectAttachmentTrace(a.Id, a.FileName, a.Kind)).ToList());
 
-        // Invariant 7: Never expose individual payroll vouchers in project drill-down traces; aggregate capitalized labor as one summary row
-        var nonPayrollBooked = bookedEntries.Where(e => e.Voucher.SourceType != VoucherSourceType.Payroll).ToList();
+        // Invariant 7: Never expose individual payroll vouchers OR reversals of payroll vouchers in project drill-down traces;
+        // aggregate net capitalized labor as one confidential summary row.
+        static bool IsPayrollRelated(Voucher v) =>
+            v.SourceType == VoucherSourceType.Payroll ||
+            v.ReversedVoucher?.SourceType == VoucherSourceType.Payroll;
+
+        var nonPayrollBooked = bookedEntries.Where(e => !IsPayrollRelated(e.Voucher)).ToList();
         var payrollLaborNet = bookedEntries
-            .Where(e => e.Voucher.SourceType == VoucherSourceType.Payroll && CostAccountCodes.Contains(e.Account.Code))
+            .Where(e => IsPayrollRelated(e.Voucher) && CostAccountCodes.Contains(e.Account.Code))
             .Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount);
 
         var revenueAndAr = nonPayrollBooked
@@ -390,20 +400,21 @@ public class ProjectFinanceQueryService(
                 WordNo: "—",
                 VoucherDate: today,
                 Status: VoucherStatus.Posted,
-                Summary: "Aggregated Capitalized Project Labor (Payroll Confidential)",
+                Summary: string.Empty,
                 AccountCode: StandardAccountCodes.ProjectFulfillmentCost,
-                AccountName: "生产成本（项目履约成本）",
+                AccountName: string.Empty,
                 Direction: EntryDirection.Debit,
                 Amount: payrollLaborNet,
                 Counterparty: null,
                 DueDate: null,
                 InvoiceNo: null,
-                Memo: "Aggregated total only (RBAC payroll isolation)",
-                Attachments: []));
+                Memo: null,
+                Attachments: [],
+                IsAggregatedPayroll: true));
         }
 
         var draftTraces = draftEntries
-            .Where(e => e.Voucher.SourceType != VoucherSourceType.Payroll)
+            .Where(e => !IsPayrollRelated(e.Voucher))
             .Select(ToTrace)
             .ToList();
 
@@ -475,7 +486,7 @@ public class ProjectFinanceQueryService(
         }
 
         var rows = await query.ToListAsync(cancellationToken);
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = ChinaCalendar.Today();
 
         // Group by (ProjectTagId, Counterparty, InvoiceNo) and apply FIFO settlement across origination entries
         var grouped = rows.GroupBy(e => new

@@ -48,6 +48,7 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
             })
             .ToListAsync(cancellationToken);
 
+        var yearPrefix = period.Length >= 4 ? period[..4] : period;
         var rows = new List<TrialBalanceRow>();
         decimal totalPeriodDebit = 0m;
         decimal totalPeriodCredit = 0m;
@@ -56,13 +57,18 @@ public class TrialBalanceService(TemplateDbContext db) : IScopedDependency
 
         foreach (var account in accounts)
         {
+            // P&L accounts (Revenue / Expense) accumulate strictly within the current fiscal year (never carry prior-year P&L into Jan opening)
+            var isPnlAccount = account.Category is AccountCategory.Revenue or AccountCategory.Expense;
+
             var priorDebit = bookedEntries
                 .Where(e => e.AccountId == account.Id &&
+                            (!isPnlAccount || e.AccountingPeriod.StartsWith(yearPrefix, StringComparison.Ordinal)) &&
                             string.Compare(e.AccountingPeriod, period, StringComparison.Ordinal) < 0 &&
                             e.Direction == EntryDirection.Debit)
                 .Sum(e => e.Amount);
             var priorCredit = bookedEntries
                 .Where(e => e.AccountId == account.Id &&
+                            (!isPnlAccount || e.AccountingPeriod.StartsWith(yearPrefix, StringComparison.Ordinal)) &&
                             string.Compare(e.AccountingPeriod, period, StringComparison.Ordinal) < 0 &&
                             e.Direction == EntryDirection.Credit)
                 .Sum(e => e.Amount);

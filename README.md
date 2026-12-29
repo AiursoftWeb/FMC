@@ -281,7 +281,21 @@ The Docker image copies this file to `/data/appsettings.json` on its first start
     // Mainland China ICP license number. Empty hides it.
     // "Icp": "",
     // Application name shown in the web interface.
-    // "ProjectName": "Aiursoft FMC"
+    // "ProjectName": "Aiursoft FMC",
+    // Percentage threshold above budgeted forecast or unit price that triggers a procurement alert (default: 5).
+    // "ProcurementVarianceAlertPercent": "5",
+    // Entity VAT taxpayer classification: SmallScale or General.
+    // "TaxpayerStatus": "SmallScale",
+    // True: enforce that the accountant posting a voucher is a different user from the draft creator.
+    // "EnforceMakerCheckerSeparation": "False",
+    // Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). URLs ending with /v1 automatically append /chat/completions.
+    // "OpenAiAgentInstance": "",
+    // Model identifier available at the AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b).
+    // "OpenAiAgentModel": "",
+    // Bearer API key for the finance AI assistant (prefer environment override GlobalSettings__OpenAiAgentApiToken).
+    // "OpenAiAgentApiToken": "",
+    // Optional supplemental instruction appended to the finance AI assistant prompt.
+    // "OpenAiAgentCustomInstruction": ""
   },
   "Logging": {
     "LogLevel": {

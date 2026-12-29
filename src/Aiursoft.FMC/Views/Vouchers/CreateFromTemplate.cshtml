@@ -22,8 +22,8 @@
                         <option value="@VoucherTemplateKind.ProjectRevenueRecognition">@Localizer["1. Project Revenue Recognition (Dr 1122 / Cr 5001 + 2221)"]</option>
                         <option value="@VoucherTemplateKind.CustomerCollection">@Localizer["2. Customer Payment Collection (Dr 1002 / Cr 1122)"]</option>
                         <option value="@VoucherTemplateKind.PreSalesReimbursement">@Localizer["3. Expense / Pre-Sales Reimbursement (Dr Expense / Cr 1002 or 2241)"]</option>
-                        <option value="@VoucherTemplateKind.PrepaidRentUpfront">@Localizer["4. Annual Prepaid Rent Upfront (Dr 1801 / Cr 1002)"]</option>
-                        <option value="@VoucherTemplateKind.PrepaidRentAmortization">@Localizer["5. Monthly Rent Amortization (Dr 5602 / Cr 1801)"]</option>
+                        <option value="@VoucherTemplateKind.PrepaidRentUpfront">@Localizer["4. Prepaid Office Rent Upfront (Dr 1123 <=1yr or 1801 >1yr / Cr 1002)"]</option>
+                        <option value="@VoucherTemplateKind.PrepaidRentAmortization">@Localizer["5. Monthly Rent Amortization (Dr 5602 / Cr 1123 or 1801)"]</option>
                         <option value="@VoucherTemplateKind.HardwarePurchaseToInventory">@Localizer["6. Hardware Purchase to Inventory (Dr 1405 / Cr 1002)"]</option>
                         <option value="@VoucherTemplateKind.SupplierPrepayment">@Localizer["7. Supplier Prepayment (Dr 1123 / Cr 1002)"]</option>
                         <option value="@VoucherTemplateKind.SupplierInvoiceOffset">@Localizer["8. Supplier Acceptance & Prepayment Offset (Dr 4001/1405 / Cr 1123 + 2202)"]</option>
@@ -83,16 +83,22 @@
                         }
                     </select>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-check">
                         <input asp-for="PaidByEmployeeAdvance" class="form-check-input" />
                         <label asp-for="PaidByEmployeeAdvance" class="form-check-label">@Localizer["Paid personally by employee (payable to employee)"]</label>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-check">
                         <input asp-for="ChargeToInventory" class="form-check-input" />
                         <label asp-for="ChargeToInventory" class="form-check-label">@Localizer["Charge to inventory (1405) instead of project cost (4001)"]</label>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input asp-for="IsLongTermOverOneYear" class="form-check-input" />
+                        <label asp-for="IsLongTermOverOneYear" class="form-check-label">@Localizer["Prepaid lease exceeds 1 year (use 1801 instead of 1123)"]</label>
                     </div>
                 </div>
             </div>

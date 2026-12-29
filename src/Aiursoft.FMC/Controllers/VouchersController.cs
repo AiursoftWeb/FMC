@@ -144,6 +144,7 @@ public class VouchersController(
                     model.PrepaymentOffsetAmount,
                     model.PaidByEmployeeAdvance,
                     model.ChargeToInventory,
+                    model.IsLongTermOverOneYear,
                     model.ExpenseAccountCode),
                 userId,
                 cancellationToken);
@@ -169,6 +170,7 @@ public class VouchersController(
     [Authorize(Policy = AppPermissionNames.CanCreateVoucherDrafts)]
     public async Task<IActionResult> Create(int? projectTagId = null, CancellationToken cancellationToken = default)
     {
+        var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
         var model = new CreateManualVoucherViewModel
         {
             Entries =
@@ -176,7 +178,7 @@ public class VouchersController(
                 new() { Direction = EntryDirection.Debit, ProjectTagId = projectTagId },
                 new() { Direction = EntryDirection.Credit, ProjectTagId = projectTagId }
             ],
-            Accounts = await LoadAllEnabledAccountsAsync(cancellationToken),
+            Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken),
             Projects = await LoadProjectsAsync(cancellationToken)
         };
         return this.StackView(model);
@@ -195,6 +197,7 @@ public class VouchersController(
             return Challenge();
         }
 
+        var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
         var validLines = model.Entries
             .Where(e => e.AccountId > 0 && e.Amount > 0)
             .Select(e => new VoucherEntryDraftInput(
@@ -214,9 +217,21 @@ public class VouchersController(
             {
                 ModelState.AddModelError(string.Empty, localizer["Please enter at least two valid lines with positive amounts."].Value);
             }
-            model.Accounts = await LoadAllEnabledAccountsAsync(cancellationToken);
+            model.Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken);
             model.Projects = await LoadProjectsAsync(cancellationToken);
             return this.StackView(model);
+        }
+
+        if (!canViewPayroll)
+        {
+            var accountIds = validLines.Select(l => l.AccountId).Distinct().ToArray();
+            var touchesPayrollAccount = await db.Accounts.AnyAsync(
+                a => accountIds.Contains(a.Id) && a.Code == StandardAccountCodes.EmployeePayrollPayable,
+                cancellationToken);
+            if (touchesPayrollAccount)
+            {
+                return Forbid();
+            }
         }
 
         try
@@ -236,7 +251,7 @@ public class VouchersController(
         catch (AccountingInvariantException ex)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
-            model.Accounts = await LoadAllEnabledAccountsAsync(cancellationToken);
+            model.Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken);
             model.Projects = await LoadProjectsAsync(cancellationToken);
             return this.StackView(model);
         }
@@ -267,7 +282,7 @@ public class VouchersController(
                 VoucherService.GetVoucherVaultSubfolder(voucher.Id),
                 isVault: true,
                 maxSizeInMb: 20,
-                allowedExtensions: "pdf png jpg jpeg webp ofd")
+                allowedExtensions: "pdf png jpg jpeg webp ofd xml")
             : string.Empty;
 
         return this.StackView(new VoucherDetailsViewModel
@@ -550,12 +565,21 @@ public class VouchersController(
             .Select(p => new SelectProjectOption(p.Id, p.Code, p.Name))
             .ToListAsync(cancellationToken);
 
-    private async Task<IReadOnlyList<SelectAccountOption>> LoadAllEnabledAccountsAsync(CancellationToken cancellationToken) =>
-        await db.Accounts
-            .Where(a => a.IsEnabled)
+    private async Task<IReadOnlyList<SelectAccountOption>> LoadAllEnabledAccountsAsync(
+        bool includeConfidentialPayroll,
+        CancellationToken cancellationToken)
+    {
+        var query = db.Accounts.Where(a => a.IsEnabled);
+        if (!includeConfidentialPayroll)
+        {
+            query = query.Where(a => a.Code != StandardAccountCodes.EmployeePayrollPayable);
+        }
+
+        return await query
             .OrderBy(a => a.Code)
             .Select(a => new SelectAccountOption(a.Id, a.Code, a.Name))
             .ToListAsync(cancellationToken);
+    }
 
     private async Task<IReadOnlyList<SelectAccountOption>> LoadExpenseAccountsAsync(CancellationToken cancellationToken) =>
         await db.Accounts

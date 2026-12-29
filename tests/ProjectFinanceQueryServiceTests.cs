@@ -182,7 +182,18 @@ public class ProjectFinanceQueryServiceTests
         Assert.IsFalse(allTraces.Any(t => t.AccountCode == StandardAccountCodes.EmployeePayrollPayable));
         Assert.IsFalse(allTraces.Any(t => string.Equals(t.Counterparty, "Alice Secret Salary", StringComparison.Ordinal)));
         Assert.IsFalse(allTraces.Any(t => t.VoucherId == payrollVoucher.Voucher.Id));
-        Assert.IsTrue(dashboard.CostAndExpenseTraces.Any(t => t.VoucherId == 0 && t.Amount == 12000m));
+        Assert.IsTrue(dashboard.CostAndExpenseTraces.Any(t => t.IsAggregatedPayroll && t.VoucherId == 0 && t.Amount == 12000m));
+
+        // Reversing a payroll voucher must NEVER leak the reversal into project traces and must reduce aggregated labor net to 0
+        var payrollReversal = await h.Vouchers.ReverseVoucherAsync(
+            payrollVoucher.Voucher.Id,
+            new DateOnly(2026, 12, 16),
+            "Correct payroll allocation",
+            h.CheckerUser.Id);
+        var afterPayrollRev = await queryService.GetProjectDashboardAsync(project.Id);
+        Assert.IsFalse(afterPayrollRev.CostAndExpenseTraces.Any(t => t.VoucherId == payrollReversal.Id));
+        Assert.IsFalse(afterPayrollRev.CostAndExpenseTraces.Any(t => t.IsAggregatedPayroll));
+        Assert.AreEqual(48000m, afterPayrollRev.ActualCost);
 
         // Verify reversed cash receipt does NOT inflate CashReceived or CashPaid
         var mistakenReceipt = await h.Vouchers.CreateFromTemplateAsync(

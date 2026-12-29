@@ -1,6 +1,7 @@
 @using System.Globalization
 @using Aiursoft.FMC.Entities
 @using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Ledger
 @inject EnumLocalizer EnumLocalizer
 @model Aiursoft.FMC.Models.VouchersViewModels.VoucherIndexViewModel
 
@@ -113,7 +114,7 @@
         <div class="card-body">
             <form asp-action="TogglePeriodLock" method="post" class="row g-2 align-items-center mb-3">
                 <div class="col-md-3">
-                    <input name="period" required pattern="\d{4}-\d{2}" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM", CultureInfo.InvariantCulture)" class="form-control form-control-sm" placeholder="YYYY-MM" />
+                    <input name="period" required pattern="\d{4}-\d{2}" value="@ChinaCalendar.CurrentPeriod()" class="form-control form-control-sm" placeholder="YYYY-MM" />
                 </div>
                 <div class="col-auto">
                     <button type="submit" name="close" value="true" class="btn btn-sm btn-danger">@Localizer["Lock Period"]</button>

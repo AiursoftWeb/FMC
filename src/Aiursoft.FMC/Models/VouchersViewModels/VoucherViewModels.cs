@@ -51,7 +51,7 @@ public class CreateFromTemplateViewModel : UiStackLayoutViewModel
 
     [Required]
     [Display(Name = "Voucher Date")]
-    public DateOnly VoucherDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateOnly VoucherDate { get; set; } = ChinaCalendar.Today();
 
     [Required]
     [Range(0.01, 999999999999.99, ErrorMessage = "The {0} field must be positive.")]
@@ -91,6 +91,9 @@ public class CreateFromTemplateViewModel : UiStackLayoutViewModel
     [Display(Name = "Charge to inventory (1405) instead of project cost (4001)")]
     public bool ChargeToInventory { get; set; }
 
+    [Display(Name = "Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)")]
+    public bool IsLongTermOverOneYear { get; set; }
+
     [Display(Name = "Expense Account")]
     public string? ExpenseAccountCode { get; set; } = StandardAccountCodes.SellingExpenses;
 
@@ -107,7 +110,7 @@ public class CreateManualVoucherViewModel : UiStackLayoutViewModel
 
     [Required]
     [Display(Name = "Voucher Date")]
-    public DateOnly VoucherDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateOnly VoucherDate { get; set; } = ChinaCalendar.Today();
 
     [Required(ErrorMessage = "The {0} field is required.")]
     [MaxLength(500)]

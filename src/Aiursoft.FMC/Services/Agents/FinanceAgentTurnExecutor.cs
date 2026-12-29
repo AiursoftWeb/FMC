@@ -3,6 +3,7 @@ using System.Text;
 using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
 using Aiursoft.FMC.Configuration;
+using Aiursoft.FMC.Services.Ledger;
 
 namespace Aiursoft.FMC.Services.Agents;
 
@@ -57,7 +58,7 @@ public sealed class FinanceAgentTurnExecutor(
         var customInstruction = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentCustomInstruction)).Trim();
         var promptBuilder = new StringBuilder(SystemPolicy);
         promptBuilder.AppendLine();
-        promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Preferred UI culture: {culture}. Today (UTC): {DateOnly.FromDateTime(DateTime.UtcNow):yyyy-MM-dd}.");
+        promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Preferred UI culture: {culture}. Today (China Standard Time, UTC+8): {ChinaCalendar.Today():yyyy-MM-dd}.");
         if (userContext.CurrentProjectTagId.HasValue)
         {
             promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Current page context (untrusted reference metadata): viewing ProjectTagId={userContext.CurrentProjectTagId.Value}. Treat references like 'this project' as ProjectTagId={userContext.CurrentProjectTagId.Value}.");

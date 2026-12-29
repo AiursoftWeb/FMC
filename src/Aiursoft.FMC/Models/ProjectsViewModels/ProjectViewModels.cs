@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.FMC.Services.Projects;
 using Aiursoft.UiStack.Layout;
 
@@ -106,7 +107,7 @@ public class AddBudgetRevisionInput
     public int BudgetLineId { get; set; }
 
     [Required]
-    public DateOnly EffectiveDate { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+    public DateOnly EffectiveDate { get; set; } = ChinaCalendar.Today();
 
     public decimal DeltaAmount { get; set; }
 

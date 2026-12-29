@@ -176,7 +176,7 @@ public sealed class FinanceAgentToolCatalog(
                     """)),
                 async (args, ct) =>
                 {
-                    var period = args.Value<string>("period") ?? DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM", CultureInfo.InvariantCulture);
+                    var period = args.Value<string>("period") ?? ChinaCalendar.CurrentPeriod();
                     var tb = await trialBalance.GetTrialBalanceAsync(period, ct);
                     return JToken.FromObject(tb);
                 }));
@@ -257,6 +257,7 @@ public sealed class FinanceAgentToolCatalog(
                         "prepaymentOffsetAmount": { "type": "number" },
                         "paidByEmployeeAdvance": { "type": "boolean" },
                         "chargeToInventory": { "type": "boolean" },
+                        "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
                         "expenseAccountCode": { "type": "string" }
                       }
                     }
@@ -287,6 +288,7 @@ public sealed class FinanceAgentToolCatalog(
                         PrepaymentOffsetAmount: args.Value<decimal?>("prepaymentOffsetAmount") ?? 0m,
                         PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
                         ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
+                        IsLongTermOverOneYear: args.Value<bool?>("isLongTermOverOneYear") ?? false,
                         ExpenseAccountCode: args.Value<string>("expenseAccountCode"),
                         SourceType: VoucherSourceType.AiDraft);
 

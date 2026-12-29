@@ -32,26 +32,31 @@ public class ChartOfAccountsSeederTests
     }
 
     [TestMethod]
-    public async Task SeedAsync_IsIdempotent_AndSeeds27SmallEnterpriseAccountsIncludingPrepayments()
+    public async Task SeedAsync_IsIdempotent_AndSeeds31SmallEnterpriseAccountsWithCompliantGuards()
     {
         var seeder = new ChartOfAccountsSeeder(_db);
 
         var firstAdded = await seeder.SeedAsync();
         var secondAdded = await seeder.SeedAsync();
 
-        Assert.AreEqual(27, firstAdded);
+        Assert.AreEqual(31, firstAdded);
         Assert.AreEqual(0, secondAdded);
 
         var accounts = await _db.Accounts.OrderBy(a => a.Code).ToListAsync();
-        Assert.HasCount(27, accounts);
+        Assert.HasCount(31, accounts);
 
-        var prepayments = accounts.Single(a => a.Code == StandardAccountCodes.Prepayments);
-        Assert.AreEqual(AccountCategory.Asset, prepayments.Category);
-        Assert.AreEqual(EntryDirection.Debit, prepayments.NormalBalance);
-        Assert.IsFalse(prepayments.AllowNegativeBalance);
+        // Statutory accounts added per Small Enterprise Accounting Standards
+        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.FixedAssetLiquidation));
+        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.NonOperatingIncome));
+        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.TaxesAndSurcharges));
+        Assert.IsTrue(accounts.Any(a => a.Code == StandardAccountCodes.NonOperatingExpenses));
 
-        var inventory = accounts.Single(a => a.Code == StandardAccountCodes.Inventory);
-        Assert.IsFalse(inventory.AllowNegativeBalance);
+        // Current receivables/payables/prepayments allow contra/reclassification; cash/inventory/fixed assets remain guarded
+        Assert.IsTrue(accounts.Single(a => a.Code == StandardAccountCodes.AccountsReceivable).AllowNegativeBalance);
+        Assert.IsTrue(accounts.Single(a => a.Code == StandardAccountCodes.Prepayments).AllowNegativeBalance);
+        Assert.IsTrue(accounts.Single(a => a.Code == StandardAccountCodes.AccountsPayable).AllowNegativeBalance);
+        Assert.IsFalse(accounts.Single(a => a.Code == StandardAccountCodes.Inventory).AllowNegativeBalance);
+        Assert.IsFalse(accounts.Single(a => a.Code == StandardAccountCodes.Bank).AllowNegativeBalance);
     }
 
     [TestMethod]

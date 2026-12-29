@@ -116,8 +116,7 @@ public class AssetRegisterService(
             actorUserId,
             cancellationToken);
 
-        // State remains InInventory until the transition draft is Posted by an accountant (atomically synced in VoucherService.PostVoucherAsync)
-        item.ProjectTagId = project.Id;
+        // State and final ProjectTagId are synced atomically when the transition draft is Posted in VoucherService.PostVoucherAsync
         item.StateChangedVoucherId = draftResult.Voucher.Id;
         await db.SaveChangesAsync(cancellationToken);
 
@@ -192,8 +191,14 @@ public class AssetRegisterService(
         int assetId,
         DateOnly disposalDate,
         string actorUserId,
+        decimal disposalProceeds = 0m,
         CancellationToken cancellationToken = default)
     {
+        if (disposalProceeds < 0m)
+        {
+            throw new AccountingInvariantException("InvalidDisposalProceeds", "Disposal proceeds cannot be negative.");
+        }
+
         var item = await db.AssetRegisterItems
                        .Include(a => a.StateChangedVoucher)
                        .FirstOrDefaultAsync(a => a.Id == assetId, cancellationToken)
@@ -213,14 +218,21 @@ public class AssetRegisterService(
 
         var originalCost = decimal.Round(item.Quantity * item.UnitCost, 2, MidpointRounding.AwayFromZero);
         var netBookValue = decimal.Round(originalCost - item.AccumulatedDepreciation, 2, MidpointRounding.AwayFromZero);
+        var proceeds = decimal.Round(disposalProceeds, 2, MidpointRounding.AwayFromZero);
         var accounts = await coaSeeder.GetByCodesAsync(
             [
+                StandardAccountCodes.Bank,
                 StandardAccountCodes.FixedAssets,
                 StandardAccountCodes.AccumulatedDepreciation,
-                StandardAccountCodes.AdministrativeExpenses
+                StandardAccountCodes.FixedAssetLiquidation,
+                StandardAccountCodes.NonOperatingIncome,
+                StandardAccountCodes.NonOperatingExpenses
             ],
             cancellationToken);
 
+        // Per Article 34 of China's Accounting Standards for Small Enterprises:
+        // 1) Transfer cost & accumulated depreciation via 1606 固定资产清理
+        // 2) Record any disposal proceeds to 1606, and close net gain/loss to 5301 营业外收入 / 5711 营业外支出 (never 5602 管理费用)
         var entries = new List<VoucherEntryDraftInput>();
         if (item.AccumulatedDepreciation > 0m)
         {
@@ -229,11 +241,36 @@ public class AssetRegisterService(
         }
         if (netBookValue > 0m)
         {
-            entries.Add(new(accounts[StandardAccountCodes.AdministrativeExpenses].Id, EntryDirection.Debit, netBookValue,
-                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Disposal write-off of net book value"));
+            entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Debit, netBookValue,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Transfer net book value to liquidation (1606)"));
         }
         entries.Add(new(accounts[StandardAccountCodes.FixedAssets].Id, EntryDirection.Credit, originalCost,
-            item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Retire fixed asset: {item.Name}"));
+            item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Retire fixed asset original cost: {item.Name}"));
+
+        if (proceeds > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.Bank].Id, EntryDirection.Debit, proceeds,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Disposal salvage proceeds received"));
+            entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Credit, proceeds,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Credit disposal proceeds to liquidation (1606)"));
+        }
+
+        var netGainOrLoss = decimal.Round(proceeds - netBookValue, 2, MidpointRounding.AwayFromZero);
+        if (netGainOrLoss < 0m)
+        {
+            var loss = -netGainOrLoss;
+            entries.Add(new(accounts[StandardAccountCodes.NonOperatingExpenses].Id, EntryDirection.Debit, loss,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Net fixed-asset disposal loss (5711)"));
+            entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Credit, loss,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Close liquidation loss (1606)"));
+        }
+        else if (netGainOrLoss > 0m)
+        {
+            entries.Add(new(accounts[StandardAccountCodes.FixedAssetLiquidation].Id, EntryDirection.Debit, netGainOrLoss,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Close liquidation gain (1606)"));
+            entries.Add(new(accounts[StandardAccountCodes.NonOperatingIncome].Id, EntryDirection.Credit, netGainOrLoss,
+                item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Net fixed-asset disposal gain (5301)"));
+        }
 
         var draftResult = await voucherService.CreateDraftAsync(
             new CreateVoucherDraftRequest(
