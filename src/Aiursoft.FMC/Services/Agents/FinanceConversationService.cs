@@ -1,4 +1,6 @@
 using System.Collections.Concurrent;
+using System.Text;
+using System.Threading.Channels;
 using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
 
@@ -14,19 +16,30 @@ public sealed record FinanceConversationSnapshot(
     string State,
     IReadOnlyList<FinanceConversationMessage> Messages,
     IReadOnlyList<FinanceAgentToolTraceItem> ActiveTools,
-    string? ErrorMessage);
+    string? ErrorMessage,
+    long Version,
+    string? StreamingText = null);
 
 public sealed record FinanceConversationSummary(
     Guid ConversationId,
     string Title,
     string State,
     DateTimeOffset UpdatedAt,
-    int TurnCount);
+    int TurnCount,
+    bool Active);
 
 public sealed record FinanceConversationAdmission(Guid? ConversationId, string? Error);
 
+public sealed record FinanceStreamEvent(string Kind, string? Text = null, bool Reset = false);
+
+public sealed record FinanceConversationSubscription(
+    FinanceConversationSnapshot InitialSnapshot,
+    ChannelReader<FinanceStreamEvent> Reader,
+    IDisposable Lease);
+
 /// <summary>
-/// Process-local, user-scoped finance AI conversation manager backed by AgentKit BoundedAgentRunner.
+/// Process-local, user-scoped finance AI conversation manager backed by AgentKit BoundedAgentRunner
+/// with SSE live streaming (delta + tool observability events) and polling fallback.
 /// </summary>
 public sealed class FinanceConversationService(
     IServiceScopeFactory scopeFactory,
@@ -78,11 +91,14 @@ public sealed class FinanceConversationService(
             conv.State = "Running";
             conv.ErrorMessage = null;
             conv.ActiveTools.Clear();
+            conv.StreamingBuffer.Clear();
             conv.Messages.Add(new FinanceConversationMessage("user", message.Trim()));
+            conv.Version++;
             conv.UpdatedAt = DateTimeOffset.UtcNow;
             historySnapshot = conv.Transcript.ToArray();
             turnCts = CancellationTokenSource.CreateLinkedTokenSource(_shutdownCts.Token);
             conv.ActiveTurnCts = turnCts;
+            PublishLocked(conv, new FinanceStreamEvent("snapshot"));
         }
 
         _ = Task.Run(async () =>
@@ -101,14 +117,33 @@ public sealed class FinanceConversationService(
                         lock (conv.Sync)
                         {
                             conv.ActiveTools.Add(evt);
+                            conv.Version++;
+                            PublishLocked(conv, new FinanceStreamEvent("snapshot"));
                         }
                         return ValueTask.CompletedTask;
                     },
-                    cancellationToken: turnCts.Token);
+                    cancellationToken: turnCts.Token,
+                    onTextDelta: (delta, reset, _) =>
+                    {
+                        lock (conv.Sync)
+                        {
+                            if (reset)
+                            {
+                                conv.StreamingBuffer.Clear();
+                            }
+                            if (!string.IsNullOrEmpty(delta))
+                            {
+                                conv.StreamingBuffer.Append(delta);
+                            }
+                            PublishLocked(conv, new FinanceStreamEvent("delta", delta, reset));
+                        }
+                        return ValueTask.CompletedTask;
+                    });
 
                 lock (conv.Sync)
                 {
                     conv.Transcript = result.Transcript.ToList();
+                    conv.StreamingBuffer.Clear();
                     if (result.Outcome == AgentRunOutcome.Completed)
                     {
                         conv.Messages.Add(new FinanceConversationMessage("assistant", result.Answer, result.ToolTraces));
@@ -123,15 +158,20 @@ public sealed class FinanceConversationService(
                         conv.State = "Error";
                         conv.ErrorMessage = result.Outcome.ToString();
                     }
+                    conv.Version++;
                     conv.UpdatedAt = DateTimeOffset.UtcNow;
+                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
                 }
             }
             catch (OperationCanceledException)
             {
                 lock (conv.Sync)
                 {
+                    conv.StreamingBuffer.Clear();
                     conv.State = "Cancelled";
+                    conv.Version++;
                     conv.UpdatedAt = DateTimeOffset.UtcNow;
+                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
                 }
             }
             catch (Exception ex)
@@ -139,9 +179,12 @@ public sealed class FinanceConversationService(
                 logger.LogWarning(ex, "FMC agent conversation {ConversationId} failed.", conv.Id);
                 lock (conv.Sync)
                 {
+                    conv.StreamingBuffer.Clear();
                     conv.State = "Error";
                     conv.ErrorMessage = "ModelFailure";
+                    conv.Version++;
                     conv.UpdatedAt = DateTimeOffset.UtcNow;
+                    PublishLocked(conv, new FinanceStreamEvent("snapshot"));
                 }
             }
             finally
@@ -151,11 +194,47 @@ public sealed class FinanceConversationService(
                     conv.IsRunning = false;
                     conv.ActiveTurnCts?.Dispose();
                     conv.ActiveTurnCts = null;
+                    CompleteSubscribersLocked(conv);
                 }
             }
         }, CancellationToken.None);
 
         return new(conv.Id, null);
+    }
+
+    public FinanceConversationSubscription? Subscribe(string userId, Guid conversationId)
+    {
+        if (!_conversations.TryGetValue(conversationId, out var conv) ||
+            !string.Equals(conv.OwnerUserId, userId, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var channel = Channel.CreateBounded<FinanceStreamEvent>(new BoundedChannelOptions(128)
+        {
+            FullMode = BoundedChannelFullMode.DropOldest,
+            SingleReader = true,
+            SingleWriter = false
+        });
+
+        FinanceConversationSnapshot initial;
+        lock (conv.Sync)
+        {
+            initial = BuildSnapshotLocked(conv);
+            if (conv.IsRunning)
+            {
+                conv.Subscribers.Add(channel);
+            }
+            else
+            {
+                channel.Writer.TryComplete();
+            }
+        }
+
+        return new FinanceConversationSubscription(
+            initial,
+            channel.Reader,
+            new SubscriptionLease(conv, channel));
     }
 
     public FinanceConversationSnapshot? GetStatus(string userId, Guid conversationId)
@@ -168,12 +247,7 @@ public sealed class FinanceConversationService(
 
         lock (conv.Sync)
         {
-            return new FinanceConversationSnapshot(
-                conv.Id,
-                conv.State,
-                conv.Messages.ToArray(),
-                conv.ActiveTools.ToArray(),
-                conv.ErrorMessage);
+            return BuildSnapshotLocked(conv);
         }
     }
 
@@ -185,7 +259,13 @@ public sealed class FinanceConversationService(
             {
                 lock (c.Sync)
                 {
-                    return new FinanceConversationSummary(c.Id, c.Title, c.State, c.UpdatedAt, c.Messages.Count(m => m.Role == "user"));
+                    return new FinanceConversationSummary(
+                        c.Id,
+                        c.Title,
+                        c.State,
+                        c.UpdatedAt,
+                        c.Messages.Count(m => m.Role == "user"),
+                        c.IsRunning);
                 }
             })
             .OrderByDescending(c => c.UpdatedAt)
@@ -202,6 +282,12 @@ public sealed class FinanceConversationService(
 
         lock (conv.Sync)
         {
+            if (conv.IsRunning)
+            {
+                conv.State = "Cancelling";
+                conv.Version++;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+            }
             conv.ActiveTurnCts?.Cancel();
             return true;
         }
@@ -218,9 +304,37 @@ public sealed class FinanceConversationService(
         lock (conv.Sync)
         {
             conv.ActiveTurnCts?.Cancel();
+            CompleteSubscribersLocked(conv);
         }
 
         return _conversations.TryRemove(conversationId, out _);
+    }
+
+    private static FinanceConversationSnapshot BuildSnapshotLocked(ConversationState conv) =>
+        new(
+            conv.Id,
+            conv.State,
+            conv.Messages.ToArray(),
+            conv.ActiveTools.ToArray(),
+            conv.ErrorMessage,
+            conv.Version,
+            conv.IsRunning && conv.StreamingBuffer.Length > 0 ? conv.StreamingBuffer.ToString() : null);
+
+    private static void PublishLocked(ConversationState conv, FinanceStreamEvent ev)
+    {
+        foreach (var ch in conv.Subscribers)
+        {
+            ch.Writer.TryWrite(ev);
+        }
+    }
+
+    private static void CompleteSubscribersLocked(ConversationState conv)
+    {
+        foreach (var ch in conv.Subscribers)
+        {
+            ch.Writer.TryComplete();
+        }
+        conv.Subscribers.Clear();
     }
 
     private void EvictOldestForUser(string userId)
@@ -249,6 +363,18 @@ public sealed class FinanceConversationService(
         _shutdownCts.Dispose();
     }
 
+    private sealed class SubscriptionLease(ConversationState conv, Channel<FinanceStreamEvent> channel) : IDisposable
+    {
+        public void Dispose()
+        {
+            lock (conv.Sync)
+            {
+                conv.Subscribers.Remove(channel);
+                channel.Writer.TryComplete();
+            }
+        }
+    }
+
     private sealed class ConversationState(Guid id, string ownerUserId, string title)
     {
         public Guid Id { get; } = id;
@@ -258,10 +384,13 @@ public sealed class FinanceConversationService(
         public bool IsRunning { get; set; }
         public string State { get; set; } = "Idle";
         public string? ErrorMessage { get; set; }
+        public long Version { get; set; }
         public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
         public List<FinanceConversationMessage> Messages { get; } = [];
         public List<TranscriptMessage> Transcript { get; set; } = [];
         public List<FinanceAgentToolTraceItem> ActiveTools { get; } = [];
+        public StringBuilder StreamingBuffer { get; } = new();
+        public List<Channel<FinanceStreamEvent>> Subscribers { get; } = [];
         public CancellationTokenSource? ActiveTurnCts { get; set; }
     }
 }

@@ -59,6 +59,7 @@
     }
     @if (showFloatingAssistant)
     {
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
         <script src="~/scripts/agent-widget.js" asp-append-version="true" defer></script>
     }
     @await RenderSectionAsync("scripts", required: false)

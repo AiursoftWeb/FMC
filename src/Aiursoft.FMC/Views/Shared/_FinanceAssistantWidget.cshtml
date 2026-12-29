@@ -6,13 +6,7 @@
 <div id="fmc-assistant-widget"
      class="fmc-assistant-root d-print-none"
      data-project-id="@(currentProjectTagId?.ToString() ?? string.Empty)"
-     data-project-title="@(currentProjectTitle ?? string.Empty)"
-     data-send="@Url.Action("SendMessage", "Agent")"
-     data-status="@Url.Action("Status", "Agent")"
-     data-cancel="@Url.Action("Cancel", "Agent")"
-     data-thinking="@Localizer["Querying ledger tools…"]"
-     data-tools-prefix="@Localizer["Tools"]"
-     data-error="@Localizer["The request could not be completed. Please try again."]">
+     data-project-title="@(currentProjectTitle ?? string.Empty)">
 
     <section id="fmc-assistant-panel"
              class="fmc-assistant-panel"
@@ -20,39 +14,182 @@
              aria-modal="false"
              aria-labelledby="fmc-assistant-heading"
              aria-hidden="true">
+
         <header class="fmc-assistant-header">
-            <div>
-                <h2 id="fmc-assistant-heading" class="h6 mb-0">@Localizer["Finance AI Assistant"]</h2>
-                <div class="small text-muted text-truncate" style="max-width: 240px;">
-                    @if (hasProjectContext)
-                    {
-                        @currentProjectTitle
-                    }
-                    else
-                    {
-                        @Localizer["Draft-only · Live ledger tools"]
-                    }
+            <div class="fmc-assistant-brand">
+                <div class="fmc-assistant-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                        <path d="M12 3L14.2 8.2L19.5 10.5L14.2 12.8L12 18L9.8 12.8L4.5 10.5L9.8 8.2L12 3Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                    </svg>
+                    <span class="fmc-assistant-online-dot"></span>
+                </div>
+                <div class="fmc-assistant-title-group">
+                    <h2 id="fmc-assistant-heading" class="fmc-assistant-title">@Localizer["Finance AI Assistant"]</h2>
+                    <div class="fmc-assistant-context" title="@(hasProjectContext ? currentProjectTitle : string.Empty)">
+                        @if (hasProjectContext)
+                        {
+                            @currentProjectTitle
+                        }
+                        else
+                        {
+                            @Localizer["Draft-only · Live ledger tools"]
+                        }
+                    </div>
                 </div>
             </div>
-            <div class="d-flex gap-1">
-                <a asp-controller="Agent" asp-action="Index" class="btn btn-sm btn-link p-1" title="@Localizer["Open full page"]">↗</a>
-                <button type="button" id="fmc-assistant-new" class="btn btn-sm btn-link p-1" title="@Localizer["New conversation"]">+</button>
-                <button type="button" id="fmc-assistant-close" class="btn-close btn-sm" aria-label="@Localizer["Close assistant"]"></button>
+
+            <div class="fmc-assistant-actions">
+                <button id="fmc-assistant-expand"
+                        type="button"
+                        class="fmc-assistant-icon-btn"
+                        title="@Localizer["Toggle panel width"]"
+                        aria-label="@Localizer["Toggle panel width"]"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M12.5 4H16V7.5M7.5 16H4V12.5M15.8 4.2L11.2 8.8M4.2 15.8L8.8 11.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button id="fmc-assistant-history-btn"
+                        type="button"
+                        class="fmc-assistant-icon-btn"
+                        title="@Localizer["Recent conversations"]"
+                        aria-label="@Localizer["Recent conversations"]"
+                        aria-expanded="false"
+                        aria-controls="fmc-assistant-history-popover">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3.6 10A6.4 6.4 0 1 0 5.5 5.4L3.7 7.1M3.6 3.8V7.2H7M10 6.7V10.2L12.4 11.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span id="fmc-assistant-history-badge" class="fmc-assistant-history-badge" hidden></span>
+                </button>
+                <a asp-controller="Agent" asp-action="Index"
+                   class="fmc-assistant-icon-btn"
+                   title="@Localizer["Open full page"]"
+                   aria-label="@Localizer["Open full page"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M11 4H16V9M16 4L9 11M8 6H5C4.4 6 4 6.4 4 7V15C4 15.6 4.4 16 5 16H13C13.6 16 14 15.6 14 15V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <button id="fmc-assistant-new"
+                        type="button"
+                        class="fmc-assistant-icon-btn"
+                        title="@Localizer["New conversation"]"
+                        aria-label="@Localizer["New conversation"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M10 4.2V15.8M4.2 10H15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button id="fmc-assistant-close"
+                        type="button"
+                        class="fmc-assistant-icon-btn"
+                        title="@Localizer["Minimize assistant"]"
+                        aria-label="@Localizer["Minimize assistant"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M5.5 7.8L10 12.3L14.5 7.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
             </div>
         </header>
 
-        <div id="fmc-assistant-messages" class="fmc-assistant-messages" aria-live="polite">
-            <div class="small text-muted p-2">
-                @Localizer["Ask about project margin, overdue receivables, budget variance, or draft a voucher (never auto-posts)."]
+        <div id="fmc-assistant-history-popover"
+             class="fmc-assistant-history-popover"
+             role="region"
+             aria-label="@Localizer["Recent conversations"]"
+             hidden>
+            <div class="fmc-assistant-history-head">
+                <span>@Localizer["Recent conversations"]</span>
+                <span class="fmc-assistant-history-hint">@Localizer["Up to 5 recent chats"]</span>
             </div>
+            <div id="fmc-assistant-history-list" class="fmc-assistant-history-list"></div>
+            <div id="fmc-assistant-history-empty" class="fmc-assistant-history-empty">@Localizer["No recent conversations yet."]</div>
         </div>
 
-        <div id="fmc-assistant-status" class="small text-muted px-3 py-1" role="status"></div>
+        <div id="fmc-assistant-viewport" class="fmc-assistant-viewport">
+            <div id="fmc-assistant-welcome" class="fmc-assistant-welcome">
+                <p class="fmc-assistant-welcome-title">@Localizer["Hi! Ask me anything about your projects or ledger."]</p>
+                <p class="fmc-assistant-welcome-desc">
+                    @if (hasProjectContext)
+                    {
+                        @Localizer["I see the project you are viewing and can query posted numbers or draft vouchers for accountant review."]
+                    }
+                    else
+                    {
+                        @Localizer["I query live double-entry ledger metrics and draft vouchers (never auto-posting)."]
+                    }
+                </p>
+                <div class="fmc-assistant-starters">
+                    @if (hasProjectContext)
+                    {
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Summarize this project's budget variance, contribution margin, and receivables"]">
+                            @Localizer["Summarize this project's budget variance, contribution margin, and receivables"]
+                        </button>
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Show overdue receivables and open payables for this project"]">
+                            @Localizer["Show overdue receivables and open payables for this project"]
+                        </button>
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Draft a pre-sales travel reimbursement for this project"]">
+                            @Localizer["Draft a pre-sales travel reimbursement for this project"]
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Show my active project portfolio and highlight any budget or overdue alerts"]">
+                            @Localizer["Show my active project portfolio and highlight any budget or overdue alerts"]
+                        </button>
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["List all overdue receivables (1122) and open supplier payables (2202)"]">
+                            @Localizer["List all overdue receivables (1122) and open supplier payables (2202)"]
+                        </button>
+                        <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Check the current month trial balance verification"]">
+                            @Localizer["Check the current month trial balance verification"]
+                        </button>
+                    }
+                </div>
+            </div>
 
-        <form id="fmc-assistant-form" class="fmc-assistant-composer">
+            <div id="fmc-assistant-messages" class="fmc-assistant-messages" aria-live="polite"></div>
+            <div id="fmc-assistant-live" class="fmc-assistant-live" hidden aria-live="polite"></div>
+        </div>
+
+        <div id="fmc-assistant-status" class="fmc-assistant-status-banner" role="status" hidden></div>
+
+        <form id="fmc-assistant-form"
+              class="fmc-assistant-composer"
+              data-send="@Url.Action("SendMessage", "Agent")"
+              data-status="@Url.Action("Status", "Agent")"
+              data-stream="@Url.Action("Stream", "Agent")"
+              data-cancel="@Url.Action("Cancel", "Agent")"
+              data-conversations="@Url.Action("Conversations", "Agent")"
+              data-delete="@Url.Action("Delete", "Agent")"
+              data-thinking="@Localizer["Querying ledger tools and drafting response…"]"
+              data-cancelling="@Localizer["Stopping the current turn…"]"
+              data-cancelled="@Localizer["Stopped generating."]"
+              data-error="@Localizer["The request could not be completed. Please try again."]"
+              data-retry="@Localizer["Retry"]"
+              data-copy="@Localizer["Copy"]"
+              data-copied="@Localizer["Copied"]"
+              data-tools-summary="@Localizer["Tool calls ({0})", "{0}"]"
+              data-history-current="@Localizer["Current"]"
+              data-history-thinking="@Localizer["Generating…"]"
+              data-history-delete="@Localizer["Remove conversation"]"
+              data-turns-label="@Localizer["turns"]">
             @Html.AntiForgeryToken()
-            <textarea id="fmc-assistant-input" class="form-control form-control-sm" rows="1" maxlength="2000" placeholder="@Localizer["Ask or draft a voucher…"]" required></textarea>
-            <button type="submit" id="fmc-assistant-send" class="btn btn-sm btn-primary">@Localizer["Send"]</button>
+            <div class="fmc-assistant-input-wrap">
+                <label for="fmc-assistant-input" class="visually-hidden">@Localizer["Ask or draft a voucher"]</label>
+                <textarea id="fmc-assistant-input"
+                          class="fmc-assistant-textarea"
+                          rows="1"
+                          maxlength="2000"
+                          placeholder="@Localizer["Ask a question or draft a voucher… (Enter to send)"]"
+                          required></textarea>
+                <button type="button" id="fmc-assistant-stop" class="fmc-assistant-stop-btn" hidden title="@Localizer["Stop generating"]" aria-label="@Localizer["Stop generating"]">
+                    <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                        <rect x="5.5" y="5.5" width="9" height="9" rx="1.6" fill="currentColor" />
+                    </svg>
+                </button>
+                <button type="submit" id="fmc-assistant-send" class="fmc-assistant-send-btn" disabled title="@Localizer["Send"]" aria-label="@Localizer["Send"]">
+                    <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                        <path d="M10 15.2V4.8M10 4.8L5.5 9.3M10 4.8L14.5 9.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
         </form>
     </section>
 
@@ -62,6 +199,17 @@
             aria-expanded="false"
             aria-controls="fmc-assistant-panel"
             aria-label="@Localizer["Open Finance AI Assistant"]">
-        ✦
+        <span class="fmc-assistant-fab-unread" aria-hidden="true"></span>
+        <svg class="fmc-assistant-fab-icon fmc-assistant-fab-mascot" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 4.5V8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="3.8" r="1.9" fill="currentColor" />
+            <rect x="6.5" y="8.5" width="23" height="19.5" rx="7.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" />
+            <ellipse cx="13.8" cy="17.2" rx="1.9" ry="2.2" fill="currentColor" />
+            <ellipse cx="22.2" cy="17.2" rx="1.9" ry="2.2" fill="currentColor" />
+            <path d="M14.5 22.2C15.6 23.4 16.7 23.9 18 23.9C19.3 23.9 20.4 23.4 21.5 22.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="fmc-assistant-fab-icon fmc-assistant-fab-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6.5 9.5L12 15L17.5 9.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
     </button>
 </div>

@@ -168,6 +168,8 @@ public class FinanceAgentTests
 
         Assert.AreEqual(AgentRunOutcome.Completed, result.Outcome);
         Assert.Contains("45,000.00", result.Answer);
+        Assert.IsTrue(result.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Proposed" && !string.IsNullOrWhiteSpace(t.ArgumentsSummary)));
+        Assert.IsTrue(result.ToolTraces.Any(t => t.ToolName == "query_project_summary" && t.Status == "Succeeded"));
         Assert.IsNotNull(capturedSummaryOutput);
         Assert.AreEqual(45000m, capturedSummaryOutput["RecognizedRevenue"]!.Value<decimal>());
 
@@ -188,5 +190,61 @@ public class FinanceAgentTests
         var postCheck = await query.GetProjectDashboardAsync(project.Id);
         Assert.AreEqual(0m, postCheck.ActualCost);
         Assert.AreEqual(1500m, postCheck.PendingDraftCost);
+    }
+
+    [TestMethod]
+    public async Task OpenAiCompatibleAgentModelClient_StreamsSseTextDeltasAndToolCalls()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.GlobalSettings.UpdateSettingAsync(Configuration.SettingsMap.OpenAiAgentInstance, "https://example.invalid/v1");
+        await h.GlobalSettings.UpdateSettingAsync(Configuration.SettingsMap.OpenAiAgentModel, "test-model");
+
+        const string ssePayload =
+            "data: {\"choices\":[{\"delta\":{\"content\":\"Hello \"},\"finish_reason\":null}]}\n\n" +
+            "data: {\"choices\":[{\"delta\":{\"content\":\"**Jimmy**!\"},\"finish_reason\":\"stop\"}]}\n\n" +
+            "data: [DONE]\n\n";
+
+        var handler = new StubHttpMessageHandler(ssePayload, "text/event-stream");
+        var factory = new StubHttpClientFactory(new HttpClient(handler));
+        var client = new OpenAiCompatibleAgentModelClient(
+            factory,
+            h.GlobalSettings,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<OpenAiCompatibleAgentModelClient>.Instance);
+
+        var receivedDeltas = new List<(string Text, bool Reset)>();
+        client.ConfigureTextDeltaObserver((text, reset, _) =>
+        {
+            receivedDeltas.Add((text, reset));
+            return ValueTask.CompletedTask;
+        });
+
+        var resp = await client.CompleteAsync(
+            new AgentModelRequest([new TranscriptMessage(TranscriptRole.User, [new TextBlock("hi")])], []),
+            CancellationToken.None);
+
+        Assert.AreEqual(AgentFinishReason.Stop, resp.FinishReason);
+        Assert.AreEqual("Hello **Jimmy**!", resp.Text);
+        Assert.HasCount(2, receivedDeltas);
+        Assert.IsTrue(receivedDeltas[0].Reset);
+        Assert.AreEqual("Hello ", receivedDeltas[0].Text);
+        Assert.IsFalse(receivedDeltas[1].Reset);
+        Assert.AreEqual("**Jimmy**!", receivedDeltas[1].Text);
+    }
+
+    private sealed class StubHttpMessageHandler(string body, string mediaType) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var resp = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent(body, System.Text.Encoding.UTF8, mediaType)
+            };
+            return Task.FromResult(resp);
+        }
+    }
+
+    private sealed class StubHttpClientFactory(HttpClient client) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => client;
     }
 }

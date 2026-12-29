@@ -12,6 +12,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 
 namespace Aiursoft.FMC.Controllers;
 
@@ -23,6 +25,11 @@ public class AgentController(
     IAuthorizationService authorizationService,
     IStringLocalizer<AgentController> localizer) : Controller
 {
+    private static readonly JsonSerializerSettings CamelJsonSettings = new()
+    {
+        ContractResolver = new CamelCasePropertyNamesContractResolver()
+    };
+
     public static bool IsAgentConfigured(string? endpoint, string? model) =>
         Uri.TryCreate(endpoint, UriKind.Absolute, out var uri) &&
         uri.Scheme is "http" or "https" &&
@@ -124,36 +131,88 @@ public class AgentController(
             return NotFound();
         }
 
-        var localizedError = snapshot.ErrorMessage switch
-        {
-            "MaxIterations" => localizer["The assistant reached its step limit before finishing. Send a follow-up message to continue."].Value,
-            null => null,
-            _ => localizer["The assistant could not complete this turn. Please try again."].Value
-        };
+        return Json(ToClientSnapshot(snapshot));
+    }
 
-        return Json(new
+    [HttpGet]
+    [LimitPerMin(120)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task Stream(Guid conversationId, CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            conversationId = snapshot.ConversationId,
-            state = snapshot.State,
-            messages = snapshot.Messages.Select(m => new
+            Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+
+        var subscription = conversations.Subscribe(userId, conversationId);
+        if (subscription is null)
+        {
+            Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        using var lease = subscription.Lease;
+        Response.Headers.ContentType = "text/event-stream; charset=utf-8";
+        Response.Headers.CacheControl = "no-cache, no-transform";
+        Response.Headers["X-Accel-Buffering"] = "no";
+
+        await WriteSseEventAsync("snapshot", ToClientSnapshot(subscription.InitialSnapshot), cancellationToken);
+        if (subscription.InitialSnapshot.State is not ("Running" or "Cancelling"))
+        {
+            return;
+        }
+
+        try
+        {
+            while (!cancellationToken.IsCancellationRequested)
             {
-                role = m.Role,
-                content = m.Content,
-                toolTraces = m.ToolTraces?.Select(t => new
+                bool hasNext;
+                try
                 {
-                    toolName = t.ToolName,
-                    status = t.Status,
-                    error = t.Error
-                }).ToArray()
-            }).ToArray(),
-            activeTools = snapshot.ActiveTools.Select(t => new
-            {
-                toolName = t.ToolName,
-                status = t.Status,
-                error = t.Error
-            }).ToArray(),
-            errorMessage = localizedError
-        });
+                    hasNext = await WaitToReadWithKeepaliveAsync(subscription.Reader, cancellationToken);
+                }
+                catch (TimeoutException)
+                {
+                    await Response.WriteAsync(": keepalive\n\n", cancellationToken);
+                    await Response.Body.FlushAsync(cancellationToken);
+                    continue;
+                }
+
+                if (!hasNext)
+                {
+                    var finalSnapshot = conversations.GetStatus(userId, conversationId);
+                    if (finalSnapshot is not null)
+                    {
+                        await WriteSseEventAsync("snapshot", ToClientSnapshot(finalSnapshot), cancellationToken);
+                    }
+                    break;
+                }
+
+                while (subscription.Reader.TryRead(out var ev))
+                {
+                    if (ev.Kind == "delta")
+                    {
+                        await WriteSseEventAsync("delta", new { text = ev.Text ?? string.Empty, reset = ev.Reset }, cancellationToken);
+                    }
+                    else
+                    {
+                        var snap = conversations.GetStatus(userId, conversationId);
+                        if (snap is null) return;
+                        await WriteSseEventAsync("snapshot", ToClientSnapshot(snap), cancellationToken);
+                        if (snap.State is not ("Running" or "Cancelling"))
+                        {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Client disconnected.
+        }
     }
 
     [HttpGet]
@@ -175,7 +234,8 @@ public class AgentController(
                 title = c.Title,
                 state = c.State,
                 updatedAt = c.UpdatedAt,
-                turnCount = c.TurnCount
+                turnCount = c.TurnCount,
+                active = c.Active
             }).ToArray()
         });
     }
@@ -206,6 +266,67 @@ public class AgentController(
         }
 
         return conversations.Delete(userId, conversationId) ? Ok() : NotFound();
+    }
+
+    private object ToClientSnapshot(FinanceConversationSnapshot snapshot)
+    {
+        var localizedError = snapshot.ErrorMessage switch
+        {
+            "MaxIterations" => localizer["The assistant reached its step limit before finishing. Send a follow-up message to continue."].Value,
+            null => null,
+            _ => localizer["The assistant could not complete this turn. Please try again."].Value
+        };
+
+        return new
+        {
+            conversationId = snapshot.ConversationId,
+            state = snapshot.State,
+            version = snapshot.Version,
+            streamingText = snapshot.StreamingText,
+            messages = snapshot.Messages.Select(m => new
+            {
+                role = m.Role,
+                content = m.Content,
+                toolTraces = m.ToolTraces?.Select(t => new
+                {
+                    toolName = t.ToolName,
+                    status = t.Status,
+                    argumentsSummary = t.ArgumentsSummary,
+                    error = t.Error
+                }).ToArray()
+            }).ToArray(),
+            activeTools = snapshot.ActiveTools.Select(t => new
+            {
+                toolName = t.ToolName,
+                status = t.Status,
+                argumentsSummary = t.ArgumentsSummary,
+                error = t.Error
+            }).ToArray(),
+            errorMessage = localizedError
+        };
+    }
+
+    private static async Task<bool> WaitToReadWithKeepaliveAsync(
+        System.Threading.Channels.ChannelReader<FinanceStreamEvent> reader,
+        CancellationToken requestAborted)
+    {
+        using var keepaliveCts = CancellationTokenSource.CreateLinkedTokenSource(requestAborted);
+        keepaliveCts.CancelAfter(TimeSpan.FromSeconds(15));
+        try
+        {
+            return await reader.WaitToReadAsync(keepaliveCts.Token);
+        }
+        catch (OperationCanceledException) when (!requestAborted.IsCancellationRequested)
+        {
+            throw new TimeoutException();
+        }
+    }
+
+    private async Task WriteSseEventAsync(string eventName, object payload, CancellationToken cancellationToken)
+    {
+        var json = JsonConvert.SerializeObject(payload, CamelJsonSettings);
+        await Response.WriteAsync($"event: {eventName}\ndata: {json}\n\n", cancellationToken);
+        await Response.Body.FlushAsync(cancellationToken);
     }
 
     private async Task<bool> IsConfiguredAsync()

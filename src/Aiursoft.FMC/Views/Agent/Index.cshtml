@@ -8,7 +8,7 @@
 <div class="row mb-3 align-items-center">
     <div class="col">
         <h3 class="mb-0">@Localizer["Finance AI Assistant"]</h3>
-        <div class="text-muted small">@Localizer["Draft-only conversational assistant powered by AgentKit. Queries live posted ledger metrics and prepares balanced draft vouchers for accountant review."]</div>
+        <div class="text-muted small">@Localizer["Draft-only conversational assistant powered by AgentKit with live SSE streaming, safe Markdown rendering, and collapsible tool execution traces."]</div>
     </div>
 </div>
 
@@ -19,34 +19,75 @@
     </div>
 }
 
-<div class="card" id="fmc-agent-page"
-     data-send="@Url.Action("SendMessage", "Agent")"
-     data-status="@Url.Action("Status", "Agent")"
-     data-cancel="@Url.Action("Cancel", "Agent")"
-     data-thinking="@Localizer["Querying ledger tools and drafting response…"]"
-     data-tools-prefix="@Localizer["Tools"]"
-     data-error="@Localizer["Request failed. Please retry."]">
+<div class="card fmc-assistant-root fmc-agent-standalone" id="fmc-agent-page">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span class="fw-semibold">@Localizer["Draft-Only Ledger Assistant"]</span>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="fmc-agent-new-btn">@Localizer["New Conversation"]</button>
     </div>
-    <div class="card-body d-flex flex-column" style="min-height: 55vh;">
-        <div id="fmc-agent-messages" class="flex-grow-1 overflow-auto mb-3 p-2 border rounded bg-body-tertiary" style="max-height: 52vh;" aria-live="polite">
-            <div class="text-muted small p-3" id="fmc-agent-empty">
-                @Localizer["Try asking: \"Show my overdue receivables\", \"Summarize project budget variance\", or \"Draft a pre-sales travel reimbursement of 1200 CNY\"."]
+
+    <div id="fmc-agent-viewport" class="fmc-assistant-viewport">
+        <div id="fmc-agent-welcome" class="fmc-assistant-welcome">
+            <p class="fmc-assistant-welcome-title">@Localizer["Ask any project finance, receivable, trial balance, or cash runway question."]</p>
+            <div class="fmc-assistant-starters mx-auto" style="max-width: 560px;">
+                <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Show my active project portfolio and highlight any budget or overdue alerts"]">
+                    @Localizer["Show my active project portfolio and highlight any budget or overdue alerts"]
+                </button>
+                <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["List all overdue receivables (1122) and open supplier payables (2202)"]">
+                    @Localizer["List all overdue receivables (1122) and open supplier payables (2202)"]
+                </button>
+                <button type="button" class="fmc-assistant-starter-chip" data-starter-prompt="@Localizer["Draft a pre-sales travel reimbursement of 1200 CNY"]">
+                    @Localizer["Draft a pre-sales travel reimbursement of 1200 CNY"]
+                </button>
             </div>
         </div>
-        <div id="fmc-agent-status" class="small text-muted mb-2" role="status"></div>
-        <form id="fmc-agent-form" class="d-flex gap-2 align-items-end">
-            @Html.AntiForgeryToken()
-            <textarea id="fmc-agent-input" class="form-control" rows="2" maxlength="2000" placeholder="@Localizer["Ask a project finance question or describe an expense / invoice to draft…"]" required disabled="@(!Model.Configured)"></textarea>
-            <button type="submit" class="btn btn-primary" id="fmc-agent-send-btn" disabled="@(!Model.Configured)">@Localizer["Send"]</button>
-            <button type="button" class="btn btn-outline-secondary d-none" id="fmc-agent-cancel-btn">@Localizer["Stop"]</button>
-        </form>
+        <div id="fmc-agent-messages" class="fmc-assistant-messages" aria-live="polite"></div>
+        <div id="fmc-agent-live" class="fmc-assistant-live" hidden aria-live="polite"></div>
     </div>
+
+    <div id="fmc-agent-status" class="fmc-assistant-status-banner" role="status" hidden></div>
+
+    <form id="fmc-agent-form"
+          class="fmc-assistant-composer"
+          data-send="@Url.Action("SendMessage", "Agent")"
+          data-status="@Url.Action("Status", "Agent")"
+          data-stream="@Url.Action("Stream", "Agent")"
+          data-cancel="@Url.Action("Cancel", "Agent")"
+          data-conversations="@Url.Action("Conversations", "Agent")"
+          data-delete="@Url.Action("Delete", "Agent")"
+          data-thinking="@Localizer["Querying ledger tools and drafting response…"]"
+          data-cancelling="@Localizer["Stopping the current turn…"]"
+          data-cancelled="@Localizer["Stopped generating."]"
+          data-error="@Localizer["Request failed. Please retry."]"
+          data-retry="@Localizer["Retry"]"
+          data-copy="@Localizer["Copy"]"
+          data-copied="@Localizer["Copied"]"
+          data-tools-summary="@Localizer["Tool calls ({0})", "{0}"]">
+        @Html.AntiForgeryToken()
+        <div class="fmc-assistant-input-wrap">
+            <label for="fmc-agent-input" class="visually-hidden">@Localizer["Question"]</label>
+            <textarea id="fmc-agent-input"
+                      class="fmc-assistant-textarea"
+                      rows="2"
+                      maxlength="2000"
+                      placeholder="@Localizer["Ask a project finance question or describe an expense / invoice to draft… (Enter to send, Shift+Enter for new line)"]"
+                      required
+                      disabled="@(!Model.Configured)"></textarea>
+            <button type="button" class="fmc-assistant-stop-btn" id="fmc-agent-cancel-btn" hidden title="@Localizer["Stop"]" aria-label="@Localizer["Stop"]">
+                <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                    <rect x="5.5" y="5.5" width="9" height="9" rx="1.6" fill="currentColor" />
+                </svg>
+            </button>
+            <button type="submit" class="fmc-assistant-send-btn" id="fmc-agent-send-btn" disabled title="@Localizer["Send"]" aria-label="@Localizer["Send"]">
+                <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                    <path d="M10 15.2V4.8M10 4.8L5.5 9.3M10 4.8L14.5 9.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </form>
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
-    <script src="~/scripts/agent-widget.js" asp-append-version="true"></script>
+    <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    <script src="~/scripts/agent-widget.js" asp-append-version="true" defer></script>
 }
