@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.FMC.Services.Projects;
 
 public sealed record UpsertProjectTagRequest(
-    string Code,
+    string? Code,
     string Name,
     string? ColorHex,
     ProjectStage Stage,
@@ -88,15 +88,9 @@ public class ProjectManagementService(
         UpsertProjectTagRequest request,
         CancellationToken cancellationToken = default)
     {
-        var code = request.Code.Trim().ToUpperInvariant();
-        if (string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(request.Name))
+        if (string.IsNullOrWhiteSpace(request.Name))
         {
-            throw new AccountingInvariantException("ProjectFieldsRequired", "Project code and name are required.");
-        }
-
-        if (await db.ProjectTags.AnyAsync(p => p.Code == code, cancellationToken))
-        {
-            throw new AccountingInvariantException("DuplicateProjectCode", $"Project code '{code}' already exists.");
+            throw new AccountingInvariantException("ProjectNameRequired", "Project name is required.");
         }
 
         if (request.ContractAmount is < 0 || request.SpendingCap is < 0)
@@ -104,23 +98,43 @@ public class ProjectManagementService(
             throw new AccountingInvariantException("NegativeProjectAmount", "Contract amount and spending cap cannot be negative.");
         }
 
-        var tag = new ProjectTag
+        var manualCode = string.IsNullOrWhiteSpace(request.Code) ? null : request.Code.Trim().ToUpperInvariant();
+        if (manualCode is not null && await db.ProjectTags.AnyAsync(p => p.Code == manualCode, cancellationToken))
         {
-            Code = code,
-            Name = request.Name.Trim(),
-            ColorHex = NormalizeColor(request.ColorHex),
-            Stage = request.Stage,
-            CustomerName = TrimOrNull(request.CustomerName),
-            ExternalContractNo = TrimOrNull(request.ExternalContractNo),
-            ManagerUserId = TrimOrNull(request.ManagerUserId),
-            ContractAmount = request.ContractAmount.HasValue ? decimal.Round(request.ContractAmount.Value, 2, MidpointRounding.AwayFromZero) : null,
-            SpendingCap = request.SpendingCap.HasValue ? decimal.Round(request.SpendingCap.Value, 2, MidpointRounding.AwayFromZero) : null,
-            IsArchived = false
-        };
+            throw new AccountingInvariantException("DuplicateProjectCode", $"Project code '{manualCode}' already exists.");
+        }
 
-        db.ProjectTags.Add(tag);
-        await db.SaveChangesAsync(cancellationToken);
-        return tag;
+        const int maxRetries = 5;
+        for (var attempt = 0; attempt < maxRetries; attempt++)
+        {
+            var code = manualCode ?? await GenerateNextProjectCodeAsync(cancellationToken);
+            var tag = new ProjectTag
+            {
+                Code = code,
+                Name = request.Name.Trim(),
+                ColorHex = NormalizeColor(request.ColorHex),
+                Stage = request.Stage,
+                CustomerName = TrimOrNull(request.CustomerName),
+                ExternalContractNo = TrimOrNull(request.ExternalContractNo),
+                ManagerUserId = TrimOrNull(request.ManagerUserId),
+                ContractAmount = request.ContractAmount.HasValue ? decimal.Round(request.ContractAmount.Value, 2, MidpointRounding.AwayFromZero) : null,
+                SpendingCap = request.SpendingCap.HasValue ? decimal.Round(request.SpendingCap.Value, 2, MidpointRounding.AwayFromZero) : null,
+                IsArchived = false
+            };
+
+            db.ProjectTags.Add(tag);
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+                return tag;
+            }
+            catch (DbUpdateException) when (manualCode is null && attempt + 1 < maxRetries)
+            {
+                db.Entry(tag).State = EntityState.Detached;
+            }
+        }
+
+        throw new AccountingInvariantException("DuplicateProjectCode", "Failed to allocate a unique project code after retries.");
     }
 
     public async Task<ProjectTag> UpdateProjectAsync(
@@ -131,11 +145,14 @@ public class ProjectManagementService(
         var tag = await db.ProjectTags.FirstOrDefaultAsync(p => p.Id == projectTagId, cancellationToken)
                   ?? throw new AccountingInvariantException("ProjectNotFound", "Project tag not found.");
 
-        var code = request.Code.Trim().ToUpperInvariant();
-        if (string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(request.Name))
+        if (string.IsNullOrWhiteSpace(request.Name))
         {
-            throw new AccountingInvariantException("ProjectFieldsRequired", "Project code and name are required.");
+            throw new AccountingInvariantException("ProjectNameRequired", "Project name is required.");
         }
+
+        var code = string.IsNullOrWhiteSpace(request.Code)
+            ? tag.Code
+            : request.Code.Trim().ToUpperInvariant();
 
         if (!string.Equals(tag.Code, code, StringComparison.Ordinal) &&
             await db.ProjectTags.AnyAsync(p => p.Code == code && p.Id != projectTagId, cancellationToken))
@@ -160,6 +177,28 @@ public class ProjectManagementService(
 
         await db.SaveChangesAsync(cancellationToken);
         return tag;
+    }
+
+    private async Task<string> GenerateNextProjectCodeAsync(CancellationToken cancellationToken)
+    {
+        var year = ChinaCalendar.Today().Year;
+        var prefix = $"PRJ-{year:D4}-";
+        var existingCodes = await db.ProjectTags
+            .Where(p => p.Code.StartsWith(prefix))
+            .Select(p => p.Code)
+            .ToListAsync(cancellationToken);
+
+        var maxSeq = 0;
+        foreach (var existing in existingCodes)
+        {
+            var suffix = existing[prefix.Length..];
+            if (int.TryParse(suffix, NumberStyles.None, CultureInfo.InvariantCulture, out var seq) && seq > maxSeq)
+            {
+                maxSeq = seq;
+            }
+        }
+
+        return $"{prefix}{(maxSeq + 1).ToString("D4", CultureInfo.InvariantCulture)}";
     }
 
     public async Task<ProjectBudgetLine> AddBudgetLineAsync(

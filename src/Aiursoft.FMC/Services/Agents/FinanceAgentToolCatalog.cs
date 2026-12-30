@@ -376,13 +376,13 @@ public sealed class FinanceAgentToolCatalog(
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "create_project_tag",
-                    "Create a new ProjectTag card (Lead/Won/Completed/Lost/Internal) with optional customer, external contract no., contract amount, and soft SpendingCap. Defaults ManagerUserId to the current user. Requires explicit user approval.",
+                    "Create a new ProjectTag card (Lead/Won/Completed/Lost/Internal) with optional code (auto-generated as PRJ-YYYY-0001 if omitted), customer, external contract no., contract amount, and soft SpendingCap. Defaults ManagerUserId to the current user. Requires explicit user approval.",
                     JObject.Parse("""
                     {
                       "type": "object",
-                      "required": ["code", "name"],
+                      "required": ["name"],
                       "properties": {
-                        "code": { "type": "string", "description": "Unique project code, e.g. PRJ-2026-001" },
+                        "code": { "type": "string", "description": "Optional unique project code; leave empty to auto-generate PRJ-YYYY-0001." },
                         "name": { "type": "string" },
                         "stage": { "type": "string", "enum": ["Lead", "Won", "Completed", "Lost", "Internal"] },
                         "colorHex": { "type": "string", "description": "Optional hex color like #2563eb" },
@@ -401,7 +401,7 @@ public sealed class FinanceAgentToolCatalog(
                         : ProjectStage.Lead;
                     var created = await projectManagement.CreateProjectAsync(
                         new UpsertProjectTagRequest(
-                            Code: args.Value<string>("code") ?? string.Empty,
+                            Code: args.Value<string>("code"),
                             Name: args.Value<string>("name") ?? string.Empty,
                             ColorHex: args.Value<string>("colorHex"),
                             Stage: stage,

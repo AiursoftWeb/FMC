@@ -284,10 +284,10 @@ public class FinanceAgentTests
         {
             if (turn == 1)
             {
+                // Intentionally omit "code" to verify auto-generation via Agent tool
                 return new AgentModelResponse([
                     new ToolCallBlock(new ToolCall("c-proj", "create_project_tag", JObject.FromObject(new
                     {
-                        code = "PRJ-CHAT-01",
                         name = "Chat Created Project",
                         stage = "Won",
                         customerName = "Delta Corp",
@@ -342,7 +342,7 @@ public class FinanceAgentTests
         var step3 = await executor.ResolveApprovalAsync(step2.Checkpoint!, "c-line", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
         Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, step3.Outcome);
         Assert.AreEqual("lock_project_budget_baseline", step3.PendingApprovals![0].ToolName);
-        Assert.Contains("PRJ-CHAT-01", step3.PendingApprovals[0].Arguments["project"]);
+        Assert.Contains($"PRJ-{ChinaCalendar.Today().Year:D4}-0001", step3.PendingApprovals[0].Arguments["project"]);
         Assert.AreEqual("1", step3.PendingApprovals[0].Arguments["unlockedLinesToLock"]);
         Assert.AreEqual("60,000.00", step3.PendingApprovals[0].Arguments["totalBaselineAmount"]);
         Assert.IsNull((await h.Db.ProjectBudgetLines.SingleAsync()).LockedAtUtc);

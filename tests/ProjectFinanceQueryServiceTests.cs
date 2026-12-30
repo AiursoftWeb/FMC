@@ -240,4 +240,29 @@ public class ProjectFinanceQueryServiceTests
         var othersPortfolio = await queryService.GetPortfolioAsync(currentUserId: h.CheckerUser.Id, mineOnly: true);
         Assert.IsEmpty(othersPortfolio);
     }
+
+    [TestMethod]
+    public async Task CreateProjectAsync_AutoGeneratesSequentialCodeWhenOmitted_AndPreservesCodeOnBlankUpdate()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        var pmService = new ProjectManagementService(h.Db);
+        var year = ChinaCalendar.Today().Year;
+
+        var first = await pmService.CreateProjectAsync(new UpsertProjectTagRequest(
+            Code: null, Name: "Auto Project One", ColorHex: null, Stage: ProjectStage.Lead,
+            CustomerName: "Client A", ExternalContractNo: null, ManagerUserId: h.MakerUser.Id, ContractAmount: 50000m, SpendingCap: null));
+        var second = await pmService.CreateProjectAsync(new UpsertProjectTagRequest(
+            Code: "   ", Name: "Auto Project Two", ColorHex: null, Stage: ProjectStage.Won,
+            CustomerName: "Client B", ExternalContractNo: null, ManagerUserId: h.MakerUser.Id, ContractAmount: 80000m, SpendingCap: null));
+
+        Assert.AreEqual($"PRJ-{year:D4}-0001", first.Code);
+        Assert.AreEqual($"PRJ-{year:D4}-0002", second.Code);
+
+        // Updating with blank code preserves existing code instead of clearing it
+        var updated = await pmService.UpdateProjectAsync(first.Id, new UpsertProjectTagRequest(
+            Code: "", Name: "Auto Project One Renamed", ColorHex: "#10b981", Stage: ProjectStage.Won,
+            CustomerName: "Client A", ExternalContractNo: "EXT-01", ManagerUserId: h.MakerUser.Id, ContractAmount: 60000m, SpendingCap: 40000m));
+        Assert.AreEqual($"PRJ-{year:D4}-0001", updated.Code);
+        Assert.AreEqual("Auto Project One Renamed", updated.Name);
+    }
 }

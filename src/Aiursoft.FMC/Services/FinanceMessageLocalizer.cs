@@ -40,6 +40,7 @@ public class FinanceMessageLocalizer(IStringLocalizer<FinanceMessageLocalizer> l
         "InvalidExpenseAccount" => localizer["The selected account is not an Expense or Cost account."],
         "PrepaymentOffsetExceeded" => localizer["Prepayment offset amount cannot exceed the total accepted invoice amount."],
         "ProjectNotFound" => localizer["Project tag not found."],
+        "ProjectNameRequired" => localizer["Project name is required."],
         "DuplicateProjectCode" => localizer["Project code already exists."],
         "BudgetBaselineLocked" => localizer["Locked baseline budget lines are immutable. Append a forward-looking budget revision instead."],
         "BudgetLineProjectMismatch" => localizer["The selected budget line does not belong to this project."],

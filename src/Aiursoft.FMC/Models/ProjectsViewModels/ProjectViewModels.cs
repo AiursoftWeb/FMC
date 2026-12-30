@@ -43,10 +43,9 @@ public class UpsertProjectViewModel : UiStackLayoutViewModel
 
     public int? Id { get; set; }
 
-    [Required(ErrorMessage = "The {0} field is required.")]
     [MaxLength(64)]
-    [Display(Name = "Project Code")]
-    public string Code { get; set; } = string.Empty;
+    [Display(Name = "Project Code (Optional)")]
+    public string? Code { get; set; }
 
     [Required(ErrorMessage = "The {0} field is required.")]
     [MaxLength(200)]
