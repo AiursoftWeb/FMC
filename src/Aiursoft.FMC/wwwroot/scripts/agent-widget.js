@@ -372,12 +372,6 @@
                 }
                 table.appendChild(tbody);
 
-                const reasonInput = document.createElement("input");
-                reasonInput.type = "text";
-                reasonInput.maxLength = 300;
-                reasonInput.className = "form-control form-control-sm fmc-approval-reason-input";
-                reasonInput.placeholder = labels.rejectPlaceholder || "Optional rejection / adjustment note…";
-
                 const actions = document.createElement("div");
                 actions.className = "fmc-approval-actions";
 
@@ -394,18 +388,16 @@
                 approveBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    reasonInput.disabled = true;
-                    void submitApproval(callId, true, [approveBtn, rejectBtn, reasonInput], null);
+                    void submitApproval(callId, true, [approveBtn, rejectBtn]);
                 });
                 rejectBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    reasonInput.disabled = true;
-                    void submitApproval(callId, false, [approveBtn, rejectBtn, reasonInput], reasonInput.value.trim() || null);
+                    void submitApproval(callId, false, [approveBtn, rejectBtn]);
                 });
 
                 actions.append(approveBtn, rejectBtn);
-                card.append(head, hint, table, reasonInput, actions);
+                card.append(head, hint, table, actions);
                 approvalsEl.appendChild(card);
             }
 
@@ -414,15 +406,17 @@
             scrollToBottom(true);
         }
 
-        async function submitApproval(callId, approve, actionButtons, rejectReason) {
+        async function submitApproval(callId, approve, actionButtons) {
             if (!conversationId || !callId) return;
             const endpoint = approve ? form.dataset.approve : form.dataset.reject;
             if (!endpoint) return;
 
             const currentGen = ++generation;
             setStatusBanner("", false);
-            setBusy(true, false);
-            renderLiveActivity([]);
+            if (approve) {
+                setBusy(true, false);
+                renderLiveActivity([]);
+            }
 
             try {
                 const token = getCsrfToken();
@@ -433,11 +427,16 @@
                         "Content-Type": "application/json",
                         ...(token ? { RequestVerificationToken: token } : {})
                     },
-                    body: JSON.stringify({ conversationId, callId, reason: rejectReason || null })
+                    body: JSON.stringify({ conversationId, callId })
                 });
                 const payload = await resp.json().catch(() => ({}));
                 if (!resp.ok) {
                     throw new Error(readField(payload, "errorMessage", "ErrorMessage") || form.dataset.error);
+                }
+                if (!approve) {
+                    await poll(currentGen);
+                    input.focus();
+                    return;
                 }
                 if (!openStream(currentGen)) {
                     await poll(currentGen);

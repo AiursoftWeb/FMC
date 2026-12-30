@@ -122,12 +122,13 @@ public sealed class FinanceConversationService(
         return new(conv.Id, null);
     }
 
+    public const string RejectedActionMarker = "__FMC_ACTION_REJECTED__";
+
     public FinanceConversationAdmission ResolveApproval(
         FinanceAgentUserContext freshUserContext,
         Guid conversationId,
         string callId,
-        ApprovalDecision decision,
-        string? rejectReason = null)
+        ApprovalDecision decision)
     {
         if (string.IsNullOrWhiteSpace(callId))
         {
@@ -155,8 +156,29 @@ public sealed class FinanceConversationService(
                 return new(null, "NoPendingApproval");
             }
 
+            // Reject halts the ReAct loop immediately without calling the model or writing to the database
+            if (decision == ApprovalDecision.Reject)
+            {
+                var closedTranscript = FinanceAgentTurnExecutor.BuildRejectedTranscript(conv.PendingCheckpoint);
+                conv.Transcript = closedTranscript;
+                var rejectedTrace = new FinanceAgentToolTraceItem(target.ToolName, "Rejected");
+                conv.ActiveTools.Add(rejectedTrace);
+                conv.TurnToolTraces.Add(rejectedTrace);
+                conv.PendingCheckpoint = null;
+                conv.PendingApprovals.Clear();
+                conv.StreamingBuffer.Clear();
+                conv.Messages.Add(new FinanceConversationMessage("assistant", RejectedActionMarker, conv.TurnToolTraces.ToArray()));
+                conv.State = "Completed";
+                conv.ErrorMessage = null;
+                conv.Version++;
+                conv.UpdatedAt = DateTimeOffset.UtcNow;
+                PublishLocked(conv, new FinanceStreamEvent("snapshot"));
+                CompleteSubscribersLocked(conv);
+                return new(conv.Id, null);
+            }
+
             // Re-validate live RBAC policy at approval time so revoked permissions can never execute a stale checkpoint
-            if (decision == ApprovalDecision.Execute && !IsUserAuthorizedForTool(target.ToolName, freshUserContext))
+            if (!IsUserAuthorizedForTool(target.ToolName, freshUserContext))
             {
                 return new(null, "Forbidden");
             }
@@ -179,7 +201,7 @@ public sealed class FinanceConversationService(
             conv,
             turnCts,
             (executor, onTool, onDelta, ct) =>
-                executor.ResolveApprovalAsync(checkpoint, callId, decision, freshUserContext, onTool, ct, onDelta, rejectReason)),
+                executor.ResolveApprovalAsync(checkpoint, callId, decision, freshUserContext, onTool, ct, onDelta)),
             CancellationToken.None);
 
         return new(conv.Id, null);

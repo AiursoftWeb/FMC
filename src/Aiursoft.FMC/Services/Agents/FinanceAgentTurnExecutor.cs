@@ -48,8 +48,7 @@ public interface IFinanceAgentTurnExecutor
         FinanceAgentUserContext userContext,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
-        string? rejectReason = null);
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null);
 }
 
 public sealed class FinanceAgentTurnExecutor(
@@ -130,15 +129,11 @@ public sealed class FinanceAgentTurnExecutor(
         FinanceAgentUserContext userContext,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
-        string? rejectReason = null)
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null)
     {
         var tools = toolCatalog.BuildTools(userContext);
         var traces = new List<FinanceAgentToolTraceItem>();
-        var compactor = decision == ApprovalDecision.Reject && !string.IsNullOrWhiteSpace(rejectReason)
-            ? new RejectReasonInjectorCompactor(callId, rejectReason.Trim())
-            : null;
-        var options = BuildRunOptions(tools, traces, onToolEvent, compactor);
+        var options = BuildRunOptions(tools, traces, onToolEvent);
 
         streamingModelClient?.ConfigureTextDeltaObserver(onTextDelta);
         try
@@ -152,11 +147,38 @@ public sealed class FinanceAgentTurnExecutor(
         }
     }
 
+    /// <summary>
+    /// Closes a deferred checkpoint cleanly without calling the model when the user rejects a write action,
+    /// halting the ReAct loop immediately while keeping the transcript valid for future turns.
+    /// </summary>
+    public static List<TranscriptMessage> BuildRejectedTranscript(AgentRunCheckpoint checkpoint)
+    {
+        var transcript = checkpoint.Transcript
+            .Where(m => m.Role != TranscriptRole.System)
+            .Select(m => m.DeepCopy())
+            .ToList();
+
+        var toolResults = checkpoint.CurrentBatch
+            .Select(slot => slot.Result is not null
+                ? slot.Result.DeepCopy()
+                : new ToolResult(slot.Call.Id, slot.Call.Name, ToolOutcome.Rejected, Output: null, Error: "Rejected by user."))
+            .ToArray();
+
+        if (toolResults.Length > 0)
+        {
+            transcript.Add(TranscriptMessage.Tool(toolResults));
+            transcript.Add(new TranscriptMessage(
+                TranscriptRole.Assistant,
+                [new TextBlock("Tool execution was rejected by the user; stopped without writing to the database.")]));
+        }
+
+        return transcript;
+    }
+
     private static AgentRunOptions BuildRunOptions(
         IReadOnlyList<IAgentTool> tools,
         List<FinanceAgentToolTraceItem> traces,
-        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
-        IContextCompactor? compactor = null)
+        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent)
     {
         var approvalRequiredTools = tools
             .Where(t => t.Definition.RequiresApproval)
@@ -168,7 +190,6 @@ public sealed class FinanceAgentTurnExecutor(
             MaxConcurrency: 1,
             MaxIterations: MaxIterations,
             ApprovalMode: ApprovalBatchMode.Checkpointed,
-            Compactor: compactor,
             Approver: (call, _) => ValueTask.FromResult(
                 approvalRequiredTools.Contains(call.Name)
                     ? ApprovalDecision.Defer
@@ -295,56 +316,5 @@ public sealed class FinanceAgentTurnExecutor(
             }
         }
         return dict;
-    }
-
-    /// <summary>
-    /// Injects the user's rejection feedback directly into the rejected ToolResult so the model immediately
-    /// understands why the user declined and can re-propose corrected arguments in a single turn.
-    /// </summary>
-    private sealed class RejectReasonInjectorCompactor(string targetCallId, string reason) : IContextCompactor
-    {
-        private bool _applied;
-
-        public ValueTask<ContextCompactionResult?> CompactAsync(
-            ContextCompactionContext context,
-            CancellationToken cancellationToken)
-        {
-            if (_applied)
-            {
-                return ValueTask.FromResult<ContextCompactionResult?>(null);
-            }
-
-            var updated = new List<TranscriptMessage>(context.Transcript.Count);
-            var changed = false;
-            foreach (var msg in context.Transcript)
-            {
-                if (msg.Role == TranscriptRole.Tool &&
-                    msg.ToolResults.Any(r => string.Equals(r.CallId, targetCallId, StringComparison.Ordinal) && r.Outcome == ToolOutcome.Rejected))
-                {
-                    var newBlocks = msg.Content.Select<AgentContentBlock, AgentContentBlock>(block =>
-                    {
-                        if (block is ToolResultBlock trb &&
-                            string.Equals(trb.Result.CallId, targetCallId, StringComparison.Ordinal) &&
-                            trb.Result.Outcome == ToolOutcome.Rejected)
-                        {
-                            changed = true;
-                            return new ToolResultBlock(trb.Result with
-                            {
-                                Error = $"Tool call rejected by user. User feedback: {reason}"
-                            });
-                        }
-                        return block;
-                    }).ToArray();
-                    updated.Add(new TranscriptMessage(TranscriptRole.Tool, newBlocks));
-                }
-                else
-                {
-                    updated.Add(msg);
-                }
-            }
-
-            _applied = true;
-            return ValueTask.FromResult(changed ? new ContextCompactionResult(updated) : null);
-        }
     }
 }

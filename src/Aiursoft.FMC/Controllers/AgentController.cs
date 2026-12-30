@@ -233,7 +233,7 @@ public class AgentController(
         return Json(new { conversationId = admission.ConversationId });
     }
 
-    public sealed record ApprovalDecisionRequest(Guid ConversationId, string CallId, string? Reason = null);
+    public sealed record ApprovalDecisionRequest(Guid ConversationId, string CallId);
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -275,7 +275,7 @@ public class AgentController(
             CurrentProjectTagId: null,
             CanViewExecutiveDashboard: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewExecutiveDashboard)).Succeeded);
 
-        var admission = conversations.ResolveApproval(freshUserContext, input.ConversationId, input.CallId, decision, input.Reason);
+        var admission = conversations.ResolveApproval(freshUserContext, input.ConversationId, input.CallId, decision);
         if (admission.Error == "NotFound")
         {
             return NotFound();
@@ -475,9 +475,11 @@ public class AgentController(
             messages = snapshot.Messages.Select(m => new
             {
                 role = m.Role,
-                content = m.Role == "assistant" && string.IsNullOrWhiteSpace(m.Content)
-                    ? localizer["Completed."].Value
-                    : m.Content,
+                content = m.Role == "assistant" && string.Equals(m.Content, FinanceConversationService.RejectedActionMarker, StringComparison.Ordinal)
+                    ? localizer["Action rejected. The operation was cancelled without modifying the database."].Value
+                    : (m.Role == "assistant" && string.IsNullOrWhiteSpace(m.Content)
+                        ? localizer["Completed."].Value
+                        : m.Content),
                 toolTraces = m.ToolTraces?.Select(t => new
                 {
                     toolName = t.ToolName,

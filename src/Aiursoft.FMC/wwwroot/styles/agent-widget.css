@@ -580,11 +580,6 @@ body[data-theme="dark"] .fmc-assistant-root {
     gap: 0.45rem;
 }
 
-.fmc-approval-reason-input {
-    width: 100%;
-    margin-bottom: 0.45rem;
-}
-
 .fmc-assistant-staged-files {
     display: flex;
     flex-wrap: wrap;
