@@ -81,8 +81,8 @@ public class ProjectManagerFlowTests : TestBase
         {
             ["Template"] = VoucherTemplateKind.ProjectRevenueRecognition.ToString(),
             ["VoucherDate"] = "2026-12-01",
-            ["Amount"] = "80000",
-            ["Summary"] = "Phase 1 delivery milestone",
+            ["Amount"] = "75000",
+            ["Summary"] = "Phase 1 delivery milestone (initial draft)",
             ["ProjectTagId"] = projectId.ToString(),
             ["Counterparty"] = "Northwind Tech",
             ["InvoiceNo"] = "INV-NW-01",
@@ -93,8 +93,57 @@ public class ProjectManagerFlowTests : TestBase
         Assert.Contains("/Vouchers/Details/", voucherUrl);
         var voucherId = int.Parse(voucherUrl.Split('/').Last());
 
+        // 3b. Edit draft online via /Vouchers/Edit/{id} before posting (update 75,000 -> 80,000)
+        var editGetResp = await Http.GetAsync($"/Vouchers/Edit/{voucherId}");
+        editGetResp.EnsureSuccessStatusCode();
+        var editHtml = await editGetResp.Content.ReadAsStringAsync();
+        Assert.Contains("Edit Voucher Draft", editHtml);
+
+        int arAccId, revAccId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            arAccId = (await db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.AccountsReceivable)).Id;
+            revAccId = (await db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.PrimaryOperatingRevenue)).Id;
+        }
+
+        var editPostResp = await PostForm($"/Vouchers/Edit/{voucherId}", new Dictionary<string, string>
+        {
+            ["VoucherDate"] = "2026-12-01",
+            ["Summary"] = "Phase 1 delivery milestone",
+            ["Entries[0].AccountId"] = arAccId.ToString(),
+            ["Entries[0].Direction"] = EntryDirection.Debit.ToString(),
+            ["Entries[0].Amount"] = "80000",
+            ["Entries[0].ProjectTagId"] = projectId.ToString(),
+            ["Entries[0].Counterparty"] = "Northwind Tech",
+            ["Entries[0].InvoiceNo"] = "INV-NW-01",
+            ["Entries[0].DueDate"] = "2026-12-10",
+            ["Entries[1].AccountId"] = revAccId.ToString(),
+            ["Entries[1].Direction"] = EntryDirection.Credit.ToString(),
+            ["Entries[1].Amount"] = "80000",
+            ["Entries[1].ProjectTagId"] = projectId.ToString(),
+            ["Entries[1].Counterparty"] = "Northwind Tech",
+            ["Entries[1].InvoiceNo"] = "INV-NW-01"
+        });
+        Assert.AreEqual(HttpStatusCode.Found, editPostResp.StatusCode);
+
         var postResp = await PostForm($"/Vouchers/Post/{voucherId}", new Dictionary<string, string>(), tokenUrl: voucherUrl);
         Assert.AreEqual(HttpStatusCode.Found, postResp.StatusCode);
+
+        // Editing a Posted voucher redirects back to Details (Invariant 2)
+        var editPostedResp = await Http.GetAsync($"/Vouchers/Edit/{voucherId}");
+        Assert.AreEqual(HttpStatusCode.Found, editPostedResp.StatusCode);
+        AssertRedirect(editPostedResp, $"/Vouchers/Details/{voucherId}");
+
+        // Verify Home and authenticated Workspace Dashboard render FMC content and live metrics
+        var homeHtml = await (await Http.GetAsync("/")).Content.ReadAsStringAsync();
+        Assert.Contains("One Strict Ledger.", homeHtml);
+        Assert.Contains("id=\"main-slogan\"", homeHtml);
+
+        var workspaceHtml = await (await Http.GetAsync("/Dashboard/Index")).Content.ReadAsStringAsync();
+        Assert.Contains("FMC Finance & Project Workspace", workspaceHtml);
+        Assert.Contains("PRJ-JIMMY-01", workspaceHtml);
+        Assert.Contains("80,000.00", workspaceHtml);
 
         // 4. Verify Portfolio, Project Dashboard, OpenBalances (Receivables), Vouchers, and Assets all render cleanly with real figures
         var portfolioHtml = await (await Http.GetAsync("/Projects/Index")).Content.ReadAsStringAsync();

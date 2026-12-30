@@ -266,6 +266,141 @@ public class VouchersController(
     }
 
     [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanCreateVoucherDrafts)]
+    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken = default)
+    {
+        var voucher = await voucherService.GetVoucherByIdAsync(id, cancellationToken);
+        if (voucher is null)
+        {
+            return NotFound();
+        }
+
+        var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
+        if (!canViewPayroll && VoucherService.IsConfidentialPayrollVoucher(voucher))
+        {
+            return Forbid();
+        }
+
+        if (voucher.Status != VoucherStatus.Draft)
+        {
+            TempData["Error"] = localizer["Posted or reversed vouchers are immutable. Use voucher reversal to correct errors."].Value;
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        var model = new EditManualVoucherViewModel
+        {
+            Id = voucher.Id,
+            WordNo = voucher.WordNo,
+            VoucherDate = voucher.VoucherDate,
+            Summary = voucher.Summary,
+            Entries = voucher.Entries
+                .OrderBy(e => e.LineNo)
+                .Select(e => new ManualEntryLineInput
+                {
+                    AccountId = e.AccountId,
+                    Direction = e.Direction,
+                    Amount = e.Amount,
+                    ProjectTagId = e.ProjectTagId,
+                    Counterparty = e.Counterparty,
+                    DueDate = e.DueDate,
+                    InvoiceNo = e.InvoiceNo,
+                    Memo = e.Memo
+                })
+                .ToList(),
+            Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken),
+            Projects = await LoadProjectsAsync(cancellationToken)
+        };
+        if (model.Entries.Count < 2)
+        {
+            while (model.Entries.Count < 2)
+            {
+                model.Entries.Add(new ManualEntryLineInput
+                {
+                    Direction = model.Entries.Count == 0 ? EntryDirection.Debit : EntryDirection.Credit
+                });
+            }
+        }
+
+        return this.StackView(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = AppPermissionNames.CanCreateVoucherDrafts)]
+    public async Task<IActionResult> Edit(
+        int id,
+        EditManualVoucherViewModel model,
+        CancellationToken cancellationToken = default)
+    {
+        model.Id = id;
+        if (await IsConfidentialPayrollDeniedAsync(id, cancellationToken))
+        {
+            return Forbid();
+        }
+
+        var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
+        var validLines = model.Entries
+            .Where(e => e.AccountId > 0 && e.Amount > 0)
+            .Select(e => new VoucherEntryDraftInput(
+                e.AccountId,
+                e.Direction,
+                e.Amount,
+                e.ProjectTagId,
+                e.Counterparty,
+                e.DueDate,
+                e.InvoiceNo,
+                e.Memo))
+            .ToList();
+
+        if (!ModelState.IsValid || validLines.Count < 2)
+        {
+            if (validLines.Count < 2)
+            {
+                ModelState.AddModelError(string.Empty, localizer["Please enter at least two valid lines with positive amounts."].Value);
+            }
+            var existing = await db.Vouchers.Where(v => v.Id == id).Select(v => v.WordNo).FirstOrDefaultAsync(cancellationToken);
+            model.WordNo = existing ?? model.WordNo;
+            model.Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken);
+            model.Projects = await LoadProjectsAsync(cancellationToken);
+            return this.StackView(model);
+        }
+
+        if (!canViewPayroll)
+        {
+            var accountIds = validLines.Select(l => l.AccountId).Distinct().ToArray();
+            var touchesPayrollAccount = await db.Accounts.AnyAsync(
+                a => accountIds.Contains(a.Id) && a.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable),
+                cancellationToken);
+            if (touchesPayrollAccount)
+            {
+                return Forbid();
+            }
+        }
+
+        try
+        {
+            var result = await voucherService.UpdateDraftAsync(
+                id,
+                new UpdateVoucherDraftRequest(model.VoucherDate, model.Summary, validLines),
+                cancellationToken);
+
+            TempData["Success"] = localizer["Draft voucher {0} updated.", result.Voucher.WordNo].Value;
+            if (result.Warnings.Count > 0)
+            {
+                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(messageLocalizer.Localize));
+            }
+            return RedirectToAction(nameof(Details), new { id = result.Voucher.Id });
+        }
+        catch (AccountingInvariantException ex)
+        {
+            ModelState.AddModelError(string.Empty, messageLocalizer.Localize(ex));
+            model.Accounts = await LoadAllEnabledAccountsAsync(canViewPayroll, cancellationToken);
+            model.Projects = await LoadProjectsAsync(cancellationToken);
+            return this.StackView(model);
+        }
+    }
+
+    [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanViewProjectFinance)]
     public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
     {

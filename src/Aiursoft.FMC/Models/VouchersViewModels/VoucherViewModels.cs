@@ -135,6 +135,31 @@ public class CreateManualVoucherViewModel : UiStackLayoutViewModel
     public IReadOnlyList<SelectProjectOption> Projects { get; set; } = [];
 }
 
+public class EditManualVoucherViewModel : UiStackLayoutViewModel
+{
+    public EditManualVoucherViewModel()
+    {
+        PageTitle = "Edit Voucher Draft";
+    }
+
+    public int Id { get; set; }
+    public string WordNo { get; set; } = string.Empty;
+
+    [Required]
+    [Display(Name = "Voucher Date")]
+    public DateOnly VoucherDate { get; set; } = ChinaCalendar.Today();
+
+    [Required(ErrorMessage = "The {0} field is required.")]
+    [MaxLength(500)]
+    [Display(Name = "Summary")]
+    public string Summary { get; set; } = string.Empty;
+
+    public List<ManualEntryLineInput> Entries { get; set; } = [];
+
+    public IReadOnlyList<SelectAccountOption> Accounts { get; set; } = [];
+    public IReadOnlyList<SelectProjectOption> Projects { get; set; } = [];
+}
+
 public class ManualEntryLineInput
 {
     public int AccountId { get; set; }

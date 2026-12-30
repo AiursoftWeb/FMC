@@ -92,6 +92,7 @@ public class ViewModelArgsInjector(
         _ = localizer["Voucher Details"];
         _ = localizer["Quick Voucher Template"];
         _ = localizer["New Manual Voucher Draft"];
+        _ = localizer["Edit Voucher Draft"];
         _ = localizer["Hardware & Fixed Assets"];
         _ = localizer["AI Assistant"];
         _ = localizer["Finance AI Assistant"];
