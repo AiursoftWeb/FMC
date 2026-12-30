@@ -54,7 +54,8 @@ public class VouchersController(
         {
             draftQuery = draftQuery.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
-                !v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable));
+                (v.ReversedVoucher == null || v.ReversedVoucher.SourceType != VoucherSourceType.Payroll) &&
+                !v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable)));
         }
         var draftCount = await draftQuery.CountAsync(cancellationToken);
         var locks = await db.AccountingPeriodLocks
@@ -232,7 +233,7 @@ public class VouchersController(
         {
             var accountIds = validLines.Select(l => l.AccountId).Distinct().ToArray();
             var touchesPayrollAccount = await db.Accounts.AnyAsync(
-                a => accountIds.Contains(a.Id) && a.Code == StandardAccountCodes.EmployeePayrollPayable,
+                a => accountIds.Contains(a.Id) && a.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable),
                 cancellationToken);
             if (touchesPayrollAccount)
             {
@@ -354,6 +355,8 @@ public class VouchersController(
     {
         var attachment = await db.VoucherAttachments
             .Include(a => a.Voucher)
+                .ThenInclude(v => v.ReversedVoucher)
+            .Include(a => a.Voucher)
                 .ThenInclude(v => v.Entries)
                 .ThenInclude(e => e.Account)
             .FirstOrDefaultAsync(a => a.Id == attachmentId, cancellationToken);
@@ -363,9 +366,7 @@ public class VouchersController(
         }
 
         var canViewPayroll = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewConfidentialPayroll)).Succeeded;
-        if (!canViewPayroll &&
-            (attachment.Voucher.SourceType == VoucherSourceType.Payroll ||
-             attachment.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable)))
+        if (!canViewPayroll && VoucherService.IsConfidentialPayrollVoucher(attachment.Voucher))
         {
             return Forbid();
         }
@@ -516,7 +517,8 @@ public class VouchersController(
         return await db.Vouchers.AnyAsync(
             v => v.Id == voucherId &&
                  (v.SourceType == VoucherSourceType.Payroll ||
-                  v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable)),
+                  (v.ReversedVoucher != null && v.ReversedVoucher.SourceType == VoucherSourceType.Payroll) ||
+                  v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable))),
             cancellationToken);
     }
 
@@ -589,7 +591,7 @@ public class VouchersController(
         var query = db.Accounts.Where(a => a.IsEnabled);
         if (!includeConfidentialPayroll)
         {
-            query = query.Where(a => a.Code != StandardAccountCodes.EmployeePayrollPayable);
+            query = query.Where(a => !a.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable));
         }
 
         return await query

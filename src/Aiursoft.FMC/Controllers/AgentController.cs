@@ -123,20 +123,25 @@ public class AgentController(
     [HttpPost]
     [ValidateAntiForgeryToken]
     [LimitPerMin(60)]
-    public IActionResult Approve([FromBody] ApprovalDecisionRequest? input) =>
-        ResolveToolApproval(input, ApprovalDecision.Execute);
+    public Task<IActionResult> Approve([FromBody] ApprovalDecisionRequest? input) =>
+        ResolveToolApprovalAsync(input, ApprovalDecision.Execute);
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [LimitPerMin(60)]
-    public IActionResult Reject([FromBody] ApprovalDecisionRequest? input) =>
-        ResolveToolApproval(input, ApprovalDecision.Reject);
+    public Task<IActionResult> Reject([FromBody] ApprovalDecisionRequest? input) =>
+        ResolveToolApprovalAsync(input, ApprovalDecision.Reject);
 
-    private IActionResult ResolveToolApproval(ApprovalDecisionRequest? input, ApprovalDecision decision)
+    private async Task<IActionResult> ResolveToolApprovalAsync(ApprovalDecisionRequest? input, ApprovalDecision decision)
     {
         if (input is null || input.ConversationId == Guid.Empty || string.IsNullOrWhiteSpace(input.CallId))
         {
             return BadRequest(new { errorMessage = localizer["Invalid approval request."].Value });
+        }
+
+        if (!await IsConfiguredAsync())
+        {
+            return BadRequest(new { errorMessage = localizer["The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings."].Value });
         }
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -145,10 +150,28 @@ public class AgentController(
             return Challenge();
         }
 
-        var admission = conversations.ResolveApproval(userId, input.ConversationId, input.CallId, decision);
+        // Re-evaluate live RBAC policies instead of trusting stale permissions captured at SendMessage time
+        var freshUserContext = new FinanceAgentUserContext(
+            UserId: userId,
+            CanViewProjectFinance: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewProjectFinance)).Succeeded,
+            CanManageProjects: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageProjects)).Succeeded,
+            CanCreateVoucherDrafts: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateVoucherDrafts)).Succeeded,
+            CanManageAssets: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageAssets)).Succeeded,
+            CurrentProjectTagId: null,
+            CanViewExecutiveDashboard: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewExecutiveDashboard)).Succeeded);
+
+        var admission = conversations.ResolveApproval(freshUserContext, input.ConversationId, input.CallId, decision);
         if (admission.Error == "NotFound")
         {
             return NotFound();
+        }
+
+        if (admission.Error == "Forbidden")
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new
+            {
+                errorMessage = localizer["Your current permissions no longer allow executing this write tool."].Value
+            });
         }
 
         if (admission.Error is not null)
@@ -337,7 +360,9 @@ public class AgentController(
             messages = snapshot.Messages.Select(m => new
             {
                 role = m.Role,
-                content = m.Content,
+                content = m.Role == "assistant" && string.IsNullOrWhiteSpace(m.Content)
+                    ? localizer["Completed."].Value
+                    : m.Content,
                 toolTraces = m.ToolTraces?.Select(t => new
                 {
                     toolName = t.ToolName,

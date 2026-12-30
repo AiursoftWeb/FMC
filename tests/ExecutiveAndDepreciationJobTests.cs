@@ -23,8 +23,26 @@ public class ExecutiveAndDepreciationJobTests
         var statutory = new StatutoryReportsService(h.Db);
         var executive = new ExecutiveReportService(h.Db, statutory, queryService);
 
+        // Verify multi-bank sub-account (100201) is included in AvailableCash & matches BalanceSheet
+        var acctMgr = new AccountManagementService(h.Db);
+        var bankParent = await h.Db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.Bank);
+        var cmbBank = await acctMgr.CreateAccountAsync(new CreateSubAccountRequest(
+            "100201", "银行存款—招商银行", bankParent.Id, AccountCategory.Asset, EntryDirection.Debit, AllowNegativeBalance: false));
+        var equityAcc = await h.Db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.PaidInCapital);
+        var cmbDeposit = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 9, 2),
+                "CMB bank capital deposit",
+                VoucherSourceType.Manual,
+                [
+                    new(cmbBank.Id, EntryDirection.Debit, 40000m),
+                    new(equityAcc.Id, EntryDirection.Credit, 40000m)
+                ]),
+            h.CheckerUser.Id);
+        await h.Vouchers.PostVoucherAsync(cmbDeposit.Voucher.Id, h.CheckerUser.Id);
+
         // Burn 10,000 in Oct, 20,000 in Nov, 30,000 in Dec (unallocated overhead) -> 60,000 total burn / 3 = 20,000/mo avg net burn
-        // Remaining cash = 120,000 - 60,000 = 60,000 -> Runway = 3.0 months
+        // Remaining cash = 120,000 + 40,000 (100201) - 60,000 = 100,000 -> Runway = 5.0 months
         foreach (var (date, amount) in new[]
                  {
                      (new DateOnly(2026, 10, 10), 10000m),
@@ -44,10 +62,10 @@ public class ExecutiveAndDepreciationJobTests
         }
 
         var report = await executive.GetExecutiveDashboardAsync("2026-12");
-        Assert.AreEqual(60000m, report.AvailableCash);
+        Assert.AreEqual(100000m, report.AvailableCash);
         Assert.AreEqual(20000m, report.Trailing3MonthAverageNetBurn);
         Assert.IsFalse(report.IsCashFlowPositive);
-        Assert.AreEqual(3.0m, report.CashRunwayMonths);
+        Assert.AreEqual(5.0m, report.CashRunwayMonths);
         Assert.AreEqual(60000m, report.UnallocatedOverhead);
         Assert.HasCount(3, report.TrailingMonths);
     }

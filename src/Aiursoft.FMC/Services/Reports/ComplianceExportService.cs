@@ -202,7 +202,7 @@ public class ComplianceExportService(
             query = query.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
                 (v.ReversedVoucher == null || v.ReversedVoucher.SourceType != VoucherSourceType.Payroll) &&
-                !v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable));
+                !v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable)));
         }
 
         var vouchers = await query

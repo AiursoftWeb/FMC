@@ -79,7 +79,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
                         (e.Account.Category == AccountCategory.Revenue || e.Account.Category == AccountCategory.Expense) &&
                         string.Compare(e.Voucher.AccountingPeriod, yearStart) >= 0 &&
                         string.Compare(e.Voucher.AccountingPeriod, normalizedPeriod) <= 0 &&
-                        !e.Voucher.Entries.Any(x => x.Account.Code == StandardAccountCodes.CurrentYearProfit))
+                        !e.Voucher.Entries.Any(x => x.Account.Code.StartsWith(StandardAccountCodes.CurrentYearProfit)))
             .Select(e => new
             {
                 e.Account.Code,
@@ -206,12 +206,21 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
 
         decimal CreditMinusDebit(string codePrefix) => -DebitMinusCredit(codePrefix);
 
-        // Reclassify AR (1122) & Unearned Revenue (2203) by counterparty debit/credit balance per statutory presentation
+        // Reclassify AR (1122) & Unearned Revenue (2203) by NON-EMPTY counterparty debit/credit balance;
+        // entries without a counterparty never net against each other across accounts (e.g. opening balances / general deposits).
         decimal arReclassified = 0m;
         decimal unearnedReclassified = 0m;
+        foreach (var entry in booked.Where(x => string.IsNullOrWhiteSpace(x.Counterparty)))
+        {
+            if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.AccountsReceivable))
+                arReclassified += entry.Direction == EntryDirection.Debit ? entry.Amount : -entry.Amount;
+            else if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.UnearnedRevenue))
+                unearnedReclassified += entry.Direction == EntryDirection.Credit ? entry.Amount : -entry.Amount;
+        }
         foreach (var group in booked
-                     .Where(x => x.Code.StartsWith(StandardAccountCodes.AccountsReceivable, StringComparison.Ordinal) ||
-                                 x.Code.StartsWith(StandardAccountCodes.UnearnedRevenue, StringComparison.Ordinal))
+                     .Where(x => !string.IsNullOrWhiteSpace(x.Counterparty) &&
+                                 (StandardAccountCodes.Matches(x.Code, StandardAccountCodes.AccountsReceivable) ||
+                                  StandardAccountCodes.Matches(x.Code, StandardAccountCodes.UnearnedRevenue)))
                      .GroupBy(x => x.Counterparty.Trim(), StringComparer.OrdinalIgnoreCase))
         {
             var netDebit = group.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
@@ -219,12 +228,20 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             else unearnedReclassified += -netDebit;
         }
 
-        // Reclassify Prepayments (1123) & AP (2202) by counterparty debit/credit balance
+        // Reclassify Prepayments (1123) & AP (2202) by NON-EMPTY counterparty; empty-counterparty 1123 (e.g. prepaid rent) stays on 1123
         decimal prepaymentsReclassified = 0m;
         decimal apReclassified = 0m;
+        foreach (var entry in booked.Where(x => string.IsNullOrWhiteSpace(x.Counterparty)))
+        {
+            if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.Prepayments))
+                prepaymentsReclassified += entry.Direction == EntryDirection.Debit ? entry.Amount : -entry.Amount;
+            else if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.AccountsPayable))
+                apReclassified += entry.Direction == EntryDirection.Credit ? entry.Amount : -entry.Amount;
+        }
         foreach (var group in booked
-                     .Where(x => x.Code.StartsWith(StandardAccountCodes.Prepayments, StringComparison.Ordinal) ||
-                                 x.Code.StartsWith(StandardAccountCodes.AccountsPayable, StringComparison.Ordinal))
+                     .Where(x => !string.IsNullOrWhiteSpace(x.Counterparty) &&
+                                 (StandardAccountCodes.Matches(x.Code, StandardAccountCodes.Prepayments) ||
+                                  StandardAccountCodes.Matches(x.Code, StandardAccountCodes.AccountsPayable)))
                      .GroupBy(x => x.Counterparty.Trim(), StringComparer.OrdinalIgnoreCase))
         {
             var netDebit = group.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
@@ -232,11 +249,31 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             else apReclassified += -netDebit;
         }
 
+        // Reclassify Other Receivables (1221) & Other Payables (2241) by NON-EMPTY counterparty
+        decimal otherArReclassified = 0m;
+        decimal otherPayablesReclassified = 0m;
+        foreach (var entry in booked.Where(x => string.IsNullOrWhiteSpace(x.Counterparty)))
+        {
+            if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.OtherReceivables))
+                otherArReclassified += entry.Direction == EntryDirection.Debit ? entry.Amount : -entry.Amount;
+            else if (StandardAccountCodes.Matches(entry.Code, StandardAccountCodes.OtherPayables))
+                otherPayablesReclassified += entry.Direction == EntryDirection.Credit ? entry.Amount : -entry.Amount;
+        }
+        foreach (var group in booked
+                     .Where(x => !string.IsNullOrWhiteSpace(x.Counterparty) &&
+                                 (StandardAccountCodes.Matches(x.Code, StandardAccountCodes.OtherReceivables) ||
+                                  StandardAccountCodes.Matches(x.Code, StandardAccountCodes.OtherPayables)))
+                     .GroupBy(x => x.Counterparty.Trim(), StringComparer.OrdinalIgnoreCase))
+        {
+            var netDebit = group.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount);
+            if (netDebit >= 0m) otherArReclassified += netDebit;
+            else otherPayablesReclassified += -netDebit;
+        }
+
         // Current Assets
         var cashAndBank = DebitMinusCredit(StandardAccountCodes.Cash) + DebitMinusCredit(StandardAccountCodes.Bank);
-        var otherAr = DebitMinusCredit(StandardAccountCodes.OtherReceivables);
         var inventoryAndWip = DebitMinusCredit(StandardAccountCodes.Inventory) + DebitMinusCredit(StandardAccountCodes.ProjectFulfillmentCost);
-        var totalCurrentAssets = cashAndBank + arReclassified + prepaymentsReclassified + otherAr + inventoryAndWip;
+        var totalCurrentAssets = cashAndBank + arReclassified + prepaymentsReclassified + otherArReclassified + inventoryAndWip;
 
         // Non-Current Assets
         var fixedAssetsNet = DebitMinusCredit(StandardAccountCodes.FixedAssets) - CreditMinusDebit(StandardAccountCodes.AccumulatedDepreciation);
@@ -265,7 +302,6 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         // Liabilities
         var payrollPayable = CreditMinusDebit(StandardAccountCodes.EmployeePayrollPayable);
         var taxesPayable = CreditMinusDebit(StandardAccountCodes.TaxesPayable);
-        var otherPayables = CreditMinusDebit(StandardAccountCodes.OtherPayables);
 
         string[] knownLiabilityPrefixes =
         [
@@ -276,7 +312,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var otherCustomLiabilities = booked
             .Where(x => x.Category == AccountCategory.Liability && !MatchesAny(x.Code, knownLiabilityPrefixes))
             .Sum(x => x.Direction == EntryDirection.Credit ? x.Amount : -x.Amount);
-        var totalLiabilities = apReclassified + unearnedReclassified + payrollPayable + taxesPayable + otherPayables + otherCustomLiabilities;
+        var totalLiabilities = apReclassified + unearnedReclassified + payrollPayable + taxesPayable + otherPayablesReclassified + otherCustomLiabilities;
 
         // Equity (includes unclosed cumulative P&L so Assets == Liabilities + Equity holds at all times)
         var paidInCapital = CreditMinusDebit(StandardAccountCodes.PaidInCapital);
@@ -302,7 +338,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             new("1001+1002", "Monetary Funds (Cash & Bank)", cashAndBank),
             new("1122", "Accounts Receivable", arReclassified),
             new("1123", "Prepayments", prepaymentsReclassified),
-            new("1221", "Other Receivables", otherAr),
+            new("1221", "Other Receivables", otherArReclassified),
             new("1405+4001", "Inventory & WIP Project Costs", inventoryAndWip),
             new("CA", "Total Current Assets", totalCurrentAssets, IsSubtotal: true),
             new("1601-1602", "Fixed Assets (Net Book Value)", fixedAssetsNet),
@@ -323,7 +359,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             new("2203", "Unearned Revenue (Customer Deposits)", unearnedReclassified),
             new("2211", "Employee Payroll Payable", payrollPayable),
             new("2221", "Taxes Payable", taxesPayable),
-            new("2241", "Other Payables", otherPayables)
+            new("2241", "Other Payables", otherPayablesReclassified)
         };
         if (otherCustomLiabilities != 0m)
         {
@@ -384,7 +420,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
             query = query.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
                 (v.ReversedVoucher == null || v.ReversedVoucher.SourceType != VoucherSourceType.Payroll) &&
-                !v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable));
+                !v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable)));
         }
 
         var vouchers = await query
@@ -395,9 +431,7 @@ public class StatutoryReportsService(TemplateDbContext db) : IScopedDependency
         var lines = new List<VoucherJournalLine>();
         foreach (var v in vouchers)
         {
-            var isPayroll = v.SourceType == VoucherSourceType.Payroll ||
-                            v.ReversedVoucher?.SourceType == VoucherSourceType.Payroll ||
-                            v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable);
+            var isPayroll = VoucherService.IsConfidentialPayrollVoucher(v);
             var redact = !includeConfidentialPayroll && isPayroll;
 
             var attIndex = redact ? string.Empty : string.Join("; ", v.Attachments.Select(a => a.FileName));

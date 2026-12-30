@@ -3,7 +3,9 @@ using System.Text;
 using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
 using Aiursoft.FMC.Configuration;
+using Aiursoft.FMC.Entities;
 using Aiursoft.FMC.Services.Ledger;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -53,7 +55,8 @@ public sealed class FinanceAgentTurnExecutor(
     IResumableAgentRunner runner,
     IFinanceAgentToolCatalog toolCatalog,
     GlobalSettingsService settings,
-    OpenAiCompatibleAgentModelClient? streamingModelClient = null) : IFinanceAgentTurnExecutor
+    OpenAiCompatibleAgentModelClient? streamingModelClient = null,
+    TemplateDbContext? db = null) : IFinanceAgentTurnExecutor
 {
     private const int MaxIterations = 6;
 
@@ -108,7 +111,7 @@ public sealed class FinanceAgentTurnExecutor(
         try
         {
             var runResult = await runner.RunAsync(new AgentRunRequest(messages, tools, options), cancellationToken);
-            return BuildTurnResult(runResult, traces);
+            return await BuildTurnResultAsync(runResult, traces, cancellationToken);
         }
         finally
         {
@@ -133,7 +136,7 @@ public sealed class FinanceAgentTurnExecutor(
         try
         {
             var runResult = await runner.ResolveAsync(checkpoint, tools, callId, decision, options, cancellationToken);
-            return BuildTurnResult(runResult, traces);
+            return await BuildTurnResultAsync(runResult, traces, cancellationToken);
         }
         finally
         {
@@ -199,9 +202,10 @@ public sealed class FinanceAgentTurnExecutor(
             });
     }
 
-    private static FinanceAgentTurnResult BuildTurnResult(
+    private async Task<FinanceAgentTurnResult> BuildTurnResultAsync(
         AgentRunResult runResult,
-        IReadOnlyList<FinanceAgentToolTraceItem> traces)
+        IReadOnlyList<FinanceAgentToolTraceItem> traces,
+        CancellationToken cancellationToken)
     {
         var answer = string.IsNullOrWhiteSpace(runResult.FinalText)
             ? (runResult.Failure?.Message ?? string.Empty)
@@ -214,12 +218,14 @@ public sealed class FinanceAgentTurnExecutor(
         IReadOnlyList<PendingToolApprovalItem>? pendingApprovals = null;
         if (runResult.Outcome == AgentRunOutcome.ApprovalDeferred && runResult.PendingCalls.Count > 0)
         {
-            pendingApprovals = runResult.PendingCalls
-                .Select(call => new PendingToolApprovalItem(
-                    call.Id,
-                    call.Name,
-                    FormatArguments(call.Arguments)))
-                .ToArray();
+            var items = new List<PendingToolApprovalItem>(runResult.PendingCalls.Count);
+            foreach (var call in runResult.PendingCalls)
+            {
+                var args = FormatArguments(call.Arguments);
+                await EnrichApprovalPreviewAsync(call.Name, call.Arguments, args, cancellationToken);
+                items.Add(new PendingToolApprovalItem(call.Id, call.Name, args));
+            }
+            pendingApprovals = items;
         }
 
         return new FinanceAgentTurnResult(
@@ -231,7 +237,42 @@ public sealed class FinanceAgentTurnExecutor(
             pendingApprovals);
     }
 
-    private static IReadOnlyDictionary<string, string> FormatArguments(JToken args)
+    private async Task EnrichApprovalPreviewAsync(
+        string toolName,
+        JToken rawArgs,
+        Dictionary<string, string> displayArgs,
+        CancellationToken cancellationToken)
+    {
+        if (db is null || rawArgs is not JObject obj)
+        {
+            return;
+        }
+
+        var projectId = obj.Value<int?>("projectTagId");
+        if (projectId.HasValue)
+        {
+            var project = await db.ProjectTags
+                .Where(p => p.Id == projectId.Value)
+                .Select(p => new { p.Code, p.Name })
+                .FirstOrDefaultAsync(cancellationToken);
+            if (project is not null)
+            {
+                displayArgs["project"] = $"{project.Code} — {project.Name}";
+            }
+
+            if (string.Equals(toolName, "lock_project_budget_baseline", StringComparison.Ordinal))
+            {
+                var unlocked = await db.ProjectBudgetLines
+                    .Where(l => l.ProjectTagId == projectId.Value && l.LockedAtUtc == null)
+                    .Select(l => l.PlannedAmount)
+                    .ToListAsync(cancellationToken);
+                displayArgs["unlockedLinesToLock"] = unlocked.Count.ToString(CultureInfo.InvariantCulture);
+                displayArgs["totalBaselineAmount"] = unlocked.Sum().ToString("N2", CultureInfo.InvariantCulture);
+            }
+        }
+    }
+
+    private static Dictionary<string, string> FormatArguments(JToken args)
     {
         var dict = new Dictionary<string, string>(StringComparer.Ordinal);
         if (args is JObject obj)

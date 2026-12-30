@@ -69,7 +69,13 @@
           data-approval-hint="@Localizer["Review the parameters below before allowing the assistant to write this record."]"
           data-approval-approve="@Localizer["Approve & Execute"]"
           data-approval-reject="@Localizer["Reject"]"
-          data-awaiting-approval="@Localizer["Waiting for your approval above before continuing."]">
+          data-awaiting-approval="@Localizer["Waiting for your approval above before continuing."]"
+          data-status-proposed="@Localizer["Proposed"]"
+          data-status-started="@Localizer["Running"]"
+          data-status-succeeded="@Localizer["Succeeded"]"
+          data-status-failed="@Localizer["Failed"]"
+          data-status-deferred="@Localizer["Awaiting Approval"]"
+          data-status-rejected="@Localizer["Rejected"]">
         @Html.AntiForgeryToken()
         <div class="fmc-assistant-input-wrap">
             <label for="fmc-agent-input" class="visually-hidden">@Localizer["Question"]</label>

@@ -504,12 +504,54 @@ public class VoucherServiceTests
         var profitRollupRow = tb2027Jan.Rows.Single(r => r.AccountCode == StandardAccountCodes.CurrentYearProfit);
         Assert.AreEqual(50000m, profitRollupRow.OpeningBalance);
 
-        // 4. Cannot close 2026-12 while earlier active period 2026-11 is still open
+        // 4. Small-Scale Taxpayer revenue VAT routes to top-level 2221 (not 222102 Output VAT); General Taxpayer routes to 222102
+        await h.GlobalSettings.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "SmallScale");
+        var smallRev = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.ProjectRevenueRecognition, new DateOnly(2026, 12, 11), 10000m, "Small-scale rev", TaxAmount: 300m),
+            h.MakerUser.Id);
+        Assert.IsTrue(smallRev.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.TaxesPayable && e.Amount == 300m));
+        Assert.IsFalse(smallRev.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.VatOutputTax));
+
+        await h.GlobalSettings.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "General");
+        var genRev = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.ProjectRevenueRecognition, new DateOnly(2026, 12, 11), 10000m, "General rev", TaxAmount: 600m),
+            h.MakerUser.Id);
+        Assert.IsTrue(genRev.Voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.VatOutputTax && e.Amount == 600m));
+
+        // 5. Sub-account 221101 still strictly isolated by Invariant 7
+        var acctMgr = new AccountManagementService(h.Db);
+        var payrollParent = await h.Db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.EmployeePayrollPayable);
+        var payrollSub = await acctMgr.CreateAccountAsync(new CreateSubAccountRequest(
+            "221101", "应付职工薪酬—工资", payrollParent.Id, AccountCategory.Liability, EntryDirection.Credit, AllowNegativeBalance: false));
+        var adminAcc = await h.Db.Accounts.SingleAsync(a => a.Code == StandardAccountCodes.AdministrativeExpenses);
+        var subPayrollVoucher = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 12, 12),
+                "Sub-account payroll",
+                VoucherSourceType.Manual,
+                [
+                    new(adminAcc.Id, EntryDirection.Debit, 5000m),
+                    new(payrollSub.Id, EntryDirection.Credit, 5000m)
+                ]),
+            h.CheckerUser.Id);
+        Assert.IsTrue(VoucherService.IsConfidentialPayrollVoucher(subPayrollVoucher.Voucher));
+        var visibleWithoutPayrollPerm = await h.Vouchers.ListVouchersAsync(includeConfidentialPayroll: false);
+        Assert.IsFalse(visibleWithoutPayrollPerm.Any(v => v.Id == subPayrollVoucher.Voucher.Id));
+
+        // 6. Cannot close 2026-12 while earlier active period 2026-11 is still open; after closing 2026-11, closing 2026-12 requires P&L closed first
         await h.Vouchers.DeleteDraftAsync(genNonDeductible.Voucher.Id);
         await h.Vouchers.DeleteDraftAsync(genBuy.Voucher.Id);
         await h.Vouchers.DeleteDraftAsync(smallBuy.Voucher.Id);
+        await h.Vouchers.DeleteDraftAsync(smallRev.Voucher.Id);
+        await h.Vouchers.DeleteDraftAsync(genRev.Voucher.Id);
+        await h.Vouchers.DeleteDraftAsync(subPayrollVoucher.Voucher.Id);
         var skipPeriodEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
             h.Vouchers.ClosePeriodAsync("2026-12", h.CheckerUser.Id));
         Assert.AreEqual("PriorPeriodNotClosed", skipPeriodEx.Code);
+
+        await h.Vouchers.ClosePeriodAsync("2026-11", h.CheckerUser.Id);
+        var unclosedPnlEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.ClosePeriodAsync("2026-12", h.CheckerUser.Id));
+        Assert.AreEqual("YearEndPnlNotClosed", unclosedPnlEx.Code);
     }
 }

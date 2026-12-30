@@ -123,26 +123,6 @@ public class ProjectFinanceQueryService(
     TemplateDbContext db,
     ProjectManagementService projectManagement) : IScopedDependency
 {
-    private static readonly HashSet<string> CashAccountCodes =
-    [
-        StandardAccountCodes.Cash,
-        StandardAccountCodes.Bank
-    ];
-
-    private static readonly HashSet<string> CostAccountCodes =
-    [
-        StandardAccountCodes.ProjectFulfillmentCost,
-        StandardAccountCodes.PrimaryOperatingCost,
-        StandardAccountCodes.SellingExpenses,
-        StandardAccountCodes.AdministrativeExpenses
-    ];
-
-    private static readonly HashSet<string> RevenueAccountCodes =
-    [
-        StandardAccountCodes.PrimaryOperatingRevenue,
-        StandardAccountCodes.OtherOperatingRevenue
-    ];
-
     public async Task<IReadOnlyList<ProjectPortfolioItem>> GetPortfolioAsync(
         string? currentUserId = null,
         bool mineOnly = false,
@@ -191,11 +171,11 @@ public class ProjectFinanceQueryService(
 
         var projectIds = projects.Select(p => p.Id).ToArray();
 
-        // Single-ledger query — strictly excludes PayrollSlip and 2211 individual lines (Invariant 7)
+        // Single-ledger query — strictly excludes PayrollSlip and 2211* individual lines (Invariant 7)
         var entries = await db.VoucherEntries
             .Where(e => e.ProjectTagId.HasValue &&
                         projectIds.Contains(e.ProjectTagId.Value) &&
-                        e.Account.Code != StandardAccountCodes.EmployeePayrollPayable)
+                        !e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable))
             .Select(e => new EntryMetricRow(
                 e.ProjectTagId!.Value,
                 e.Account.Code,
@@ -235,17 +215,17 @@ public class ProjectFinanceQueryService(
             var baseline = pBudgets.Sum(b => b.PlannedAmount);
             var forecast = baseline + pBudgets.Sum(b => b.RevisionDelta);
 
-            var revenue = SumCreditNet(booked, RevenueAccountCodes);
-            var actualCost = SumDebitNet(booked, CostAccountCodes);
-            var pendingDraftCost = SumDebitNet(drafts, CostAccountCodes);
+            var revenue = SumCreditNet(booked, StandardAccountCodes.IsOperatingRevenue);
+            var actualCost = SumDebitNet(booked, StandardAccountCodes.IsProjectCost);
+            var pendingDraftCost = SumDebitNet(drafts, StandardAccountCodes.IsProjectCost);
             var arOpen = SumDebitNet(booked, StandardAccountCodes.AccountsReceivable);
             var apOpen = SumCreditNet(booked, StandardAccountCodes.AccountsPayable);
             var prepayOpen = SumDebitNet(booked, StandardAccountCodes.Prepayments);
             var cashIn = activePosted
-                .Where(e => CashAccountCodes.Contains(e.AccountCode) && e.Direction == EntryDirection.Debit)
+                .Where(e => StandardAccountCodes.IsCash(e.AccountCode) && e.Direction == EntryDirection.Debit)
                 .Sum(e => e.Amount);
             var cashOut = activePosted
-                .Where(e => CashAccountCodes.Contains(e.AccountCode) && e.Direction == EntryDirection.Credit)
+                .Where(e => StandardAccountCodes.IsCash(e.AccountCode) && e.Direction == EntryDirection.Credit)
                 .Sum(e => e.Amount);
 
             var overdueAr = ComputeOverdueReceivable(activePosted, today);
@@ -301,10 +281,10 @@ public class ProjectFinanceQueryService(
 
         var variance = await projectManagement.EvaluateBudgetAnomaliesAsync(projectTagId, cancellationToken);
 
-        // Strictly never query PayrollSlip or expose individual 2211 payroll lines (Invariant 7)
+        // Strictly never query PayrollSlip or expose individual 2211* payroll lines (Invariant 7)
         var rawEntries = await db.VoucherEntries
             .Where(e => e.ProjectTagId == projectTagId &&
-                        e.Account.Code != StandardAccountCodes.EmployeePayrollPayable)
+                        !e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable))
             .Include(e => e.Account)
             .Include(e => e.Voucher)
                 .ThenInclude(v => v.Attachments)
@@ -325,10 +305,10 @@ public class ProjectFinanceQueryService(
             projectTagId, e.Account.Code, e.Voucher.Status, e.Voucher.SourceType, e.Direction, e.Amount, e.Counterparty, e.DueDate, e.InvoiceNo)).ToList();
 
         var today = ChinaCalendar.Today();
-        var revenue = SumCreditNet(bookedMetrics, RevenueAccountCodes);
+        var revenue = SumCreditNet(bookedMetrics, StandardAccountCodes.IsOperatingRevenue);
         // Invoiced total reflects active billed AR debits (does not drop when the customer pays)
         var invoicedTotal = activePostedEntries
-            .Where(e => e.Account.Code == StandardAccountCodes.AccountsReceivable &&
+            .Where(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.AccountsReceivable) &&
                         e.Direction == EntryDirection.Debit &&
                         !string.IsNullOrWhiteSpace(e.InvoiceNo))
             .Sum(e => e.Amount);
@@ -337,10 +317,10 @@ public class ProjectFinanceQueryService(
         var prepayOpen = Math.Max(0m, SumDebitNet(bookedMetrics, StandardAccountCodes.Prepayments));
         var apOpen = Math.Max(0m, SumCreditNet(bookedMetrics, StandardAccountCodes.AccountsPayable));
         var cashReceived = activePostedEntries
-            .Where(e => CashAccountCodes.Contains(e.Account.Code) && e.Direction == EntryDirection.Debit)
+            .Where(e => StandardAccountCodes.IsCash(e.Account.Code) && e.Direction == EntryDirection.Debit)
             .Sum(e => e.Amount);
         var cashPaid = activePostedEntries
-            .Where(e => CashAccountCodes.Contains(e.Account.Code) && e.Direction == EntryDirection.Credit)
+            .Where(e => StandardAccountCodes.IsCash(e.Account.Code) && e.Direction == EntryDirection.Credit)
             .Sum(e => e.Amount);
         var actualCost = variance.ActualCostTotal;
         var pendingDraftCost = variance.PendingDraftCostTotal;
@@ -371,25 +351,25 @@ public class ProjectFinanceQueryService(
 
         var nonPayrollBooked = bookedEntries.Where(e => !IsPayrollRelated(e.Voucher)).ToList();
         var payrollLaborNet = bookedEntries
-            .Where(e => IsPayrollRelated(e.Voucher) && CostAccountCodes.Contains(e.Account.Code))
+            .Where(e => IsPayrollRelated(e.Voucher) && StandardAccountCodes.IsProjectCost(e.Account.Code))
             .Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount);
 
         var revenueAndAr = nonPayrollBooked
-            .Where(e => RevenueAccountCodes.Contains(e.Account.Code) ||
-                        e.Account.Code == StandardAccountCodes.AccountsReceivable ||
-                        e.Account.Code == StandardAccountCodes.UnearnedRevenue)
+            .Where(e => StandardAccountCodes.IsOperatingRevenue(e.Account.Code) ||
+                        StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.AccountsReceivable) ||
+                        StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.UnearnedRevenue))
             .Select(ToTrace)
             .ToList();
 
         var procurementAndAp = nonPayrollBooked
-            .Where(e => e.Account.Code == StandardAccountCodes.Prepayments ||
-                        e.Account.Code == StandardAccountCodes.AccountsPayable ||
-                        e.Account.Code == StandardAccountCodes.Inventory)
+            .Where(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.Prepayments) ||
+                        StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.AccountsPayable) ||
+                        StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.Inventory))
             .Select(ToTrace)
             .ToList();
 
         var costsAndExpenses = nonPayrollBooked
-            .Where(e => CostAccountCodes.Contains(e.Account.Code))
+            .Where(e => StandardAccountCodes.IsProjectCost(e.Account.Code))
             .Select(ToTrace)
             .ToList();
 
@@ -475,7 +455,7 @@ public class ProjectFinanceQueryService(
         var query = db.VoucherEntries
             .Where(e => e.Voucher.Status == VoucherStatus.Posted &&
                         e.Voucher.SourceType != VoucherSourceType.Reversal &&
-                        e.Account.Code == accountCode)
+                        e.Account.Code.StartsWith(accountCode))
             .Include(e => e.ProjectTag)
             .Include(e => e.Voucher)
             .AsQueryable();
@@ -570,25 +550,25 @@ public class ProjectFinanceQueryService(
             .ToList();
     }
 
-    private static decimal SumDebitNet(IEnumerable<EntryMetricRow> rows, HashSet<string> accountCodes) =>
-        rows.Where(r => accountCodes.Contains(r.AccountCode))
+    private static decimal SumDebitNet(IEnumerable<EntryMetricRow> rows, Func<string, bool> predicate) =>
+        rows.Where(r => predicate(r.AccountCode))
             .Sum(r => r.Direction == EntryDirection.Debit ? r.Amount : -r.Amount);
 
-    private static decimal SumDebitNet(IEnumerable<EntryMetricRow> rows, string accountCode) =>
-        rows.Where(r => r.AccountCode == accountCode)
+    private static decimal SumDebitNet(IEnumerable<EntryMetricRow> rows, string accountCodePrefix) =>
+        rows.Where(r => StandardAccountCodes.Matches(r.AccountCode, accountCodePrefix))
             .Sum(r => r.Direction == EntryDirection.Debit ? r.Amount : -r.Amount);
 
-    private static decimal SumCreditNet(IEnumerable<EntryMetricRow> rows, HashSet<string> accountCodes) =>
-        rows.Where(r => accountCodes.Contains(r.AccountCode))
+    private static decimal SumCreditNet(IEnumerable<EntryMetricRow> rows, Func<string, bool> predicate) =>
+        rows.Where(r => predicate(r.AccountCode))
             .Sum(r => r.Direction == EntryDirection.Credit ? r.Amount : -r.Amount);
 
-    private static decimal SumCreditNet(IEnumerable<EntryMetricRow> rows, string accountCode) =>
-        rows.Where(r => r.AccountCode == accountCode)
+    private static decimal SumCreditNet(IEnumerable<EntryMetricRow> rows, string accountCodePrefix) =>
+        rows.Where(r => StandardAccountCodes.Matches(r.AccountCode, accountCodePrefix))
             .Sum(r => r.Direction == EntryDirection.Credit ? r.Amount : -r.Amount);
 
     private static decimal ComputeOverdueReceivable(IEnumerable<EntryMetricRow> activePosted, DateOnly today)
     {
-        var arRows = activePosted.Where(e => e.AccountCode == StandardAccountCodes.AccountsReceivable);
+        var arRows = activePosted.Where(e => StandardAccountCodes.Matches(e.AccountCode, StandardAccountCodes.AccountsReceivable));
         var groups = arRows.GroupBy(e => new
         {
             Counterparty = (e.Counterparty ?? string.Empty).Trim(),

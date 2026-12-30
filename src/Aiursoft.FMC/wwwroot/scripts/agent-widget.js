@@ -21,12 +21,13 @@
     }
 
     function sanitizeRenderedAssistantHtml(fragment) {
-        for (const el of Array.from(fragment.querySelectorAll("script, iframe, object, embed, form, style"))) {
+        for (const el of Array.from(fragment.querySelectorAll("script, iframe, object, embed, form, style, svg, math, base, meta, link, template, audio, video, canvas, noscript"))) {
             el.remove();
         }
         for (const el of Array.from(fragment.querySelectorAll("*"))) {
             for (const attr of Array.from(el.attributes)) {
-                if (attr.name.toLowerCase().startsWith("on")) {
+                const lower = attr.name.toLowerCase();
+                if (lower.startsWith("on") || lower === "style" || lower === "srcdoc" || lower === "xlink:href") {
                     el.removeAttribute(attr.name);
                 }
             }
@@ -89,19 +90,31 @@
         }
     }
 
-    function buildCollapsibleToolTraces(traces, summaryTemplate) {
+    function localizeToolStatus(rawStatus, dataset) {
+        const key = String(rawStatus || "").toLowerCase();
+        switch (key) {
+            case "proposed": return dataset?.statusProposed || rawStatus;
+            case "started": return dataset?.statusStarted || rawStatus;
+            case "succeeded": return dataset?.statusSucceeded || rawStatus;
+            case "failed": return dataset?.statusFailed || rawStatus;
+            case "deferred": return dataset?.statusDeferred || rawStatus;
+            case "rejected": return dataset?.statusRejected || rawStatus;
+            default: return rawStatus || "";
+        }
+    }
+
+    function buildCollapsibleToolTraces(traces, dataset) {
         if (!Array.isArray(traces) || traces.length === 0) return null;
 
-        // Deduplicate per-step display by keeping meaningful entries (Proposed with args + final Succeeded/Failed)
         const details = document.createElement("details");
         details.className = "fmc-tool-details";
 
         const summary = document.createElement("summary");
         const completedCount = traces.filter(t => {
             const s = readField(t, "status", "Status");
-            return s === "Succeeded" || s === "Failed";
+            return s === "Succeeded" || s === "Failed" || s === "Rejected";
         }).length || traces.length;
-        summary.textContent = (summaryTemplate || "Tool calls ({0})").replace("{0}", String(completedCount));
+        summary.textContent = (dataset?.toolsSummary || "Tool calls ({0})").replace("{0}", String(completedCount));
         details.appendChild(summary);
 
         const list = document.createElement("ul");
@@ -122,7 +135,7 @@
             if (status) {
                 const badge = document.createElement("span");
                 badge.className = `fmc-tool-status fmc-tool-status-${status.toLowerCase()}`;
-                badge.textContent = status;
+                badge.textContent = localizeToolStatus(status, dataset);
                 li.appendChild(badge);
             }
 
@@ -275,12 +288,12 @@
                 approveBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    void submitApproval(callId, true);
+                    void submitApproval(callId, true, [approveBtn, rejectBtn]);
                 });
                 rejectBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    void submitApproval(callId, false);
+                    void submitApproval(callId, false, [approveBtn, rejectBtn]);
                 });
 
                 actions.append(approveBtn, rejectBtn);
@@ -293,7 +306,7 @@
             scrollToBottom(true);
         }
 
-        async function submitApproval(callId, approve) {
+        async function submitApproval(callId, approve, actionButtons) {
             if (!conversationId || !callId) return;
             const endpoint = approve ? form.dataset.approve : form.dataset.reject;
             if (!endpoint) return;
@@ -323,6 +336,10 @@
                 }
             } catch (err) {
                 setBusy(false, false);
+                // Re-enable approval buttons on transient network/5xx failure so the user is never deadlocked
+                for (const btn of actionButtons || []) {
+                    btn.disabled = false;
+                }
                 setStatusBanner(err.message || form.dataset.error, false);
             }
         }
@@ -448,7 +465,7 @@
                     if (status) {
                         const badge = document.createElement("span");
                         badge.className = `fmc-tool-status fmc-tool-status-${status.toLowerCase()}`;
-                        badge.textContent = status;
+                        badge.textContent = localizeToolStatus(status, form.dataset);
                         li.appendChild(badge);
                     }
                     list.appendChild(li);
@@ -474,7 +491,7 @@
                 bubble.className = "fmc-msg-bubble";
 
                 if (role === "assistant") {
-                    const details = buildCollapsibleToolTraces(traces, form.dataset.toolsSummary);
+                    const details = buildCollapsibleToolTraces(traces, form.dataset);
                     if (details) bubble.appendChild(details);
 
                     const mdDiv = document.createElement("div");
@@ -870,7 +887,7 @@
 
                 const titleEl = document.createElement("div");
                 titleEl.className = "fmc-assistant-history-title";
-                titleEl.textContent = readField(item, "title", "Title") || "Conversation";
+                titleEl.textContent = readField(item, "title", "Title") || form.dataset.historyUntitled || "Conversation";
 
                 const metaEl = document.createElement("div");
                 metaEl.className = "fmc-assistant-history-meta";

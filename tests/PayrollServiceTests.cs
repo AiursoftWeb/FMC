@@ -92,10 +92,27 @@ public class PayrollServiceTests
         var tb = await h.TrialBalance.GetTrialBalanceAsync("2026-12");
         Assert.AreEqual(0m, tb.Rows.Single(r => r.AccountCode == StandardAccountCodes.EmployeePayrollPayable).EndingBalance);
 
-        // Duplicate remittance blocked
+        // Duplicate remittance blocked when no additional slips exist
         var dupBenefitsEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
             payrollService.GenerateBenefitsRemittanceDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id));
         Assert.AreEqual("DuplicateBenefitsRemittance", dupBenefitsEx.Code);
+
+        // Mid-month supplemental slip: adding a 3rd slip in 2026-12 allows incremental accrual, payout, and benefits remittance!
+        await payrollService.CreateSlipAsync(new CreatePayrollSlipRequest(
+            "2026-12", null, "Late Hire Bob", 10000m, 1000m, 500m, 300m, 2000m, 500m, "[]"));
+        var suppAccrual = await payrollService.GenerateAccrualVoucherDraftAsync("2026-12", h.CheckerUser.Id);
+        await h.Vouchers.PostVoucherAsync(suppAccrual.Id, h.CheckerUser.Id);
+
+        var suppPayout = await payrollService.GeneratePayoutVoucherDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id);
+        Assert.AreEqual(10000m, suppPayout.Entries.Single(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable).Amount);
+        await h.Vouchers.PostVoucherAsync(suppPayout.Id, h.CheckerUser.Id);
+
+        var suppBenefits = await payrollService.GenerateBenefitsRemittanceDraftAsync("2026-12", new DateOnly(2026, 12, 31), h.CheckerUser.Id);
+        Assert.AreEqual(2500m, suppBenefits.Entries.Single(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable).Amount);
+        await h.Vouchers.PostVoucherAsync(suppBenefits.Id, h.CheckerUser.Id);
+
+        var tbAfterSupp = await h.TrialBalance.GetTrialBalanceAsync("2026-12");
+        Assert.AreEqual(0m, tbAfterSupp.Rows.Single(r => r.AccountCode == StandardAccountCodes.EmployeePayrollPayable).EndingBalance);
 
         // Reversing payroll accrual (on a fresh period) cleanly unbinds PayrollSlip.VoucherId & IssuedAtUtc so payroll can be re-accrued
         var janSlip = await payrollService.CreateSlipAsync(new CreatePayrollSlipRequest(

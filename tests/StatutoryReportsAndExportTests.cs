@@ -131,9 +131,18 @@ public class StatutoryReportsAndExportTests
             new VoucherTemplateRequest(VoucherTemplateKind.CustomerCollection, new DateOnly(2026, 12, 28), 10000m, "Customer upfront overpayment", Counterparty: "Prepay Customer"),
             h.MakerUser.Id);
         await h.Vouchers.PostVoucherAsync(overpay.Voucher.Id, h.CheckerUser.Id);
+
+        // Verify empty-counterparty 1123 (prepaid rent) does NOT net against empty-counterparty 2202
+        var prepaidRent = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.PrepaidRentUpfront, new DateOnly(2026, 12, 29), 6000m, "Prepaid rent no counterparty"),
+            h.MakerUser.Id);
+        await h.Vouchers.PostVoucherAsync(prepaidRent.Voucher.Id, h.CheckerUser.Id);
+
         var bsReclass = await statutory.GetBalanceSheetAsync("2026-12");
         Assert.IsTrue(bsReclass.IsBalanced);
         Assert.AreEqual(80000m, bsReclass.AssetLines.Single(l => l.Code == "1122").EndingBalance);
+        Assert.AreEqual(6000m, bsReclass.AssetLines.Single(l => l.Code == "1123").EndingBalance);
+        Assert.AreEqual(30000m, bsReclass.LiabilityLines.Single(l => l.Code == "2202").EndingBalance);
         Assert.AreEqual(10000m, bsReclass.LiabilityLines.Single(l => l.Code == "2203").EndingBalance);
 
         // Verify Excel (.xlsx) workbook structure, 4 worksheets, formula injection neutralization, and redacted payroll reconciliation

@@ -48,7 +48,8 @@ public class AssetsController(
         {
             voucherQuery = voucherQuery.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
-                !v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable));
+                (v.ReversedVoucher == null || v.ReversedVoucher.SourceType != VoucherSourceType.Payroll) &&
+                !v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable)));
         }
 
         var recentVouchers = await voucherQuery
@@ -152,7 +153,7 @@ public class AssetsController(
             TempData["Success"] = localizer["Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
             if (result.Warnings is { Count: > 0 })
             {
-                TempData["Warning"] = string.Join(" | ", result.Warnings);
+                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(messageLocalizer.Localize));
             }
         }
         catch (AccountingInvariantException ex)
@@ -213,7 +214,7 @@ public class AssetsController(
             TempData["Success"] = localizer["Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting.", result.GeneratedDraftVoucher?.WordNo ?? string.Empty].Value;
             if (result.Warnings is { Count: > 0 })
             {
-                TempData["Warning"] = string.Join(" | ", result.Warnings);
+                TempData["Warning"] = string.Join(" | ", result.Warnings.Select(messageLocalizer.Localize));
             }
         }
         catch (AccountingInvariantException ex)

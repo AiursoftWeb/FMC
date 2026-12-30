@@ -25,6 +25,7 @@ public class FinanceMessageLocalizer(IStringLocalizer<FinanceMessageLocalizer> l
         "PeriodClosed" => localizer["The target accounting period is closed and locked against modifications."],
         "UnpostedDraftsExist" => localizer["Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first."],
         "PriorPeriodNotClosed" => localizer["Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order."],
+        "YearEndPnlNotClosed" => localizer["Cannot close December while unclosed P&L balances remain. Post the period-end P&L closing voucher to 3103 first."],
         "ReopenReasonRequired" => localizer["A reason is required when reopening a closed accounting period."],
         "MakerCheckerViolation" => localizer["Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator."],
         "NegativeBalanceForbidden" => localizer["Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance."],
@@ -68,6 +69,8 @@ public class FinanceMessageLocalizer(IStringLocalizer<FinanceMessageLocalizer> l
     {
         "DuplicateInvoiceNo" => localizer["Duplicate invoice number detected: {0}", warning.Message],
         "DuplicateAttachment" => localizer["Duplicate attachment file (SHA-256) detected: {0}", warning.Message],
+        "ShortUsefulLifeTaxWarning" => localizer["Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences.", warning.Message],
+        "DisposeWithoutMonthDepreciation" => localizer["Per Article 30 of China's Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal.", warning.Message],
         _ => warning.Message
     };
 

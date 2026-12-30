@@ -84,14 +84,6 @@ public class ProjectManagementService(
 {
     public const decimal ProcurementVarianceThresholdPercent = 5.0m;
 
-    private static readonly HashSet<string> ProjectCostAccountCodes =
-    [
-        StandardAccountCodes.ProjectFulfillmentCost,
-        StandardAccountCodes.PrimaryOperatingCost,
-        StandardAccountCodes.SellingExpenses,
-        StandardAccountCodes.AdministrativeExpenses
-    ];
-
     public async Task<ProjectTag> CreateProjectAsync(
         UpsertProjectTagRequest request,
         CancellationToken cancellationToken = default)
@@ -360,7 +352,11 @@ public class ProjectManagementService(
         var forecastTotal = baselineTotal + revisionDeltaTotal;
 
         var costEntries = await db.VoucherEntries
-            .Where(e => e.ProjectTagId == projectTagId && ProjectCostAccountCodes.Contains(e.Account.Code))
+            .Where(e => e.ProjectTagId == projectTagId &&
+                        (e.Account.Code.StartsWith(StandardAccountCodes.ProjectFulfillmentCost) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.PrimaryOperatingCost) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.SellingExpenses) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.AdministrativeExpenses)))
             .Select(e => new
             {
                 e.Voucher.Status,

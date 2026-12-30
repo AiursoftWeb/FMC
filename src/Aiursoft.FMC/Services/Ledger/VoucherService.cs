@@ -166,8 +166,13 @@ public class VoucherService(
                     request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Recognized revenue"));
                 if (request.TaxAmount > 0)
                 {
-                    entries.Add(new(NeedTaxSub(StandardAccountCodes.VatOutputTax).Id, EntryDirection.Credit, request.TaxAmount,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Output VAT"));
+                    // Per 财会〔2016〕22号: General Taxpayers book output VAT to 222102; Small-Scale Taxpayers use top-level 2221 (no output-VAT sub-column).
+                    var taxAcc = isGeneralTaxpayer
+                        ? NeedTaxSub(StandardAccountCodes.VatOutputTax)
+                        : Need(StandardAccountCodes.TaxesPayable);
+                    entries.Add(new(taxAcc.Id, EntryDirection.Credit, request.TaxAmount,
+                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo,
+                        isGeneralTaxpayer ? "Output VAT (General Taxpayer)" : "Simplified VAT (Small-Scale Taxpayer)"));
                 }
                 break;
             }
@@ -837,6 +842,28 @@ public class VoucherService(
             }
         }
 
+        // Year-end (December) closing guard: verify fiscal-year Revenue/Expense accounts have been closed to 3103
+        if (period.EndsWith("-12", StringComparison.Ordinal))
+        {
+            var yearStart = period[..4] + "-01";
+            var pnlEntries = await db.VoucherEntries
+                .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
+                            (e.Account.Category == AccountCategory.Revenue || e.Account.Category == AccountCategory.Expense) &&
+                            string.Compare(e.Voucher.AccountingPeriod, yearStart) >= 0 &&
+                            string.Compare(e.Voucher.AccountingPeriod, period) <= 0)
+                .Select(e => new { e.AccountId, e.Direction, e.Amount })
+                .ToListAsync(cancellationToken);
+
+            var hasUnclosedPnl = pnlEntries
+                .GroupBy(e => e.AccountId)
+                .Any(g => g.Sum(x => x.Direction == EntryDirection.Credit ? x.Amount : -x.Amount) != 0m);
+            if (hasUnclosedPnl)
+            {
+                throw new AccountingInvariantException("YearEndPnlNotClosed",
+                    $"Cannot close December period {period} while unclosed P&L balances remain. Post the period-end P&L closing voucher to 3103 first.");
+            }
+        }
+
         var existing = await db.AccountingPeriodLocks.FirstOrDefaultAsync(p => p.Period == period, cancellationToken);
         if (existing is null)
         {
@@ -928,7 +955,8 @@ public class VoucherService(
         {
             query = query.Where(v =>
                 v.SourceType != VoucherSourceType.Payroll &&
-                !v.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable));
+                (v.ReversedVoucher == null || v.ReversedVoucher.SourceType != VoucherSourceType.Payroll) &&
+                !v.Entries.Any(e => e.Account.Code.StartsWith(StandardAccountCodes.EmployeePayrollPayable)));
         }
 
         if (status.HasValue)
@@ -956,7 +984,8 @@ public class VoucherService(
 
     public static bool IsConfidentialPayrollVoucher(Voucher voucher) =>
         voucher.SourceType == VoucherSourceType.Payroll ||
-        voucher.Entries.Any(e => e.Account.Code == StandardAccountCodes.EmployeePayrollPayable);
+        voucher.ReversedVoucher?.SourceType == VoucherSourceType.Payroll ||
+        voucher.Entries.Any(e => StandardAccountCodes.IsPayrollPayable(e.Account.Code));
 
     private async Task ApplyAssetLifecycleUpdatesOnPostAsync(
         Voucher voucher,
@@ -972,7 +1001,9 @@ public class VoucherService(
         {
             if (asset.State == AssetLifecycleState.InInventory)
             {
-                var cogsEntry = entries.FirstOrDefault(e => e.Account.Code == StandardAccountCodes.PrimaryOperatingCost && e.Direction == EntryDirection.Debit);
+                var cogsEntry = entries.FirstOrDefault(e =>
+                    StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.PrimaryOperatingCost) &&
+                    e.Direction == EntryDirection.Debit);
                 if (cogsEntry is not null)
                 {
                     asset.State = AssetLifecycleState.DeliveredToProject;
@@ -981,13 +1012,17 @@ public class VoucherService(
                         asset.ProjectTagId = cogsEntry.ProjectTagId;
                     }
                 }
-                else if (entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Debit))
+                else if (entries.Any(e =>
+                             StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.FixedAssets) &&
+                             e.Direction == EntryDirection.Debit))
                 {
                     asset.State = AssetLifecycleState.FixedAsset;
                 }
             }
             else if (asset.State == AssetLifecycleState.FixedAsset &&
-                     entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Credit))
+                     entries.Any(e =>
+                         StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.FixedAssets) &&
+                         e.Direction == EntryDirection.Credit))
             {
                 asset.State = AssetLifecycleState.Disposed;
             }
@@ -997,7 +1032,8 @@ public class VoucherService(
         if (voucher.SourceType == VoucherSourceType.Depreciation)
         {
             var depCreditEntries = entries
-                .Where(e => e.Account.Code == StandardAccountCodes.AccumulatedDepreciation && e.Direction == EntryDirection.Credit)
+                .Where(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.AccumulatedDepreciation) &&
+                            e.Direction == EntryDirection.Credit)
                 .ToList();
 
             foreach (var depEntry in depCreditEntries)
@@ -1041,7 +1077,7 @@ public class VoucherService(
         var linkedAssets = await FindAssetsForVoucherAsync(original.Id, originalEntries, cancellationToken);
         var isCapitalization = originalEntries.Any(e =>
             accountMap.TryGetValue(e.AccountId, out var acc) &&
-            acc.Code == StandardAccountCodes.FixedAssets &&
+            StandardAccountCodes.Matches(acc.Code, StandardAccountCodes.FixedAssets) &&
             e.Direction == EntryDirection.Debit);
 
         if (isCapitalization)
@@ -1082,9 +1118,9 @@ public class VoucherService(
         var entries = original.Entries.ToList();
         var linkedAssets = await FindAssetsForVoucherAsync(original.Id, entries, cancellationToken);
 
-        var isCapitalization = entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Debit);
-        var isDelivery = entries.Any(e => e.Account.Code == StandardAccountCodes.PrimaryOperatingCost && e.Direction == EntryDirection.Debit);
-        var isDisposal = entries.Any(e => e.Account.Code == StandardAccountCodes.FixedAssets && e.Direction == EntryDirection.Credit);
+        var isCapitalization = entries.Any(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.FixedAssets) && e.Direction == EntryDirection.Debit);
+        var isDelivery = entries.Any(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.PrimaryOperatingCost) && e.Direction == EntryDirection.Debit);
+        var isDisposal = entries.Any(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.FixedAssets) && e.Direction == EntryDirection.Credit);
 
         foreach (var asset in linkedAssets)
         {
@@ -1126,7 +1162,8 @@ public class VoucherService(
         if (original.SourceType == VoucherSourceType.Depreciation)
         {
             var depCreditEntries = entries
-                .Where(e => e.Account.Code == StandardAccountCodes.AccumulatedDepreciation && e.Direction == EntryDirection.Credit)
+                .Where(e => StandardAccountCodes.Matches(e.Account.Code, StandardAccountCodes.AccumulatedDepreciation) &&
+                            e.Direction == EntryDirection.Credit)
                 .ToList();
 
             foreach (var depEntry in depCreditEntries)
@@ -1205,52 +1242,50 @@ public class VoucherService(
             .Distinct()
             .ToArray();
 
-        if (guardedAccountIds.Length == 0)
+        if (guardedAccountIds.Length > 0)
         {
-            return;
-        }
+            var guardedAccounts = await db.Accounts
+                .Where(a => guardedAccountIds.Contains(a.Id))
+                .ToDictionaryAsync(a => a.Id, cancellationToken);
 
-        var guardedAccounts = await db.Accounts
-            .Where(a => guardedAccountIds.Contains(a.Id))
-            .ToDictionaryAsync(a => a.Id, cancellationToken);
+            // Booked entries = Posted + Reversed (reversed originals and their reversals net out cleanly).
+            var existingTotals = await db.VoucherEntries
+                .Where(e => guardedAccountIds.Contains(e.AccountId) && e.Voucher.Status != VoucherStatus.Draft)
+                .GroupBy(e => new { e.AccountId, e.Direction })
+                .Select(g => new { g.Key.AccountId, g.Key.Direction, Total = g.Sum(x => x.Amount) })
+                .ToListAsync(cancellationToken);
 
-        // Booked entries = Posted + Reversed (reversed originals and their reversals net out cleanly).
-        var existingTotals = await db.VoucherEntries
-            .Where(e => guardedAccountIds.Contains(e.AccountId) && e.Voucher.Status != VoucherStatus.Draft)
-            .GroupBy(e => new { e.AccountId, e.Direction })
-            .Select(g => new { g.Key.AccountId, g.Key.Direction, Total = g.Sum(x => x.Amount) })
-            .ToListAsync(cancellationToken);
-
-        foreach (var accountId in guardedAccountIds)
-        {
-            var account = guardedAccounts[accountId];
-            var existingDebit = existingTotals
-                .Where(x => x.AccountId == accountId && x.Direction == EntryDirection.Debit)
-                .Sum(x => x.Total);
-            var existingCredit = existingTotals
-                .Where(x => x.AccountId == accountId && x.Direction == EntryDirection.Credit)
-                .Sum(x => x.Total);
-
-            var pendingDebit = pendingEntries
-                .Where(e => e.AccountId == accountId && e.Direction == EntryDirection.Debit)
-                .Sum(e => e.Amount);
-            var pendingCredit = pendingEntries
-                .Where(e => e.AccountId == accountId && e.Direction == EntryDirection.Credit)
-                .Sum(e => e.Amount);
-
-            var normalBalanceAfter = account.NormalBalance == EntryDirection.Debit
-                ? (existingDebit + pendingDebit) - (existingCredit + pendingCredit)
-                : (existingCredit + pendingCredit) - (existingDebit + pendingDebit);
-
-            if (normalBalanceAfter < 0)
+            foreach (var accountId in guardedAccountIds)
             {
-                throw new AccountingInvariantException(
-                    "NegativeBalanceForbidden",
-                    $"Posting would drive account {account.Code} ({account.Name}) into a negative balance ({normalBalanceAfter:N2}).");
+                var account = guardedAccounts[accountId];
+                var existingDebit = existingTotals
+                    .Where(x => x.AccountId == accountId && x.Direction == EntryDirection.Debit)
+                    .Sum(x => x.Total);
+                var existingCredit = existingTotals
+                    .Where(x => x.AccountId == accountId && x.Direction == EntryDirection.Credit)
+                    .Sum(x => x.Total);
+
+                var pendingDebit = pendingEntries
+                    .Where(e => e.AccountId == accountId && e.Direction == EntryDirection.Debit)
+                    .Sum(e => e.Amount);
+                var pendingCredit = pendingEntries
+                    .Where(e => e.AccountId == accountId && e.Direction == EntryDirection.Credit)
+                    .Sum(e => e.Amount);
+
+                var normalBalanceAfter = account.NormalBalance == EntryDirection.Debit
+                    ? (existingDebit + pendingDebit) - (existingCredit + pendingCredit)
+                    : (existingCredit + pendingCredit) - (existingDebit + pendingDebit);
+
+                if (normalBalanceAfter < 0)
+                {
+                    throw new AccountingInvariantException(
+                        "NegativeBalanceForbidden",
+                        $"Posting would drive account {account.Code} ({account.Name}) into a negative balance ({normalBalanceAfter:N2}).");
+                }
             }
         }
 
-        // Contra-asset over-depreciation / over-amortization guard (1602 <= 1601, 1702 <= 1701)
+        // Contra-asset over-depreciation / over-amortization guard across all parent + sub-accounts (1602* <= 1601*, 1702* <= 1701*)
         await EnsureContraAssetDoesNotExceedGrossCostAsync(
             StandardAccountCodes.FixedAssets,
             StandardAccountCodes.AccumulatedDepreciation,
@@ -1264,47 +1299,59 @@ public class VoucherService(
     }
 
     private async Task EnsureContraAssetDoesNotExceedGrossCostAsync(
-        string assetCode,
-        string contraCode,
+        string assetCodePrefix,
+        string contraCodePrefix,
         IReadOnlyList<VoucherEntry> pendingEntries,
         CancellationToken cancellationToken)
     {
-        var accounts = await coaSeeder.GetByCodesAsync([assetCode, contraCode], cancellationToken);
-        if (!accounts.TryGetValue(assetCode, out var assetAcc) ||
-            !accounts.TryGetValue(contraCode, out var contraAcc))
+        var matchingAccounts = await db.Accounts
+            .Where(a => a.Code.StartsWith(assetCodePrefix) || a.Code.StartsWith(contraCodePrefix))
+            .ToListAsync(cancellationToken);
+
+        var assetIds = matchingAccounts
+            .Where(a => StandardAccountCodes.Matches(a.Code, assetCodePrefix))
+            .Select(a => a.Id)
+            .ToHashSet();
+        var contraIds = matchingAccounts
+            .Where(a => StandardAccountCodes.Matches(a.Code, contraCodePrefix))
+            .Select(a => a.Id)
+            .ToHashSet();
+
+        if (assetIds.Count == 0 || contraIds.Count == 0)
         {
             return;
         }
 
-        var touchesPair = pendingEntries.Any(e => e.AccountId == assetAcc.Id || e.AccountId == contraAcc.Id);
+        var touchesPair = pendingEntries.Any(e => assetIds.Contains(e.AccountId) || contraIds.Contains(e.AccountId));
         if (!touchesPair)
         {
             return;
         }
 
-        var pairIds = new[] { assetAcc.Id, contraAcc.Id };
+        var pairIds = assetIds.Union(contraIds).ToArray();
         var booked = await db.VoucherEntries
             .Where(e => pairIds.Contains(e.AccountId) && e.Voucher.Status != VoucherStatus.Draft)
             .GroupBy(e => new { e.AccountId, e.Direction })
             .Select(g => new { g.Key.AccountId, g.Key.Direction, Total = g.Sum(x => x.Amount) })
             .ToListAsync(cancellationToken);
 
-        decimal ComputeEnding(Account acc)
-        {
-            var d = booked.Where(x => x.AccountId == acc.Id && x.Direction == EntryDirection.Debit).Sum(x => x.Total)
-                    + pendingEntries.Where(e => e.AccountId == acc.Id && e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
-            var c = booked.Where(x => x.AccountId == acc.Id && x.Direction == EntryDirection.Credit).Sum(x => x.Total)
-                    + pendingEntries.Where(e => e.AccountId == acc.Id && e.Direction == EntryDirection.Credit).Sum(e => e.Amount);
-            return acc.NormalBalance == EntryDirection.Debit ? d - c : c - d;
-        }
+        var grossDebit = booked.Where(x => assetIds.Contains(x.AccountId) && x.Direction == EntryDirection.Debit).Sum(x => x.Total)
+                         + pendingEntries.Where(e => assetIds.Contains(e.AccountId) && e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
+        var grossCredit = booked.Where(x => assetIds.Contains(x.AccountId) && x.Direction == EntryDirection.Credit).Sum(x => x.Total)
+                          + pendingEntries.Where(e => assetIds.Contains(e.AccountId) && e.Direction == EntryDirection.Credit).Sum(e => e.Amount);
+        var grossCost = grossDebit - grossCredit;
 
-        var grossCost = ComputeEnding(assetAcc);
-        var accumulated = ComputeEnding(contraAcc);
+        var contraCredit = booked.Where(x => contraIds.Contains(x.AccountId) && x.Direction == EntryDirection.Credit).Sum(x => x.Total)
+                           + pendingEntries.Where(e => contraIds.Contains(e.AccountId) && e.Direction == EntryDirection.Credit).Sum(e => e.Amount);
+        var contraDebit = booked.Where(x => contraIds.Contains(x.AccountId) && x.Direction == EntryDirection.Debit).Sum(x => x.Total)
+                          + pendingEntries.Where(e => contraIds.Contains(e.AccountId) && e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
+        var accumulated = contraCredit - contraDebit;
+
         if (accumulated > grossCost)
         {
             throw new AccountingInvariantException(
                 "OverDepreciationForbidden",
-                $"Accumulated depreciation/amortization on {contraAcc.Code} ({accumulated:N2}) cannot exceed original asset cost on {assetAcc.Code} ({grossCost:N2}).");
+                $"Accumulated depreciation/amortization on {contraCodePrefix}* ({accumulated:N2}) cannot exceed original asset cost on {assetCodePrefix}* ({grossCost:N2}).");
         }
     }
 

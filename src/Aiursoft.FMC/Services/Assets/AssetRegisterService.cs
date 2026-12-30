@@ -16,7 +16,7 @@ public sealed record RegisterInventoryItemRequest(
 public sealed record AssetTransitionResult(
     AssetRegisterItem Asset,
     Voucher? GeneratedDraftVoucher,
-    IReadOnlyList<string>? Warnings = null);
+    IReadOnlyList<VoucherWarning>? Warnings = null);
 
 public class AssetRegisterService(
     TemplateDbContext db,
@@ -186,10 +186,12 @@ public class AssetRegisterService(
         await db.SaveChangesAsync(cancellationToken);
 
         // Article 60 of Enterprise Income Tax Implementation Regulations: minimum tax useful life is 36 months for electronics (60 months for office equipment/furniture)
-        var warnings = new List<string>();
+        var warnings = new List<VoucherWarning>();
         if (usefulLifeMonths < 36)
         {
-            warnings.Add($"Useful life ({usefulLifeMonths} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences.");
+            warnings.Add(new VoucherWarning(
+                "ShortUsefulLifeTaxWarning",
+                $"{usefulLifeMonths}"));
         }
 
         return new AssetTransitionResult(item, draftResult.Voucher, warnings);
@@ -233,7 +235,7 @@ public class AssetRegisterService(
         var netProceeds = decimal.Round(grossProceeds - vatAmount, 2, MidpointRounding.AwayFromZero);
 
         // Article 30 compliance check: fixed assets disposed mid-month still require depreciation for the disposal month
-        var warnings = new List<string>();
+        var warnings = new List<VoucherWarning>();
         var disposalPeriod = VoucherService.FormatPeriod(disposalDate);
         if (item.InServiceDate.HasValue &&
             new DateOnly(disposalDate.Year, disposalDate.Month, 1) > new DateOnly(item.InServiceDate.Value.Year, item.InServiceDate.Value.Month, 1) &&
@@ -249,7 +251,9 @@ public class AssetRegisterService(
                 cancellationToken);
             if (!hasMonthDepreciation)
             {
-                warnings.Add($"Per Article 30 of China's Small Enterprise Accounting Standards, depreciate '{item.Name}' for {disposalPeriod} before posting disposal.");
+                warnings.Add(new VoucherWarning(
+                    "DisposeWithoutMonthDepreciation",
+                    $"{item.Name} ({disposalPeriod})"));
             }
         }
 
@@ -367,7 +371,7 @@ public class AssetRegisterService(
             e => e.Voucher.AccountingPeriod == period &&
                  e.Voucher.SourceType == VoucherSourceType.Depreciation &&
                  e.Voucher.Status != VoucherStatus.Reversed &&
-                 e.Account.Code == StandardAccountCodes.AccumulatedDepreciation &&
+                 e.Account.Code.StartsWith(StandardAccountCodes.AccumulatedDepreciation) &&
                  e.Memo != null &&
                  e.Memo.Contains(assetMarker),
             cancellationToken);

@@ -45,6 +45,29 @@ public static class StandardAccountCodes
     public const string FinancialExpenses = "5603";
     public const string NonOperatingExpenses = "5711";
     public const string IncomeTaxExpense = "5801";
+
+    public static bool Matches(string code, string prefix) =>
+        code.StartsWith(prefix, StringComparison.Ordinal);
+
+    public static bool IsPayrollPayable(string code) => Matches(code, EmployeePayrollPayable);
+
+    public static bool IsCash(string code) =>
+        Matches(code, Cash) || Matches(code, Bank);
+
+    public static bool IsProjectCost(string code) =>
+        Matches(code, ProjectFulfillmentCost) ||
+        Matches(code, PrimaryOperatingCost) ||
+        Matches(code, SellingExpenses) ||
+        Matches(code, AdministrativeExpenses);
+
+    public static bool IsOperatingRevenue(string code) =>
+        Matches(code, PrimaryOperatingRevenue) || Matches(code, OtherOperatingRevenue);
+
+    public static bool IsOverhead(string code) =>
+        Matches(code, SellingExpenses) ||
+        Matches(code, AdministrativeExpenses) ||
+        Matches(code, FinancialExpenses) ||
+        Matches(code, TaxesAndSurcharges);
 }
 
 public sealed record PresetAccountDefinition(

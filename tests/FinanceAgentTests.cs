@@ -323,7 +323,7 @@ public class FinanceAgentTests
             return new AgentModelResponse([new TextBlock("Created project, added budget line, and locked baseline.")]);
         });
 
-        var executor = new FinanceAgentTurnExecutor(AgentRunnerFactory.CreateBounded(model), catalog, h.GlobalSettings);
+        var executor = new FinanceAgentTurnExecutor(AgentRunnerFactory.CreateBounded(model), catalog, h.GlobalSettings, streamingModelClient: null, db: h.Db);
 
         // Turn 1 deferred -> project NOT created until approved
         var step1 = await executor.ExecuteTurnAsync("Create PRJ-CHAT-01 with GPU Node budget and lock it", [], userContext, "zh-CN", null, CancellationToken.None);
@@ -338,13 +338,20 @@ public class FinanceAgentTests
         Assert.AreEqual(1, await h.Db.ProjectTags.CountAsync());
         Assert.AreEqual(0, await h.Db.ProjectBudgetLines.CountAsync());
 
-        // Approve add_project_budget_line -> proceeds to lock_project_budget_baseline and defers again
+        // Approve add_project_budget_line -> proceeds to lock_project_budget_baseline and enriches approval card with project name & unlocked lines count
         var step3 = await executor.ResolveApprovalAsync(step2.Checkpoint!, "c-line", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
         Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, step3.Outcome);
         Assert.AreEqual("lock_project_budget_baseline", step3.PendingApprovals![0].ToolName);
+        Assert.Contains("PRJ-CHAT-01", step3.PendingApprovals[0].Arguments["project"]);
+        Assert.AreEqual("1", step3.PendingApprovals[0].Arguments["unlockedLinesToLock"]);
+        Assert.AreEqual("60,000.00", step3.PendingApprovals[0].Arguments["totalBaselineAmount"]);
         Assert.IsNull((await h.Db.ProjectBudgetLines.SingleAsync()).LockedAtUtc);
 
-        // Approve lock_project_budget_baseline -> baseline is now locked & turn completes
+        // Live RBAC check denies executing lock_project_budget_baseline when CanManageProjects has been revoked
+        var revokedContext = userContext with { CanManageProjects = false };
+        Assert.IsFalse(FinanceConversationService.IsUserAuthorizedForTool("lock_project_budget_baseline", revokedContext));
+
+        // Approve lock_project_budget_baseline with valid permissions -> baseline is now locked & turn completes
         var step4 = await executor.ResolveApprovalAsync(step3.Checkpoint!, "c-lock", ApprovalDecision.Execute, userContext, null, CancellationToken.None);
         Assert.AreEqual(AgentRunOutcome.Completed, step4.Outcome);
         var lockedLine = await h.Db.ProjectBudgetLines.SingleAsync();

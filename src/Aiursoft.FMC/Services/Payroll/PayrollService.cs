@@ -211,22 +211,37 @@ public class PayrollService(
         }
 
         var payoutMarker = $"[PayrollPayout:{normalized}]";
-        var payoutAlreadyExists = await db.VoucherEntries.AnyAsync(
-            e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
-                 e.Voucher.Status != VoucherStatus.Reversed &&
-                 e.Memo != null &&
-                 e.Memo.Contains(payoutMarker),
-            cancellationToken);
-        if (payoutAlreadyExists)
+        var existingPayoutEntries = await db.VoucherEntries
+            .Where(e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
+                        e.Voucher.Status != VoucherStatus.Reversed &&
+                        e.Memo != null &&
+                        e.Memo.Contains(payoutMarker))
+            .Select(e => new { e.Account.Code, e.Direction, e.Amount })
+            .ToListAsync(cancellationToken);
+
+        var alreadyPaidGross = existingPayoutEntries
+            .Where(e => StandardAccountCodes.IsPayrollPayable(e.Code) && e.Direction == EntryDirection.Debit)
+            .Sum(e => e.Amount);
+        var alreadyPaidNet = existingPayoutEntries
+            .Where(e => StandardAccountCodes.IsCash(e.Code) && e.Direction == EntryDirection.Credit)
+            .Sum(e => e.Amount);
+        var alreadyWithheldTax = existingPayoutEntries
+            .Where(e => StandardAccountCodes.Matches(e.Code, StandardAccountCodes.TaxesPayable) && e.Direction == EntryDirection.Credit)
+            .Sum(e => e.Amount);
+        var alreadyWithheldBenefits = existingPayoutEntries
+            .Where(e => StandardAccountCodes.Matches(e.Code, StandardAccountCodes.OtherPayables) && e.Direction == EntryDirection.Credit)
+            .Sum(e => e.Amount);
+
+        var totalGross = decimal.Round(slips.Sum(s => s.GrossSalary) - alreadyPaidGross, 2, MidpointRounding.AwayFromZero);
+        var totalNet = decimal.Round(slips.Sum(s => s.NetSalary) - alreadyPaidNet, 2, MidpointRounding.AwayFromZero);
+        var totalIncomeTax = decimal.Round(slips.Sum(s => s.IncomeTax) - alreadyWithheldTax, 2, MidpointRounding.AwayFromZero);
+        var totalPersonalBenefits = decimal.Round(slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal) - alreadyWithheldBenefits, 2, MidpointRounding.AwayFromZero);
+
+        if (totalGross <= 0m)
         {
             throw new AccountingInvariantException("DuplicatePayrollPayout",
-                $"A payroll payout voucher for {normalized} already exists.");
+                $"All accrued payroll slips for {normalized} have already been disbursed.");
         }
-
-        var totalGross = slips.Sum(s => s.GrossSalary);
-        var totalNet = slips.Sum(s => s.NetSalary);
-        var totalIncomeTax = slips.Sum(s => s.IncomeTax);
-        var totalPersonalBenefits = slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal);
 
         var accounts = await coaSeeder.GetByCodesAsync(
             [
@@ -299,24 +314,35 @@ public class PayrollService(
         }
 
         var remittanceMarker = $"[PayrollBenefits:{normalized}]";
-        var alreadyExists = await db.VoucherEntries.AnyAsync(
-            e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
-                 e.Voucher.Status != VoucherStatus.Reversed &&
-                 e.Memo != null &&
-                 e.Memo.Contains(remittanceMarker),
-            cancellationToken);
-        if (alreadyExists)
+        var existingRemittanceEntries = await db.VoucherEntries
+            .Where(e => e.Voucher.SourceType == VoucherSourceType.Payroll &&
+                        e.Voucher.Status != VoucherStatus.Reversed &&
+                        e.Memo != null &&
+                        e.Memo.Contains(remittanceMarker))
+            .Select(e => new { e.Account.Code, e.Direction, e.Amount })
+            .ToListAsync(cancellationToken);
+
+        var alreadyRemittedCompany = existingRemittanceEntries
+            .Where(e => StandardAccountCodes.IsPayrollPayable(e.Code) && e.Direction == EntryDirection.Debit)
+            .Sum(e => e.Amount);
+        var alreadyRemittedPersonal = existingRemittanceEntries
+            .Where(e => StandardAccountCodes.Matches(e.Code, StandardAccountCodes.OtherPayables) && e.Direction == EntryDirection.Debit)
+            .Sum(e => e.Amount);
+
+        var totalExpectedCompany = slips.Sum(s => s.CompanySocialSecurity + s.CompanyHousingFund);
+        var totalExpectedPersonal = slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal);
+        if (totalExpectedCompany + totalExpectedPersonal <= 0m)
         {
-            throw new AccountingInvariantException("DuplicateBenefitsRemittance",
-                $"A social security & housing fund remittance voucher for {normalized} already exists.");
+            throw new AccountingInvariantException("NoBenefitsDue", $"No social security or housing fund amounts are due for {normalized}.");
         }
 
-        var companyBenefits = slips.Sum(s => s.CompanySocialSecurity + s.CompanyHousingFund);
-        var personalBenefits = slips.Sum(s => s.SocialSecurityPersonal + s.HousingFundPersonal);
+        var companyBenefits = decimal.Round(totalExpectedCompany - alreadyRemittedCompany, 2, MidpointRounding.AwayFromZero);
+        var personalBenefits = decimal.Round(totalExpectedPersonal - alreadyRemittedPersonal, 2, MidpointRounding.AwayFromZero);
         var totalRemittance = decimal.Round(companyBenefits + personalBenefits, 2, MidpointRounding.AwayFromZero);
         if (totalRemittance <= 0m)
         {
-            throw new AccountingInvariantException("NoBenefitsDue", $"No social security or housing fund amounts are due for {normalized}.");
+            throw new AccountingInvariantException("DuplicateBenefitsRemittance",
+                $"All social security & housing fund amounts for {normalized} have already been remitted.");
         }
 
         var accounts = await coaSeeder.GetByCodesAsync(

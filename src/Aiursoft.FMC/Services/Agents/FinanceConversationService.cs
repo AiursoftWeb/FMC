@@ -100,7 +100,6 @@ public sealed class FinanceConversationService(
             conv.TurnToolTraces.Clear();
             conv.PendingApprovals.Clear();
             conv.PendingCheckpoint = null;
-            conv.PendingUserContext = userContext;
             conv.StreamingBuffer.Clear();
             conv.Messages.Add(new FinanceConversationMessage("user", message.Trim()));
             conv.Version++;
@@ -122,7 +121,7 @@ public sealed class FinanceConversationService(
     }
 
     public FinanceConversationAdmission ResolveApproval(
-        string userId,
+        FinanceAgentUserContext freshUserContext,
         Guid conversationId,
         string callId,
         ApprovalDecision decision)
@@ -133,14 +132,13 @@ public sealed class FinanceConversationService(
         }
 
         if (!_conversations.TryGetValue(conversationId, out var conv) ||
-            !string.Equals(conv.OwnerUserId, userId, StringComparison.Ordinal))
+            !string.Equals(conv.OwnerUserId, freshUserContext.UserId, StringComparison.Ordinal))
         {
             return new(null, "NotFound");
         }
 
         CancellationTokenSource turnCts;
         AgentRunCheckpoint checkpoint;
-        FinanceAgentUserContext userContext;
         lock (conv.Sync)
         {
             if (conv.IsRunning)
@@ -148,16 +146,19 @@ public sealed class FinanceConversationService(
                 return new(null, "Busy");
             }
 
-            if (conv.State != "AwaitingApproval" ||
-                conv.PendingCheckpoint is null ||
-                conv.PendingUserContext is null ||
-                !conv.PendingApprovals.Any(p => string.Equals(p.CallId, callId, StringComparison.Ordinal)))
+            var target = conv.PendingApprovals.FirstOrDefault(p => string.Equals(p.CallId, callId, StringComparison.Ordinal));
+            if (conv.State != "AwaitingApproval" || conv.PendingCheckpoint is null || target is null)
             {
                 return new(null, "NoPendingApproval");
             }
 
+            // Re-validate live RBAC policy at approval time so revoked permissions can never execute a stale checkpoint
+            if (decision == ApprovalDecision.Execute && !IsUserAuthorizedForTool(target.ToolName, freshUserContext))
+            {
+                return new(null, "Forbidden");
+            }
+
             checkpoint = conv.PendingCheckpoint;
-            userContext = conv.PendingUserContext;
             conv.PendingCheckpoint = null;
             conv.PendingApprovals.RemoveAll(p => string.Equals(p.CallId, callId, StringComparison.Ordinal));
             conv.IsRunning = true;
@@ -175,11 +176,22 @@ public sealed class FinanceConversationService(
             conv,
             turnCts,
             (executor, onTool, onDelta, ct) =>
-                executor.ResolveApprovalAsync(checkpoint, callId, decision, userContext, onTool, ct, onDelta)),
+                executor.ResolveApprovalAsync(checkpoint, callId, decision, freshUserContext, onTool, ct, onDelta)),
             CancellationToken.None);
 
         return new(conv.Id, null);
     }
+
+    public static bool IsUserAuthorizedForTool(string toolName, FinanceAgentUserContext ctx) => toolName switch
+    {
+        "create_voucher_draft" or "create_project_cogs_carry_forward_draft" => ctx.CanCreateVoucherDrafts,
+        "create_project_tag" or "update_project_tag" or "add_project_budget_line"
+            or "lock_project_budget_baseline" or "create_budget_revision_draft" => ctx.CanManageProjects,
+        "register_asset_draft" or "deliver_asset_to_project_draft"
+            or "capitalize_asset_to_fixed_asset_draft" or "dispose_fixed_asset_draft" => ctx.CanManageAssets,
+        "query_cash_runway" => ctx.CanViewExecutiveDashboard,
+        _ => ctx.CanViewProjectFinance
+    };
 
     private async Task RunTurnInBackgroundAsync(
         ConversationState conv,
@@ -245,10 +257,7 @@ public sealed class FinanceConversationService(
                     conv.PendingApprovals.Clear();
                     if (result.Outcome == AgentRunOutcome.Completed)
                     {
-                        var answer = string.IsNullOrWhiteSpace(result.Answer)
-                            ? "Completed."
-                            : result.Answer;
-                        conv.Messages.Add(new FinanceConversationMessage("assistant", answer, conv.TurnToolTraces.ToArray()));
+                        conv.Messages.Add(new FinanceConversationMessage("assistant", result.Answer, conv.TurnToolTraces.ToArray()));
                         conv.State = "Completed";
                     }
                     else if (result.Outcome == AgentRunOutcome.Cancelled)
@@ -506,7 +515,6 @@ public sealed class FinanceConversationService(
         public List<FinanceAgentToolTraceItem> TurnToolTraces { get; } = [];
         public List<PendingToolApprovalItem> PendingApprovals { get; } = [];
         public AgentRunCheckpoint? PendingCheckpoint { get; set; }
-        public FinanceAgentUserContext? PendingUserContext { get; set; }
         public StringBuilder StreamingBuffer { get; } = new();
         public List<Channel<FinanceStreamEvent>> Subscribers { get; } = [];
         public CancellationTokenSource? ActiveTurnCts { get; set; }

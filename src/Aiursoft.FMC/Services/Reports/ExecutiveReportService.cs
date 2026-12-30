@@ -46,20 +46,6 @@ public class ExecutiveReportService(
     StatutoryReportsService statutoryReports,
     ProjectFinanceQueryService projectFinanceQuery) : IScopedDependency
 {
-    private static readonly HashSet<string> CashCodes =
-    [
-        StandardAccountCodes.Cash,
-        StandardAccountCodes.Bank
-    ];
-
-    private static readonly HashSet<string> OverheadCodes =
-    [
-        StandardAccountCodes.SellingExpenses,
-        StandardAccountCodes.AdministrativeExpenses,
-        StandardAccountCodes.FinancialExpenses,
-        StandardAccountCodes.TaxesAndSurcharges
-    ];
-
     public async Task<ExecutiveDashboardReport> GetExecutiveDashboardAsync(
         string? period = null,
         CancellationToken cancellationToken = default)
@@ -73,10 +59,11 @@ public class ExecutiveReportService(
             targetPeriod
         };
 
-        // 1. Available cash (1001 + 1002 ending debit balance up to targetPeriod)
+        // 1. Available cash across all 1001* + 1002* parent & sub-accounts (e.g. multiple bank accounts 100201, 100202)
         var cashEntries = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
-                        CashCodes.Contains(e.Account.Code) &&
+                        (e.Account.Code.StartsWith(StandardAccountCodes.Cash) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.Bank)) &&
                         string.Compare(e.Voucher.AccountingPeriod, targetPeriod) <= 0)
             .Select(e => new
             {
@@ -134,14 +121,17 @@ public class ExecutiveReportService(
         var totalProjectContribution = projectContribs.Sum(p => p.ContributionMargin);
 
         var yearStart = targetPeriod[..4] + "-01";
-        // Exclude period-end closing vouchers (containing 3103) so unallocated overhead stays accurate after P&L closing
+        // Exclude period-end closing vouchers (containing 3103*) and include all overhead sub-accounts (5601*/5602*/5603*/5403*)
         var unallocatedOverheadEntries = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
                         e.ProjectTagId == null &&
-                        OverheadCodes.Contains(e.Account.Code) &&
+                        (e.Account.Code.StartsWith(StandardAccountCodes.SellingExpenses) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.AdministrativeExpenses) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.FinancialExpenses) ||
+                         e.Account.Code.StartsWith(StandardAccountCodes.TaxesAndSurcharges)) &&
                         string.Compare(e.Voucher.AccountingPeriod, yearStart) >= 0 &&
                         string.Compare(e.Voucher.AccountingPeriod, targetPeriod) <= 0 &&
-                        !e.Voucher.Entries.Any(x => x.Account.Code == StandardAccountCodes.CurrentYearProfit))
+                        !e.Voucher.Entries.Any(x => x.Account.Code.StartsWith(StandardAccountCodes.CurrentYearProfit)))
             .Select(e => new { e.Direction, e.Amount })
             .ToListAsync(cancellationToken);
         var unallocatedOverhead = unallocatedOverheadEntries.Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount);

@@ -155,33 +155,42 @@ public class PeriodClosingService(
         var wipEntries = await db.VoucherEntries
             .Where(e => e.Voucher.Status != VoucherStatus.Draft &&
                         e.ProjectTagId == projectTagId &&
-                        e.Account.Code == StandardAccountCodes.ProjectFulfillmentCost)
-            .Select(e => new { e.Direction, e.Amount })
+                        e.Account.Code.StartsWith(StandardAccountCodes.ProjectFulfillmentCost))
+            .Select(e => new { e.AccountId, e.Direction, e.Amount })
             .ToListAsync(cancellationToken);
 
-        var wipBalance = decimal.Round(
-            wipEntries.Sum(e => e.Direction == EntryDirection.Debit ? e.Amount : -e.Amount),
-            2,
-            MidpointRounding.AwayFromZero);
+        var wipByAccount = wipEntries
+            .GroupBy(e => e.AccountId)
+            .Select(g => new
+            {
+                AccountId = g.Key,
+                Balance = decimal.Round(g.Sum(x => x.Direction == EntryDirection.Debit ? x.Amount : -x.Amount), 2, MidpointRounding.AwayFromZero)
+            })
+            .Where(x => x.Balance > 0m)
+            .ToList();
 
+        var wipBalance = wipByAccount.Sum(x => x.Balance);
         if (wipBalance <= 0m)
         {
             return null;
         }
 
-        var accounts = await coaSeeder.GetByCodesAsync(
-            [StandardAccountCodes.PrimaryOperatingCost, StandardAccountCodes.ProjectFulfillmentCost],
-            cancellationToken);
+        var accounts = await coaSeeder.GetByCodesAsync([StandardAccountCodes.PrimaryOperatingCost], cancellationToken);
+        var entries = new List<VoucherEntryDraftInput>
+        {
+            new(accounts[StandardAccountCodes.PrimaryOperatingCost].Id, EntryDirection.Debit, wipBalance, project.Id, project.CustomerName, Memo: $"COGS recognition for {project.Code}")
+        };
+        foreach (var wip in wipByAccount)
+        {
+            entries.Add(new(wip.AccountId, EntryDirection.Credit, wip.Balance, project.Id, project.CustomerName, Memo: $"Clear 4001 WIP for {project.Code}"));
+        }
 
         var draft = await voucherService.CreateDraftAsync(
             new CreateVoucherDraftRequest(
                 voucherDate,
                 $"Carry forward WIP project fulfillment cost to COGS for {project.Code}",
                 VoucherSourceType.Manual,
-                [
-                    new(accounts[StandardAccountCodes.PrimaryOperatingCost].Id, EntryDirection.Debit, wipBalance, project.Id, project.CustomerName, Memo: $"COGS recognition for {project.Code}"),
-                    new(accounts[StandardAccountCodes.ProjectFulfillmentCost].Id, EntryDirection.Credit, wipBalance, project.Id, project.CustomerName, Memo: $"Clear 4001 WIP for {project.Code}")
-                ]),
+                entries),
             actorUserId,
             cancellationToken);
 
