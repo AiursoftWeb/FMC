@@ -575,7 +575,63 @@ body[data-theme="dark"] .fmc-assistant-root {
 
 .fmc-approval-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.45rem;
+}
+
+.fmc-approval-reason-input {
+    width: 100%;
+    margin-bottom: 0.45rem;
+}
+
+.fmc-assistant-staged-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+}
+
+.fmc-assistant-staged-files[hidden] { display: none; }
+
+.fmc-staged-file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--fa-accent-soft);
+    border: 1px solid var(--fa-accent-border);
+    color: var(--fa-text);
+    font-size: 0.75rem;
+}
+
+.fmc-staged-file-remove {
+    border: 0;
+    background: transparent;
+    color: var(--fa-text-muted);
+    cursor: pointer;
+    padding: 0 0.15rem;
+    line-height: 1;
+}
+
+.fmc-assistant-attach-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--fa-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.fmc-assistant-attach-btn:hover:not(:disabled) {
+    background: var(--fa-surface-elevated);
+    color: var(--fa-accent);
 }
 
 .fmc-tool-args {

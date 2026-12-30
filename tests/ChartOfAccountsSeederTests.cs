@@ -32,25 +32,29 @@ public class ChartOfAccountsSeederTests
     }
 
     [TestMethod]
-    public async Task SeedAsync_IsIdempotent_AndSeeds35SmallEnterpriseAccountsWithTaxSubAccounts()
+    public async Task SeedAsync_IsIdempotent_AndSeeds37SmallEnterpriseAccountsWithTaxAndEntertainmentSubAccounts()
     {
         var seeder = new ChartOfAccountsSeeder(_db);
 
         var firstAdded = await seeder.SeedAsync();
         var secondAdded = await seeder.SeedAsync();
 
-        Assert.AreEqual(35, firstAdded);
+        Assert.AreEqual(37, firstAdded);
         Assert.AreEqual(0, secondAdded);
 
         var accounts = await _db.Accounts.OrderBy(a => a.Code).ToListAsync();
-        Assert.HasCount(35, accounts);
+        Assert.HasCount(37, accounts);
 
-        // Statutory accounts & 2221 tax sub-accounts linked via ParentId
+        // Statutory accounts & 2221 tax + 5601/5602 business entertainment sub-accounts linked via ParentId
         var taxParent = accounts.Single(a => a.Code == StandardAccountCodes.TaxesPayable);
         Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.VatInputTax).ParentId);
         Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.VatOutputTax).ParentId);
         Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.PersonalIncomeTaxPayable).ParentId);
         Assert.AreEqual(taxParent.Id, accounts.Single(a => a.Code == StandardAccountCodes.CorporateIncomeTaxPayable).ParentId);
+        Assert.AreEqual(accounts.Single(a => a.Code == StandardAccountCodes.SellingExpenses).Id,
+            accounts.Single(a => a.Code == StandardAccountCodes.SellingEntertainmentExpenses).ParentId);
+        Assert.AreEqual(accounts.Single(a => a.Code == StandardAccountCodes.AdministrativeExpenses).Id,
+            accounts.Single(a => a.Code == StandardAccountCodes.AdministrativeEntertainmentExpenses).ParentId);
 
         // Custom sub-account management enforces parent prefix and protects system presets
         var mgr = new AccountManagementService(_db);

@@ -156,6 +156,7 @@
               data-send="@Url.Action("SendMessage", "Agent")"
               data-status="@Url.Action("Status", "Agent")"
               data-stream="@Url.Action("Stream", "Agent")"
+              data-upload="@Url.Action("UploadAttachment", "Agent")"
               data-approve="@Url.Action("Approve", "Agent")"
               data-reject="@Url.Action("Reject", "Agent")"
               data-cancel="@Url.Action("Cancel", "Agent")"
@@ -186,13 +187,20 @@
               data-history-delete="@Localizer["Remove conversation"]"
               data-turns-label="@Localizer["turns"]">
             @Html.AntiForgeryToken()
+            <div id="fmc-assistant-attachments" class="fmc-assistant-staged-files" hidden></div>
             <div class="fmc-assistant-input-wrap">
+                <input type="file" id="fmc-assistant-file-input" class="d-none" accept=".pdf,.png,.jpg,.jpeg,.webp,.ofd,.xml" />
+                <button type="button" id="fmc-assistant-attach-btn" class="fmc-assistant-attach-btn" title="@Localizer["Attach invoice / receipt (PDF, OFD, XML, image)"]" aria-label="@Localizer["Attach invoice / receipt"]">
+                    <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                        <path d="M14.5 9.2L8.9 14.8C7.6 16.1 5.5 16.1 4.2 14.8C2.9 13.5 2.9 11.4 4.2 10.1L10.6 3.7C11.5 2.8 13 2.8 13.9 3.7C14.8 4.6 14.8 6.1 13.9 7L7.9 13C7.4 13.5 6.6 13.5 6.1 13C5.6 12.5 5.6 11.7 6.1 11.2L11.2 6.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
                 <label for="fmc-assistant-input" class="visually-hidden">@Localizer["Ask or draft a voucher"]</label>
                 <textarea id="fmc-assistant-input"
                           class="fmc-assistant-textarea"
                           rows="1"
                           maxlength="2000"
-                          placeholder="@Localizer["Ask a question or draft a voucher… (Enter to send)"]"
+                          placeholder="@Localizer["Ask a question, attach an invoice, or draft a voucher…"]"
                           required></textarea>
                 <button type="button" id="fmc-assistant-stop" class="fmc-assistant-stop-btn" hidden title="@Localizer["Stop generating"]" aria-label="@Localizer["Stop generating"]">
                     <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
@@ -206,6 +214,7 @@
                 </button>
             </div>
         </form>
+        <partial name="_AgentUiLabels" />
     </section>
 
     <button id="fmc-assistant-fab"

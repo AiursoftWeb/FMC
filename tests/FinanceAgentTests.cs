@@ -214,9 +214,16 @@ public class FinanceAgentTests
         Assert.AreEqual(1500m, decimal.Parse(deferredResult.PendingApprovals[0].Arguments["amount"], System.Globalization.CultureInfo.InvariantCulture));
         Assert.AreEqual(0, await h.Db.Vouchers.CountAsync(v => v.SourceType == VoucherSourceType.AiDraft));
 
-        // Step 2: Rejecting a cloned checkpoint writes NOTHING to the database
-        var rejectModel = new ScriptedModelClient((_, _) =>
-            new AgentModelResponse([new TextBlock("Understood, I did not create the draft voucher.")]));
+        // Step 2: Rejecting a cloned checkpoint with user feedback passes the feedback directly to the model and writes NOTHING to the database
+        string? observedRejectionError = null;
+        var rejectModel = new ScriptedModelClient((req, _) =>
+        {
+            observedRejectionError = req.Transcript
+                .Where(m => m.Role == TranscriptRole.Tool)
+                .SelectMany(m => m.ToolResults)
+                .FirstOrDefault(r => r.CallId == "call-2")?.Error;
+            return new AgentModelResponse([new TextBlock("Understood, I did not create the draft voucher.")]);
+        });
         var rejectExecutor = new FinanceAgentTurnExecutor(AgentRunnerFactory.CreateBounded(rejectModel), catalog, h.GlobalSettings);
         var rejectedResult = await rejectExecutor.ResolveApprovalAsync(
             deferredResult.Checkpoint.DeepCopy(),
@@ -224,10 +231,13 @@ public class FinanceAgentTests
             ApprovalDecision.Reject,
             userContext,
             onToolEvent: null,
-            cancellationToken: CancellationToken.None);
+            cancellationToken: CancellationToken.None,
+            rejectReason: "Use the restaurant name instead of Beta Corp");
 
         Assert.AreEqual(AgentRunOutcome.Completed, rejectedResult.Outcome);
         Assert.Contains("did not create", rejectedResult.Answer);
+        Assert.IsNotNull(observedRejectionError);
+        Assert.Contains("Use the restaurant name instead of Beta Corp", observedRejectionError);
         Assert.AreEqual(0, await h.Db.Vouchers.CountAsync(v => v.SourceType == VoucherSourceType.AiDraft));
 
         // Step 3: Approving the checkpoint executes create_voucher_draft, creates AiDraft, and returns duplicate warning

@@ -28,6 +28,7 @@
                         <option value="@VoucherTemplateKind.SupplierPrepayment">@Localizer["7. Supplier Prepayment (Dr 1123 / Cr 1002)"]</option>
                         <option value="@VoucherTemplateKind.SupplierInvoiceOffset">@Localizer["8. Supplier Acceptance & Prepayment Offset (Dr 4001/1405 / Cr 1123 + 2202)"]</option>
                         <option value="@VoucherTemplateKind.SupplierFinalPayment">@Localizer["9. Supplier Final Payable Settlement (Dr 2202 / Cr 1002)"]</option>
+                        <option value="@VoucherTemplateKind.EmployeeReimbursementSettlement">@Localizer["10. Employee Reimbursement Payout (Dr 2241 / Cr 1002)"]</option>
                     </select>
                 </div>
                 <div class="col-md-3">
@@ -56,7 +57,11 @@
                 </div>
                 <div class="col-md-4">
                     <label asp-for="Counterparty" class="form-label">@Localizer["Counterparty"]</label>
-                    <input asp-for="Counterparty" class="form-control" placeholder="@Localizer["Customer, supplier, or employee"]" />
+                    <input asp-for="Counterparty" class="form-control" placeholder="@Localizer["Customer, supplier, or invoice merchant"]" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EmployeeReimbursementPayee" class="form-label">@Localizer["Employee Payee (Optional)"]</label>
+                    <input asp-for="EmployeeReimbursementPayee" class="form-control" placeholder="@Localizer["Defaults to current signed-in user"]" />
                 </div>
                 <div class="col-md-4">
                     <label asp-for="InvoiceNo" class="form-label">@Localizer["Invoice No."]</label>

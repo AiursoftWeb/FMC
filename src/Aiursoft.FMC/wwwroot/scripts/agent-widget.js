@@ -3,6 +3,29 @@
 
     const STORAGE_KEY = "fmc.floatingAssistant.v1";
 
+    let cachedUiLabels = null;
+    function getUiLabels() {
+        if (cachedUiLabels) return cachedUiLabels;
+        try {
+            const raw = document.getElementById("fmc-agent-ui-labels")?.textContent || "{}";
+            cachedUiLabels = JSON.parse(raw);
+        } catch {
+            cachedUiLabels = {};
+        }
+        return cachedUiLabels;
+    }
+
+    function formatApprovalValue(key, val) {
+        const labels = getUiLabels();
+        const str = String(val ?? "");
+        if (str === "true") return labels.yes || "Yes";
+        if (str === "false") return labels.no || "No";
+        if (key === "template" && labels.templates && labels.templates[str]) {
+            return labels.templates[str];
+        }
+        return str;
+    }
+
     function readField(obj, camel, pascal) {
         if (!obj) return undefined;
         return obj[camel] !== undefined ? obj[camel] : obj[pascal];
@@ -170,6 +193,9 @@
         const statusEl = config.statusEl;
         const sendBtn = config.sendBtn;
         const stopBtn = config.stopBtn;
+        const attachBtn = config.attachBtn;
+        const fileInput = config.fileInput;
+        const attachmentsEl = config.attachmentsEl;
 
         let conversationId = config.initialConversationId || null;
         let busy = false;
@@ -183,6 +209,7 @@
         let streamingText = "";
         let streamingRenderScheduled = false;
         let lastSubmittedPrompt = "";
+        let stagedAttachments = [];
 
         function getCsrfToken() {
             return form.querySelector("input[name='__RequestVerificationToken']")?.value || "";
@@ -224,6 +251,77 @@
             if (stopBtn) stopBtn.hidden = !busy;
         }
 
+        function renderStagedAttachments() {
+            if (!attachmentsEl) return;
+            attachmentsEl.replaceChildren();
+            if (stagedAttachments.length === 0) {
+                attachmentsEl.hidden = true;
+                return;
+            }
+            const labels = getUiLabels();
+            for (let idx = 0; idx < stagedAttachments.length; idx++) {
+                const item = stagedAttachments[idx];
+                const chip = document.createElement("span");
+                chip.className = "fmc-staged-file-chip";
+                const text = document.createElement("span");
+                let labelText = `📎 ${item.fileName}`;
+                if (item.parsedInvoice?.totalAmountWithTax) {
+                    labelText += ` (${labels.parsedXmlHint || "e-Invoice"}: ¥${item.parsedInvoice.totalAmountWithTax})`;
+                }
+                text.textContent = labelText;
+
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "fmc-staged-file-remove";
+                removeBtn.textContent = "×";
+                removeBtn.addEventListener("click", () => {
+                    stagedAttachments.splice(idx, 1);
+                    renderStagedAttachments();
+                });
+
+                chip.append(text, removeBtn);
+                attachmentsEl.appendChild(chip);
+            }
+            attachmentsEl.hidden = false;
+        }
+
+        async function uploadChatAttachment(file) {
+            if (!file || !form.dataset.upload) return;
+            const labels = getUiLabels();
+            setStatusBanner("", false);
+            if (attachBtn) attachBtn.disabled = true;
+            try {
+                const formData = new FormData();
+                formData.append("file", file);
+                const token = getCsrfToken();
+                const resp = await fetch(form.dataset.upload, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: token ? { RequestVerificationToken: token } : {},
+                    body: formData
+                });
+                const payload = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    throw new Error(readField(payload, "errorMessage", "ErrorMessage") || labels.uploadFailed || "Upload failed.");
+                }
+                stagedAttachments.push({
+                    storagePath: readField(payload, "storagePath", "StoragePath"),
+                    fileName: readField(payload, "fileName", "FileName") || file.name,
+                    kind: readField(payload, "kind", "Kind") || "Invoice",
+                    parsedInvoice: readField(payload, "parsedInvoice", "ParsedInvoice") || null
+                });
+                renderStagedAttachments();
+                if (!input.value.trim()) {
+                    input.focus();
+                }
+            } catch (err) {
+                setStatusBanner(err.message || labels.uploadFailed || "Attachment upload failed.", false);
+            } finally {
+                if (attachBtn) attachBtn.disabled = false;
+                if (fileInput) fileInput.value = "";
+            }
+        }
+
         function renderPendingApprovals(approvals) {
             if (!approvalsEl) return;
             approvalsEl.replaceChildren();
@@ -237,6 +335,7 @@
 
             awaitingApproval = true;
             updateButtons();
+            const labels = getUiLabels();
 
             for (const item of approvals) {
                 const callId = readField(item, "callId", "CallId") || "";
@@ -249,7 +348,7 @@
                 const head = document.createElement("div");
                 head.className = "fmc-approval-head";
                 const titleSpan = document.createElement("span");
-                titleSpan.textContent = form.dataset.approvalTitle || "Approval Required: Database Write";
+                titleSpan.textContent = (labels.tools && labels.tools[toolName]) || form.dataset.approvalTitle || "Approval Required: Database Write";
                 const toolCode = document.createElement("code");
                 toolCode.textContent = toolName;
                 head.append(titleSpan, toolCode);
@@ -262,15 +361,22 @@
                 table.className = "fmc-approval-params";
                 const tbody = document.createElement("tbody");
                 for (const [key, val] of Object.entries(args)) {
+                    if (key === "attachmentStoragePath") continue; // Internal Vault path; attachmentFileName is shown instead
                     const tr = document.createElement("tr");
                     const th = document.createElement("th");
-                    th.textContent = key;
+                    th.textContent = (labels.fields && labels.fields[key]) || key;
                     const td = document.createElement("td");
-                    td.textContent = String(val ?? "");
+                    td.textContent = formatApprovalValue(key, val);
                     tr.append(th, td);
                     tbody.appendChild(tr);
                 }
                 table.appendChild(tbody);
+
+                const reasonInput = document.createElement("input");
+                reasonInput.type = "text";
+                reasonInput.maxLength = 300;
+                reasonInput.className = "form-control form-control-sm fmc-approval-reason-input";
+                reasonInput.placeholder = labels.rejectPlaceholder || "Optional rejection / adjustment note…";
 
                 const actions = document.createElement("div");
                 actions.className = "fmc-approval-actions";
@@ -288,16 +394,18 @@
                 approveBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    void submitApproval(callId, true, [approveBtn, rejectBtn]);
+                    reasonInput.disabled = true;
+                    void submitApproval(callId, true, [approveBtn, rejectBtn, reasonInput], null);
                 });
                 rejectBtn.addEventListener("click", () => {
                     approveBtn.disabled = true;
                     rejectBtn.disabled = true;
-                    void submitApproval(callId, false, [approveBtn, rejectBtn]);
+                    reasonInput.disabled = true;
+                    void submitApproval(callId, false, [approveBtn, rejectBtn, reasonInput], reasonInput.value.trim() || null);
                 });
 
                 actions.append(approveBtn, rejectBtn);
-                card.append(head, hint, table, actions);
+                card.append(head, hint, table, reasonInput, actions);
                 approvalsEl.appendChild(card);
             }
 
@@ -306,7 +414,7 @@
             scrollToBottom(true);
         }
 
-        async function submitApproval(callId, approve, actionButtons) {
+        async function submitApproval(callId, approve, actionButtons, rejectReason) {
             if (!conversationId || !callId) return;
             const endpoint = approve ? form.dataset.approve : form.dataset.reject;
             if (!endpoint) return;
@@ -325,7 +433,7 @@
                         "Content-Type": "application/json",
                         ...(token ? { RequestVerificationToken: token } : {})
                     },
-                    body: JSON.stringify({ conversationId, callId })
+                    body: JSON.stringify({ conversationId, callId, reason: rejectReason || null })
                 });
                 const payload = await resp.json().catch(() => ({}));
                 if (!resp.ok) {
@@ -336,7 +444,6 @@
                 }
             } catch (err) {
                 setBusy(false, false);
-                // Re-enable approval buttons on transient network/5xx failure so the user is never deadlocked
                 for (const btn of actionButtons || []) {
                     btn.disabled = false;
                 }
@@ -662,6 +769,11 @@
 
             try {
                 const token = getCsrfToken();
+                const attachmentsToSend = stagedAttachments.map(a => ({
+                    storagePath: a.storagePath,
+                    fileName: a.fileName,
+                    kind: a.kind
+                }));
                 const resp = await fetch(form.dataset.send, {
                     method: "POST",
                     credentials: "same-origin",
@@ -672,7 +784,8 @@
                     body: JSON.stringify({
                         message: text,
                         conversationId,
-                        currentProjectTagId: config.projectId ? Number(config.projectId) : null
+                        currentProjectTagId: config.projectId ? Number(config.projectId) : null,
+                        attachments: attachmentsToSend.length > 0 ? attachmentsToSend : null
                     })
                 });
                 const payload = await resp.json().catch(() => ({}));
@@ -681,6 +794,8 @@
                 }
                 conversationId = readField(payload, "conversationId", "ConversationId");
                 config.onConversationChanged?.(conversationId);
+                stagedAttachments = [];
+                renderStagedAttachments();
                 input.value = "";
                 autoResizeTextarea();
                 if (!openStream(currentGen)) {
@@ -737,6 +852,12 @@
 
         stopBtn?.addEventListener("click", () => void cancel());
 
+        attachBtn?.addEventListener("click", () => fileInput?.click());
+        fileInput?.addEventListener("change", () => {
+            const file = fileInput.files?.[0];
+            if (file) void uploadChatAttachment(file);
+        });
+
         config.rootEl.querySelectorAll("[data-starter-prompt]").forEach(btn => {
             btn.addEventListener("click", () => {
                 const prompt = btn.dataset.starterPrompt || btn.textContent || "";
@@ -771,7 +892,10 @@
             liveEl: document.getElementById("fmc-agent-live"),
             statusEl: document.getElementById("fmc-agent-status"),
             sendBtn: document.getElementById("fmc-agent-send-btn"),
-            stopBtn: document.getElementById("fmc-agent-cancel-btn")
+            stopBtn: document.getElementById("fmc-agent-cancel-btn"),
+            attachBtn: document.getElementById("fmc-agent-attach-btn"),
+            fileInput: document.getElementById("fmc-agent-file-input"),
+            attachmentsEl: document.getElementById("fmc-agent-attachments")
         });
         document.getElementById("fmc-agent-new-btn")?.addEventListener("click", () => {
             session.reset();
@@ -841,6 +965,9 @@
             statusEl: document.getElementById("fmc-assistant-status"),
             sendBtn: document.getElementById("fmc-assistant-send"),
             stopBtn: document.getElementById("fmc-assistant-stop"),
+            attachBtn: document.getElementById("fmc-assistant-attach-btn"),
+            fileInput: document.getElementById("fmc-assistant-file-input"),
+            attachmentsEl: document.getElementById("fmc-assistant-attachments"),
             projectId: widgetRoot.dataset.projectId,
             initialConversationId: saved.conversationId,
             onConversationChanged(id) {

@@ -150,19 +150,21 @@ public class ProjectFinanceQueryService(
             query = query.Where(p => p.Stage == stage.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim();
-            query = query.Where(p =>
-                p.Code.Contains(term) ||
-                p.Name.Contains(term) ||
-                (p.CustomerName != null && p.CustomerName.Contains(term)) ||
-                (p.ExternalContractNo != null && p.ExternalContractNo.Contains(term)));
-        }
-
         var projects = await query
             .OrderByDescending(p => p.CreatedAtUtc)
             .ToListAsync(cancellationToken);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            projects = projects
+                .Where(p =>
+                    p.Code.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    p.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    (p.CustomerName is not null && p.CustomerName.Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+                    (p.ExternalContractNo is not null && p.ExternalContractNo.Contains(term, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+        }
 
         if (projects.Count == 0)
         {

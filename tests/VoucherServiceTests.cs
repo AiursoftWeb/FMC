@@ -554,4 +554,101 @@ public class VoucherServiceTests
             h.Vouchers.ClosePeriodAsync("2026-12", h.CheckerUser.Id));
         Assert.AreEqual("YearEndPnlNotClosed", unclosedPnlEx.Code);
     }
+
+    [TestMethod]
+    public async Task EmployeeAdvanceCounterpartySeparation_SettlementTemplate_AndChinaEInvoiceXmlParserWork()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(50000m, new DateOnly(2026, 12, 1));
+
+        // 1. Employee-paid business meal: Debit 560101 records restaurant merchant; Credit 2241 MUST record the reimbursing employee (Jimmy PM), NOT the restaurant!
+        var mealDraft = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.PreSalesReimbursement,
+                new DateOnly(2026, 12, 10),
+                500m,
+                "Client dinner with Mr. Zhang",
+                Counterparty: "Beijing Roast Duck Restaurant",
+                InvoiceNo: "24169847260583729155",
+                PaidByEmployeeAdvance: true,
+                ExpenseAccountCode: StandardAccountCodes.SellingEntertainmentExpenses),
+            h.MakerUser.Id);
+        var postedMeal = await h.Vouchers.PostVoucherAsync(mealDraft.Voucher.Id, h.CheckerUser.Id);
+
+        var debitLine = postedMeal.Entries.Single(e => e.Direction == EntryDirection.Debit);
+        var creditLine = postedMeal.Entries.Single(e => e.Direction == EntryDirection.Credit);
+        Assert.AreEqual(StandardAccountCodes.SellingEntertainmentExpenses, debitLine.Account.Code);
+        Assert.AreEqual("Beijing Roast Duck Restaurant", debitLine.Counterparty);
+        Assert.AreEqual(StandardAccountCodes.OtherPayables, creditLine.Account.Code);
+        Assert.AreEqual("Jimmy PM", creditLine.Counterparty);
+
+        // 2. Template 10 settles 2241 payable directly to the employee
+        var settleDraft = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.EmployeeReimbursementSettlement,
+                new DateOnly(2026, 12, 15),
+                500m,
+                "Reimburse Jimmy for client dinner",
+                EmployeeReimbursementPayee: "Jimmy PM"),
+            h.CheckerUser.Id);
+        await h.Vouchers.PostVoucherAsync(settleDraft.Voucher.Id, h.CheckerUser.Id);
+
+        var tb = await h.TrialBalance.GetTrialBalanceAsync("2026-12");
+        Assert.AreEqual(0m, tb.Rows.Single(r => r.AccountCode == StandardAccountCodes.OtherPayables).EndingBalance);
+
+        // 3. Deterministic China digital e-invoice XML parser (and XXE rejection)
+        const string sampleXml = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <EInvoice>
+              <Header><EIid>24169847260583729155</EIid></Header>
+              <EInvoiceData>
+                <SellerInformation><SellerName>全聚德烤鸭店</SellerName></SellerInformation>
+                <BuyerInformation><BuyerName>Aiursoft Ltd</BuyerName></BuyerInformation>
+                <BasicInformation>
+                  <TotalAmWithoutTax>471.70</TotalAmWithoutTax>
+                  <TotalTaxAm>28.30</TotalTaxAm>
+                  <TotalTax-includedAmount>500.00</TotalTax-includedAmount>
+                  <IssueTime>2026-12-10 19:30:00</IssueTime>
+                </BasicInformation>
+                <IssuItemInformation><ItemName>*餐饮服务*餐费</ItemName></IssuItemInformation>
+              </EInvoiceData>
+            </EInvoice>
+            """;
+        await using (var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(sampleXml)))
+        {
+            var parsed = ChinaEInvoiceXmlParser.TryParseStream(ms);
+            Assert.IsNotNull(parsed);
+            Assert.AreEqual("24169847260583729155", parsed.InvoiceNo);
+            Assert.AreEqual(new DateOnly(2026, 12, 10), parsed.IssueDate);
+            Assert.AreEqual("全聚德烤鸭店", parsed.SellerName);
+            Assert.AreEqual(471.70m, parsed.AmountWithoutTax);
+            Assert.AreEqual(28.30m, parsed.TaxAmount);
+            Assert.AreEqual(500.00m, parsed.TotalAmountWithTax);
+        }
+
+        const string xxeXml = """<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><EInvoice><EIid>&xxe;</EIid></EInvoice>""";
+        await using (var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xxeXml)))
+        {
+            Assert.IsNull(ChinaEInvoiceXmlParser.TryParseStream(ms));
+        }
+
+        // 4. Staged user Vault file migrates cleanly into voucher subfolder & rejects cross-user theft
+        var draft2 = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.PreSalesReimbursement, new DateOnly(2026, 12, 18), 200m, "Taxi"),
+            h.MakerUser.Id);
+        string stagedPath;
+        await using (var ms = new MemoryStream("%PDF-1.4\nTAXI-RECEIPT"u8.ToArray()))
+        {
+            stagedPath = await h.Storage.SaveFromStream($"{VoucherService.GetAgentStagingVaultSubfolder(h.MakerUser.Id)}/taxi.pdf", ms, isVault: true);
+        }
+
+        // Other user cannot steal MakerUser's staged attachment
+        var crossUserEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.AttachStagedUserFileToDraftAsync(draft2.Voucher.Id, h.CheckerUser.Id, stagedPath, "taxi.pdf", AttachmentKind.Invoice));
+        Assert.AreEqual("InvalidAttachmentPath", crossUserEx.Code);
+
+        var (migrated, _) = await h.Vouchers.AttachStagedUserFileToDraftAsync(
+            draft2.Voucher.Id, h.MakerUser.Id, stagedPath, "taxi.pdf", AttachmentKind.Invoice);
+        Assert.StartsWith(VoucherService.GetVoucherVaultSubfolder(draft2.Voucher.Id) + "/", migrated.StoragePath);
+    }
 }

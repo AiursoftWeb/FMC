@@ -152,7 +152,8 @@ public class VouchersController(
                     model.ChargeToInventory,
                     model.IsLongTermOverOneYear,
                     model.IsInputVatDeductible,
-                    model.ExpenseAccountCode),
+                    model.ExpenseAccountCode,
+                    model.EmployeeReimbursementPayee),
                 userId,
                 cancellationToken);
 

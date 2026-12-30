@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using System.Text;
 using Aiursoft.AgentKit;
 using Aiursoft.FMC.Authorization;
 using Aiursoft.FMC.Configuration;
@@ -7,6 +8,8 @@ using Aiursoft.FMC.Entities;
 using Aiursoft.FMC.Models.AgentViewModels;
 using Aiursoft.FMC.Services;
 using Aiursoft.FMC.Services.Agents;
+using Aiursoft.FMC.Services.FileStorage;
+using Aiursoft.FMC.Services.Ledger;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -23,9 +26,15 @@ public class AgentController(
     TemplateDbContext db,
     GlobalSettingsService settings,
     FinanceConversationService conversations,
+    StorageService storageService,
     IAuthorizationService authorizationService,
     IStringLocalizer<AgentController> localizer) : Controller
 {
+    private const long MaxAgentAttachmentBytes = 10 * 1024 * 1024;
+    private static readonly HashSet<string> AllowedAttachmentExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".ofd", ".xml"
+    };
     private static readonly JsonSerializerSettings CamelJsonSettings = new()
     {
         ContractResolver = new CamelCasePropertyNamesContractResolver()
@@ -52,10 +61,69 @@ public class AgentController(
         return this.StackView(new AgentIndexViewModel { Configured = configured });
     }
 
+    public sealed record StagedAttachmentInput(string StoragePath, string FileName, string? Kind = null);
+
     public sealed record SendMessageRequest(
         string Message,
         Guid? ConversationId = null,
-        int? CurrentProjectTagId = null);
+        int? CurrentProjectTagId = null,
+        IReadOnlyList<StagedAttachmentInput>? Attachments = null);
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [LimitPerMin]
+    [RequestSizeLimit(MaxAgentAttachmentBytes + 128 * 1024)]
+    public async Task<IActionResult> UploadAttachment(IFormFile? file, CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        if (file is null || file.Length <= 0 || file.Length > MaxAgentAttachmentBytes)
+        {
+            return BadRequest(new { errorMessage = localizer["Please upload a file up to 10 MB."].Value });
+        }
+
+        var rawName = Path.GetFileName(file.FileName.Replace('\\', '/')).Trim();
+        var ext = Path.GetExtension(rawName);
+        if (string.IsNullOrWhiteSpace(rawName) || !AllowedAttachmentExtensions.Contains(ext))
+        {
+            return BadRequest(new { errorMessage = localizer["Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP."].Value });
+        }
+
+        var safeFileName = $"{Guid.NewGuid():N}_{rawName.Replace(' ', '_')}";
+        var logicalPath = $"{VoucherService.GetAgentStagingVaultSubfolder(userId)}/{safeFileName}";
+        var storedPath = await storageService.Save(logicalPath, file, isVault: true, cancellationToken);
+
+        ParsedChinaEInvoice? parsedInvoice = null;
+        if (string.Equals(ext, ".xml", StringComparison.OrdinalIgnoreCase))
+        {
+            var physicalPath = storageService.GetFilePhysicalPath(storedPath, isVault: true);
+            parsedInvoice = ChinaEInvoiceXmlParser.TryParseFile(physicalPath);
+        }
+
+        return Json(new
+        {
+            storagePath = storedPath,
+            fileName = rawName,
+            kind = "Invoice",
+            parsedInvoice = parsedInvoice is null
+                ? null
+                : new
+                {
+                    invoiceNo = parsedInvoice.InvoiceNo,
+                    issueDate = parsedInvoice.IssueDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                    sellerName = parsedInvoice.SellerName,
+                    buyerName = parsedInvoice.BuyerName,
+                    amountWithoutTax = parsedInvoice.AmountWithoutTax,
+                    taxAmount = parsedInvoice.TaxAmount,
+                    totalAmountWithTax = parsedInvoice.TotalAmountWithTax,
+                    itemSummary = parsedInvoice.ItemSummary
+                }
+        });
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -98,7 +166,54 @@ public class AgentController(
             CurrentProjectTagId: verifiedProjectTagId,
             CanViewExecutiveDashboard: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewExecutiveDashboard)).Succeeded);
 
-        var admission = conversations.Send(userContext, input.Message, input.ConversationId, CultureInfo.CurrentUICulture.Name);
+        // Validate any staged chat attachments belong strictly to this user's Vault folder and append structured metadata for the model
+        string? modelInputOverride = null;
+        var displayMessage = input.Message.Trim();
+        if (input.Attachments is { Count: > 0 })
+        {
+            var expectedFolder = VoucherService.GetAgentStagingVaultSubfolder(userId);
+            var promptBuilder = new StringBuilder(displayMessage);
+            var verifiedNames = new List<string>();
+            promptBuilder.AppendLine();
+            promptBuilder.AppendLine();
+            promptBuilder.AppendLine("[Uploaded attachments available to attach via create_voucher_draft:]");
+
+            foreach (var att in input.Attachments.Take(3))
+            {
+                if (string.IsNullOrWhiteSpace(att.StoragePath)) continue;
+                try
+                {
+                    var physical = storageService.GetVaultSubfolderFilePhysicalPath(att.StoragePath, expectedFolder);
+                    if (!System.IO.File.Exists(physical)) continue;
+                    var safeName = Path.GetFileName(string.IsNullOrWhiteSpace(att.FileName) ? att.StoragePath : att.FileName);
+                    verifiedNames.Add(safeName);
+                    promptBuilder.AppendLine(CultureInfo.InvariantCulture,
+                        $"- fileName=\"{safeName}\", attachmentStoragePath=\"{att.StoragePath}\", attachmentKind=\"{att.Kind ?? "Invoice"}\"");
+
+                    if (safeName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var parsed = ChinaEInvoiceXmlParser.TryParseFile(physical);
+                        if (parsed is not null)
+                        {
+                            promptBuilder.AppendLine(CultureInfo.InvariantCulture,
+                                $"  Parsed China e-Invoice XML: invoiceNo={parsed.InvoiceNo}, issueDate={parsed.IssueDate:yyyy-MM-dd}, sellerName={parsed.SellerName}, buyerName={parsed.BuyerName}, amountWithoutTax={parsed.AmountWithoutTax:0.00}, taxAmount={parsed.TaxAmount:0.00}, totalWithTax={parsed.TotalAmountWithTax:0.00}, item={parsed.ItemSummary}");
+                        }
+                    }
+                }
+                catch (ArgumentException)
+                {
+                    // Ignore untrusted or out-of-scope paths.
+                }
+            }
+
+            if (verifiedNames.Count > 0)
+            {
+                modelInputOverride = promptBuilder.ToString();
+                displayMessage = $"{displayMessage}\n📎 {string.Join(", ", verifiedNames)}";
+            }
+        }
+
+        var admission = conversations.Send(userContext, displayMessage, input.ConversationId, CultureInfo.CurrentUICulture.Name, modelInputOverride);
         if (admission.Error == "NotFound")
         {
             return NotFound();
@@ -118,7 +233,7 @@ public class AgentController(
         return Json(new { conversationId = admission.ConversationId });
     }
 
-    public sealed record ApprovalDecisionRequest(Guid ConversationId, string CallId);
+    public sealed record ApprovalDecisionRequest(Guid ConversationId, string CallId, string? Reason = null);
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -160,7 +275,7 @@ public class AgentController(
             CurrentProjectTagId: null,
             CanViewExecutiveDashboard: (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewExecutiveDashboard)).Succeeded);
 
-        var admission = conversations.ResolveApproval(freshUserContext, input.ConversationId, input.CallId, decision);
+        var admission = conversations.ResolveApproval(freshUserContext, input.ConversationId, input.CallId, decision, input.Reason);
         if (admission.Error == "NotFound")
         {
             return NotFound();

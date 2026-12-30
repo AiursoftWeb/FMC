@@ -48,7 +48,8 @@ public interface IFinanceAgentTurnExecutor
         FinanceAgentUserContext userContext,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null);
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
+        string? rejectReason = null);
 }
 
 public sealed class FinanceAgentTurnExecutor(
@@ -62,15 +63,18 @@ public sealed class FinanceAgentTurnExecutor(
 
     private const string SystemPolicy =
         "You are the Aiursoft FMC (Finance Management for China) conversational finance assistant aligned with China's Accounting Standards for Small Enterprises. " +
-        "STRICT GUARDRAILS: " +
-        "1. Draft-Only & User-Approved Write Boundary: You may propose project setup, budget baseline/lock/revision, asset lifecycle drafts, and voucher drafts using your registered write tools (create_project_tag, update_project_tag, add_project_budget_line, lock_project_budget_baseline, create_budget_revision_draft, create_voucher_draft, create_project_cogs_carry_forward_draft, register_asset_draft, deliver_asset_to_project_draft, capitalize_asset_to_fixed_asset_draft, dispose_fixed_asset_draft). Every write tool requires explicit user approval before executing; you CANNOT post vouchers, reverse vouchers, close/reopen accounting periods, or inspect individual payroll slips. If a user rejects a proposed write, respect the rejection and ask how they would like to adjust it. " +
-        "2. Deterministic Ledger Queries: NEVER perform mental math or fabricate financial numbers. Always call the deterministic query tools (query_project_portfolio, query_project_summary, query_budget_variance, query_open_balances, query_trial_balance, query_cash_runway, list_accounts_and_assets) before answering financial figures. " +
-        "3. Structured Slot-Filling: Before proposing a write when required details are missing, ask concise clarifying questions: " +
-        "(a) New project plans: confirm project name, stage (Lead/Won/Internal), customer, contract amount, SpendingCap, and initial budget lines (project code is optional and auto-generated if not specified); " +
-        "(b) Hardware purchases: confirm intended purpose (InInventory vs FixedAsset vs Project-Dedicated) and check budget variance; " +
-        "(c) Meals / Travel / Reimbursements: ask whether tied to an active Lead or Won project tag and whether paid by employee advance or company transfer; " +
-        "(d) Invoicing / Collections: confirm customer, project tag, due date, and invoice number. " +
-        "4. Reply concisely in Markdown in the user's language, use clean tables or bullet lists for figures, and include clickable relative links such as [PRJ-01](/Projects/Dashboard/1) or [Draft](/Vouchers/Details/1) when referencing created drafts or projects.";
+        "STRICT GUARDRAILS & UX RULES: " +
+        "1. Draft-Only & User-Approved Write Boundary: Every database write tool (create_project_tag, update_project_tag, add_project_budget_line, lock_project_budget_baseline, create_budget_revision_draft, create_voucher_draft, create_project_cogs_carry_forward_draft, register_asset_draft, deliver_asset_to_project_draft, capitalize_asset_to_fixed_asset_draft, dispose_fixed_asset_draft) automatically pauses and renders a visual Approval Card in the UI. " +
+        "NEVER ask the user in text 'Do you confirm creating this?' before calling a write tool — once required fields are known, invoke the write tool directly so the UI Approval Card serves as the single confirmation step. " +
+        "You CANNOT post vouchers, reverse vouchers, close/reopen accounting periods, or inspect individual payroll slips. " +
+        "2. Distinguish Future Plan/Budget vs Actual Incurred Expense: When the user describes a FUTURE plan/intention ('打算请客', '计划预算500') with no invoice or incurred payment yet, propose creating a project tag or adding a budget line (add_project_budget_line) — NEVER fabricate an accounting voucher for an expense that has not happened. When the expense has occurred or an invoice/receipt is provided, call create_voucher_draft. " +
+        "3. Clean Parameters & Accounting Semantics: " +
+        "(a) NEVER pass placeholder text like '待补充餐厅名称', 'TBD', or '未知' into tool arguments; simply omit unknown optional fields. " +
+        "(b) For PreSalesReimbursement: 'counterparty' is the invoice merchant/restaurant (NOT the project client); when paidByEmployeeAdvance=true, the backend automatically books the 2241 payable to the reimbursing employee (or employeeReimbursementPayee if specified). " +
+        "(c) For business meals/hospitality/client entertainment, use expenseAccountCode '560101' (销售费用—业务招待费) for sales/pre-sales or '560201' (管理费用—业务招待费) for internal ops, and ALWAYS set isInputVatDeductible=false. " +
+        "(d) If the user uploaded an attachment in chat, pass its attachmentStoragePath, attachmentFileName, and attachmentKind into create_voucher_draft so it is attached automatically. " +
+        "(e) Do NOT interrogate the user for every optional project field (code is auto-generated as PRJ-YYYY-0001 when omitted; contractAmount/spendingCap are optional). " +
+        "4. Deterministic Queries & No Hallucinated Links: NEVER perform mental math or fabricate financial numbers. Always call deterministic query tools before quoting ledger figures. Note that query_project_portfolio search is case-insensitive — do NOT repeat the same search in different letter cases. ONLY output links (/Projects/Dashboard/{id}, /Vouchers/Details/{id}) that were actually returned by a tool call in this conversation — NEVER invent placeholder URLs before creation.";
 
     public async Task<FinanceAgentTurnResult> ExecuteTurnAsync(
         string question,
@@ -126,11 +130,15 @@ public sealed class FinanceAgentTurnExecutor(
         FinanceAgentUserContext userContext,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null)
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
+        string? rejectReason = null)
     {
         var tools = toolCatalog.BuildTools(userContext);
         var traces = new List<FinanceAgentToolTraceItem>();
-        var options = BuildRunOptions(tools, traces, onToolEvent);
+        var compactor = decision == ApprovalDecision.Reject && !string.IsNullOrWhiteSpace(rejectReason)
+            ? new RejectReasonInjectorCompactor(callId, rejectReason.Trim())
+            : null;
+        var options = BuildRunOptions(tools, traces, onToolEvent, compactor);
 
         streamingModelClient?.ConfigureTextDeltaObserver(onTextDelta);
         try
@@ -147,7 +155,8 @@ public sealed class FinanceAgentTurnExecutor(
     private static AgentRunOptions BuildRunOptions(
         IReadOnlyList<IAgentTool> tools,
         List<FinanceAgentToolTraceItem> traces,
-        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent)
+        Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
+        IContextCompactor? compactor = null)
     {
         var approvalRequiredTools = tools
             .Where(t => t.Definition.RequiresApproval)
@@ -159,6 +168,7 @@ public sealed class FinanceAgentTurnExecutor(
             MaxConcurrency: 1,
             MaxIterations: MaxIterations,
             ApprovalMode: ApprovalBatchMode.Checkpointed,
+            Compactor: compactor,
             Approver: (call, _) => ValueTask.FromResult(
                 approvalRequiredTools.Contains(call.Name)
                     ? ApprovalDecision.Defer
@@ -285,5 +295,56 @@ public sealed class FinanceAgentTurnExecutor(
             }
         }
         return dict;
+    }
+
+    /// <summary>
+    /// Injects the user's rejection feedback directly into the rejected ToolResult so the model immediately
+    /// understands why the user declined and can re-propose corrected arguments in a single turn.
+    /// </summary>
+    private sealed class RejectReasonInjectorCompactor(string targetCallId, string reason) : IContextCompactor
+    {
+        private bool _applied;
+
+        public ValueTask<ContextCompactionResult?> CompactAsync(
+            ContextCompactionContext context,
+            CancellationToken cancellationToken)
+        {
+            if (_applied)
+            {
+                return ValueTask.FromResult<ContextCompactionResult?>(null);
+            }
+
+            var updated = new List<TranscriptMessage>(context.Transcript.Count);
+            var changed = false;
+            foreach (var msg in context.Transcript)
+            {
+                if (msg.Role == TranscriptRole.Tool &&
+                    msg.ToolResults.Any(r => string.Equals(r.CallId, targetCallId, StringComparison.Ordinal) && r.Outcome == ToolOutcome.Rejected))
+                {
+                    var newBlocks = msg.Content.Select<AgentContentBlock, AgentContentBlock>(block =>
+                    {
+                        if (block is ToolResultBlock trb &&
+                            string.Equals(trb.Result.CallId, targetCallId, StringComparison.Ordinal) &&
+                            trb.Result.Outcome == ToolOutcome.Rejected)
+                        {
+                            changed = true;
+                            return new ToolResultBlock(trb.Result with
+                            {
+                                Error = $"Tool call rejected by user. User feedback: {reason}"
+                            });
+                        }
+                        return block;
+                    }).ToArray();
+                    updated.Add(new TranscriptMessage(TranscriptRole.Tool, newBlocks));
+                }
+                else
+                {
+                    updated.Add(msg);
+                }
+            }
+
+            _applied = true;
+            return ValueTask.FromResult(changed ? new ContextCompactionResult(updated) : null);
+        }
     }
 }

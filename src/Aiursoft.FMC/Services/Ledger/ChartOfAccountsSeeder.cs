@@ -41,7 +41,9 @@ public static class StandardAccountCodes
     public const string PrimaryOperatingCost = "5401";
     public const string TaxesAndSurcharges = "5403";
     public const string SellingExpenses = "5601";
+    public const string SellingEntertainmentExpenses = "560101";
     public const string AdministrativeExpenses = "5602";
+    public const string AdministrativeEntertainmentExpenses = "560201";
     public const string FinancialExpenses = "5603";
     public const string NonOperatingExpenses = "5711";
     public const string IncomeTaxExpense = "5801";
@@ -122,7 +124,9 @@ public class ChartOfAccountsSeeder(TemplateDbContext db) : IScopedDependency
         new(StandardAccountCodes.PrimaryOperatingCost, "主营业务成本", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.TaxesAndSurcharges, "税金及附加", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.SellingExpenses, "销售费用", AccountCategory.Expense, EntryDirection.Debit),
+        new(StandardAccountCodes.SellingEntertainmentExpenses, "销售费用—业务招待费", AccountCategory.Expense, EntryDirection.Debit, ParentCode: StandardAccountCodes.SellingExpenses),
         new(StandardAccountCodes.AdministrativeExpenses, "管理费用", AccountCategory.Expense, EntryDirection.Debit),
+        new(StandardAccountCodes.AdministrativeEntertainmentExpenses, "管理费用—业务招待费", AccountCategory.Expense, EntryDirection.Debit, ParentCode: StandardAccountCodes.AdministrativeExpenses),
         new(StandardAccountCodes.FinancialExpenses, "财务费用", AccountCategory.Expense, EntryDirection.Debit, AllowNegativeBalance: true),
         new(StandardAccountCodes.NonOperatingExpenses, "营业外支出", AccountCategory.Expense, EntryDirection.Debit),
         new(StandardAccountCodes.IncomeTaxExpense, "所得税费用", AccountCategory.Expense, EntryDirection.Debit)

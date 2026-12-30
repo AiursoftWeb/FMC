@@ -60,7 +60,25 @@ public sealed class FinanceAgentToolCatalog(
                     ProjectStage? stage = Enum.TryParse<ProjectStage>(args.Value<string>("stage"), true, out var parsedStage) ? parsedStage : null;
                     var search = args.Value<string>("search");
                     var items = await financeQuery.GetPortfolioAsync(userContext.UserId, mineOnly, stage, search, cancellationToken: ct);
-                    return JToken.FromObject(new { count = items.Count, projects = items });
+                    var totalInSystem = await db.ProjectTags.CountAsync(p => !p.IsArchived, ct);
+                    object? existingHint = null;
+                    if (items.Count == 0 && totalInSystem > 0 && !string.IsNullOrWhiteSpace(search))
+                    {
+                        existingHint = await db.ProjectTags
+                            .Where(p => !p.IsArchived)
+                            .OrderByDescending(p => p.CreatedAtUtc)
+                            .Take(5)
+                            .Select(p => new { p.Id, p.Code, p.Name, Stage = p.Stage.ToString() })
+                            .ToListAsync(ct);
+                    }
+                    return JToken.FromObject(new
+                    {
+                        count = items.Count,
+                        totalProjectsInSystem = totalInSystem,
+                        caseInsensitiveSearch = true,
+                        projects = items,
+                        existingProjectsHint = existingHint
+                    });
                 }));
 
             tools.Add(new DelegateAgentTool(
@@ -271,14 +289,16 @@ public sealed class FinanceAgentToolCatalog(
                             "HardwarePurchaseToInventory",
                             "SupplierPrepayment",
                             "SupplierInvoiceOffset",
-                            "SupplierFinalPayment"
+                            "SupplierFinalPayment",
+                            "EmployeeReimbursementSettlement"
                           ]
                         },
                         "voucherDate": { "type": "string", "description": "YYYY-MM-DD" },
                         "amount": { "type": "number", "description": "Positive monetary amount in CNY" },
                         "summary": { "type": "string" },
                         "projectTagId": { "type": "integer" },
-                        "counterparty": { "type": "string" },
+                        "counterparty": { "type": "string", "description": "Actual external merchant/vendor/customer on the invoice (e.g. restaurant name). Omit if unknown; NEVER pass placeholder text." },
+                        "employeeReimbursementPayee": { "type": "string", "description": "Optional employee name owed reimbursement when paidByEmployeeAdvance=true or template=EmployeeReimbursementSettlement (defaults to current signed-in user)." },
                         "dueDate": { "type": "string", "description": "Optional YYYY-MM-DD" },
                         "invoiceNo": { "type": "string" },
                         "taxAmount": { "type": "number" },
@@ -287,7 +307,10 @@ public sealed class FinanceAgentToolCatalog(
                         "chargeToInventory": { "type": "boolean" },
                         "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
                         "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, or welfare)." },
-                        "expenseAccountCode": { "type": "string" }
+                        "expenseAccountCode": { "type": "string", "description": "Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales travel." },
+                        "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat." },
+                        "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment." },
+                        "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"] }
                       }
                     }
                     """),
@@ -311,19 +334,41 @@ public sealed class FinanceAgentToolCatalog(
                         Amount: args.Value<decimal>("amount"),
                         Summary: args.Value<string>("summary") ?? string.Empty,
                         ProjectTagId: args.Value<int?>("projectTagId"),
-                        Counterparty: args.Value<string>("counterparty"),
+                        Counterparty: CleanOptionalText(args.Value<string>("counterparty")),
                         DueDate: dueDate,
-                        InvoiceNo: args.Value<string>("invoiceNo"),
+                        InvoiceNo: CleanOptionalText(args.Value<string>("invoiceNo")),
                         TaxAmount: args.Value<decimal?>("taxAmount") ?? 0m,
                         PrepaymentOffsetAmount: args.Value<decimal?>("prepaymentOffsetAmount") ?? 0m,
                         PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
                         ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
                         IsLongTermOverOneYear: args.Value<bool?>("isLongTermOverOneYear") ?? false,
                         IsInputVatDeductible: args.Value<bool?>("isInputVatDeductible") ?? false,
-                        ExpenseAccountCode: args.Value<string>("expenseAccountCode"),
+                        ExpenseAccountCode: CleanOptionalText(args.Value<string>("expenseAccountCode")),
+                        EmployeeReimbursementPayee: CleanOptionalText(args.Value<string>("employeeReimbursementPayee")),
                         SourceType: VoucherSourceType.AiDraft);
 
                     var result = await voucherService.CreateFromTemplateAsync(request, userContext.UserId, ct);
+                    var allWarnings = result.Warnings.ToList();
+                    string? attachedFileName = null;
+
+                    var stagedPath = CleanOptionalText(args.Value<string>("attachmentStoragePath"));
+                    if (stagedPath is not null)
+                    {
+                        var fileName = CleanOptionalText(args.Value<string>("attachmentFileName")) ?? Path.GetFileName(stagedPath);
+                        var kind = Enum.TryParse<AttachmentKind>(args.Value<string>("attachmentKind"), true, out var parsedKind)
+                            ? parsedKind
+                            : AttachmentKind.Invoice;
+                        var (att, attWarnings) = await voucherService.AttachStagedUserFileToDraftAsync(
+                            result.Voucher.Id,
+                            userContext.UserId,
+                            stagedPath,
+                            fileName,
+                            kind,
+                            ct);
+                        attachedFileName = att.FileName;
+                        allWarnings.AddRange(attWarnings);
+                    }
+
                     return JToken.FromObject(new
                     {
                         voucherId = result.Voucher.Id,
@@ -331,7 +376,8 @@ public sealed class FinanceAgentToolCatalog(
                         status = result.Voucher.Status.ToString(),
                         sourceType = result.Voucher.SourceType.ToString(),
                         detailUrl = $"/Vouchers/Details/{result.Voucher.Id}",
-                        warnings = result.Warnings
+                        attachedFileName,
+                        warnings = allWarnings
                     });
                 }));
 
@@ -741,6 +787,27 @@ public sealed class FinanceAgentToolCatalog(
         }
 
         return tools;
+    }
+
+    private static string? CleanOptionalText(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var trimmed = raw.Trim();
+        if (trimmed.Contains("待补充", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.Contains("待填", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "TBD", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "TODO", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "N/A", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "未知", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return trimmed;
     }
 
     private sealed class DelegateAgentTool(

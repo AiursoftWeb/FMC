@@ -52,11 +52,12 @@ public sealed class FinanceConversationService(
 
     public FinanceConversationAdmission Send(
         FinanceAgentUserContext userContext,
-        string message,
+        string displayMessage,
         Guid? conversationId,
-        string culture)
+        string culture,
+        string? modelInputOverride = null)
     {
-        if (string.IsNullOrWhiteSpace(userContext.UserId) || string.IsNullOrWhiteSpace(message) || message.Length > 2000)
+        if (string.IsNullOrWhiteSpace(userContext.UserId) || string.IsNullOrWhiteSpace(displayMessage) || displayMessage.Length > 2000)
         {
             return new(null, "InvalidMessage");
         }
@@ -75,12 +76,13 @@ public sealed class FinanceConversationService(
         {
             EvictOldestForUser(userContext.UserId);
             var id = Guid.NewGuid();
-            conv = new ConversationState(id, userContext.UserId, TrimTitle(message));
+            conv = new ConversationState(id, userContext.UserId, TrimTitle(displayMessage));
             _conversations[id] = conv;
         }
 
         CancellationTokenSource turnCts;
         IReadOnlyList<TranscriptMessage> historySnapshot;
+        var modelPrompt = string.IsNullOrWhiteSpace(modelInputOverride) ? displayMessage.Trim() : modelInputOverride.Trim();
         lock (conv.Sync)
         {
             if (conv.IsRunning)
@@ -101,7 +103,7 @@ public sealed class FinanceConversationService(
             conv.PendingApprovals.Clear();
             conv.PendingCheckpoint = null;
             conv.StreamingBuffer.Clear();
-            conv.Messages.Add(new FinanceConversationMessage("user", message.Trim()));
+            conv.Messages.Add(new FinanceConversationMessage("user", displayMessage.Trim()));
             conv.Version++;
             conv.UpdatedAt = DateTimeOffset.UtcNow;
             historySnapshot = conv.Transcript.ToArray();
@@ -114,7 +116,7 @@ public sealed class FinanceConversationService(
             conv,
             turnCts,
             (executor, onTool, onDelta, ct) =>
-                executor.ExecuteTurnAsync(message, historySnapshot, userContext, culture, onTool, ct, onDelta)),
+                executor.ExecuteTurnAsync(modelPrompt, historySnapshot, userContext, culture, onTool, ct, onDelta)),
             CancellationToken.None);
 
         return new(conv.Id, null);
@@ -124,7 +126,8 @@ public sealed class FinanceConversationService(
         FinanceAgentUserContext freshUserContext,
         Guid conversationId,
         string callId,
-        ApprovalDecision decision)
+        ApprovalDecision decision,
+        string? rejectReason = null)
     {
         if (string.IsNullOrWhiteSpace(callId))
         {
@@ -176,7 +179,7 @@ public sealed class FinanceConversationService(
             conv,
             turnCts,
             (executor, onTool, onDelta, ct) =>
-                executor.ResolveApprovalAsync(checkpoint, callId, decision, freshUserContext, onTool, ct, onDelta)),
+                executor.ResolveApprovalAsync(checkpoint, callId, decision, freshUserContext, onTool, ct, onDelta, rejectReason)),
             CancellationToken.None);
 
         return new(conv.Id, null);

@@ -12,7 +12,8 @@ public enum VoucherTemplateKind
     HardwarePurchaseToInventory = 6,
     SupplierPrepayment = 7,
     SupplierInvoiceOffset = 8,
-    SupplierFinalPayment = 9
+    SupplierFinalPayment = 9,
+    EmployeeReimbursementSettlement = 10
 }
 
 public sealed record VoucherEntryDraftInput(
@@ -52,6 +53,7 @@ public sealed record VoucherTemplateRequest(
     bool IsLongTermOverOneYear = false,
     bool IsInputVatDeductible = false,
     string? ExpenseAccountCode = null,
+    string? EmployeeReimbursementPayee = null,
     VoucherSourceType SourceType = VoucherSourceType.Manual);
 
 public sealed record VoucherWarning(string Code, string Message);

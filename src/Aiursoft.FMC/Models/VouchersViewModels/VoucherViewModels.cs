@@ -101,6 +101,10 @@ public class CreateFromTemplateViewModel : UiStackLayoutViewModel
     [Display(Name = "Expense Account")]
     public string? ExpenseAccountCode { get; set; } = StandardAccountCodes.SellingExpenses;
 
+    [MaxLength(100)]
+    [Display(Name = "Reimbursement Employee Payee (defaults to current user)")]
+    public string? EmployeeReimbursementPayee { get; set; }
+
     public IReadOnlyList<SelectProjectOption> Projects { get; set; } = [];
     public IReadOnlyList<SelectAccountOption> ExpenseAccounts { get; set; } = [];
 }

@@ -198,23 +198,39 @@ public class VoucherService(
                     ? StandardAccountCodes.OtherPayables
                     : StandardAccountCodes.Bank;
 
+                // Debit line records the actual merchant/vendor on the invoice;
+                // When paid personally by an employee, the credit 2241 liability MUST record the employee payee (never the merchant or project customer).
+                var merchantCounterparty = TrimOrNull(request.Counterparty);
+                string? creditCounterparty = merchantCounterparty;
+                if (request.PaidByEmployeeAdvance)
+                {
+                    creditCounterparty = TrimOrNull(request.EmployeeReimbursementPayee);
+                    if (creditCounterparty is null)
+                    {
+                        creditCounterparty = await db.Users
+                            .Where(u => u.Id == actorUserId)
+                            .Select(u => u.DisplayName)
+                            .FirstOrDefaultAsync(cancellationToken) ?? actorUserId;
+                    }
+                }
+
                 var grossTotal = decimal.Round(request.Amount + request.TaxAmount, 2, MidpointRounding.AwayFromZero);
                 // Input VAT deduction is permitted ONLY for General Taxpayers holding a valid deductible VAT special invoice (never catering/hospitality/welfare)
                 if (isGeneralTaxpayer && request.IsInputVatDeductible && request.TaxAmount > 0)
                 {
                     entries.Add(new(debitAccount.Id, EntryDirection.Debit, request.Amount,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement (net of deductible input VAT)"));
+                        request.ProjectTagId, merchantCounterparty, null, request.InvoiceNo, "Expense / reimbursement (net of deductible input VAT)"));
                     entries.Add(new(NeedTaxSub(StandardAccountCodes.VatInputTax).Id, EntryDirection.Debit, request.TaxAmount,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer special invoice)"));
+                        request.ProjectTagId, merchantCounterparty, null, request.InvoiceNo, "Deductible input VAT (General Taxpayer special invoice)"));
                 }
                 else
                 {
                     entries.Add(new(debitAccount.Id, EntryDirection.Debit, grossTotal,
-                        request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Expense / reimbursement"));
+                        request.ProjectTagId, merchantCounterparty, null, request.InvoiceNo, "Expense / reimbursement"));
                 }
                 entries.Add(new(Need(creditCode).Id, EntryDirection.Credit, grossTotal,
-                    request.ProjectTagId, request.Counterparty, request.PaidByEmployeeAdvance ? request.DueDate : null, request.InvoiceNo,
-                    request.PaidByEmployeeAdvance ? "Payable to employee" : "Direct company bank payment"));
+                    request.ProjectTagId, creditCounterparty, request.PaidByEmployeeAdvance ? request.DueDate : null, request.InvoiceNo,
+                    request.PaidByEmployeeAdvance ? "Payable to employee (reimbursement)" : "Direct company bank payment"));
                 break;
             }
             case VoucherTemplateKind.PrepaidRentUpfront:
@@ -312,6 +328,23 @@ public class VoucherService(
                 entries.Add(new(Need(StandardAccountCodes.Bank).Id, EntryDirection.Credit, request.Amount,
                     request.ProjectTagId, request.Counterparty, null, request.InvoiceNo, "Final supplier bank payment"));
                 break;
+
+            case VoucherTemplateKind.EmployeeReimbursementSettlement:
+            {
+                var employeePayee = TrimOrNull(request.EmployeeReimbursementPayee) ?? TrimOrNull(request.Counterparty);
+                if (employeePayee is null)
+                {
+                    employeePayee = await db.Users
+                        .Where(u => u.Id == actorUserId)
+                        .Select(u => u.DisplayName)
+                        .FirstOrDefaultAsync(cancellationToken) ?? actorUserId;
+                }
+                entries.Add(new(Need(StandardAccountCodes.OtherPayables).Id, EntryDirection.Debit, request.Amount,
+                    request.ProjectTagId, employeePayee, null, request.InvoiceNo, "Settle employee reimbursement payable"));
+                entries.Add(new(Need(StandardAccountCodes.Bank).Id, EntryDirection.Credit, request.Amount,
+                    request.ProjectTagId, employeePayee, null, request.InvoiceNo, "Bank transfer to reimburse employee"));
+                break;
+            }
 
             default:
                 throw new AccountingInvariantException("UnsupportedTemplate", $"Unsupported voucher template '{request.Template}'.");
@@ -725,6 +758,55 @@ public class VoucherService(
     }
 
     public static string GetVoucherVaultSubfolder(int voucherId) => $"vouchers/voucher-{voucherId}";
+
+    public static string GetAgentStagingVaultSubfolder(string userId)
+    {
+        var safeUser = new string(userId.Where(c => char.IsLetterOrDigit(c) || c is '-' or '_').ToArray());
+        if (string.IsNullOrEmpty(safeUser)) safeUser = "user";
+        return $"agent-uploads/user-{safeUser}";
+    }
+
+    /// <summary>
+    /// Securely migrates a file uploaded by the current user in the AI chat staging Vault folder into the
+    /// target draft voucher's dedicated Vault subfolder, then links it with full SHA-256 duplicate detection.
+    /// </summary>
+    public async Task<(VoucherAttachment Attachment, IReadOnlyList<VoucherWarning> Warnings)> AttachStagedUserFileToDraftAsync(
+        int voucherId,
+        string ownerUserId,
+        string stagedStoragePath,
+        string fileName,
+        AttachmentKind kind,
+        CancellationToken cancellationToken = default)
+    {
+        var normalizedStaged = stagedStoragePath.Trim().Replace('\\', '/');
+        var expectedUserSubfolder = GetAgentStagingVaultSubfolder(ownerUserId);
+        string stagedPhysicalPath;
+        try
+        {
+            stagedPhysicalPath = storageService.GetVaultSubfolderFilePhysicalPath(normalizedStaged, expectedUserSubfolder);
+        }
+        catch (ArgumentException)
+        {
+            throw new AccountingInvariantException("InvalidAttachmentPath",
+                "Staged attachment path does not belong to the current user.");
+        }
+
+        if (!File.Exists(stagedPhysicalPath))
+        {
+            throw new AccountingInvariantException("AttachmentFileMissing",
+                "Staged attachment file could not be located in the vault.");
+        }
+
+        var safeName = Path.GetFileName(string.IsNullOrWhiteSpace(fileName) ? normalizedStaged : fileName).Trim();
+        var destinationLogicalPath = $"{GetVoucherVaultSubfolder(voucherId)}/{safeName}";
+        var savedVoucherPath = await storageService.SaveFileFromPhysicalPath(
+            stagedPhysicalPath,
+            destinationLogicalPath,
+            isVault: true,
+            cancellationToken: cancellationToken);
+
+        return await AttachFileToDraftAsync(voucherId, safeName, savedVoucherPath, kind, cancellationToken);
+    }
 
     public async Task<(VoucherAttachment Attachment, IReadOnlyList<VoucherWarning> Warnings)> AttachFileToDraftAsync(
         int voucherId,
