@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "scenarios": ["Scenarios/fmc-live-v1.json"],
+  "outputDirectory": "obj/exam-reports",
+  "includeTrace": true,
+  "failBelow": 70,
+  "candidates": [
+    {
+      "id": "fmc-finance-agent",
+      "endpoint": "https://example.invalid/v1/chat/completions",
+      "model": "replace-with-tool-capable-model",
+      "repetitions": 1,
+      "authentication": {
+        "mode": "bearer",
+        "environmentVariable": "FMC_EXAM_TOKEN"
+      }
+    }
+  ]
+}

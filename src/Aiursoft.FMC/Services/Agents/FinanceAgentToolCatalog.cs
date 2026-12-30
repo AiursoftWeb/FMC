@@ -34,6 +34,36 @@ public sealed class FinanceAgentToolCatalog(
     ExecutiveReportService executiveReports,
     PeriodClosingService periodClosing) : IFinanceAgentToolCatalog
 {
+    public static IReadOnlySet<string> ReadOnlyToolNames { get; } = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "query_project_portfolio",
+        "query_project_summary",
+        "query_budget_variance",
+        "query_open_balances",
+        "query_trial_balance",
+        "list_accounts_and_assets",
+        "query_cash_runway"
+    };
+
+    public static IReadOnlySet<string> WriteToolNames { get; } = new HashSet<string>(StringComparer.Ordinal)
+    {
+        "create_voucher_draft",
+        "create_project_cogs_carry_forward_draft",
+        "create_project_tag",
+        "update_project_tag",
+        "add_project_budget_line",
+        "lock_project_budget_baseline",
+        "create_budget_revision_draft",
+        "register_asset_draft",
+        "deliver_asset_to_project_draft",
+        "capitalize_asset_to_fixed_asset_draft",
+        "dispose_fixed_asset_draft"
+    };
+
+    public static IReadOnlySet<string> KnownToolNames { get; } = new HashSet<string>(
+        ReadOnlyToolNames.Concat(WriteToolNames),
+        StringComparer.Ordinal);
+
     public IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext)
     {
         var tools = new List<IAgentTool>();

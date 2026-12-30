@@ -182,8 +182,10 @@ public sealed class OpenAiCompatibleAgentModelClient(
         using var reader = new StreamReader(stream, Encoding.UTF8);
 
         var contentBuilder = new StringBuilder();
+        var reasoningBuilder = new StringBuilder();
         var toolCalls = new SortedDictionary<int, StreamingToolCall>();
         string? finishReason = null;
+        UsageInfo? usageInfo = null;
         var emittedFirstDelta = false;
         var sawAnyChunk = false;
 
@@ -203,6 +205,11 @@ public sealed class OpenAiCompatibleAgentModelClient(
             try { chunk = JsonConvert.DeserializeObject<ChatStreamChunk>(data, JsonSettings); }
             catch (Exception ex) { throw Fail("InvalidJson", authority, model, ex.GetType().Name); }
 
+            if (chunk?.Usage is not null)
+            {
+                usageInfo = chunk.Usage;
+            }
+
             var choice = chunk?.Choices?.FirstOrDefault();
             if (choice is null) continue;
             sawAnyChunk = true;
@@ -214,6 +221,12 @@ public sealed class OpenAiCompatibleAgentModelClient(
 
             var delta = choice.Delta;
             if (delta is null) continue;
+
+            var reasoningDelta = delta.ReasoningContent ?? delta.Reasoning;
+            if (!string.IsNullOrEmpty(reasoningDelta))
+            {
+                reasoningBuilder.Append(reasoningDelta);
+            }
 
             if (!string.IsNullOrEmpty(delta.Content))
             {
@@ -251,6 +264,10 @@ public sealed class OpenAiCompatibleAgentModelClient(
         }
 
         var blocks = new List<AgentContentBlock>();
+        if (reasoningBuilder.Length > 0)
+        {
+            blocks.Add(new ThinkingBlock(reasoningBuilder.ToString()));
+        }
         if (contentBuilder.Length > 0)
         {
             blocks.Add(new TextBlock(contentBuilder.ToString()));
@@ -273,7 +290,7 @@ public sealed class OpenAiCompatibleAgentModelClient(
         }
 
         finishReason ??= toolCalls.Count > 0 ? "tool_calls" : "stop";
-        return new AgentModelResponse(blocks, MapFinishReason(finishReason, authority, model));
+        return new AgentModelResponse(blocks, MapFinishReason(finishReason, authority, model), ToTokenUsage(usageInfo));
     }
 
     private AgentModelResponse ParseJsonResponse(string body, string authority, string model)
@@ -295,6 +312,11 @@ public sealed class OpenAiCompatibleAgentModelClient(
         }
 
         var blocks = new List<AgentContentBlock>();
+        var reasoning = choice.Message.ReasoningContent ?? choice.Message.Reasoning;
+        if (!string.IsNullOrWhiteSpace(reasoning))
+        {
+            blocks.Add(new ThinkingBlock(reasoning));
+        }
         if (!string.IsNullOrEmpty(choice.Message.Content))
         {
             blocks.Add(new TextBlock(choice.Message.Content));
@@ -325,7 +347,19 @@ public sealed class OpenAiCompatibleAgentModelClient(
             blocks.Add(new ToolCallBlock(new ToolCall(call.Id, call.Function.Name, args)));
         }
 
-        return new AgentModelResponse(blocks, MapFinishReason(choice.FinishReason, authority, model));
+        return new AgentModelResponse(blocks, MapFinishReason(choice.FinishReason, authority, model), ToTokenUsage(parsed?.Usage));
+    }
+
+    private static AgentTokenUsage? ToTokenUsage(UsageInfo? usage)
+    {
+        if (usage is null) return null;
+        if (usage.PromptTokens < 0 || usage.CompletionTokens < 0) return null;
+        return new AgentTokenUsage(
+            usage.PromptTokens,
+            usage.CompletionTokens,
+            usage.PromptTokensDetails?.CachedTokens,
+            CacheCreationTokens: null,
+            usage.CompletionTokensDetails?.ReasoningTokens);
     }
 
     private AgentFinishReason MapFinishReason(string? finishReason, string authority, string model) =>
@@ -392,12 +426,15 @@ public sealed class OpenAiCompatibleAgentModelClient(
     private sealed record WireToolCall(string Id, WireFunctionCall Function, string Type = "function");
     // ReSharper restore NotAccessedPositionalProperty.Local
     private sealed record WireFunctionCall(string Name, string Arguments);
-    private sealed record ChatResponse(List<Choice>? Choices);
+    private sealed record ChatResponse(List<Choice>? Choices, UsageInfo? Usage = null);
     private sealed record Choice(ChoiceMessage? Message, string? FinishReason);
-    private sealed record ChoiceMessage(string? Content, List<WireToolCall>? ToolCalls);
-    private sealed record ChatStreamChunk(List<StreamChoice>? Choices);
+    private sealed record ChoiceMessage(string? Content, List<WireToolCall>? ToolCalls, string? ReasoningContent = null, string? Reasoning = null);
+    private sealed record ChatStreamChunk(List<StreamChoice>? Choices, UsageInfo? Usage = null);
     private sealed record StreamChoice(StreamDelta? Delta, string? FinishReason);
-    private sealed record StreamDelta(string? Content, List<StreamToolCallDelta>? ToolCalls);
+    private sealed record StreamDelta(string? Content, List<StreamToolCallDelta>? ToolCalls, string? ReasoningContent = null, string? Reasoning = null);
     private sealed record StreamToolCallDelta(int? Index, string? Id, StreamFunctionDelta? Function);
     private sealed record StreamFunctionDelta(string? Name, string? Arguments);
+    private sealed record UsageInfo(int PromptTokens, int CompletionTokens, PromptTokensDetailsInfo? PromptTokensDetails = null, CompletionTokensDetailsInfo? CompletionTokensDetails = null);
+    private sealed record PromptTokensDetailsInfo(int? CachedTokens);
+    private sealed record CompletionTokensDetailsInfo(int? ReasoningTokens);
 }

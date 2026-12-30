@@ -20,6 +20,10 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\src\Aiursoft.FMC\Aiursoft.FMC.csproj" />
+    <ProjectReference Include="..\src\Aiursoft.FMC.ExamRunner\Aiursoft.FMC.ExamRunner.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\src\Aiursoft.FMC.ExamRunner\Scenarios\*.json" Link="Scenarios\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../src/Aiursoft.FMC/wwwroot/**/*" Exclude="../src/Aiursoft.FMC/wwwroot/node_modules/**/*" TargetPath="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

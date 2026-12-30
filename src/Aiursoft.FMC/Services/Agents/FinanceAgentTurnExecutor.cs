@@ -28,7 +28,9 @@ public sealed record FinanceAgentTurnResult(
     IReadOnlyList<TranscriptMessage> Transcript,
     IReadOnlyList<FinanceAgentToolTraceItem> ToolTraces,
     AgentRunCheckpoint? Checkpoint = null,
-    IReadOnlyList<PendingToolApprovalItem>? PendingApprovals = null);
+    IReadOnlyList<PendingToolApprovalItem>? PendingApprovals = null,
+    AgentRunResult? Run = null,
+    int RunTranscriptStartIndex = 0);
 
 public interface IFinanceAgentTurnExecutor
 {
@@ -39,7 +41,8 @@ public interface IFinanceAgentTurnExecutor
         string culture,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null);
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
+        string? systemPromptOverride = null);
 
     Task<FinanceAgentTurnResult> ResolveApprovalAsync(
         AgentRunCheckpoint checkpoint,
@@ -60,7 +63,7 @@ public sealed class FinanceAgentTurnExecutor(
 {
     private const int MaxIterations = 6;
 
-    private const string SystemPolicy =
+    public const string SystemPolicy =
         "You are the Aiursoft FMC (Finance Management for China) conversational finance assistant aligned with China's Accounting Standards for Small Enterprises. " +
         "STRICT GUARDRAILS & UX RULES: " +
         "1. Draft-Only & User-Approved Write Boundary: Every database write tool (create_project_tag, update_project_tag, add_project_budget_line, lock_project_budget_baseline, create_budget_revision_draft, create_voucher_draft, create_project_cogs_carry_forward_draft, register_asset_draft, deliver_asset_to_project_draft, capitalize_asset_to_fixed_asset_draft, dispose_fixed_asset_draft) automatically pauses and renders a visual Approval Card in the UI. " +
@@ -82,10 +85,12 @@ public sealed class FinanceAgentTurnExecutor(
         string culture,
         Func<FinanceAgentToolTraceItem, CancellationToken, ValueTask>? onToolEvent,
         CancellationToken cancellationToken,
-        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null)
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta = null,
+        string? systemPromptOverride = null)
     {
         var customInstruction = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentCustomInstruction)).Trim();
-        var promptBuilder = new StringBuilder(SystemPolicy);
+        var basePolicy = string.IsNullOrWhiteSpace(systemPromptOverride) ? SystemPolicy : systemPromptOverride.Trim();
+        var promptBuilder = new StringBuilder(basePolicy);
         promptBuilder.AppendLine();
         promptBuilder.AppendLine(CultureInfo.InvariantCulture, $"Preferred UI culture: {culture}. Today (China Standard Time, UTC+8): {ChinaCalendar.Today():yyyy-MM-dd}.");
         if (userContext.CurrentProjectTagId.HasValue)
@@ -106,6 +111,7 @@ public sealed class FinanceAgentTurnExecutor(
         messages.AddRange(history.Where(m => m.Role != TranscriptRole.System));
         messages.Add(new TranscriptMessage(TranscriptRole.User, [new TextBlock(question.Trim())]));
 
+        var runTranscriptStartIndex = messages.Count;
         var tools = toolCatalog.BuildTools(userContext);
         var traces = new List<FinanceAgentToolTraceItem>();
         var options = BuildRunOptions(tools, traces, onToolEvent);
@@ -114,7 +120,7 @@ public sealed class FinanceAgentTurnExecutor(
         try
         {
             var runResult = await runner.RunAsync(new AgentRunRequest(messages, tools, options), cancellationToken);
-            return await BuildTurnResultAsync(runResult, traces, cancellationToken);
+            return await BuildTurnResultAsync(runResult, traces, runTranscriptStartIndex, cancellationToken);
         }
         finally
         {
@@ -139,7 +145,7 @@ public sealed class FinanceAgentTurnExecutor(
         try
         {
             var runResult = await runner.ResolveAsync(checkpoint, tools, callId, decision, options, cancellationToken);
-            return await BuildTurnResultAsync(runResult, traces, cancellationToken);
+            return await BuildTurnResultAsync(runResult, traces, runTranscriptStartIndex: 0, cancellationToken);
         }
         finally
         {
@@ -236,6 +242,7 @@ public sealed class FinanceAgentTurnExecutor(
     private async Task<FinanceAgentTurnResult> BuildTurnResultAsync(
         AgentRunResult runResult,
         IReadOnlyList<FinanceAgentToolTraceItem> traces,
+        int runTranscriptStartIndex,
         CancellationToken cancellationToken)
     {
         var answer = string.IsNullOrWhiteSpace(runResult.FinalText)
@@ -265,7 +272,9 @@ public sealed class FinanceAgentTurnExecutor(
             savedHistory,
             traces,
             runResult.Checkpoint,
-            pendingApprovals);
+            pendingApprovals,
+            runResult,
+            runTranscriptStartIndex);
     }
 
     private async Task EnrichApprovalPreviewAsync(
