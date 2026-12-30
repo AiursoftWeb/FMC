@@ -173,7 +173,8 @@ public sealed class ExamOrchestrator
             git: gitMetadata,
             metadata: new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                ["scenarioCount"] = scenarios.Count.ToString()
+                ["scenarioCount"] = scenarios.Count.ToString(),
+                ["regulationRegistryVersion"] = ChinaAccountingRegulationRegistry.RegistryVersion
             });
 
         await ExamReportWriter.WriteSummaryAsync(summaryReport, directory, HtmlOptions, token);

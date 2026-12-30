@@ -42,6 +42,7 @@ public sealed class FinanceAgentToolCatalog(
         "query_open_balances",
         "query_trial_balance",
         "list_accounts_and_assets",
+        "query_accounting_regulations",
         "query_cash_runway"
     };
 
@@ -270,6 +271,39 @@ public sealed class FinanceAgentToolCatalog(
                         })
                     });
                 }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_accounting_regulations",
+                    "Look up authoritative, fixed-version Chinese Accounting Standards for Small Enterprises and PRC tax regulation clauses (original statutory texts and citations).",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "clauseId": { "type": "string", "description": "Optional exact clause ID (e.g. CN-VAT-2016-22, CN-ASBE-SE-ART43, CN-CIT-ART60)." },
+                        "query": { "type": "string", "description": "Optional keyword or topic query (e.g. 增值税, 业务招待费, 预付房租, 固定资产折旧, 差旅)." }
+                      }
+                    }
+                    """)),
+                (args, _) =>
+                {
+                    var clauseId = args.Value<string>("clauseId");
+                    var queryText = args.Value<string>("query");
+                    var matched = ChinaAccountingRegulationRegistry.Search(clauseId, queryText);
+                    return Task.FromResult(JToken.FromObject(new
+                    {
+                        registryVersion = ChinaAccountingRegulationRegistry.RegistryVersion,
+                        count = matched.Count,
+                        clauses = matched.Select(c => new
+                        {
+                            c.Id,
+                            c.Topic,
+                            c.Citation,
+                            c.EffectiveDate,
+                            c.OriginalText
+                        })
+                    }));
+                }));
         }
 
         if (userContext.CanViewExecutiveDashboard)
@@ -324,23 +358,23 @@ public sealed class FinanceAgentToolCatalog(
                           ]
                         },
                         "voucherDate": { "type": "string", "description": "YYYY-MM-DD" },
-                        "amount": { "type": "number", "description": "Positive monetary amount in CNY" },
+                        "amount": { "type": "number", "description": "Positive monetary amount in CNY. When taxAmount > 0 (VAT split), pass the net-of-VAT amount so gross total = amount + taxAmount; when taxAmount is 0 or omitted, pass the full gross amount." },
                         "summary": { "type": "string" },
                         "projectTagId": { "type": "integer" },
                         "counterparty": { "type": "string", "description": "Actual external merchant/vendor/customer on the invoice (e.g. restaurant name). Omit if unknown; NEVER pass placeholder text." },
                         "employeeReimbursementPayee": { "type": "string", "description": "Optional employee name owed reimbursement when paidByEmployeeAdvance=true or template=EmployeeReimbursementSettlement (defaults to current signed-in user)." },
                         "dueDate": { "type": "string", "description": "Optional YYYY-MM-DD" },
                         "invoiceNo": { "type": "string" },
-                        "taxAmount": { "type": "number" },
+                        "taxAmount": { "type": "number", "description": "Optional VAT amount in CNY when splitting VAT (gross total = amount + taxAmount). Leave 0/omitted when VAT is not deductible or not split." },
                         "prepaymentOffsetAmount": { "type": "number" },
                         "paidByEmployeeAdvance": { "type": "boolean" },
                         "chargeToInventory": { "type": "boolean" },
                         "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
-                        "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, or welfare)." },
-                        "expenseAccountCode": { "type": "string", "description": "Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales travel." },
-                        "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat." },
-                        "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment." },
-                        "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"] }
+                        "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, welfare, or Small-Scale Taxpayers)." },
+                        "expenseAccountCode": { "type": "string", "description": "Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales expenses." },
+                        "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat. Omit if no file was uploaded." },
+                        "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment. Omit if no file was uploaded." },
+                        "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"], "description": "Only provide when attachmentStoragePath is set." }
                       }
                     }
                     """),

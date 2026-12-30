@@ -272,6 +272,87 @@ public sealed class AgentExamTests
         Assert.AreEqual(25, response.Usage.ReasoningTokens);
     }
 
+    [TestMethod]
+    public async Task ProgressiveRegulationDisclosureInjectsEphemeralSystemReminderAndStripsFromHistory()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.GlobalSettings.UpdateSettingAsync(Configuration.SettingsMap.TaxpayerStatus, "General");
+
+        var pm = new Services.Projects.ProjectManagementService(h.Db);
+        var query = new Services.Projects.ProjectFinanceQueryService(h.Db, pm);
+        var assets = new Services.Assets.AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var statutory = new Services.Ledger.StatutoryReportsService(h.Db);
+        var executive = new Services.Reports.ExecutiveReportService(h.Db, statutory, query);
+        var closing = new Services.Ledger.PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
+
+        var capturedUserMessages = new List<string>();
+        var model = new DelegateModelClient(req =>
+        {
+            var lastUser = req.Transcript.Last(m => m.Role == TranscriptRole.User);
+            capturedUserMessages.Add(string.Concat(lastUser.Content.OfType<TextBlock>().Select(b => b.Text)));
+            return new AgentModelResponse([new TextBlock("已核对法规条文。")]);
+        });
+
+        var executor = new FinanceAgentTurnExecutor(
+            AgentKit.AgentRunner.AgentRunnerFactory.CreateBounded(model),
+            catalog,
+            h.GlobalSettings,
+            streamingModelClient: null,
+            db: h.Db);
+        var userContext = new FinanceAgentUserContext(h.MakerUser.Id, true, false, false, false);
+
+        // Turn 1: entertainment + VAT question should disclose fixed-version CIT Art. 43, VAT 36 Art. 27, and General taxpayer status
+        var turn1 = await executor.ExecuteTurnAsync(
+            "请客户吃饭招待的餐饮费增值税专票能抵扣吗？",
+            history: [],
+            userContext: userContext,
+            culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, turn1.Outcome);
+        StringAssert.Contains(capturedUserMessages[0], "<system-reminder>");
+        StringAssert.Contains(capturedUserMessages[0], ChinaAccountingRegulationRegistry.RegistryVersion);
+        StringAssert.Contains(capturedUserMessages[0], "General (增值税一般纳税人)");
+        StringAssert.Contains(capturedUserMessages[0], "CN-CIT-ART43");
+        StringAssert.Contains(capturedUserMessages[0], "CN-VAT-2016-36-ART27");
+        StringAssert.Contains(capturedUserMessages[0], "Authorized Write Scope: NONE");
+
+        // Persisted history MUST strip ephemeral <system-reminder> blocks so they do not pollute subsequent turns
+        var persistedUserText = string.Concat(turn1.Transcript
+            .Where(m => m.Role == TranscriptRole.User)
+            .SelectMany(m => m.Content.OfType<TextBlock>())
+            .Select(b => b.Text));
+        Assert.IsFalse(persistedUserText.Contains("<system-reminder>", StringComparison.Ordinal));
+
+        // Turn 2: rent question should disclose ASBE-SE Art. 43 without carrying Turn 1's entertainment clauses
+        var turn2 = await executor.ExecuteTurnAsync(
+            "预付半年房租应该计入什么科目？",
+            history: turn1.Transcript,
+            userContext: userContext,
+            culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, turn2.Outcome);
+        StringAssert.Contains(capturedUserMessages[1], "CN-ASBE-SE-ART43");
+        Assert.IsFalse(capturedUserMessages[1].Contains("CN-CIT-ART43", StringComparison.Ordinal));
+
+        // On-demand regulation lookup tool returns fixed version and exact clause
+        var regTool = catalog.BuildTools(userContext).Single(t => t.Definition.Name == "query_accounting_regulations");
+        var lookupResult = await regTool.ExecuteAsync(JObject.FromObject(new { clauseId = "CN-CIT-ART60" }), CancellationToken.None);
+        Assert.AreEqual(ChinaAccountingRegulationRegistry.RegistryVersion, lookupResult["registryVersion"]!.Value<string>());
+        Assert.AreEqual(1, lookupResult["count"]!.Value<int>());
+        StringAssert.Contains(lookupResult["clauses"]![0]!["OriginalText"]!.Value<string>()!, "36个月");
+    }
+
+    private sealed class DelegateModelClient(Func<AgentModelRequest, AgentModelResponse> handler) : IAgentModelClient
+    {
+        public ValueTask<AgentModelResponse> CompleteAsync(AgentModelRequest request, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(handler(request));
+    }
+
     private sealed class StubHttpHandler(string body, string mediaType) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>

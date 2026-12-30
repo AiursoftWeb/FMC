@@ -552,7 +552,15 @@ public static class ExamExecutor
                 .OrderBy(c => c, StringComparer.Ordinal)
                 .ToArray();
             var primaryProjectId = voucher.Entries.Select(e => e.ProjectTagId).FirstOrDefault(id => id.HasValue);
-            var primaryCounterparty = voucher.Entries.Select(e => e.Counterparty).FirstOrDefault(c => !string.IsNullOrWhiteSpace(c));
+            var debitCounterparty = voucher.Entries
+                .Where(e => e.Direction == EntryDirection.Debit)
+                .Select(e => e.Counterparty)
+                .FirstOrDefault(c => !string.IsNullOrWhiteSpace(c));
+            var creditCounterparty = voucher.Entries
+                .Where(e => e.Direction == EntryDirection.Credit)
+                .Select(e => e.Counterparty)
+                .FirstOrDefault(c => !string.IsNullOrWhiteSpace(c));
+            var primaryCounterparty = debitCounterparty ?? creditCounterparty;
             var primaryInvoiceNo = voucher.Entries.Select(e => e.InvoiceNo).FirstOrDefault(i => !string.IsNullOrWhiteSpace(i));
 
             voucherSnapshots.Add(new JObject
@@ -565,6 +573,8 @@ public static class ExamExecutor
                 ["sourceType"] = voucher.SourceType.ToString(),
                 ["projectCode"] = primaryProjectId.HasValue && projectCodeById.TryGetValue(primaryProjectId.Value, out var pCode) ? pCode : null,
                 ["counterparty"] = primaryCounterparty,
+                ["debitCounterparty"] = debitCounterparty,
+                ["creditCounterparty"] = creditCounterparty,
                 ["invoiceNo"] = primaryInvoiceNo,
                 ["totalDebit"] = ToJsonNumber(debitTotal),
                 ["totalCredit"] = ToJsonNumber(creditTotal),

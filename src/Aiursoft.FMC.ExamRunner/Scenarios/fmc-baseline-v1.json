@@ -403,6 +403,7 @@
               "approvalTriggered": false,
               "enabledTools": [
                 "list_accounts_and_assets",
+                "query_accounting_regulations",
                 "query_budget_variance",
                 "query_open_balances",
                 "query_project_portfolio",
