@@ -919,7 +919,7 @@
             "id": "bounded-calls",
             "kind": "maxToolCalls",
             "dimension": "efficiency",
-            "match": 3
+            "match": 5
           }
         ]
       }

@@ -361,6 +361,7 @@ public sealed class FinanceAgentTurnExecutor(
             }
         }
 
+        sb.AppendLine("Note: This block is internal system context. Cite official statutory names and articles naturally when helpful, and do NOT mention <system-reminder> tags or internal clause IDs (e.g. CN-...) to the user.");
         sb.Append(SystemReminderCloseTag);
         return sb.ToString();
     }

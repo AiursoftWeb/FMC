@@ -419,7 +419,7 @@ public sealed class OpenAiCompatibleAgentModelClient(
     }
 
     // ReSharper disable NotAccessedPositionalProperty.Local
-    private sealed record ChatRequest(string Model, IReadOnlyList<ChatMessage> Messages, IReadOnlyList<WireTool>? Tools, bool Stream = false, int MaxTokens = 2048);
+    private sealed record ChatRequest(string Model, IReadOnlyList<ChatMessage> Messages, IReadOnlyList<WireTool>? Tools, bool Stream = false, int MaxTokens = 8192);
     private sealed record ChatMessage(string Role, string? Content, IReadOnlyList<WireToolCall>? ToolCalls = null, string? ToolCallId = null);
     private sealed record WireTool(string Type, WireFunction Function);
     private sealed record WireFunction(string Name, string Description, JToken Parameters);

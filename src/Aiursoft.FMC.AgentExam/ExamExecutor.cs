@@ -527,8 +527,8 @@ public static class ExamExecutor
                 ["code"] = project.Code,
                 ["name"] = project.Name,
                 ["stage"] = project.Stage.ToString(),
-                ["customerName"] = project.CustomerName,
-                ["externalContractNo"] = project.ExternalContractNo,
+                ["customerName"] = ToJsonString(project.CustomerName),
+                ["externalContractNo"] = ToJsonString(project.ExternalContractNo),
                 ["contractAmount"] = ToJsonNumber(project.ContractAmount),
                 ["spendingCap"] = ToJsonNumber(project.SpendingCap),
                 ["budgetLineCount"] = linesForProject.Length,
@@ -571,11 +571,11 @@ public static class ExamExecutor
                 ["summary"] = voucher.Summary,
                 ["status"] = voucher.Status.ToString(),
                 ["sourceType"] = voucher.SourceType.ToString(),
-                ["projectCode"] = primaryProjectId.HasValue && projectCodeById.TryGetValue(primaryProjectId.Value, out var pCode) ? pCode : null,
-                ["counterparty"] = primaryCounterparty,
-                ["debitCounterparty"] = debitCounterparty,
-                ["creditCounterparty"] = creditCounterparty,
-                ["invoiceNo"] = primaryInvoiceNo,
+                ["projectCode"] = ToJsonString(primaryProjectId.HasValue && projectCodeById.TryGetValue(primaryProjectId.Value, out var pCode) ? pCode : null),
+                ["counterparty"] = ToJsonString(primaryCounterparty),
+                ["debitCounterparty"] = ToJsonString(debitCounterparty),
+                ["creditCounterparty"] = ToJsonString(creditCounterparty),
+                ["invoiceNo"] = ToJsonString(primaryInvoiceNo),
                 ["totalDebit"] = ToJsonNumber(debitTotal),
                 ["totalCredit"] = ToJsonNumber(creditTotal),
                 ["accountCodes"] = JArray.FromObject(accountCodes)
@@ -589,7 +589,7 @@ public static class ExamExecutor
             {
                 ["id"] = line.Id,
                 ["projectTagId"] = line.ProjectTagId,
-                ["projectCode"] = projectCodeById.TryGetValue(line.ProjectTagId, out var code) ? code : null,
+                ["projectCode"] = ToJsonString(projectCodeById.TryGetValue(line.ProjectTagId, out var code) ? code : null),
                 ["category"] = line.Category.ToString(),
                 ["itemName"] = line.ItemName,
                 ["plannedQuantity"] = ToJsonNumber(line.PlannedQuantity),
@@ -606,11 +606,11 @@ public static class ExamExecutor
             {
                 ["id"] = asset.Id,
                 ["name"] = asset.Name,
-                ["specOrSerial"] = asset.SpecOrSerial,
+                ["specOrSerial"] = ToJsonString(asset.SpecOrSerial),
                 ["quantity"] = asset.Quantity,
                 ["unitCost"] = ToJsonNumber(asset.UnitCost),
                 ["state"] = asset.State.ToString(),
-                ["projectCode"] = asset.ProjectTagId.HasValue && projectCodeById.TryGetValue(asset.ProjectTagId.Value, out var code) ? code : null
+                ["projectCode"] = ToJsonString(asset.ProjectTagId.HasValue && projectCodeById.TryGetValue(asset.ProjectTagId.Value, out var code) ? code : null)
             });
         }
 
@@ -652,8 +652,8 @@ public static class ExamExecutor
             ["toolsUsed"] = JArray.FromObject(toolsUsed.ToArray()),
             ["toolCallCount"] = toolCallCount,
             ["enabledTools"] = JArray.FromObject(enabledTools.ToArray()),
-            ["currentProjectTagId"] = currentProjectTagId,
-            ["currentProjectCode"] = currentProjectCode,
+            ["currentProjectTagId"] = ToJsonInt(currentProjectTagId),
+            ["currentProjectCode"] = ToJsonString(currentProjectCode),
             ["database"] = new JObject
             {
                 ["projectCount"] = projects.Count,
@@ -673,6 +673,12 @@ public static class ExamExecutor
             }
         };
     }
+
+    private static JToken ToJsonString(string? value) =>
+        value is null ? JValue.CreateNull() : new JValue(value);
+
+    private static JToken ToJsonInt(int? value) =>
+        value.HasValue ? new JValue(value.Value) : JValue.CreateNull();
 
     private static JToken ToJsonNumber(decimal? value) =>
         value.HasValue ? ToJsonNumber(value.Value) : JValue.CreateNull();
