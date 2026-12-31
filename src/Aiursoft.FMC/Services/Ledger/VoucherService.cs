@@ -359,8 +359,11 @@ public class VoucherService(
     public async Task<VoucherOperationResult> UpdateDraftAsync(
         int voucherId,
         UpdateVoucherDraftRequest request,
+        string actorUserId,
         CancellationToken cancellationToken = default)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(actorUserId);
+
         var voucher = await db.Vouchers
                           .Include(v => v.Entries)
                           .FirstOrDefaultAsync(v => v.Id == voucherId, cancellationToken)
@@ -370,6 +373,12 @@ public class VoucherService(
         {
             throw new AccountingInvariantException("PostedVoucherImmutable",
                 "Posted or reversed vouchers are immutable. Create a reversing voucher to correct errors.");
+        }
+
+        if (voucher.SourceType == VoucherSourceType.Depreciation)
+        {
+            throw new AccountingInvariantException("SystemDraftImmutable",
+                "System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead.");
         }
 
         if (string.IsNullOrWhiteSpace(request.Summary))
@@ -391,6 +400,8 @@ public class VoucherService(
         voucher.VoucherDate = request.VoucherDate;
         voucher.Summary = request.Summary.Trim();
         voucher.AccountingPeriod = newPeriod;
+        // Reset maker attribution to the last editor so Maker-Checker separation cannot be bypassed by editing another user's draft
+        voucher.CreatedByUserId = actorUserId;
 
         var existingEntries = await db.VoucherEntries
             .Where(e => e.VoucherId == voucher.Id)

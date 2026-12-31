@@ -88,7 +88,10 @@
     <div class="col-lg-7">
         <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="card-title mb-0">@Localizer["Per-Project Contribution Margin"]</h5>
+                <div>
+                    <h5 class="card-title mb-0">@Localizer["Per-Project Contribution Margin"]</h5>
+                    <div class="small text-muted">@Localizer["Active projects lifetime cumulative basis (compare with YTD net profit above)"]</div>
+                </div>
                 <span class="badge bg-primary">@Localizer["Total"]: ¥@r.TotalProjectContribution.ToString("N2", CultureInfo.InvariantCulture)</span>
             </div>
             <div class="table-responsive">

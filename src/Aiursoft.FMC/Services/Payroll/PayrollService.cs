@@ -31,6 +31,14 @@ public class PayrollService(
         CancellationToken cancellationToken = default)
     {
         var period = StatutoryReportsService.NormalizePeriod(request.AccountingPeriod);
+        var isClosed = await db.AccountingPeriodLocks
+            .AnyAsync(p => p.Period == period && p.IsClosed, cancellationToken);
+        if (isClosed)
+        {
+            throw new AccountingInvariantException("PeriodClosed",
+                $"Accounting period {period} is closed and locked against new payroll slips.");
+        }
+
         if (string.IsNullOrWhiteSpace(request.EmployeeName))
         {
             throw new AccountingInvariantException("EmployeeNameRequired", "Employee name is required.");
@@ -120,19 +128,75 @@ public class PayrollService(
             totalPayrollCost += employerTotalCost;
 
             var splits = ParseSplits(slip.CapitalizationSplitJson);
-            decimal allocated = 0m;
-            foreach (var split in splits)
+            if (splits.Count == 0)
             {
-                var share = decimal.Round(employerTotalCost * split.Ratio, 2, MidpointRounding.AwayFromZero);
-                if (share <= 0m) continue;
-                allocated += share;
-                projectTotals[split.ProjectTagId] = projectTotals.GetValueOrDefault(split.ProjectTagId) + share;
+                adminTotal += employerTotalCost;
+                continue;
             }
 
-            var remainder = decimal.Round(employerTotalCost - allocated, 2, MidpointRounding.AwayFromZero);
-            if (remainder > 0m)
+            // Allocate rounded shares and reconcile penny rounding variance so SUM(debits) strictly equals employerTotalCost
+            var shares = new decimal[splits.Count];
+            for (var i = 0; i < splits.Count; i++)
             {
-                adminTotal += remainder;
+                shares[i] = decimal.Round(employerTotalCost * splits[i].Ratio, 2, MidpointRounding.AwayFromZero);
+            }
+
+            var totalRatio = splits.Sum(s => s.Ratio);
+            var rawSum = shares.Sum();
+            decimal targetProjectSum;
+            decimal adminRemainder;
+            if (totalRatio >= 1m)
+            {
+                targetProjectSum = employerTotalCost;
+                adminRemainder = 0m;
+            }
+            else if (rawSum > employerTotalCost)
+            {
+                targetProjectSum = employerTotalCost;
+                adminRemainder = 0m;
+            }
+            else
+            {
+                targetProjectSum = rawSum;
+                adminRemainder = decimal.Round(employerTotalCost - rawSum, 2, MidpointRounding.AwayFromZero);
+            }
+
+            var diff = decimal.Round(targetProjectSum - rawSum, 2, MidpointRounding.AwayFromZero);
+            if (diff > 0m)
+            {
+                shares[^1] = decimal.Round(shares[^1] + diff, 2, MidpointRounding.AwayFromZero);
+            }
+            else if (diff < 0m)
+            {
+                var excess = -diff;
+                while (excess > 0m)
+                {
+                    var maxIdx = -1;
+                    var maxVal = 0m;
+                    for (var i = 0; i < shares.Length; i++)
+                    {
+                        if (shares[i] > maxVal)
+                        {
+                            maxVal = shares[i];
+                            maxIdx = i;
+                        }
+                    }
+                    if (maxIdx < 0) break;
+                    var deduct = Math.Min(shares[maxIdx], excess);
+                    shares[maxIdx] = decimal.Round(shares[maxIdx] - deduct, 2, MidpointRounding.AwayFromZero);
+                    excess = decimal.Round(excess - deduct, 2, MidpointRounding.AwayFromZero);
+                }
+            }
+
+            for (var i = 0; i < splits.Count; i++)
+            {
+                if (shares[i] <= 0m) continue;
+                projectTotals[splits[i].ProjectTagId] = projectTotals.GetValueOrDefault(splits[i].ProjectTagId) + shares[i];
+            }
+
+            if (adminRemainder > 0m)
+            {
+                adminTotal += adminRemainder;
             }
         }
 

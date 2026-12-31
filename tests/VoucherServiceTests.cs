@@ -191,7 +191,8 @@ public class VoucherServiceTests
         var editEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
             h.Vouchers.UpdateDraftAsync(posted.Id,
                 new UpdateVoucherDraftRequest(posted.VoucherDate, "Tampered",
-                    posted.Entries.Select(e => new VoucherEntryDraftInput(e.AccountId, e.Direction, e.Amount)).ToList())));
+                    posted.Entries.Select(e => new VoucherEntryDraftInput(e.AccountId, e.Direction, e.Amount)).ToList()),
+                h.MakerUser.Id));
         Assert.AreEqual("PostedVoucherImmutable", editEx.Code);
 
         var delEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
@@ -626,6 +627,17 @@ public class VoucherServiceTests
             Assert.AreEqual(500.00m, parsed.TotalAmountWithTax);
         }
 
+        const string cnDateXml = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <EInvoice><Header><EIid>2601050001</EIid></Header><EInvoiceData><BasicInformation><IssueTime>2026年1月5日</IssueTime><TotalTax-includedAmount>88.00</TotalTax-includedAmount></BasicInformation></EInvoiceData></EInvoice>
+            """;
+        await using (var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(cnDateXml)))
+        {
+            var parsedCn = ChinaEInvoiceXmlParser.TryParseStream(ms);
+            Assert.IsNotNull(parsedCn);
+            Assert.AreEqual(new DateOnly(2026, 1, 5), parsedCn.IssueDate);
+        }
+
         const string xxeXml = """<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><EInvoice><EIid>&xxe;</EIid></EInvoice>""";
         await using (var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(xxeXml)))
         {
@@ -650,5 +662,61 @@ public class VoucherServiceTests
         var (migrated, _) = await h.Vouchers.AttachStagedUserFileToDraftAsync(
             draft2.Voucher.Id, h.MakerUser.Id, stagedPath, "taxi.pdf", AttachmentKind.Invoice);
         Assert.StartsWith(VoucherService.GetVoucherVaultSubfolder(draft2.Voucher.Id) + "/", migrated.StoragePath);
+    }
+
+    [TestMethod]
+    public async Task MakerCheckerBypassGuards_ResetCreatorOnEdit_AndBlockManualEditOfDepreciationDrafts()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(50000m, new DateOnly(2026, 12, 1));
+        await h.GlobalSettings.UpdateSettingAsync(SettingsMap.EnforceMakerCheckerSeparation, "True");
+
+        // 1. User A (MakerUser) creates draft -> User B (CheckerUser) edits draft -> User B CANNOT self-post -> User A (now distinct from last editor) CAN post
+        var draft = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(VoucherTemplateKind.PreSalesReimbursement, new DateOnly(2026, 12, 10), 400m, "Initial taxi"),
+            h.MakerUser.Id);
+
+        var editedEntries = draft.Voucher.Entries
+            .Select(e => new VoucherEntryDraftInput(e.AccountId, e.Direction, 450m, e.ProjectTagId, e.Counterparty, e.DueDate, e.InvoiceNo, e.Memo))
+            .ToList();
+        var updated = await h.Vouchers.UpdateDraftAsync(
+            draft.Voucher.Id,
+            new UpdateVoucherDraftRequest(new DateOnly(2026, 12, 10), "Checker modified amount", editedEntries),
+            h.CheckerUser.Id);
+        Assert.AreEqual(h.CheckerUser.Id, updated.Voucher.CreatedByUserId);
+
+        var selfPostEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.PostVoucherAsync(draft.Voucher.Id, h.CheckerUser.Id));
+        Assert.AreEqual("MakerCheckerViolation", selfPostEx.Code);
+
+        var postedByOther = await h.Vouchers.PostVoucherAsync(draft.Voucher.Id, h.MakerUser.Id);
+        Assert.AreEqual(VoucherStatus.Posted, postedByOther.Status);
+        Assert.AreEqual(h.MakerUser.Id, postedByOther.PostedByUserId);
+
+        // 2. System-generated Depreciation drafts cannot be edited manually (prevents Maker-Checker exemption abuse & asset sync corruption)
+        var accounts = await h.CoaSeeder.GetByCodesAsync([StandardAccountCodes.AdministrativeExpenses, StandardAccountCodes.AccumulatedDepreciation]);
+        var depDraft = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 12, 31),
+                "Monthly depreciation draft",
+                VoucherSourceType.Depreciation,
+                [
+                    new(accounts[StandardAccountCodes.AdministrativeExpenses].Id, EntryDirection.Debit, 500m),
+                    new(accounts[StandardAccountCodes.AccumulatedDepreciation].Id, EntryDirection.Credit, 500m)
+                ]),
+            h.CheckerUser.Id);
+
+        var depEditEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            h.Vouchers.UpdateDraftAsync(
+                depDraft.Voucher.Id,
+                new UpdateVoucherDraftRequest(
+                    new DateOnly(2026, 12, 31),
+                    "Tampered depreciation",
+                    [
+                        new(accounts[StandardAccountCodes.AdministrativeExpenses].Id, EntryDirection.Debit, 999m),
+                        new(accounts[StandardAccountCodes.AccumulatedDepreciation].Id, EntryDirection.Credit, 999m)
+                    ]),
+                h.MakerUser.Id));
+        Assert.AreEqual("SystemDraftImmutable", depEditEx.Code);
     }
 }

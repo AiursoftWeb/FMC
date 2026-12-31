@@ -43,7 +43,10 @@
         }
         @if (v.Status == VoucherStatus.Draft && Model.CanEditDraft)
         {
-            <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-outline-primary">@Localizer["Edit Draft"]</a>
+            @if (v.SourceType != VoucherSourceType.Depreciation)
+            {
+                <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-outline-primary">@Localizer["Edit Draft"]</a>
+            }
             <form asp-action="DeleteDraft" asp-route-id="@v.Id" method="post" class="d-inline">
                 <button type="submit" class="btn btn-outline-danger">@Localizer["Delete Draft"]</button>
             </form>

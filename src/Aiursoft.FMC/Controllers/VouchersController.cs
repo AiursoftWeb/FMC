@@ -287,6 +287,12 @@ public class VouchersController(
             return RedirectToAction(nameof(Details), new { id });
         }
 
+        if (voucher.SourceType == VoucherSourceType.Depreciation)
+        {
+            TempData["Error"] = localizer["System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead."].Value;
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
         var model = new EditManualVoucherViewModel
         {
             Id = voucher.Id,
@@ -332,6 +338,12 @@ public class VouchersController(
         EditManualVoucherViewModel model,
         CancellationToken cancellationToken = default)
     {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
         model.Id = id;
         if (await IsConfidentialPayrollDeniedAsync(id, cancellationToken))
         {
@@ -382,6 +394,7 @@ public class VouchersController(
             var result = await voucherService.UpdateDraftAsync(
                 id,
                 new UpdateVoucherDraftRequest(model.VoucherDate, model.Summary, validLines),
+                userId,
                 cancellationToken);
 
             TempData["Success"] = localizer["Draft voucher {0} updated.", result.Voucher.WordNo].Value;

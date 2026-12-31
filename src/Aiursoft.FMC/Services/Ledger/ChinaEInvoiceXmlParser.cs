@@ -125,9 +125,22 @@ public static class ChinaEInvoiceXmlParser
 
         var trimmed = raw.Trim();
         var datePart = trimmed.Length >= 10 ? trimmed[..10] : trimmed;
-        if (DateOnly.TryParseExact(datePart, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d1))
+        string[] exactFormats = ["yyyy-MM-dd", "yyyy-M-d", "yyyy/MM/dd", "yyyy/M/d", "yyyy年M月d日", "yyyy年MM月dd日"];
+        if (DateOnly.TryParseExact(datePart, exactFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d1) ||
+            DateOnly.TryParseExact(trimmed, exactFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out d1))
         {
             return d1;
+        }
+
+        // Also handle Chinese date strings with trailing time component, e.g. "2026年1月5日 19:30:00"
+        var dayCharIndex = trimmed.IndexOf('日');
+        if (dayCharIndex > 0)
+        {
+            var cnDatePart = trimmed[..(dayCharIndex + 1)];
+            if (DateOnly.TryParseExact(cnDatePart, ["yyyy年M月d日", "yyyy年MM月dd日"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dCn))
+            {
+                return dCn;
+            }
         }
 
         var digits = new string(trimmed.Where(char.IsDigit).ToArray());

@@ -22,6 +22,7 @@ public class FinanceMessageLocalizer(IStringLocalizer<FinanceMessageLocalizer> l
         "VoucherNotFound" => localizer["Voucher not found."],
         "VoucherAlreadyPosted" => localizer["Only draft vouchers can be posted."],
         "PostedVoucherImmutable" => localizer["Posted or reversed vouchers are immutable. Use voucher reversal to correct errors."],
+        "SystemDraftImmutable" => localizer["System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead."],
         "PeriodClosed" => localizer["The target accounting period is closed and locked against modifications."],
         "UnpostedDraftsExist" => localizer["Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first."],
         "PriorPeriodNotClosed" => localizer["Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order."],

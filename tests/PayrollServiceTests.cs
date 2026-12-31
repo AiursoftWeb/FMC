@@ -124,4 +124,44 @@ public class PayrollServiceTests
         Assert.IsNull(unboundSlip.VoucherId);
         Assert.IsNull(unboundSlip.IssuedAtUtc);
     }
+
+    [TestMethod]
+    public async Task CapitalizationSplitRounding_BalancesStrictlyToExactCreditTotal_AndRejectsClosedPeriodSlip()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        var pmService = new ProjectManagementService(h.Db, h.GlobalSettings);
+        var payrollService = new PayrollService(h.Db, h.CoaSeeder, h.Vouchers);
+
+        var p1 = await pmService.CreateProjectAsync(new UpsertProjectTagRequest("PRJ-R1", "Round 1", null, ProjectStage.Won, null, null, h.MakerUser.Id, null, null));
+        var p2 = await pmService.CreateProjectAsync(new UpsertProjectTagRequest("PRJ-R2", "Round 2", null, ProjectStage.Won, null, null, h.MakerUser.Id, null, null));
+        var p3 = await pmService.CreateProjectAsync(new UpsertProjectTagRequest("PRJ-R3", "Round 3", null, ProjectStage.Won, null, null, h.MakerUser.Id, null, null));
+
+        // Case 1: 100.01m split 0.5 / 0.5 (raw rounding 50.01 + 50.01 = 100.02 -> negative remainder -0.01 must be reconciled!)
+        await payrollService.CreateSlipAsync(new CreatePayrollSlipRequest(
+            "2026-10", null, "Emp Half", 100.01m, 0m, 0m, 0m, 0m, 0m,
+            $"[{{\"projectTagId\":{p1.Id},\"ratio\":0.5}},{{\"projectTagId\":{p2.Id},\"ratio\":0.5}}]"));
+        var draft1 = await payrollService.GenerateAccrualVoucherDraftAsync("2026-10", h.CheckerUser.Id);
+        Assert.AreEqual(100.01m, draft1.Entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount));
+        Assert.AreEqual(100.01m, draft1.Entries.Where(e => e.Direction == EntryDirection.Credit).Sum(e => e.Amount));
+        Assert.IsTrue(draft1.Entries.All(e => e.Amount > 0m));
+        var posted1 = await h.Vouchers.PostVoucherAsync(draft1.Id, h.CheckerUser.Id);
+        Assert.AreEqual(VoucherStatus.Posted, posted1.Status);
+
+        // Case 2: 100.01m split 0.3334 / 0.3333 / 0.3333 (raw rounding 33.34 + 33.33 + 33.33 = 100.00 -> positive remainder +0.01)
+        await payrollService.CreateSlipAsync(new CreatePayrollSlipRequest(
+            "2026-11", null, "Emp Thirds", 100.01m, 0m, 0m, 0m, 0m, 0m,
+            $"[{{\"projectTagId\":{p1.Id},\"ratio\":0.3334}},{{\"projectTagId\":{p2.Id},\"ratio\":0.3333}},{{\"projectTagId\":{p3.Id},\"ratio\":0.3333}}]"));
+        var draft2 = await payrollService.GenerateAccrualVoucherDraftAsync("2026-11", h.CheckerUser.Id);
+        Assert.AreEqual(100.01m, draft2.Entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount));
+        Assert.AreEqual(100.01m, draft2.Entries.Where(e => e.Direction == EntryDirection.Credit).Sum(e => e.Amount));
+        Assert.IsTrue(draft2.Entries.All(e => e.Amount > 0m));
+        var posted2 = await h.Vouchers.PostVoucherAsync(draft2.Id, h.CheckerUser.Id);
+        Assert.AreEqual(VoucherStatus.Posted, posted2.Status);
+
+        // Case 3: Creating a payroll slip in a closed period is blocked early before inserting an orphan slip
+        await h.Vouchers.ClosePeriodAsync("2026-10", h.CheckerUser.Id);
+        var closedEx = await Assert.ThrowsExactlyAsync<AccountingInvariantException>(() =>
+            payrollService.CreateSlipAsync(new CreatePayrollSlipRequest("2026-10", null, "Orphan Emp", 5000m, 0m, 0m, 0m, 0m, 0m, "[]")));
+        Assert.AreEqual("PeriodClosed", closedEx.Code);
+    }
 }
