@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>固定資産資本化の仕訳伝票{0}を作成しました。会計担当者が仕訳を確定すると、資産の状態が「固定資産」に更新されます。</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>固定資産廃棄の仕訳伝票 {0} が作成されました。会計担当者の仕訳処理により状態が更新されます。</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>ハードウェア項目が在庫に登録されました。</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>月次減価償却仕訳書 {0} が作成されました。</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>期間 {0} の減価償却はありません（償却は資産計上の翌月から開始されます）。</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>有効な備品名、数量、単価、および関連する購入伝票を入力してください。</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>プロジェクト納品COGS仕訳伝票 {0} が作成されました。会計担当者の記帳により、資産の状態が「納品済み」に更新されます。</value>
+  </data>
+
+</root>

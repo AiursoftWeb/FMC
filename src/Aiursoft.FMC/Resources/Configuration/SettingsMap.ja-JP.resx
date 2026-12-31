@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>プロフィール管理ページでユーザーがニックネームを調整できるようにする。</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AIエージェントエンドポイント用のBearer APIキー。暗号化して保存されます。エンドポイントが認証を必要としない場合は空欄にしてください。</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランド ホーム URL</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>ダミー番号</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>作成者・確認者の分離を強制する</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>中国「企業会計基準――小規模企業会計」に基づく法人のVAT納税者区分。</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>財務AIエージェントAPIトークン</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>財務AIエージェントエンドポイント</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>財務AIエージェントモデル</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Finance AI カスタム指示</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>/v1/chat/completions を含む OpenAI 互換のチャット補完の完全な URL（例: https://api.openai.com/v1/chat/completions または http://localhost:11434/v1/chat/completions）。/v1 で終わる URL を入力した場合、/chat/completions が自動的に付加されます。</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>一般納税者</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP番号</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>設定済みのAIエージェントエンドポイントで利用可能なモデル識別子（例：gpt-4o-mini、deepseek-chat、qwen2.5:14b）。</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>FMC AIアシスタントのシステムプロンプトに付加される、任意の補足的なスタイルまたはポリシーのガイダンス（Draft-OnlyやRBACのガードレールを上書きすることはできません）。</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>予算見込みまたは単価を超過した割合が、プロジェクト調達の異常アラートをトリガーするしきい値（既定: 5%）。</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>簡潔な中国語の要約と人民元（CNY）建ての金額を優先してください。</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>調達差異アラートしきい値 (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>プロジェクトロゴ</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>プロジェクト名</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>小規模納税者</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>納税者ステータス</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>フロントエンドに表示されるプロジェクト名</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>有効にすると、伝票を転記する経理担当者は、ドラフトの作成者とは別のユーザーである必要があります。</value>
   </data>
 
 </root>

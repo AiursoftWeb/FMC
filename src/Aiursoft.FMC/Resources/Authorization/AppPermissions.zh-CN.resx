@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>添加新用户</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>允许访问机密工资单和员工个人工资明细账行。</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>允许为任何用户分配或移除角色。</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>允许创建和编辑会计凭证草稿，并上传原始凭证附件。</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>允许创建和更新项目标签、基线预算行以及预测预算修订。</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>允许创建保密的月度工资单，并生成已资本化的工资计提和支付凭证草稿。</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>允许下载期间Excel账簿（.xlsx）和原始凭证附件压缩包（.zip）。</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>允许修改角色名称及其分配的权限。</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>允许修改用户详细信息（如邮箱和角色），并可重置用户密码。</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>允许将草稿凭证过账至总账、冲销已过账凭证以及锁定会计期间。</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>允许通过 AI 助手查询项目财务指标并创建凭证草稿。</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>允许登记库存硬件、向项目交付物品、将固定资产资本化，以及生成折旧草稿。</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>允许高级财务管理员重新打开之前已锁定的会计期间。</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>允许永久删除角色。</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>允许查看和修改全局应用设置。</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>允许查看项目财务组合、单项目仪表盘以及应收账款/应付账款/预付款跟踪。</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>允许查看系统级信息和设置。</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>允许查看CEO决策仪表盘、现金跑道指标及高管AI工具。</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>允许查看会计科目表层级结构，添加自定义子科目，以及切换非预设科目。</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>允许查看后台任务仪表板并管理任务。</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>允许查看角色列表及其分配的权限。</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>允许查看法定试算平衡表、利润表、资产负债表和凭证日志。</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>为用户分配角色</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>创建凭证草稿</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>删除角色</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>编辑用户信息</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>导出合规审计包</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>授予创建新角色的权限。</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>授予重启应用程序实例的权限。可能导致服务中断，但所有设置和缓存都将重新加载。</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>管理会计科目表</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>管理保密工资单</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>管理全局设置</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>管理硬件和固定资产</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>管理项目与预算</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>凭证过账与冲销</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>读取权限</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>重启此应用</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>重开已关闭会计期间</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>使用财务 AI 助手</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>查看后台任务</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>查看机密薪资</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>查看高管资金跑道仪表板</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>查看项目财务</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>查看法定财务报表</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>查看系统上下文</value>

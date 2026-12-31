@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>允許使用者在個人檔案管理頁面中調整其暱稱。</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AI Agent 端點的 Bearer API 金鑰。以加密方式儲存；若端點不需要身份驗證，請留空。</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌首頁網址</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>測試用數字</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>強制執行製單與核對分離</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>依據中國《企業會計準則——小型企業》的實體營業稅納稅人類別。</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>財務 AI 代理 API 金鑰</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>財務 AI 代理端點</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>財務 AI 代理模型</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>金融 AI 自訂指示</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>完整的 OpenAI 相容聊天補全 URL，需包含 /v1/chat/completions（例如 https://api.openai.com/v1/chat/completions 或 http://localhost:11434/v1/chat/completions）。若輸入以 /v1 結尾的 URL，將自動附加 /chat/completions。</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>一般納稅人</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP編號</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>已設定之 AI 代理端點中可用的模型識別碼（例如 gpt-4o-mini、deepseek-chat 或 qwen2.5:14b）。</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>可選的補充風格或政策指引，附加於 FMC AI 助理系統提示詞（無法覆寫僅草稿或 RBAC 護欄）。</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>超過預算預測或單價的百分比門檻，觸發專案採購異常警示(預設:5%)。</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>偏好簡潔的中文摘要，金額以 CNY（人民幣）計。</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>採購差異警示閾值（%）</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>專案標誌</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>專案名稱</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>小規模納稅人</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>納稅人身份</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>適用於中國大陸使用者的 ICP 備案號碼。留空則隱藏。</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>專案在前端顯示的名稱。</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>啟用後，過帳憑證的會計人員必須與草稿建立者為不同使用者。</value>
   </data>
 
 </root>

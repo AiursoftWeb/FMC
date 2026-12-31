@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Add New Users</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Allows accessing confidential payslips and individual employee payroll ledger lines.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Allows assigning or removing roles for any user.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Allows creating and editing draft accounting vouchers and uploading original evidence attachments.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Allows creating and updating project tags, baseline budget lines, and forecast budget revisions.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Allows creating confidential monthly payslips and generating capitalized payroll accrual and payment voucher drafts.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip).</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Allows modification of role names and their assigned permissions.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Allows modification of user details such as email and roles, and can also reset user passwords.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Allows querying project finance metrics and creating draft vouchers through the AI assistant.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Allows registering inventory hardware, delivering items to projects, capitalising fixed assets, and generating depreciation drafts.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Allows senior finance administrators to reopen a previously locked accounting period.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Allows the permanent deletion of roles.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Allows viewing and modifying global application settings.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Allows viewing of project financial portfolios, single-project dashboards and AR/AP/prepayment tracking.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Allows viewing system-level information and settings.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>Allows viewing the CEO decision dashboard, cash runway metrics and executive AI tools.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Allows viewing the background job dashboard and managing jobs.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Allows viewing the list of roles and their assigned permissions.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Assign Roles to Users</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Create Voucher Drafts</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Delete Roles</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Edit User Information</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Export Compliance Audit Package</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Grants permission to create new roles.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Grants permission to restart the application instance. May cause service interruptions, but all settings and cache will be reloaded.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Manage Chart of Accounts</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Manage Confidential Payslips</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Manage Global Settings</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Manage Hardware and Fixed Assets</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Manage Projects and Budgets</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Post and Reverse Vouchers</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Read Permissions</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Restart This Application</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Reopen Closed Accounting Periods</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Use Finance AI Assistant</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>View Background Jobs</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>View Confidential Payroll</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>View Executive Cash Runway Dashboard</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>View Project Finance</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>View Statutory Financial Reports</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>View System Context</value>

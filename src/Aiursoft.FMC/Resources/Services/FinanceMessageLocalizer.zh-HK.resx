@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>本期已存在薪酬發放傳票。</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>每次預算預測修訂均須提供原因。</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>重新開啟已結算的會計期間時，必須提供原因。</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>必須提供沖銷原因。</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>沖銷憑證不可再次沖銷。</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>本期已存在社會保障及住房公積金繳款憑證。</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>憑單過帳前必須至少包含兩筆分錄。</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>科目代碼</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>帳戶名稱</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>科目代碼已存在。</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>科目編碼及名稱為必填項。</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>科目代碼僅可包含數字、字母、句號或連字號。</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>應付賬款</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>應收帳款</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>累計折舊或攤銷不得超過資產的可折舊基礎。</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>實際硬件單位成本（¥{0}）超出預算單位價格（¥{1}）{2}%。</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>項目實際成本（¥{0}）超出預測預算（¥{1}）{2}%。</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>加：非經營收入</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>該期間內所有工資單據必須已過帳應計憑證，方可進行派發或匯款。</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>資產</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>至少需要一筆憑證分錄。</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>附件路徑必須屬於此憑證專屬的 Vault 子資料夾。</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>附件</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>已平衡（正常）</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>資產負債表</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>核對</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>尚餘未結轉之損益結餘，故無法結算十二月。請先將期末損益結轉憑證過帳至科目 3103。</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>存在未過帳的草稿憑證時，無法關閉該期間。請先過帳或刪除所有草稿。</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>無法關閉此期間，因為仍有包含憑證的較早期間未關閉。請按時間順序關閉各期間。</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>無法沖銷已報廢資產的資本化。請先沖銷報廢。</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>在折舊已過賬時，無法反轉資本化。請先反轉折舊憑證。</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>無法沖銷已處置資產的折舊。請先沖銷處置。</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>交易對手</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>貸記</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>借方</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>借方總額必須嚴格等於貸方總額，且必須大於零。</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>該資產於所選期間的折舊已擬定或已過賬。</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>未過賬的草稿憑證尚未過賬；請直接編輯或刪除該草稿。</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>偵測到重複的附件檔案 (SHA-256)：{0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>偵測到重複發票編號：{0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>每個資本化分拆必須有有效的項目，且比例須介乎 0 與 1 之間。</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>應付職工薪酬</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>期末（{0}）</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>期末貸方</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>期末借方</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>權益</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>每筆傳票分錄金額必須嚴格大於零。</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>固定資產清理</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>固定資產（淨賬面值）</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>損益表</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>無形資產（淨值）</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>無效的硬體資產生命週期轉換。</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>存貨及在建項目成本</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票編號</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>減：管理費用</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>減：財務費用</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>減：所得稅費用</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>減：營業外支出</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>減：營業成本</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>減：銷售費用</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>減：稅金及附加</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>負債</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>明細項目</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>已鎖定之基準預算項目不可變更。請改以新增前瞻性預算修訂。</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>長期待攤費用</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>已啟用製單及覆核分離機制：過帳憑證的會計人員必須與草稿建立者不同。</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>貨幣資金（現金及銀行存款）</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>純利</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>本期未找到未入賬的薪資單據。</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>借貸不平衡</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>只有固定資產項目才可折舊。</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>只有草稿狀態的憑單可以過賬。</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>期初</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>營業利潤</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>營業收入</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>其他自訂權益</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>其他自訂負債</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>其他非流動／自訂資產</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>其他應付款項</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>其他應收款項</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>實收資本</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>根據中國《小型企業會計準則》第三十條，須於處置當月先計提{0}的折舊，然後方可過帳處置。</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>期間 ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>本期貸方</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>本期借方</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>已過賬或已沖銷的憑證不可變更。請使用憑證沖銷功能來更正錯誤。</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>已過賬加待審草稿支出（¥{0}）將超出支出上限（¥{1}）達{2}%。</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>已過帳項目支出（¥{0}）超出支出上限（¥{1}）達 {2}%。</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>已入帳支出已達到支出上限（¥{1}）的 {0}%。</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>過帳將導致受保護帳戶（現金、銀行、存貨或資產）出現負餘額。</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>預付款沖銷金額不得超過已接受發票總額。</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>預付款項</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>除稅前溢利</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>項目代碼已存在。</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>項目名稱為必填項。</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>找不到項目標籤。</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>沖銷日期不得早於原憑證日期。</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>子帳戶代碼必須以其父帳戶代碼開頭。</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>系統預設的法定科目無法停用。</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>系統產生的折舊草稿不能手動編輯。請刪除該草稿或調整資產卡片。</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>總計</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>應付稅項</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>所選帳戶並非費用或成本類帳戶。</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>所選預算項目不屬於此專案。</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>目標會計期間已關閉並鎖定，禁止修改。</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>此硬件項目已有一項待處理的過渡草稿。請先發佈或刪除該草稿。</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>此上傳的 Vault 檔案已連結至一張憑單。</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>該憑證已被沖銷。</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>資產總額</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>流動資產總額</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>負債總額</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>總負債及所有者權益</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>非流動資產總額</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>總權益</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>項目資本化分攤比例總和不可超過 1.0。</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>試算表</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>未分派利潤（含未結損益）</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>預收帳款（客戶押金）</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>可使用年期（{0} 個月）短於電子設備法定稅務最低標準之 36 個月（第 60 條）；請留意潛在之利得稅稅務調整差異。</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>憑證日誌</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>憑證編號</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>找不到憑單。</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>必須填寫憑證摘要。</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>年初至今 ({0})</value>
+  </data>
+
+</root>

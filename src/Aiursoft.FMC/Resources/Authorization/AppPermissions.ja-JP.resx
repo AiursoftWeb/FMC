@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>新規ユーザーの追加</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>機密の給与明細および個々の従業員の給与台帳明細へのアクセスを許可します。</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>任意のユーザーに対してロールの割り当てまたは削除を許可します。</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>ドラフト状態の会計伝票の作成・編集、および原本証憑の添付ファイルのアップロードを許可します。</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>プロジェクトタグ、ベースライン予算明細、予測予算改訂の作成および更新を許可します。</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>機密の月次給与明細書の作成と、資本化された給与負債の発生および支払伝票ドラフトの生成を許可します。</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>期間のExcel台帳（.xlsx）および元証憑添付ファイルのアーカイブ（.zip）のダウンロードが可能です。</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>ロール名とその割り当てられた権限の変更を許可します。</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>ユーザーのメールアドレスやロールなどの詳細情報の変更を許可し、ユーザーのパスワードをリセットすることもできます。</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>下書き伝票を総勘定元帳に転記し、転記済み伝票を取消し、会計期間をロックすることを許可します。</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>AIアシスタントを通じてプロジェクトの財務指標の照会と伝票下書きの作成を行うことができます。</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>在庫ハードウェアの登録、プロジェクトへの物品支給、固定資産の資本化、減価償却ドラフトの生成を許可します。</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>上級財務管理者が、以前にロックされた会計期間を再開できるようにします。</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>ロールの完全な削除を許可します。</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>グローバルなアプリケーション設定の表示および編集を許可します。</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>プロジェクトの財務ポートフォリオ、単一プロジェクトのダッシュボード、および売掛金/買掛金/前払金の追跡の閲覧を許可します。</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>システムレベルの情報と設定の表示を許可します。</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>CEO意思決定ダッシュボード、キャッシュランウェイ指標、および経営者向けAIツールの閲覧を許可します。</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>勘定科目階層の表示、カスタムサブ勘定科目の追加、および非プリセット勘定科目の切り替えを許可します。</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>バックグラウンドジョブダッシュボードの表示とジョブの管理を許可します。</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>ロールの一覧とそれに割り当てられた権限を表示できます。</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>法定の試算表、損益計算書、貸借対照表、仕訳帳の閲覧を許可します。</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>ユーザーへのロール割り当て</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>伝票ドラフトの作成</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>ロールの削除</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>ユーザー情報の編集</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>コンプライアンス監査パッケージのエクスポート</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>新しいロールを作成する権限を付与します。</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>アプリケーションインスタンスの再起動を許可します。可用性の中断を引き起こす可能性がありますが、すべての設定とキャッシュは再読み込みされます。</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>勘定科目表の管理</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>機密給与明細の管理</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>グローバル設定の管理</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>ハードウェアおよび固定資産の管理</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>プロジェクトと予算の管理</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>伝票の確定と取消</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>権限の閲覧</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>このアプリを再起動</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>閉鎖済み会計期間の再開</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>財務AIアシスタントの利用</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>バックグラウンドジョブの表示</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>機密給与の閲覧</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>経営陣向けキャッシュランウェイダッシュボードを表示</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>プロジェクト財務を表示</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>法定財務レポートの表示</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>システムコンテキストの表示</value>
