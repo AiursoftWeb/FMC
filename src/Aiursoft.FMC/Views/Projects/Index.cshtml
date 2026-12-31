@@ -1,0 +1,163 @@
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.ProjectsViewModels.PortfolioViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Project Portfolio"]</h3>
+        <div class="text-muted small">@Localizer["Single-ledger project profitability, budget health, receivables, and cash flow."]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        @if (Model.CanCreateVoucherDrafts)
+        {
+            <a asp-controller="Vouchers" asp-action="CreateFromTemplate" class="btn btn-outline-primary">
+                <i class="align-middle me-1" data-lucide="file-plus"></i> @Localizer["Quick Voucher"]
+            </a>
+        }
+        @if (Model.CanManageProjects)
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="align-middle me-1" data-lucide="plus"></i> @Localizer["New Project"]
+            </a>
+        }
+    </div>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" asp-action="Index" class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <input name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@Localizer["Search code, name, customer, or contract no."]" />
+            </div>
+            <div class="col-md-3">
+                <select name="stage" class="form-select form-select-sm">
+                    <option value="">@Localizer["All Stages"]</option>
+                    @foreach (var stage in Enum.GetValues<ProjectStage>())
+                    {
+                        <option value="@stage" selected="@(Model.SelectedStage == stage)">@EnumLocalizer.Localize(stage)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="mineOnly" value="true" id="mineOnlyCheck" checked="@Model.MineOnly" />
+                    <label class="form-check-label small" for="mineOnlyCheck">@Localizer["My managed projects only"]</label>
+                </div>
+            </div>
+            <div class="col-auto ms-auto">
+                <button type="submit" class="btn btn-sm btn-primary">@Localizer["Filter"]</button>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@Localizer["Reset"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Project"]</th>
+                    <th>@Localizer["Stage"]</th>
+                    <th>@Localizer["Manager"]</th>
+                    <th class="text-end">@Localizer["Contract"]</th>
+                    <th class="text-end">@Localizer["Forecast Budget"]</th>
+                    <th class="text-end">@Localizer["Actual Cost"]</th>
+                    <th class="text-end">@Localizer["Receivable"]</th>
+                    <th class="text-end">@Localizer["Contribution Margin"]</th>
+                    <th class="text-end">@Localizer["Cash Net Flow"]</th>
+                    <th class="text-center">@Localizer["Health"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Projects.Any())
+                {
+                    <tr>
+                        <td colspan="11" class="text-center text-muted py-4">@Localizer["No projects match the current filter."]</td>
+                    </tr>
+                }
+                @foreach (var p in Model.Projects)
+                {
+                    var stageBadge = p.Stage switch
+                    {
+                        ProjectStage.Won => "bg-success",
+                        ProjectStage.Lead => "bg-info",
+                        ProjectStage.Completed => "bg-primary",
+                        ProjectStage.Lost => "bg-secondary",
+                        _ => "bg-dark"
+                    };
+                    <tr>
+                        <td>
+                            <span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:@p.ColorHex;"></span>
+                            <strong>@p.Code</strong> — @p.Name
+                            <div class="small text-muted">
+                                @(p.CustomerName ?? "—")
+                                @if (!string.IsNullOrWhiteSpace(p.ExternalContractNo))
+                                {
+                                    <span> · @p.ExternalContractNo</span>
+                                }
+                            </div>
+                        </td>
+                        <td><span class="badge @stageBadge">@EnumLocalizer.Localize(p.Stage)</span></td>
+                        <td class="small">@(p.ManagerDisplayName ?? "—")</td>
+                        <td class="text-end">@(p.ContractAmount.HasValue ? $"¥{p.ContractAmount.Value.ToString("N2", CultureInfo.InvariantCulture)}" : "—")</td>
+                        <td class="text-end">
+                            ¥@p.BudgetForecast.ToString("N2", CultureInfo.InvariantCulture)
+                            @if (p.BudgetUtilizationPercent.HasValue)
+                            {
+                                <div class="small text-muted">@p.BudgetUtilizationPercent.Value.ToString("N1", CultureInfo.InvariantCulture)%</div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            ¥@p.ActualCost.ToString("N2", CultureInfo.InvariantCulture)
+                            @if (p.PendingDraftCost > 0)
+                            {
+                                <div class="small text-warning">+¥@p.PendingDraftCost.ToString("N2", CultureInfo.InvariantCulture) @Localizer["draft"]</div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            ¥@p.OutstandingReceivable.ToString("N2", CultureInfo.InvariantCulture)
+                            @if (p.OverdueReceivable > 0)
+                            {
+                                <div class="small text-danger">@Localizer["Overdue"]: ¥@p.OverdueReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            ¥@p.GrossMargin.ToString("N2", CultureInfo.InvariantCulture)
+                            @if (p.GrossMarginPercent.HasValue)
+                            {
+                                <div class="small text-muted">@p.GrossMarginPercent.Value.ToString("N1", CultureInfo.InvariantCulture)%</div>
+                            }
+                        </td>
+                        <td class="text-end @(p.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@p.CashNetFlow.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-center">
+                            @if (p.AlertCount > 0)
+                            {
+                                <span class="badge bg-danger">@Localizer["{0} alert(s)", p.AlertCount]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">@Localizer["Healthy"]</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Dashboard" asp-route-id="@p.ProjectTagId" class="btn btn-sm btn-primary">@Localizer["Dashboard"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

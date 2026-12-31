@@ -1,0 +1,831 @@
+using System.Globalization;
+using Aiursoft.AgentKit;
+using Aiursoft.FMC.Entities;
+using Aiursoft.FMC.Services.Assets;
+using Aiursoft.FMC.Services.Ledger;
+using Aiursoft.FMC.Services.Projects;
+using Aiursoft.FMC.Services.Reports;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.FMC.Services.Agents;
+
+public sealed record FinanceAgentUserContext(
+    string UserId,
+    bool CanViewProjectFinance,
+    bool CanManageProjects,
+    bool CanCreateVoucherDrafts,
+    bool CanManageAssets,
+    int? CurrentProjectTagId = null,
+    bool CanViewExecutiveDashboard = false);
+
+public interface IFinanceAgentToolCatalog
+{
+    IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext);
+}
+
+public sealed class FinanceAgentToolCatalog(
+    TemplateDbContext db,
+    ProjectFinanceQueryService financeQuery,
+    ProjectManagementService projectManagement,
+    VoucherService voucherService,
+    AssetRegisterService assetService,
+    TrialBalanceService trialBalance,
+    ExecutiveReportService executiveReports,
+    PeriodClosingService periodClosing) : IFinanceAgentToolCatalog
+{
+    public IReadOnlyList<IAgentTool> BuildTools(FinanceAgentUserContext userContext)
+    {
+        var tools = new List<IAgentTool>();
+
+        if (userContext.CanViewProjectFinance)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_project_portfolio",
+                    "Query project portfolio metrics (contract, budget forecast, actual cost, receivables, overdue, margin, cash net flow) from the posted ledger. Never returns individual payroll details.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mineOnly": { "type": "boolean", "description": "Filter only projects managed by the current user." },
+                        "stage": { "type": "string", "enum": ["Lead", "Won", "Completed", "Lost", "Internal"] },
+                        "search": { "type": "string", "description": "Optional search keyword on code, name, customer, or contract no." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var mineOnly = args.Value<bool?>("mineOnly") ?? false;
+                    ProjectStage? stage = Enum.TryParse<ProjectStage>(args.Value<string>("stage"), true, out var parsedStage) ? parsedStage : null;
+                    var search = args.Value<string>("search");
+                    var items = await financeQuery.GetPortfolioAsync(userContext.UserId, mineOnly, stage, search, cancellationToken: ct);
+                    var totalInSystem = await db.ProjectTags.CountAsync(p => !p.IsArchived, ct);
+                    object? existingHint = null;
+                    if (items.Count == 0 && totalInSystem > 0 && !string.IsNullOrWhiteSpace(search))
+                    {
+                        existingHint = await db.ProjectTags
+                            .Where(p => !p.IsArchived)
+                            .OrderByDescending(p => p.CreatedAtUtc)
+                            .Take(5)
+                            .Select(p => new { p.Id, p.Code, p.Name, Stage = p.Stage.ToString() })
+                            .ToListAsync(ct);
+                    }
+                    return JToken.FromObject(new
+                    {
+                        count = items.Count,
+                        totalProjectsInSystem = totalInSystem,
+                        caseInsensitiveSearch = true,
+                        projects = items,
+                        existingProjectsHint = existingHint
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_project_summary",
+                    "Get full single-project financial dashboard metrics, three-layer budget summary, and alerts from the posted ledger.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer", "description": "ProjectTag Id." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var id = args.Value<int>("projectTagId");
+                    var report = await financeQuery.GetProjectDashboardAsync(id, ct);
+                    return JToken.FromObject(new
+                    {
+                        report.ProjectTagId,
+                        report.Code,
+                        report.Name,
+                        Stage = report.Stage.ToString(),
+                        report.CustomerName,
+                        report.ExternalContractNo,
+                        report.ContractAmount,
+                        report.SpendingCap,
+                        report.BudgetBaseline,
+                        report.BudgetRevisionDelta,
+                        report.BudgetForecast,
+                        report.BudgetAvailable,
+                        report.BudgetUtilizationPercent,
+                        report.RecognizedRevenue,
+                        report.InvoicedTotal,
+                        report.OutstandingReceivable,
+                        report.OverdueReceivable,
+                        report.CashReceived,
+                        report.PrepaymentOpen,
+                        report.OutstandingPayable,
+                        report.CashPaid,
+                        report.ActualCost,
+                        report.PendingDraftCost,
+                        report.GrossMargin,
+                        report.GrossMarginPercent,
+                        report.CashNetFlow,
+                        report.Anomalies
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_budget_variance",
+                    "Inspect project budget baseline vs forecast revisions vs actual spend, SpendingCap alerts, and procurement unit-price anomalies (>5%).",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var id = args.Value<int>("projectTagId");
+                    var variance = await projectManagement.EvaluateBudgetAnomaliesAsync(id, ct);
+                    return JToken.FromObject(variance);
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_open_balances",
+                    "Query open Receivables (1122), Payables (2202), or Supplier Prepayments (1123), including overdue days.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["kind"],
+                      "properties": {
+                        "kind": { "type": "string", "enum": ["Receivables1122", "Payables2202", "Prepayments1123"] },
+                        "projectTagId": { "type": "integer" },
+                        "overdueOnly": { "type": "boolean" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    if (!Enum.TryParse<OpenBalanceKind>(args.Value<string>("kind"), true, out var kind))
+                    {
+                        return JToken.FromObject(new { error = "Invalid kind. Use Receivables1122, Payables2202, or Prepayments1123." });
+                    }
+                    var projectTagId = args.Value<int?>("projectTagId");
+                    var overdueOnly = args.Value<bool?>("overdueOnly") ?? false;
+                    var items = await financeQuery.GetOpenBalancesAsync(kind, projectTagId, overdueOnly, ct);
+                    return JToken.FromObject(new
+                    {
+                        kind = kind.ToString(),
+                        count = items.Count,
+                        totalOutstanding = items.Sum(x => x.OutstandingAmount),
+                        items
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_trial_balance",
+                    "Query deterministic statutory trial balance (opening, period debit/credit, ending, balance verification) for a YYYY-MM period.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["period"],
+                      "properties": {
+                        "period": { "type": "string", "description": "Accounting period in YYYY-MM format." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var period = args.Value<string>("period") ?? ChinaCalendar.CurrentPeriod();
+                    var tb = await trialBalance.GetTrialBalanceAsync(period, ct);
+                    return JToken.FromObject(tb);
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "list_accounts_and_assets",
+                    "List enabled statutory chart-of-accounts entries and hardware/fixed-asset cards.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var projectTagId = args.Value<int?>("projectTagId");
+                    var accounts = await db.Accounts
+                        .Where(a => a.IsEnabled)
+                        .OrderBy(a => a.Code)
+                        .Select(a => new { a.Id, a.Code, a.Name, Category = a.Category.ToString(), NormalBalance = a.NormalBalance.ToString() })
+                        .ToListAsync(ct);
+                    var assets = await assetService.ListAssetsAsync(state: null, projectTagId: projectTagId, cancellationToken: ct);
+                    return JToken.FromObject(new
+                    {
+                        accounts,
+                        assets = assets.Select(a => new
+                        {
+                            a.Id,
+                            a.Name,
+                            a.SpecOrSerial,
+                            a.Quantity,
+                            a.UnitCost,
+                            State = a.State.ToString(),
+                            a.ProjectTagId,
+                            a.AccumulatedDepreciation
+                        })
+                    });
+                }));
+        }
+
+        if (userContext.CanViewExecutiveDashboard)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_cash_runway",
+                    "Query executive cash runway metrics (available 1001+1002 cash, trailing 3-month average net burn, runway months, company net profit vs project contributions vs unallocated overhead, and 30-day AR maturity schedule).",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "period": { "type": "string", "description": "Optional YYYY-MM period (defaults to current China Standard Time month)." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var period = args.Value<string>("period");
+                    var report = await executiveReports.GetExecutiveDashboardAsync(period, ct);
+                    return JToken.FromObject(report);
+                }));
+        }
+
+        // Draft-Only write boundary: ALL database-mutating tools MUST declare requiresApproval: true
+        // so AgentKit pauses at a checkpoint until the signed-in user explicitly approves execution.
+        // NEVER registers Post, Reverse, ClosePeriod, or Payroll tools.
+        if (userContext.CanCreateVoucherDrafts)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_voucher_draft",
+                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Requires explicit user approval before writing to the database. Returns voucher WordNo, Id, and any duplicate invoice warnings.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["template", "voucherDate", "amount", "summary"],
+                      "properties": {
+                        "template": {
+                          "type": "string",
+                          "enum": [
+                            "ProjectRevenueRecognition",
+                            "CustomerCollection",
+                            "PreSalesReimbursement",
+                            "PrepaidRentUpfront",
+                            "PrepaidRentAmortization",
+                            "HardwarePurchaseToInventory",
+                            "SupplierPrepayment",
+                            "SupplierInvoiceOffset",
+                            "SupplierFinalPayment",
+                            "EmployeeReimbursementSettlement"
+                          ]
+                        },
+                        "voucherDate": { "type": "string", "description": "YYYY-MM-DD" },
+                        "amount": { "type": "number", "description": "Positive monetary amount in CNY" },
+                        "summary": { "type": "string" },
+                        "projectTagId": { "type": "integer" },
+                        "counterparty": { "type": "string", "description": "Actual external merchant/vendor/customer on the invoice (e.g. restaurant name). Omit if unknown; NEVER pass placeholder text." },
+                        "employeeReimbursementPayee": { "type": "string", "description": "Optional employee name owed reimbursement when paidByEmployeeAdvance=true or template=EmployeeReimbursementSettlement (defaults to current signed-in user)." },
+                        "dueDate": { "type": "string", "description": "Optional YYYY-MM-DD" },
+                        "invoiceNo": { "type": "string" },
+                        "taxAmount": { "type": "number" },
+                        "prepaymentOffsetAmount": { "type": "number" },
+                        "paidByEmployeeAdvance": { "type": "boolean" },
+                        "chargeToInventory": { "type": "boolean" },
+                        "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
+                        "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, or welfare)." },
+                        "expenseAccountCode": { "type": "string", "description": "Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales travel." },
+                        "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat." },
+                        "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment." },
+                        "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"] }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    if (!Enum.TryParse<VoucherTemplateKind>(args.Value<string>("template"), true, out var template))
+                    {
+                        return JToken.FromObject(new { error = "Unsupported template name." });
+                    }
+
+                    if (!DateOnly.TryParse(args.Value<string>("voucherDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var voucherDate))
+                    {
+                        return JToken.FromObject(new { error = "Invalid voucherDate. Expected YYYY-MM-DD." });
+                    }
+
+                    DateOnly? dueDate = DateOnly.TryParse(args.Value<string>("dueDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDue) ? parsedDue : null;
+                    var request = new VoucherTemplateRequest(
+                        Template: template,
+                        VoucherDate: voucherDate,
+                        Amount: args.Value<decimal>("amount"),
+                        Summary: args.Value<string>("summary") ?? string.Empty,
+                        ProjectTagId: args.Value<int?>("projectTagId"),
+                        Counterparty: CleanOptionalText(args.Value<string>("counterparty")),
+                        DueDate: dueDate,
+                        InvoiceNo: CleanOptionalText(args.Value<string>("invoiceNo")),
+                        TaxAmount: args.Value<decimal?>("taxAmount") ?? 0m,
+                        PrepaymentOffsetAmount: args.Value<decimal?>("prepaymentOffsetAmount") ?? 0m,
+                        PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
+                        ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
+                        IsLongTermOverOneYear: args.Value<bool?>("isLongTermOverOneYear") ?? false,
+                        IsInputVatDeductible: args.Value<bool?>("isInputVatDeductible") ?? false,
+                        ExpenseAccountCode: CleanOptionalText(args.Value<string>("expenseAccountCode")),
+                        EmployeeReimbursementPayee: CleanOptionalText(args.Value<string>("employeeReimbursementPayee")),
+                        SourceType: VoucherSourceType.AiDraft);
+
+                    var result = await voucherService.CreateFromTemplateAsync(request, userContext.UserId, ct);
+                    var allWarnings = result.Warnings.ToList();
+                    string? attachedFileName = null;
+
+                    var stagedPath = CleanOptionalText(args.Value<string>("attachmentStoragePath"));
+                    if (stagedPath is not null)
+                    {
+                        var fileName = CleanOptionalText(args.Value<string>("attachmentFileName")) ?? Path.GetFileName(stagedPath);
+                        var kind = Enum.TryParse<AttachmentKind>(args.Value<string>("attachmentKind"), true, out var parsedKind)
+                            ? parsedKind
+                            : AttachmentKind.Invoice;
+                        var (att, attWarnings) = await voucherService.AttachStagedUserFileToDraftAsync(
+                            result.Voucher.Id,
+                            userContext.UserId,
+                            stagedPath,
+                            fileName,
+                            kind,
+                            ct);
+                        attachedFileName = att.FileName;
+                        allWarnings.AddRange(attWarnings);
+                    }
+
+                    return JToken.FromObject(new
+                    {
+                        voucherId = result.Voucher.Id,
+                        wordNo = result.Voucher.WordNo,
+                        status = result.Voucher.Status.ToString(),
+                        sourceType = result.Voucher.SourceType.ToString(),
+                        detailUrl = $"/Vouchers/Details/{result.Voucher.Id}",
+                        attachedFileName,
+                        warnings = allWarnings
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_project_cogs_carry_forward_draft",
+                    "Generate a DRAFT voucher carrying forward a project's remaining 4001 WIP balance into statutory 5401 COGS. Requires explicit user approval and awaits accountant posting.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" },
+                        "voucherDate": { "type": "string", "description": "Optional YYYY-MM-DD (defaults to today in CST)." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var date = DateOnly.TryParse(args.Value<string>("voucherDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                        ? parsed
+                        : ChinaCalendar.Today();
+                    var draft = await periodClosing.GenerateProjectCogsCarryForwardDraftAsync(args.Value<int>("projectTagId"), date, userContext.UserId, ct);
+                    if (draft is null)
+                    {
+                        return JToken.FromObject(new { created = false, message = "No remaining 4001 WIP balance to carry forward." });
+                    }
+                    return JToken.FromObject(new
+                    {
+                        created = true,
+                        voucherId = draft.Id,
+                        wordNo = draft.WordNo,
+                        status = draft.Status.ToString(),
+                        detailUrl = $"/Vouchers/Details/{draft.Id}"
+                    });
+                }));
+        }
+
+        if (userContext.CanManageProjects)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_project_tag",
+                    "Create a new ProjectTag card (Lead/Won/Completed/Lost/Internal) with optional code (auto-generated as PRJ-YYYY-0001 if omitted), customer, external contract no., contract amount, and soft SpendingCap. Defaults ManagerUserId to the current user. Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["name"],
+                      "properties": {
+                        "code": { "type": "string", "description": "Optional unique project code; leave empty to auto-generate PRJ-YYYY-0001." },
+                        "name": { "type": "string" },
+                        "stage": { "type": "string", "enum": ["Lead", "Won", "Completed", "Lost", "Internal"] },
+                        "colorHex": { "type": "string", "description": "Optional hex color like #2563eb" },
+                        "customerName": { "type": "string" },
+                        "externalContractNo": { "type": "string" },
+                        "contractAmount": { "type": "number" },
+                        "spendingCap": { "type": "number", "description": "Soft alert threshold in CNY; never blocks legitimate expense recording." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var stage = Enum.TryParse<ProjectStage>(args.Value<string>("stage"), true, out var parsedStage)
+                        ? parsedStage
+                        : ProjectStage.Lead;
+                    var created = await projectManagement.CreateProjectAsync(
+                        new UpsertProjectTagRequest(
+                            Code: args.Value<string>("code"),
+                            Name: args.Value<string>("name") ?? string.Empty,
+                            ColorHex: args.Value<string>("colorHex"),
+                            Stage: stage,
+                            CustomerName: args.Value<string>("customerName"),
+                            ExternalContractNo: args.Value<string>("externalContractNo"),
+                            ManagerUserId: userContext.UserId,
+                            ContractAmount: args.Value<decimal?>("contractAmount"),
+                            SpendingCap: args.Value<decimal?>("spendingCap")),
+                        ct);
+                    return JToken.FromObject(new
+                    {
+                        projectTagId = created.Id,
+                        created.Code,
+                        created.Name,
+                        Stage = created.Stage.ToString(),
+                        created.ContractAmount,
+                        created.SpendingCap,
+                        dashboardUrl = $"/Projects/Dashboard/{created.Id}"
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "update_project_tag",
+                    "Update an existing ProjectTag's stage (e.g. Lead -> Won -> Completed), customer, external contract no., contract amount, or soft SpendingCap. Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" },
+                        "code": { "type": "string" },
+                        "name": { "type": "string" },
+                        "stage": { "type": "string", "enum": ["Lead", "Won", "Completed", "Lost", "Internal"] },
+                        "colorHex": { "type": "string" },
+                        "customerName": { "type": "string" },
+                        "externalContractNo": { "type": "string" },
+                        "contractAmount": { "type": "number" },
+                        "spendingCap": { "type": "number" }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var id = args.Value<int>("projectTagId");
+                    var existing = await db.ProjectTags.FirstOrDefaultAsync(p => p.Id == id, ct);
+                    if (existing is null)
+                    {
+                        return JToken.FromObject(new { errorCode = "ProjectNotFound", error = "Project tag not found." });
+                    }
+
+                    var stage = Enum.TryParse<ProjectStage>(args.Value<string>("stage"), true, out var parsedStage)
+                        ? parsedStage
+                        : existing.Stage;
+                    var updated = await projectManagement.UpdateProjectAsync(
+                        id,
+                        new UpsertProjectTagRequest(
+                            Code: args.Value<string>("code") ?? existing.Code,
+                            Name: args.Value<string>("name") ?? existing.Name,
+                            ColorHex: args.Value<string>("colorHex") ?? existing.ColorHex,
+                            Stage: stage,
+                            CustomerName: args["customerName"] is not null ? args.Value<string>("customerName") : existing.CustomerName,
+                            ExternalContractNo: args["externalContractNo"] is not null ? args.Value<string>("externalContractNo") : existing.ExternalContractNo,
+                            ManagerUserId: existing.ManagerUserId,
+                            ContractAmount: args["contractAmount"] is not null ? args.Value<decimal?>("contractAmount") : existing.ContractAmount,
+                            SpendingCap: args["spendingCap"] is not null ? args.Value<decimal?>("spendingCap") : existing.SpendingCap),
+                        ct);
+                    return JToken.FromObject(new
+                    {
+                        projectTagId = updated.Id,
+                        updated.Code,
+                        updated.Name,
+                        Stage = updated.Stage.ToString(),
+                        updated.ContractAmount,
+                        updated.SpendingCap,
+                        dashboardUrl = $"/Projects/Dashboard/{updated.Id}"
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "add_project_budget_line",
+                    "Add an initial baseline ProjectBudgetLine (Hardware/Labor/Travel/Outsource/Other) to a project. Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId", "category", "itemName", "plannedQuantity", "plannedUnitPrice"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" },
+                        "category": { "type": "string", "enum": ["Hardware", "Labor", "Travel", "Outsource", "Other"] },
+                        "itemName": { "type": "string" },
+                        "plannedQuantity": { "type": "number" },
+                        "plannedUnitPrice": { "type": "number" }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    if (!Enum.TryParse<BudgetCategory>(args.Value<string>("category"), true, out var category))
+                    {
+                        return JToken.FromObject(new { error = "Invalid category. Use Hardware, Labor, Travel, Outsource, or Other." });
+                    }
+
+                    var line = await projectManagement.AddBudgetLineAsync(
+                        new CreateBudgetLineRequest(
+                            args.Value<int>("projectTagId"),
+                            category,
+                            args.Value<string>("itemName") ?? string.Empty,
+                            args.Value<decimal>("plannedQuantity"),
+                            args.Value<decimal>("plannedUnitPrice")),
+                        ct);
+                    return JToken.FromObject(new
+                    {
+                        budgetLineId = line.Id,
+                        line.ProjectTagId,
+                        Category = line.Category.ToString(),
+                        line.ItemName,
+                        line.PlannedQuantity,
+                        line.PlannedUnitPrice,
+                        line.PlannedAmount
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "lock_project_budget_baseline",
+                    "Permanently lock all currently unlocked baseline budget lines of a project (once locked, baseline numbers become immutable and future changes must be appended via create_budget_revision_draft). Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectTagId"],
+                      "properties": {
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var projectId = args.Value<int>("projectTagId");
+                    var lockedCount = await projectManagement.LockBaselineAsync(projectId, ct);
+                    return JToken.FromObject(new
+                    {
+                        projectTagId = projectId,
+                        lockedLinesCount = lockedCount,
+                        dashboardUrl = $"/Projects/Dashboard/{projectId}"
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "create_budget_revision_draft",
+                    "Append a forward-looking forecast revision to an existing ProjectBudgetLine without modifying the locked baseline. Requires explicit user approval before writing to the database.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["projectBudgetLineId", "effectiveDate", "deltaAmount", "reason"],
+                      "properties": {
+                        "projectBudgetLineId": { "type": "integer" },
+                        "effectiveDate": { "type": "string", "description": "YYYY-MM-DD" },
+                        "deltaAmount": { "type": "number" },
+                        "newForecastUnitPrice": { "type": "number" },
+                        "reason": { "type": "string" }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    if (!DateOnly.TryParse(args.Value<string>("effectiveDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var effDate))
+                    {
+                        return JToken.FromObject(new { error = "Invalid effectiveDate. Expected YYYY-MM-DD." });
+                    }
+
+                    var rev = await projectManagement.AddBudgetRevisionAsync(
+                        new CreateBudgetRevisionRequest(
+                            args.Value<int>("projectBudgetLineId"),
+                            effDate,
+                            args.Value<decimal>("deltaAmount"),
+                            args.Value<decimal?>("newForecastUnitPrice"),
+                            args.Value<string>("reason") ?? string.Empty),
+                        userContext.UserId,
+                        expectedProjectTagId: null,
+                        cancellationToken: ct);
+                    return JToken.FromObject(new { revisionId = rev.Id, rev.ProjectBudgetLineId, rev.DeltaAmount, rev.Reason });
+                }));
+        }
+
+        if (userContext.CanManageAssets)
+        {
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "register_asset_draft",
+                    "Register purchased hardware into InInventory linked to a purchase voucher id. Requires explicit user approval before writing to the database.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["name", "quantity", "unitCost", "purchaseVoucherId"],
+                      "properties": {
+                        "name": { "type": "string" },
+                        "specOrSerial": { "type": "string" },
+                        "quantity": { "type": "integer" },
+                        "unitCost": { "type": "number" },
+                        "purchaseVoucherId": { "type": "integer" },
+                        "projectTagId": { "type": "integer" }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var asset = await assetService.RegisterInventoryItemAsync(
+                        new RegisterInventoryItemRequest(
+                            args.Value<string>("name") ?? string.Empty,
+                            args.Value<string>("specOrSerial"),
+                            args.Value<int>("quantity"),
+                            args.Value<decimal>("unitCost"),
+                            args.Value<int>("purchaseVoucherId"),
+                            args.Value<int?>("projectTagId")),
+                        ct);
+                    return JToken.FromObject(new { assetId = asset.Id, asset.Name, State = asset.State.ToString(), asset.Quantity, asset.UnitCost });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "deliver_asset_to_project_draft",
+                    "Create a COGS delivery DRAFT voucher transferring an InInventory hardware item to a client project (state updates to DeliveredToProject upon accountant posting). Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["assetId", "projectTagId"],
+                      "properties": {
+                        "assetId": { "type": "integer" },
+                        "projectTagId": { "type": "integer" },
+                        "deliveryDate": { "type": "string", "description": "Optional YYYY-MM-DD (defaults to today in CST)." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var date = DateOnly.TryParse(args.Value<string>("deliveryDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                        ? parsed
+                        : ChinaCalendar.Today();
+                    var res = await assetService.DeliverToProjectAsync(args.Value<int>("assetId"), args.Value<int>("projectTagId"), date, userContext.UserId, ct);
+                    return JToken.FromObject(new
+                    {
+                        assetId = res.Asset.Id,
+                        state = res.Asset.State.ToString(),
+                        draftVoucherId = res.GeneratedDraftVoucher?.Id,
+                        wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "capitalize_asset_to_fixed_asset_draft",
+                    "Create a Fixed Asset capitalization DRAFT voucher for an InInventory hardware item (state updates to FixedAsset upon accountant posting). Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["assetId", "usefulLifeMonths"],
+                      "properties": {
+                        "assetId": { "type": "integer" },
+                        "usefulLifeMonths": { "type": "integer", "description": "Depreciation useful life in months (e.g. 36 for electronics)." },
+                        "residualValue": { "type": "number", "description": "Salvage value in CNY (default 0)." },
+                        "inServiceDate": { "type": "string", "description": "Optional YYYY-MM-DD (defaults to today in CST)." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var date = DateOnly.TryParse(args.Value<string>("inServiceDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                        ? parsed
+                        : ChinaCalendar.Today();
+                    var res = await assetService.CapitalizeToFixedAssetAsync(
+                        args.Value<int>("assetId"),
+                        args.Value<int>("usefulLifeMonths"),
+                        args.Value<decimal?>("residualValue") ?? 0m,
+                        date,
+                        userContext.UserId,
+                        ct);
+                    return JToken.FromObject(new
+                    {
+                        assetId = res.Asset.Id,
+                        state = res.Asset.State.ToString(),
+                        draftVoucherId = res.GeneratedDraftVoucher?.Id,
+                        wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
+                        warnings = res.Warnings
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "dispose_fixed_asset_draft",
+                    "Create a statutory 1606 Fixed Asset liquidation/disposal DRAFT voucher (state updates to Disposed upon accountant posting). Requires explicit user approval.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["assetId"],
+                      "properties": {
+                        "assetId": { "type": "integer" },
+                        "disposalProceeds": { "type": "number", "description": "Gross salvage proceeds in CNY (default 0)." },
+                        "disposalVatAmount": { "type": "number", "description": "VAT portion of proceeds in CNY (default 0)." },
+                        "disposalDate": { "type": "string", "description": "Optional YYYY-MM-DD (defaults to today in CST)." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var date = DateOnly.TryParse(args.Value<string>("disposalDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                        ? parsed
+                        : ChinaCalendar.Today();
+                    var res = await assetService.DisposeFixedAssetAsync(
+                        args.Value<int>("assetId"),
+                        date,
+                        userContext.UserId,
+                        args.Value<decimal?>("disposalProceeds") ?? 0m,
+                        args.Value<decimal?>("disposalVatAmount") ?? 0m,
+                        ct);
+                    return JToken.FromObject(new
+                    {
+                        assetId = res.Asset.Id,
+                        state = res.Asset.State.ToString(),
+                        draftVoucherId = res.GeneratedDraftVoucher?.Id,
+                        wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
+                        warnings = res.Warnings
+                    });
+                }));
+        }
+
+        return tools;
+    }
+
+    private static string? CleanOptionalText(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var trimmed = raw.Trim();
+        if (trimmed.Contains("待补充", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.Contains("待填", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "TBD", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "TODO", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "N/A", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(trimmed, "未知", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return trimmed;
+    }
+
+    private sealed class DelegateAgentTool(
+        ToolDefinition definition,
+        Func<JToken, CancellationToken, Task<JToken>> handler) : IAgentTool
+    {
+        public ToolDefinition Definition { get; } = definition;
+
+        public async ValueTask<JToken> ExecuteAsync(JToken arguments, CancellationToken cancellationToken)
+        {
+            try
+            {
+                return await handler(arguments, cancellationToken);
+            }
+            catch (AccountingInvariantException ex)
+            {
+                return JToken.FromObject(new { errorCode = ex.Code, error = ex.Message });
+            }
+        }
+    }
+}

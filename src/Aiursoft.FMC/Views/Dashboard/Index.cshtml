@@ -1,288 +1,233 @@
-<div class="text-center mt-5">
-    <h1 class="display-4">@Localizer["Hello World!"]</h1>
-    <p>@Localizer["This is a template project, where we start the voyager..."]</p>
-</div>
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Projects
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.DashboardViewModels.IndexViewModel
 
-<div class="container-fluid p-5">
-    <div class="row mb-2 mb-xl-3">
-        <div class="col-auto d-none d-sm-block">
-            <h3>@Localizer["Welcome"]</h3>
-        </div>
-
-        <div class="col-auto ms-auto text-end mt-n1">
-            <a href="https://template-docs.aiursoft.com/Tutorial/before.html" class="btn btn-primary me-2 shadow-sm" target="_blank">
-                <i class="align-middle" data-lucide="rocket"></i> @Localizer["Start a new project"]
+@if (!Model.IsAuthenticated)
+{
+    <div class="text-center mt-5 mb-4">
+        <h1 class="display-4">@Localizer["Aiursoft FMC Workspace"]</h1>
+        <p class="lead text-muted">@Localizer["Double-entry accounting, project profitability, receivables tracking, and approval-gated AI finance assistance."]</p>
+        <div class="mt-4 d-flex justify-content-center gap-2">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+                <i class="align-middle me-1" data-lucide="log-in"></i> @Localizer["Sign in to Workspace"]
             </a>
-            <a href="https://template-docs.aiursoft.com/" class="btn btn-outline-primary shadow-sm" target="_blank">
-                <i class="align-middle" data-lucide="book"></i> @Localizer["Read the document"]
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                @Localizer["Learn More"]
             </a>
         </div>
     </div>
+}
+else
+{
+    <div class="row mb-3 align-items-center">
+        <div class="col">
+            <h1 class="display-4 fs-2 fw-semibold mb-0">@Localizer["FMC Finance & Project Workspace"]</h1>
+            <div class="text-muted small">@Localizer["Accounting Period"]: <strong>@Model.CurrentPeriod</strong> (CST, UTC+8)</div>
+        </div>
+        <div class="col-auto d-flex flex-wrap gap-2">
+            @if (Model.CanCreateVoucherDrafts)
+            {
+                <a asp-controller="Vouchers" asp-action="CreateFromTemplate" class="btn btn-sm btn-primary">
+                    <i class="align-middle me-1" data-lucide="file-plus"></i> @Localizer["Quick Voucher"]
+                </a>
+            }
+            @if (Model.CanManageProjects)
+            {
+                <a asp-controller="Projects" asp-action="Create" class="btn btn-sm btn-outline-primary">
+                    <i class="align-middle me-1" data-lucide="folder-plus"></i> @Localizer["New Project"]
+                </a>
+            }
+            @if (Model.CanUseFinanceAgent)
+            {
+                <a asp-controller="Agent" asp-action="Index" class="btn btn-sm btn-outline-info">
+                    <i class="align-middle me-1" data-lucide="sparkles"></i> @Localizer["AI Assistant"]
+                </a>
+            }
+            @if (Model.CanViewStatutoryReports)
+            {
+                <a asp-controller="Reports" asp-action="TrialBalance" asp-route-period="@Model.CurrentPeriod" class="btn btn-sm btn-outline-secondary">
+                    <i class="align-middle me-1" data-lucide="file-spreadsheet"></i> @Localizer["Statutory Reports"]
+                </a>
+            }
+        </div>
+    </div>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title mb-0">@Localizer["Why use the Aiursoft Template?"]</h5>
-                    <p class="mb-0 text-muted mt-2">@Localizer["A modern, feature-rich, and highly extensible foundation for your next web application."]</p>
+    @if (!Model.CanViewProjectFinance && !Model.CanViewExecutiveDashboard)
+    {
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@Localizer["Welcome to Aiursoft FMC"]</h5>
+                <p class="text-muted mb-3">@Localizer["Your account does not currently have project finance or executive dashboard permissions. You can access your personal payroll slips and profile settings below."]</p>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Payroll" asp-action="MySlips" class="btn btn-primary btn-sm">@Localizer["My Payroll Slips"]</a>
+                    <a asp-controller="Manage" asp-action="Index" class="btn btn-outline-secondary btn-sm">@Localizer["Profile Settings"]</a>
                 </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="database"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Multiple Database Provider Support"]</h5>
-                                    <p>@Localizer["Easily switch between database providers, including SQLite, MySQL, SQL Server, and an in-memory database for testing."]</p>
-                                </div>
-                            </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3 mb-3">
+            @if (Model.CanViewProjectFinance)
+            {
+                <div class="col-md-3">
+                    <div class="card h-100"><div class="card-body">
+                        <div class="text-muted small">@Localizer["Active Projects"]</div>
+                        <div class="h2 mb-1">@Model.TotalActiveProjects</div>
+                        <div class="small text-muted">
+                            @Localizer["Managed by me"]: <strong>@Model.ManagedProjectsCount</strong> ·
+                            <a asp-controller="Projects" asp-action="Index">@Localizer["View Portfolio"]</a>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="key-round"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["OpenID Connect Integration"]</h5>
-                                    <p>@Localizer["Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization."]</p>
-                                </div>
-                            </div>
+                    </div></div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100"><div class="card-body">
+                        <div class="text-muted small">@Localizer["Pending Draft Vouchers"]</div>
+                        <div class="h2 mb-1 @(Model.PendingDraftCount > 0 ? "text-warning" : "")">@Model.PendingDraftCount</div>
+                        <div class="small text-muted">
+                            @Localizer["AI drafts"]: <strong>@Model.PendingAiDraftCount</strong> ·
+                            <a asp-controller="Vouchers" asp-action="Index" asp-route-status="@VoucherStatus.Draft">@Localizer["Review Queue"]</a>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="shield-check"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["RBAC Authorization"]</h5>
-                                    <p>@Localizer["A built-in Role-Based Access Control (RBAC) system for fine-grained permission management."]</p>
-                                </div>
-                            </div>
+                    </div></div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100"><div class="card-body">
+                        <div class="text-muted small">@Localizer["Open Receivables (1122)"]</div>
+                        <div class="h2 mb-1">¥@Model.TotalOpenReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+                        <div class="small @(Model.TotalOverdueReceivable > 0 ? "text-danger fw-bold" : "text-muted")">
+                            @Localizer["Overdue"]: ¥@Model.TotalOverdueReceivable.ToString("N2", CultureInfo.InvariantCulture) ·
+                            <a asp-controller="OpenBalances" asp-action="Index" asp-route-kind="@OpenBalanceKind.Receivables1122" asp-route-overdueOnly="true">@Localizer["Track"]</a>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="navigation"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Dynamic Navigation Bar"]</h5>
-                                    <p>@Localizer["The navigation bar automatically adjusts based on user roles and permissions."]</p>
-                                </div>
-                            </div>
+                    </div></div>
+                </div>
+            }
+            @if (Model.ExecutiveSummary is not null)
+            {
+                var exec = Model.ExecutiveSummary;
+                <div class="col-md-3">
+                    <div class="card h-100"><div class="card-body">
+                        <div class="text-muted small">@Localizer["Available Cash & Runway"]</div>
+                        <div class="h2 mb-1">¥@exec.AvailableCash.ToString("N2", CultureInfo.InvariantCulture)</div>
+                        <div class="small text-muted">
+                            @if (exec.IsCashFlowPositive)
+                            {
+                                <span class="text-success fw-semibold">@Localizer["Cash-Flow Positive"]</span>
+                            }
+                            else
+                            {
+                                <span>@Localizer["{0} mo runway", (exec.CashRunwayMonths ?? 0m).ToString("N1", CultureInfo.InvariantCulture)]</span>
+                            }
+                            · <a asp-controller="Executive" asp-action="Index">@Localizer["Executive View"]</a>
                         </div>
+                    </div></div>
+                </div>
+            }
+        </div>
 
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="check-circle-2"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Consistency Validation"]</h5>
-                                    <p>@Localizer["Models are validated on both client and server sides based on data annotations."]</p>
-                                </div>
-                            </div>
+        @if (Model.CanViewProjectFinance)
+        {
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">@Localizer["Key Projects & Health"]</h5>
+                            <a asp-controller="Projects" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["All Projects"]</a>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="languages"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["AI-Powered Translations"]</h5>
-                                    <p>@Localizer["Automatic, AI-driven translation into 28 languages."]</p>
-                                </div>
-                            </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Project"]</th>
+                                        <th>@Localizer["Stage"]</th>
+                                        <th class="text-end">@Localizer["Actual / Forecast"]</th>
+                                        <th class="text-end">@Localizer["Receivable"]</th>
+                                        <th class="text-center">@Localizer["Health"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (!Model.HighlightProjects.Any())
+                                    {
+                                        <tr><td colspan="5" class="text-center text-muted py-4">@Localizer["No active projects yet. Create one or ask the AI assistant."]</td></tr>
+                                    }
+                                    @foreach (var p in Model.HighlightProjects)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <a asp-controller="Projects" asp-action="Dashboard" asp-route-id="@p.ProjectTagId" class="fw-semibold text-decoration-none">
+                                                    <span class="d-inline-block rounded-circle me-1" style="width:9px;height:9px;background:@p.ColorHex;"></span>
+                                                    @p.Code — @p.Name
+                                                </a>
+                                            </td>
+                                            <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(p.Stage)</span></td>
+                                            <td class="text-end small">
+                                                ¥@p.ActualCost.ToString("N2", CultureInfo.InvariantCulture) / ¥@p.BudgetForecast.ToString("N2", CultureInfo.InvariantCulture)
+                                            </td>
+                                            <td class="text-end small">
+                                                ¥@p.OutstandingReceivable.ToString("N2", CultureInfo.InvariantCulture)
+                                                @if (p.OverdueReceivable > 0)
+                                                {
+                                                    <div class="text-danger">@Localizer["Overdue"]: ¥@p.OverdueReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                @if (p.AlertCount > 0)
+                                                {
+                                                    <span class="badge bg-danger">@Localizer["{0} alert(s)", p.AlertCount]</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">@Localizer["Healthy"]</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="book-open-text"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Comprehensive Documentation"]</h5>
-                                    <p>@Localizer["Includes extensive documentation and practical examples to get you started quickly."]</p>
-                                </div>
-                            </div>
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">@Localizer["Draft Vouchers Awaiting Review"]</h5>
+                            <a asp-controller="Vouchers" asp-action="Index" asp-route-status="@VoucherStatus.Draft" class="btn btn-sm btn-outline-warning">@Localizer["Open Queue"]</a>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="user-cog"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Built-in User Management"]</h5>
-                                    <p>@Localizer["A complete solution for user authentication and profile management."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="zap"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Automatic Dependency Injection"]</h5>
-                                    <p>@Localizer["All dependencies are automatically registered and always available via constructor injection."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="folder-archive"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Integrated File Management"]</h5>
-                                    <p>@Localizer["Features a built-in file management system with automatic avatar compression and privacy protection."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="airplay"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Responsive Design"]</h5>
-                                    <p>@Localizer["A fully responsive layout that looks great on both desktop and mobile devices."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="moon"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Automatic Dark Mode"]</h5>
-                                    <p>@Localizer["Smart dark mode that adapts to the user's system settings."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="ship"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Dockerized for Easy Deployment"]</h5>
-                                    <p>@Localizer["Comes with Docker support for simplified and consistent deployments."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="test-tube-2"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Robust Integration Testing"]</h5>
-                                    <p>@Localizer["Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="globe"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Automatic Time Zone Handling"]</h5>
-                                    <p>@Localizer["Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="cpu"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Background Job Processing"]</h5>
-                                    <p>@Localizer["\"Fire-and-forget\" support for long-running tasks (like emails or AI), featuring a GUI for queue management, parallel processing, and cancellation."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="calendar-clock"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Scheduled Task Management"]</h5>
-                                    <p>@Localizer["Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs."]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-6 col-lg-4 d-flex">
-                            <div class="d-flex align-items-start py-3">
-                                <div class="d-inline-block me-3">
-                                    <div class="stat">
-                                        <i class="align-middle" data-lucide="settings-2"></i>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <h5 class="mt-0">@Localizer["Smart Configuration Overrides"]</h5>
-                                    <p>@Localizer["Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides."]</p>
-                                </div>
-                            </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Draft"]</th>
+                                        <th>@Localizer["Summary"]</th>
+                                        <th class="text-end">@Localizer["Debit"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (!Model.RecentDraftVouchers.Any())
+                                    {
+                                        <tr><td colspan="3" class="text-center text-muted py-4">@Localizer["All draft vouchers have been posted."]</td></tr>
+                                    }
+                                    @foreach (var v in Model.RecentDraftVouchers)
+                                    {
+                                        var debit = v.Entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
+                                        <tr>
+                                            <td class="text-nowrap">
+                                                <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@v.Id" class="fw-semibold">@v.WordNo</a>
+                                                <div class="small text-muted">@EnumLocalizer.Localize(v.SourceType)</div>
+                                            </td>
+                                            <td class="small">@v.Summary</td>
+                                            <td class="text-end text-nowrap">¥@debit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-
-</div>
+        }
+    }
+}

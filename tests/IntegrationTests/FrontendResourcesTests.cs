@@ -23,9 +23,23 @@ public class FrontendResourcesTests : TestBase
     [DataRow("jobs.js")]
     [DataRow("delete-account.js")]
     [DataRow("system.js")]
+    [DataRow("money-input.js")]
+    [DataRow("attachment-preview.js")]
+    [DataRow("voucher-editor.js")]
+    [DataRow("voucher-attachment-upload.js")]
+    [DataRow("agent-widget.js")]
     public async Task ServesExternalCommonScripts(string scriptName)
     {
         var response = await Http.GetAsync($"/scripts/{scriptName}");
+        response.EnsureSuccessStatusCode();
+        Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
+        Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);
+    }
+
+    [TestMethod]
+    public async Task ServesUiStackMarkdownUiBundleForAgentWidget()
+    {
+        var response = await Http.GetAsync("/node_modules/@aiursoft/uistack-markdown-ui/dist/index.global.js");
         response.EnsureSuccessStatusCode();
         Assert.AreEqual("text/javascript", response.Content.Headers.ContentType?.MediaType);
         Assert.IsGreaterThan(0, (await response.Content.ReadAsByteArrayAsync()).Length);

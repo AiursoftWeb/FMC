@@ -1,0 +1,153 @@
+@using System.Globalization
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.ExecutiveViewModels.ExecutiveIndexViewModel
+@{
+    var r = Model.Report;
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Executive Decision & Cash Runway"]</h3>
+        <div class="text-muted small">@Localizer["Company liquidity, trailing 3-month burn rate, profitability split, and receivable maturity ({0}).", r.Period]</div>
+    </div>
+    <div class="col-auto">
+        <form method="get" asp-action="Index" class="d-flex gap-2 align-items-center">
+            <input name="period" value="@r.Period" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:120px" />
+            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Query"]</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Available Cash (1001 + 1002)"]</div>
+            <div class="h3 mb-1">¥@r.AvailableCash.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Ending balance as of {0}", r.Period]</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Cash Runway"]</div>
+            <div class="h3 mb-1 @(r.IsCashFlowPositive ? "text-success" : (r.CashRunwayMonths is < 6 ? "text-danger" : "text-warning"))">
+                @if (r.IsCashFlowPositive)
+                {
+                    @Localizer["Cash-Flow Positive"]
+                }
+                else
+                {
+                    @Localizer["{0} months", (r.CashRunwayMonths ?? 0m).ToString("N1", CultureInfo.InvariantCulture)]
+                }
+            </div>
+            <div class="small text-muted">@Localizer["Avg 3M Net Burn"]: ¥@r.Trailing3MonthAverageNetBurn.ToString("N2", CultureInfo.InvariantCulture)/@Localizer["mo"]</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Company Net Profit (YTD)"]</div>
+            <div class="h3 mb-1 @(r.YtdNetProfit < 0 ? "text-danger" : "text-success")">¥@r.YtdNetProfit.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Current Month"]: ¥@r.PeriodNetProfit.ToString("N2", CultureInfo.InvariantCulture) · @Localizer["Unallocated Overhead"]: ¥@r.UnallocatedOverhead.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Receivables Pipeline (1122)"]</div>
+            <div class="h3 mb-1">¥@r.TotalOpenReceivables.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">
+                <span class="@(r.TotalOverdueReceivables > 0 ? "text-danger fw-bold" : "")">@Localizer["Overdue"]: ¥@r.TotalOverdueReceivables.ToString("N2", CultureInfo.InvariantCulture)</span>
+                · @Localizer["Due in 30d"]: ¥@r.UpcomingReceivables30Days.ToString("N2", CultureInfo.InvariantCulture)
+            </div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header"><h5 class="card-title mb-0">@Localizer["Trailing 3-Month Cash Flow"]</h5></div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>@Localizer["Period"]</th><th class="text-end">@Localizer["Inflow"]</th><th class="text-end">@Localizer["Outflow"]</th><th class="text-end">@Localizer["Net"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var m in r.TrailingMonths)
+                        {
+                            <tr>
+                                <td><strong>@m.Period</strong></td>
+                                <td class="text-end">¥@m.CashInflow.ToString("N2", CultureInfo.InvariantCulture)</td>
+                                <td class="text-end">¥@m.CashOutflow.ToString("N2", CultureInfo.InvariantCulture)</td>
+                                <td class="text-end @(m.NetCashFlow < 0 ? "text-danger" : "text-success")">¥@m.NetCashFlow.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="card-title mb-0">@Localizer["Per-Project Contribution Margin"]</h5>
+                    <div class="small text-muted">@Localizer["Active projects lifetime cumulative basis (compare with YTD net profit above)"]</div>
+                </div>
+                <span class="badge bg-primary">@Localizer["Total"]: ¥@r.TotalProjectContribution.ToString("N2", CultureInfo.InvariantCulture)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Project"]</th><th>@Localizer["Stage"]</th><th class="text-end">@Localizer["Revenue"]</th><th class="text-end">@Localizer["Direct Cost"]</th><th class="text-end">@Localizer["Contribution"]</th></tr></thead>
+                    <tbody>
+                        @if (!r.ProjectContributions.Any())
+                        {
+                            <tr><td colspan="5" class="text-center text-muted py-3">@Localizer["No active projects yet."]</td></tr>
+                        }
+                        @foreach (var p in r.ProjectContributions)
+                        {
+                            <tr>
+                                <td><a asp-controller="Projects" asp-action="Dashboard" asp-route-id="@p.ProjectTagId">@p.Code — @p.Name</a></td>
+                                <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(p.Stage)</span></td>
+                                <td class="text-end">¥@p.Revenue.ToString("N2", CultureInfo.InvariantCulture)</td>
+                                <td class="text-end">¥@p.DirectCost.ToString("N2", CultureInfo.InvariantCulture)</td>
+                                <td class="text-end fw-bold @(p.ContributionMargin < 0 ? "text-danger" : "text-success")">¥@p.ContributionMargin.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><h5 class="card-title mb-0">@Localizer["Upcoming & Overdue Receivable Maturity Schedule"]</h5></div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Customer"]</th><th>@Localizer["Project"]</th><th>@Localizer["Invoice No."]</th><th>@Localizer["Due Date"]</th><th class="text-end">@Localizer["Outstanding"]</th></tr></thead>
+                    <tbody>
+                        @if (!r.MaturitySchedule.Any())
+                        {
+                            <tr><td colspan="5" class="text-center text-muted py-3">@Localizer["No open receivables."]</td></tr>
+                        }
+                        @foreach (var item in r.MaturitySchedule)
+                        {
+                            <tr class="@(item.IsOverdue ? "table-danger" : "")">
+                                <td><strong>@item.Counterparty</strong></td>
+                                <td>@(item.ProjectCode ?? "—")</td>
+                                <td>@(item.InvoiceNo ?? "—")</td>
+                                <td>
+                                    @(item.EarliestDueDate.HasValue ? item.EarliestDueDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "—")
+                                    @if (item.IsOverdue)
+                                    {
+                                        <span class="badge bg-danger ms-1">@Localizer["{0}d overdue", item.OverdueDays]</span>
+                                    }
+                                </td>
+                                <td class="text-end fw-bold">¥@item.OutstandingAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@model Aiursoft.FMC.Models.ProjectsViewModels.UpsertProjectViewModel
+<div class="row mb-3"><div class="col"><h3>@Localizer["New Project Tag"]</h3></div></div>
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <partial name="_ProjectForm" model="Model" />
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">@Localizer["Create Project"]</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>

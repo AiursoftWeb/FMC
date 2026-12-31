@@ -1,0 +1,61 @@
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.ProjectsViewModels.UpsertProjectViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Code" class="form-label">@Localizer["Project Code (Optional)"]</label>
+        <input asp-for="Code" class="form-control" placeholder="@Localizer["Auto-generated if left blank (e.g. PRJ-2026-0001)"]" />
+        <div class="form-text">@Localizer["Leave blank to auto-generate a sequential code, or enter a custom code to match external systems."]</div>
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label">@Localizer["Project Name"]</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="ColorHex" class="form-label">@Localizer["Card Color"]</label>
+        <input asp-for="ColorHex" type="color" class="form-control form-control-color w-100" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Stage" class="form-label">@Localizer["Stage"]</label>
+        <select asp-for="Stage" class="form-select">
+            @foreach (var stage in Enum.GetValues<ProjectStage>())
+            {
+                <option value="@stage">@EnumLocalizer.Localize(stage)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="CustomerName" class="form-label">@Localizer["Customer Name"]</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ExternalContractNo" class="form-label">@Localizer["External Contract No."]</label>
+        <input asp-for="ExternalContractNo" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ManagerUserId" class="form-label">@Localizer["Project Manager"]</label>
+        <select asp-for="ManagerUserId" class="form-select">
+            <option value="">@Localizer["Unassigned"]</option>
+            @foreach (var user in Model.AvailableManagers)
+            {
+                <option value="@user.Id">@user.DisplayName (@user.Email)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ContractAmount" class="form-label">@Localizer["Contract Amount (CNY)"]</label>
+        <input asp-for="ContractAmount" type="text" class="form-control" data-money-input data-currency="CNY" />
+        <span asp-validation-for="ContractAmount" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="SpendingCap" class="form-label">@Localizer["Spending Cap Alert Threshold (CNY)"]</label>
+        <input asp-for="SpendingCap" type="text" class="form-control" data-money-input data-currency="CNY" />
+        <div class="form-text">@Localizer["Soft alert threshold only; never blocks legitimate expense recording."]</div>
+        <span asp-validation-for="SpendingCap" class="text-danger"></span>
+    </div>
+</div>

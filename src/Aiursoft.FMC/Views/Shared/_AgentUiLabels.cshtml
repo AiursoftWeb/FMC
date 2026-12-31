@@ -1,0 +1,87 @@
+@using System.Text.Json
+@{
+    var labels = new Dictionary<string, object>
+    {
+        ["yes"] = Localizer["Yes"].Value,
+        ["no"] = Localizer["No"].Value,
+        ["uploading"] = Localizer["Uploading attachment…"].Value,
+        ["uploadFailed"] = Localizer["Attachment upload failed."].Value,
+        ["parsedXmlHint"] = Localizer["e-Invoice parsed"].Value,
+        ["tools"] = new Dictionary<string, string>
+        {
+            ["create_project_tag"] = Localizer["Create Project Card"].Value,
+            ["update_project_tag"] = Localizer["Update Project Card"].Value,
+            ["add_project_budget_line"] = Localizer["Add Project Budget Line"].Value,
+            ["lock_project_budget_baseline"] = Localizer["Lock Project Budget Baseline (Immutable)"].Value,
+            ["create_budget_revision_draft"] = Localizer["Append Budget Forecast Revision"].Value,
+            ["create_voucher_draft"] = Localizer["Create Draft Accounting Voucher"].Value,
+            ["create_project_cogs_carry_forward_draft"] = Localizer["Carry Forward Project WIP to COGS Draft"].Value,
+            ["register_asset_draft"] = Localizer["Register Hardware Asset into Inventory"].Value,
+            ["deliver_asset_to_project_draft"] = Localizer["Deliver Hardware to Project (COGS Draft)"].Value,
+            ["capitalize_asset_to_fixed_asset_draft"] = Localizer["Capitalize Hardware as Fixed Asset Draft"].Value,
+            ["dispose_fixed_asset_draft"] = Localizer["Dispose Fixed Asset (Liquidation Draft)"].Value
+        },
+        ["fields"] = new Dictionary<string, string>
+        {
+            ["template"] = Localizer["Voucher Template"].Value,
+            ["voucherDate"] = Localizer["Voucher Date"].Value,
+            ["amount"] = Localizer["Amount (CNY)"].Value,
+            ["summary"] = Localizer["Summary"].Value,
+            ["project"] = Localizer["Project"].Value,
+            ["projectTagId"] = Localizer["Project ID"].Value,
+            ["counterparty"] = Localizer["Counterparty / Merchant"].Value,
+            ["employeeReimbursementPayee"] = Localizer["Reimbursement Payee (Employee)"].Value,
+            ["invoiceNo"] = Localizer["Invoice No."].Value,
+            ["dueDate"] = Localizer["Due Date"].Value,
+            ["taxAmount"] = Localizer["Tax Amount (CNY)"].Value,
+            ["prepaymentOffsetAmount"] = Localizer["Prepayment Offset (CNY)"].Value,
+            ["paidByEmployeeAdvance"] = Localizer["Paid by Employee Advance"].Value,
+            ["chargeToInventory"] = Localizer["Charge to Inventory (1405)"].Value,
+            ["isLongTermOverOneYear"] = Localizer["Lease Term Exceeds 1 Year (1801)"].Value,
+            ["isInputVatDeductible"] = Localizer["Deductible VAT Special Invoice"].Value,
+            ["expenseAccountCode"] = Localizer["Expense Account Code"].Value,
+            ["attachmentFileName"] = Localizer["Attached Evidence"].Value,
+            ["attachmentKind"] = Localizer["Attachment Type"].Value,
+            ["code"] = Localizer["Project Code"].Value,
+            ["name"] = Localizer["Name"].Value,
+            ["stage"] = Localizer["Stage"].Value,
+            ["customerName"] = Localizer["Customer"].Value,
+            ["externalContractNo"] = Localizer["External Contract No."].Value,
+            ["contractAmount"] = Localizer["Contract Amount (CNY)"].Value,
+            ["spendingCap"] = Localizer["Spending Cap (CNY)"].Value,
+            ["category"] = Localizer["Budget Category"].Value,
+            ["itemName"] = Localizer["Item Name"].Value,
+            ["plannedQuantity"] = Localizer["Planned Quantity"].Value,
+            ["plannedUnitPrice"] = Localizer["Planned Unit Price"].Value,
+            ["unlockedLinesToLock"] = Localizer["Budget Lines to Lock"].Value,
+            ["totalBaselineAmount"] = Localizer["Total Locked Baseline (CNY)"].Value,
+            ["projectBudgetLineId"] = Localizer["Budget Line ID"].Value,
+            ["effectiveDate"] = Localizer["Effective Date"].Value,
+            ["deltaAmount"] = Localizer["Delta Amount (CNY)"].Value,
+            ["newForecastUnitPrice"] = Localizer["New Forecast Unit Price"].Value,
+            ["reason"] = Localizer["Reason"].Value,
+            ["quantity"] = Localizer["Quantity"].Value,
+            ["unitCost"] = Localizer["Unit Cost (CNY)"].Value,
+            ["purchaseVoucherId"] = Localizer["Purchase Voucher ID"].Value,
+            ["assetId"] = Localizer["Asset ID"].Value,
+            ["usefulLifeMonths"] = Localizer["Useful Life (Months)"].Value,
+            ["residualValue"] = Localizer["Residual Value (CNY)"].Value,
+            ["disposalProceeds"] = Localizer["Disposal Proceeds (CNY)"].Value,
+            ["disposalVatAmount"] = Localizer["Disposal VAT (CNY)"].Value
+        },
+        ["templates"] = new Dictionary<string, string>
+        {
+            ["ProjectRevenueRecognition"] = Localizer["Project Revenue Recognition"].Value,
+            ["CustomerCollection"] = Localizer["Customer Payment Collection"].Value,
+            ["PreSalesReimbursement"] = Localizer["Expense / Pre-Sales Reimbursement"].Value,
+            ["PrepaidRentUpfront"] = Localizer["Prepaid Rent Upfront"].Value,
+            ["PrepaidRentAmortization"] = Localizer["Monthly Rent Amortization"].Value,
+            ["HardwarePurchaseToInventory"] = Localizer["Hardware Purchase to Inventory"].Value,
+            ["SupplierPrepayment"] = Localizer["Supplier Prepayment"].Value,
+            ["SupplierInvoiceOffset"] = Localizer["Supplier Acceptance & Prepayment Offset"].Value,
+            ["SupplierFinalPayment"] = Localizer["Supplier Final Payable Settlement"].Value,
+            ["EmployeeReimbursementSettlement"] = Localizer["Employee Reimbursement Payout"].Value
+        }
+    };
+}
+<script type="application/json" id="fmc-agent-ui-labels">@Html.Raw(JsonSerializer.Serialize(labels))</script>

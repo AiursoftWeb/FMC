@@ -1,0 +1,148 @@
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.VouchersViewModels.EditManualVoucherViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Edit Voucher Draft"]: @Model.WordNo</h3>
+        <div class="text-muted small">@Localizer["Modify entries before posting. Posted or reversed vouchers remain strictly immutable."]</div>
+    </div>
+    <div class="col-auto">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary">@Localizer["Back to Details"]</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="manual-voucher-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                    <label asp-for="VoucherDate" class="form-label">@Localizer["Voucher Date"]</label>
+                    <input asp-for="VoucherDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-9">
+                    <label asp-for="Summary" class="form-label">@Localizer["Summary"]</label>
+                    <input asp-for="Summary" class="form-control" />
+                    <span asp-validation-for="Summary" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle" id="voucher-entries-table">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Account"]</th>
+                            <th style="width:115px">@Localizer["Direction"]</th>
+                            <th style="width:155px">@Localizer["Amount"]</th>
+                            <th>@Localizer["Project Tag"]</th>
+                            <th>@Localizer["Counterparty"]</th>
+                            <th>@Localizer["Invoice No."]</th>
+                            <th style="width:135px">@Localizer["Due Date"]</th>
+                            <th>@Localizer["Memo"]</th>
+                            <th style="width:48px"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="voucher-entries-body">
+                        @for (var i = 0; i < Model.Entries.Count; i++)
+                        {
+                            var entry = Model.Entries[i];
+                            <tr>
+                                <td>
+                                    <select name="Entries[@i].AccountId" class="form-select form-select-sm" required>
+                                        <option value="">@Localizer["Select account"]</option>
+                                        @foreach (var acc in Model.Accounts)
+                                        {
+                                            <option value="@acc.Id" selected="@(entry.AccountId == acc.Id)">@acc.Code — @acc.Name</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select name="Entries[@i].Direction" class="form-select form-select-sm">
+                                        @foreach (var dir in Enum.GetValues<EntryDirection>())
+                                        {
+                                            <option value="@dir" selected="@(entry.Direction == dir)">@EnumLocalizer.Localize(dir)</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <input name="Entries[@i].Amount" value="@(entry.Amount > 0 ? entry.Amount.ToString("0.00", CultureInfo.InvariantCulture) : "")" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" required />
+                                </td>
+                                <td>
+                                    <select name="Entries[@i].ProjectTagId" class="form-select form-select-sm">
+                                        <option value="">—</option>
+                                        @foreach (var p in Model.Projects)
+                                        {
+                                            <option value="@p.Id" selected="@(entry.ProjectTagId == p.Id)">@p.Code — @p.Name</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td><input name="Entries[@i].Counterparty" value="@entry.Counterparty" class="form-control form-control-sm" /></td>
+                                <td><input name="Entries[@i].InvoiceNo" value="@entry.InvoiceNo" class="form-control form-control-sm" /></td>
+                                <td><input name="Entries[@i].DueDate" value="@(entry.DueDate.HasValue ? entry.DueDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "")" type="date" class="form-control form-control-sm" /></td>
+                                <td><input name="Entries[@i].Memo" value="@entry.Memo" class="form-control form-control-sm" /></td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-remove-voucher-line title="@Localizer["Remove line"]">×</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <template id="voucher-entry-row-template">
+                <tr>
+                    <td>
+                        <select name="Entries[__INDEX__].AccountId" class="form-select form-select-sm" required>
+                            <option value="">@Localizer["Select account"]</option>
+                            @foreach (var acc in Model.Accounts)
+                            {
+                                <option value="@acc.Id">@acc.Code — @acc.Name</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <select name="Entries[__INDEX__].Direction" class="form-select form-select-sm">
+                            @foreach (var dir in Enum.GetValues<EntryDirection>())
+                            {
+                                <option value="@dir">@EnumLocalizer.Localize(dir)</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <input name="Entries[__INDEX__].Amount" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" required />
+                    </td>
+                    <td>
+                        <select name="Entries[__INDEX__].ProjectTagId" class="form-select form-select-sm">
+                            <option value="">—</option>
+                            @foreach (var p in Model.Projects)
+                            {
+                                <option value="@p.Id">@p.Code — @p.Name</option>
+                            }
+                        </select>
+                    </td>
+                    <td><input name="Entries[__INDEX__].Counterparty" class="form-control form-control-sm" /></td>
+                    <td><input name="Entries[__INDEX__].InvoiceNo" class="form-control form-control-sm" /></td>
+                    <td><input name="Entries[__INDEX__].DueDate" type="date" class="form-control form-control-sm" /></td>
+                    <td><input name="Entries[__INDEX__].Memo" class="form-control form-control-sm" /></td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-remove-voucher-line title="@Localizer["Remove line"]">×</button>
+                    </td>
+                </tr>
+            </template>
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="button" id="btn-add-voucher-line" class="btn btn-sm btn-outline-secondary">@Localizer["+ Add Entry Line"]</button>
+                <button type="submit" class="btn btn-primary ms-auto">@Localizer["Save Changes"]</button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <script src="~/scripts/voucher-editor.js" asp-append-version="true"></script>
+}

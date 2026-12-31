@@ -25,21 +25,21 @@ public class GlobalSettingsTests : TestBase
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
             using var scope = Server!.Services.CreateScope();
             var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
-            await settings.UpdateSettingAsync(SettingsMap.DummyNumber, "123.45");
+            await settings.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, "123.45");
 
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             var stored = await db.GlobalSettings.AsNoTracking()
-                .SingleAsync(setting => setting.Key == SettingsMap.DummyNumber);
+                .SingleAsync(setting => setting.Key == SettingsMap.ProcurementVarianceAlertPercent);
             Assert.AreEqual("123.45", stored.Value);
 
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
-            Assert.AreEqual("123.45", await settings.GetSettingValueAsync(SettingsMap.DummyNumber));
+            Assert.AreEqual("123.45", await settings.GetSettingValueAsync(SettingsMap.ProcurementVarianceAlertPercent));
             await LoginAsAdmin();
             var html = await Http.GetStringAsync("/GlobalSettings/Index");
             Assert.Contains("type=\"number\" step=\"any\" name=\"Value\" value=\"123.45\"", html);
 
-            await settings.UpdateSettingAsync(SettingsMap.DummyNumber, "123");
-            Assert.AreEqual(123, await settings.GetIntSettingAsync(SettingsMap.DummyNumber));
+            await settings.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, "123");
+            Assert.AreEqual(123, await settings.GetIntSettingAsync(SettingsMap.ProcurementVarianceAlertPercent));
         }
         finally
         {
@@ -61,13 +61,13 @@ public class GlobalSettingsTests : TestBase
         {
             using var scope = Server!.Services.CreateScope();
             var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
-            await settings.UpdateSettingAsync(SettingsMap.DummyNumber, "12.5");
+            await settings.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, "12.5");
             foreach (var cultureName in new[] { "en-US", "de-DE" })
             {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
                 await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
-                    settings.UpdateSettingAsync(SettingsMap.DummyNumber, value));
-                Assert.AreEqual("12.5", await settings.GetSettingValueAsync(SettingsMap.DummyNumber));
+                    settings.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, value));
+                Assert.AreEqual("12.5", await settings.GetSettingValueAsync(SettingsMap.ProcurementVarianceAlertPercent));
             }
         }
         finally
@@ -209,24 +209,24 @@ public class GlobalSettingsTests : TestBase
         // Test Number validation
         try
         {
-            await settingsService.UpdateSettingAsync(SettingsMap.DummyNumber, "NotANumber");
+            await settingsService.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, "NotANumber");
             Assert.Fail("Should have thrown InvalidOperationException");
         }
         catch (InvalidOperationException) { }
-        
-        await settingsService.UpdateSettingAsync(SettingsMap.DummyNumber, "123.45");
-        Assert.AreEqual("123.45", await settingsService.GetSettingValueAsync(SettingsMap.DummyNumber));
+
+        await settingsService.UpdateSettingAsync(SettingsMap.ProcurementVarianceAlertPercent, "123.45");
+        Assert.AreEqual("123.45", await settingsService.GetSettingValueAsync(SettingsMap.ProcurementVarianceAlertPercent));
 
         // Test Choice validation
         try
         {
-            await settingsService.UpdateSettingAsync(SettingsMap.DummyChoice, "InvalidChoice");
+            await settingsService.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "InvalidChoice");
             Assert.Fail("Should have thrown InvalidOperationException");
         }
         catch (InvalidOperationException) { }
-        
-        await settingsService.UpdateSettingAsync(SettingsMap.DummyChoice, "B");
-        Assert.AreEqual("B", await settingsService.GetSettingValueAsync(SettingsMap.DummyChoice));
+
+        await settingsService.UpdateSettingAsync(SettingsMap.TaxpayerStatus, "General");
+        Assert.AreEqual("General", await settingsService.GetSettingValueAsync(SettingsMap.TaxpayerStatus));
 
         // Test File validation (empty)
         try

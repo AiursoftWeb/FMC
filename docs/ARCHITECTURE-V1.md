@@ -45,7 +45,7 @@ erDiagram
 
 | Entity | Core Columns | Purpose & Constraints |
 | --- | --- | --- |
-| **`ProjectTag`** (彩色维度卡片) | `Id`, `Code` (unique), `Name`, `ColorHex`, `Stage` (`Lead` / `Won` / `Completed` / `Lost` / `Internal`), `CustomerName`?, `ContractAmount`?, **`SpendingCap`?** (independent soft spending alert threshold), `IsArchived`, `CreatedAtUtc` | **Can be created as early as initial customer contact (`Lead` stage)**, completely decoupled from statutory account classification. `SpendingCap` triggers high-visibility alerts & human review, **never hard-blocking legitimate expense recording**. |
+| **`ProjectTag`** (彩色维度卡片) | `Id`, `Code` (unique), `Name`, `ColorHex`, `Stage` (`Lead` / `Won` / `Completed` / `Lost` / `Internal`), `CustomerName`?, `ExternalContractNo`?, `ManagerUserId`?, `ContractAmount`?, **`SpendingCap`?** (independent soft spending alert threshold), `IsArchived`, `CreatedAtUtc` | **Can be created as early as initial customer contact (`Lead` stage)**, completely decoupled from statutory account classification. `ManagerUserId` supports PM ownership filtering and `ExternalContractNo` records signed external contract references. `SpendingCap` triggers high-visibility alerts & human review, **never hard-blocking legitimate expense recording**. |
 | **`ProjectBudgetLine`** (原始预算参考线) | `Id`, `ProjectTagId`, `Category` (`Hardware` / `Labor` / `Travel` / `Outsource` / `Other`), `ItemName`, `PlannedQuantity`, `PlannedUnitPrice`, `PlannedAmount`, `LockedAtUtc`? | **Immutable once locked** (`LockedAtUtc != null`); serves as the permanent baseline for post-project budget-vs-actual variance analysis. |
 | **`ProjectBudgetRevision`** (面向未来预测修订) | `Id`, `ProjectBudgetLineId`, `EffectiveDate` (`DateOnly`), `DeltaAmount`, `NewForecastUnitPrice`?, `Reason`, `CreatedByUserId`, `CreatedAtUtc` | Append-only forward-looking forecast adjustments for **future** scope changes or pre-purchase price shifts; never retroactively alters past overruns. |
 
@@ -55,7 +55,7 @@ erDiagram
 | --- | --- | --- |
 | **`AssetRegisterItem`** (库存与固定资产卡片) | `Id`, `Name`, `SpecOrSerial`?, `Quantity`, `UnitCost`, `State` (`InInventory` / `DeliveredToProject` / `FixedAsset` / `Disposed`), `PurchaseVoucherId`, `ProjectTagId`?, `UsefulLifeMonths`?, `ResidualValue`, `AccumulatedDepreciation`, `InServiceDate`?, `StateChangedVoucherId`? | Captures explicit hardware intended purpose (`用途`); enforces a strict one-way lifecycle driving COGS transfer and monthly fixed-asset depreciation. |
 | **`PayrollSlip`** (机密工资条) | `Id`, `AccountingPeriod` (`YYYY-MM`), `EmployeeUserId`?, `EmployeeName`, `GrossSalary`, `SocialSecurityPersonal`, `HousingFundPersonal`, `IncomeTax`, `NetSalary`, `CompanySocialSecurity`, `CompanyHousingFund`, `CapitalizationSplitJson`, `VoucherId`?, `IssuedAtUtc`? | Generates confidential employee payroll slips and lets the accountant generate multi-line capitalized salary vouchers via `CapitalizationSplitJson` (e.g. `[{"projectTagId": 1, "ratio": 0.6}]`). |
-| **`AccountingPeriodLock`** (期间锁账) | `Period` (`YYYY-MM`, PK), `IsClosed`, `ClosedByUserId`?, `ClosedAtUtc`? | Locks closed monthly periods to prevent accidental edits or backdated postings into filed tax periods. |
+| **`AccountingPeriodLock`** (期间锁账) | `Id`, `Period` (`YYYY-MM`, unique), `IsClosed`, `ClosedByUserId`?, `ClosedAtUtc`?, `ReopenedByUserId`?, `ReopenedAtUtc`?, `ReopenReason`? | Locks closed monthly periods to prevent accidental edits or backdated postings into filed tax periods, and records full audit metadata if a closed period is reopened. |
 
 ---
 
@@ -73,26 +73,28 @@ erDiagram
 
 ---
 
-## 4. Preset Minimal Chart of Accounts (`《小企业会计准则》`, 26 Core Accounts)
+## 4. Preset Minimal Chart of Accounts (`《小企业会计准则》`, 37 Core Accounts incl. Tax & Entertainment Sub-Accounts)
 
-> Deployments can import their existing accounting software's Chart of Accounts or start directly from this 26-account baseline and enable/disable accounts as needed.
+> Deployments can import their existing accounting software's Chart of Accounts or start directly from this 37-account baseline (31 top-level accounts + 4 statutory `2221` tax sub-accounts + 2 statutory business-entertainment sub-accounts `560101`/`560201` for CIT tax-deduction reconciliation) and extend via `/Accounts/Index`.
 
 | Category | Code | Account Name | Normal Balance | Typical Usage |
 | --- | --- | --- | --- | --- |
 | **Asset** | `1001` | 库存现金 | Debit | Petty cash on hand |
 | **Asset** | `1002` | 银行存款 | Debit | Corporate bank accounts (cash runway base) |
 | **Asset** | `1122` | 应收账款 | Debit | Earned revenue awaiting customer settlement (project milestones, payment processors) |
+| **Asset** | `1123` | 预付账款 | Debit | Upfront supplier prepayments & prepaid expenses with amortization term ≤ 1 year |
 | **Asset** | `1221` | 其他应收款 | Debit | Employee advances, deposits, refundable receivables |
 | **Asset** | `1405` | 库存商品 | Debit | Hardware held for resale / unassigned / returned to stock (not depreciated) |
 | **Asset** | `1601` | 固定资产 | Debit | Self-use laptops, servers, and office equipment at original cost |
 | **Asset** | `1602` | 累计折旧 | Credit | Contra-asset tracking monthly fixed-asset depreciation (blocks over-depreciation) |
+| **Asset** | `1606` | 固定资产清理 | Debit | Statutory liquidation clearing account for fixed-asset disposal (Article 34) |
 | **Asset** | `1701` | 无形资产 | Debit | Software copyrights and purchased licenses at original cost |
 | **Asset** | `1702` | 累计摊销 | Credit | Contra-asset tracking monthly amortization (blocks negative net value) |
-| **Asset** | `1801` | 长期待摊费用 | Debit | Prepaid multi-period expenses such as annual office rent (amortized monthly) |
+| **Asset** | `1801` | 长期待摊费用 | Debit | Multi-period deferred expenses with amortization term strictly > 1 year (Article 43) |
 | **Liability** | `2202` | 应付账款 | Credit | Unpaid supplier / subcontractor invoices |
 | **Liability** | `2203` | 预收账款 | Credit | Customer upfront deposits prior to delivery / revenue recognition |
 | **Liability** | `2211` | 应付职工薪酬 | Credit | Accrued & disbursed payroll (RBAC-isolated) |
-| **Liability** | `2221` | 应交税费 | Credit | VAT, individual income tax, corporate income tax (sub-accounts by taxpayer type) |
+| **Liability** | `2221` | 应交税费 | Credit | VAT (input/output per taxpayer status), individual income tax, corporate income tax |
 | **Liability** | `2241` | 其他应付款 | Credit | Pending employee reimbursements, withheld social insurance & housing fund |
 | **Equity** | `3001` | 实收资本 | Credit | Paid-in shareholder capital |
 | **Equity** | `3103` | 本年利润 | Credit | Current-year profit & loss closing account |
@@ -100,15 +102,18 @@ erDiagram
 | **Cost** | `4001` | 生产成本（项目履约成本） | Debit | Work-in-progress project costs & capitalized labor (configurable to `4101 劳务成本`) |
 | **P&L** | `5001` | 主营业务收入 | Credit | Primary project delivery / software service revenue (accrual basis) |
 | **P&L** | `5051` | 其他业务收入 | Credit | Secondary non-core operating revenue |
+| **P&L** | `5301` | 营业外收入 | Credit | Non-operating income (including net fixed-asset disposal gains) |
 | **P&L** | `5401` | 主营业务成本 | Debit | Recognized project cost & delivered hardware COGS |
+| **P&L** | `5403` | 税金及附加 | Debit | Stamp duty, urban construction tax, education surcharges |
 | **P&L** | `5601` | 销售费用 | Debit | Pre-sales hospitality, travel, marketing (accepts `Lead`/`Lost` project tags) |
 | **P&L** | `5602` | 管理费用 | Debit | Office ops, rent amortization, depreciation, non-billable internal R&D labor |
 | **P&L** | `5603` | 财务费用 | Debit | Bank fees (debit) and interest income offset (credit) |
+| **P&L** | `5711` | 营业外支出 | Debit | Non-operating expenses (including net fixed-asset disposal losses, penalties) |
 | **P&L** | `5801` | 所得税费用 | Debit | Corporate income tax expense |
 
 ---
 
-## 5. Eight Standard Multi-Line Voucher Templates
+## 5. Standard Multi-Line Voucher Templates (9 Core Templates)
 
 1. **Project Delivery Revenue Recognition (Accrual Basis, Prior to Cash Receipt)**
    - `Dr 1122 应收账款` (`ProjectTag`, `Counterparty`, `DueDate`, `InvoiceNo`)
@@ -122,9 +127,9 @@ erDiagram
 4. **Pre-Sales Hospitality / Travel Immediate Reimbursement (Lead Stage)**
    - `Dr 5601 销售费用 [Lead-ProjectTag]` / `Cr 1002 银行存款`
    - Recorded immediately upon receipt; counted as period expense in statutory P&L while visible under lead-acquisition spend in Project View.
-5. **Annual Prepaid Office Rent Monthly Amortization (Non-Cash Accrual Entry)**
-   - Upfront payment: `Dr 1801 长期待摊费用` / `Cr 1002 银行存款`
-   - Monthly schedule: `Dr 5602 管理费用` / `Cr 1801 长期待摊费用` (`AnnualRent / 12`)
+5. **Prepaid Office Rent Monthly Amortization (Non-Cash Accrual Entry, Article 43)**
+   - Upfront payment: `Dr 1123 预付账款` (lease term ≤ 1 year) or `Dr 1801 长期待摊费用` (strictly > 1 year) / `Cr 1002 银行存款`
+   - Monthly schedule: `Dr 5602 管理费用` / `Cr 1123 预付账款` (or `Cr 1801 长期待摊费用`) (`PrepaidRent / Months`)
 6. **Hardware Purchased into Inventory → Delivered to Client Project**
    - Purchase: `Dr 1405 库存商品` / `Cr 1002 银行存款` + `AssetRegisterItem(State = InInventory)` (zero depreciation)
    - Client delivery: `Dr 5401 主营业务成本 [ProjectTag]` / `Cr 1405 库存商品` (`State → DeliveredToProject`)
@@ -134,6 +139,11 @@ erDiagram
 8. **Procurement Unit-Price Variance Alert (Actual Purchase Exceeds Planned Budget)**
    - Record actual draft voucher normally (**never block valid booking**);
    - Compare actual unit/total cost against `ProjectBudgetLine + ProjectBudgetRevision` and emit a procurement anomaly alert whenever variance exceeds threshold (e.g. `> 5%` or total line overrun) for commercial & executive review.
+9. **Supplier Prepayment → Receipt / Invoice Offset → Final Payable Settlement**
+   - Prepayment: `Dr 1123 预付账款 [ProjectTag, Counterparty]` / `Cr 1002 银行存款`
+   - Acceptance / Invoice offset: `Dr 1405 库存商品` or `4001 项目履约成本 [ProjectTag]` / `Cr 1123 预付账款` + `Cr 2202 应付账款 [DueDate, InvoiceNo]`
+   - Final payout: `Dr 2202 应付账款 [ProjectTag, Counterparty]` / `Cr 1002 银行存款`
+   - Duplicate attachment `Sha256` and duplicate `InvoiceNo` across non-reversed vouchers emit explicit compliance warnings during draft creation and review.
 
 ---
 
@@ -149,7 +159,7 @@ erDiagram
 
 ## 7. AI Agent Interaction & Safety Guardrails
 
-1. **Draft-Only Write Boundary**: AI Agent tools may only create drafts (`create_voucher_draft`, `create_budget_revision_draft`, `register_asset_draft`). The AI Agent is **strictly forbidden** from directly posting (`Post`), locking periods (`ClosePeriod`), or reversing vouchers (`Reverse`). All drafts flow through a streamlined human accountant review queue.
+1. **Draft-Only & User-Approved Write Boundary**: AI Agent write tools cover full project/budget setup (`create_project_tag`, `update_project_tag`, `add_project_budget_line`, `lock_project_budget_baseline`, `create_budget_revision_draft`), draft voucher & COGS carry-forward creation (`create_voucher_draft`, `create_project_cogs_carry_forward_draft`), and hardware asset lifecycle drafts (`register_asset_draft`, `deliver_asset_to_project_draft`, `capitalize_asset_to_fixed_asset_draft`, `dispose_fixed_asset_draft`), with **every database-mutating tool requiring explicit checkpointed user approval** before execution. The AI Agent is **strictly forbidden** from directly posting (`Post`), locking/reopening accounting periods (`ClosePeriod` / `ReopenPeriod`), reversing vouchers (`Reverse`), or accessing confidential payroll slips. All ledger drafts flow through the human accountant review queue.
 2. **Structured Slot-Filling Prompts**:
    - **Hardware / Equipment Purchases**: Must ask and capture intended purpose (`InInventory` vs. `FixedAsset` vs. `Project-Dedicated`), then run a budget comparison check for procurement anomalies.
    - **Meals / Travel / Reimbursements**: Ask whether tied to an active `Lead`/`Won` `ProjectTag` and create an immediate reimbursement draft upon receipt.
@@ -176,7 +186,7 @@ One-click export per accounting period (month / quarter / year) in standard **Ex
 - **v1.2 (Payroll Slips)**: `PayrollSlip` RBAC-isolated module + one-click capitalization split voucher generation.
 
 ### Accounting Parameters to Confirm Before Encoding Tax & Depreciation Rules
-1. **Chart of Accounts Alignment**: Import existing entity accounts or confirm the 26-account baseline in Section 4.
+1. **Chart of Accounts Alignment**: Import existing entity accounts or confirm the 37-account baseline in Section 4.
 2. **Taxpayer Status & VAT Rules**: Confirm entity taxpayer classification (**Small-Scale Taxpayer `小规模纳税人`** vs. **General Taxpayer `一般纳税人`**) and verify statutory input/output VAT deduction rules for sales invoicing, inventory, self-use fixed assets, and employee welfare before implementing tax-line automation.
 3. **WIP Project Cost Account**: Confirm whether active project cost accumulation uses `4001 生产成本` or `4101 劳务成本` and period-end carry-forward convention.
 4. **Fixed-Asset Depreciation Policy**: Confirm standard useful life (e.g., 36 months for electronics), salvage value rate (`0%` or `5%`), and start-month rule (month following capitalization).

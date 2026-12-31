@@ -1,0 +1,155 @@
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Ledger
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.AssetsViewModels.AssetIndexViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Hardware Inventory & Fixed Assets"]</h3>
+        <div class="text-muted small">@Localizer["One-way lifecycle: In Inventory → Delivered to Project (COGS) or In Inventory → Fixed Asset → Disposed."]</div>
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Warning"] is string warning) { <div class="alert alert-warning" role="alert">@warning</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(!Model.SelectedState.HasValue ? "active" : "")" asp-action="Index">@Localizer["All"]</a></li>
+    @foreach (var state in Enum.GetValues<AssetLifecycleState>())
+    {
+        <li class="nav-item">
+            <a class="nav-link @(Model.SelectedState == state ? "active" : "")" asp-action="Index" asp-route-state="@state">@EnumLocalizer.Localize(state)</a>
+        </li>
+    }
+</ul>
+
+@if (Model.CanManageAssets)
+{
+    <div class="card mb-3">
+        <div class="card-header"><h5 class="card-title mb-0">@Localizer["Register Purchased Hardware into Inventory"]</h5></div>
+        <div class="card-body">
+            <form asp-action="Register" method="post" class="row g-2">
+                <div class="col-md-3"><input name="Name" required maxlength="200" class="form-control form-control-sm" placeholder="@Localizer["Hardware name (e.g. ThinkPad X1)"]" /></div>
+                <div class="col-md-2"><input name="SpecOrSerial" maxlength="200" class="form-control form-control-sm" placeholder="@Localizer["Spec / Serial"]" /></div>
+                <div class="col-md-1"><input name="Quantity" type="number" min="1" value="1" required class="form-control form-control-sm" /></div>
+                <div class="col-md-2"><input name="UnitCost" type="text" required class="form-control form-control-sm" data-money-input data-currency="CNY" placeholder="@Localizer["Unit Cost"]" /></div>
+                <div class="col-md-2">
+                    <select name="PurchaseVoucherId" class="form-select form-select-sm" required>
+                        <option value="">@Localizer["Purchase Voucher"]</option>
+                        @foreach (var v in Model.RecentVouchers)
+                        {
+                            <option value="@v.Id">@v.WordNo — @v.Summary</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="ProjectTagId" class="form-select form-select-sm">
+                        <option value="">@Localizer["Unassigned stock"]</option>
+                        @foreach (var p in Model.Projects)
+                        {
+                            <option value="@p.Id">@p.Code — @p.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 mt-2">
+                    <button type="submit" class="btn btn-sm btn-primary">@Localizer["Register in Inventory"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Hardware Item"]</th>
+                    <th>@Localizer["State"]</th>
+                    <th class="text-end">@Localizer["Qty × Unit Cost"]</th>
+                    <th class="text-end">@Localizer["Accum. Depr. / Net Book"]</th>
+                    <th>@Localizer["Linked Project / Vouchers"]</th>
+                    <th>@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Assets.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">@Localizer["No hardware or fixed asset cards found."]</td></tr>
+                }
+                @foreach (var asset in Model.Assets)
+                {
+                    var totalCost = asset.Quantity * asset.UnitCost;
+                    var netBook = totalCost - asset.AccumulatedDepreciation;
+                    <tr>
+                        <td>
+                            <strong>@asset.Name</strong>
+                            @if (!string.IsNullOrWhiteSpace(asset.SpecOrSerial))
+                            {
+                                <div class="small text-muted">@asset.SpecOrSerial</div>
+                            }
+                        </td>
+                        <td><span class="badge bg-info">@EnumLocalizer.Localize(asset.State)</span></td>
+                        <td class="text-end">@asset.Quantity × ¥@asset.UnitCost.ToString("N2", CultureInfo.InvariantCulture)<div class="small text-muted">¥@totalCost.ToString("N2", CultureInfo.InvariantCulture)</div></td>
+                        <td class="text-end">
+                            ¥@asset.AccumulatedDepreciation.ToString("N2", CultureInfo.InvariantCulture)
+                            <div class="small text-muted">@Localizer["Net"]: ¥@netBook.ToString("N2", CultureInfo.InvariantCulture)</div>
+                        </td>
+                        <td class="small">
+                            @if (asset.ProjectTag is not null)
+                            {
+                                <div><a asp-controller="Projects" asp-action="Dashboard" asp-route-id="@asset.ProjectTag.Id">@asset.ProjectTag.Code</a></div>
+                            }
+                            <div>@Localizer["Buy"]: <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@asset.PurchaseVoucherId">@asset.PurchaseVoucher.WordNo</a></div>
+                            @if (asset.StateChangedVoucher is not null)
+                            {
+                                <div>@Localizer["Transition"]: <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@asset.StateChangedVoucher.Id">@asset.StateChangedVoucher.WordNo</a></div>
+                            }
+                        </td>
+                        <td>
+                            @if (Model.CanManageAssets && asset.State == AssetLifecycleState.InInventory)
+                            {
+                                <form asp-action="DeliverToProject" asp-route-id="@asset.Id" method="post" class="d-flex gap-1 mb-1">
+                                    <select name="projectTagId" class="form-select form-select-sm" required>
+                                        <option value="">@Localizer["Select project"]</option>
+                                        @foreach (var p in Model.Projects)
+                                        {
+                                            <option value="@p.Id" selected="@(asset.ProjectTagId == p.Id)">@p.Code</option>
+                                        }
+                                    </select>
+                                    <input name="deliveryDate" type="date" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control form-control-sm" required />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@Localizer["Deliver (COGS)"]</button>
+                                </form>
+                                <form asp-action="Capitalize" asp-route-id="@asset.Id" method="post" class="d-flex gap-1">
+                                    <input name="usefulLifeMonths" type="number" min="1" value="36" class="form-control form-control-sm" style="width:70px" title="@Localizer["Useful Life (Months)"]" required />
+                                    <input name="residualValue" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:85px" title="@Localizer["Residual Value"]" />
+                                    <input name="inServiceDate" type="date" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control form-control-sm" required />
+                                    <button type="submit" class="btn btn-sm btn-outline-success text-nowrap">@Localizer["To Fixed Asset"]</button>
+                                </form>
+                            }
+                            else if (Model.CanManageAssets && asset.State == AssetLifecycleState.FixedAsset)
+                            {
+                                <form asp-action="Depreciate" asp-route-id="@asset.Id" method="post" class="d-flex gap-1 mb-1">
+                                    <input name="period" value="@Model.CurrentPeriod" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:105px" required />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">@Localizer["Depreciate Month"]</button>
+                                </form>
+                                <form asp-action="Dispose" asp-route-id="@asset.Id" method="post" class="d-flex gap-1">
+                                    <input name="disposalProceeds" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:95px" title="@Localizer["Gross Disposal Proceeds (CNY)"]" placeholder="@Localizer["Proceeds"]" />
+                                    <input name="disposalVatAmount" type="number" min="0" step="0.01" value="0" class="form-control form-control-sm" style="width:80px" title="@Localizer["Disposal VAT (CNY)"]" placeholder="@Localizer["VAT"]" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap">@Localizer["Dispose"]</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,443 @@
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Ledger
+@inject EnumLocalizer EnumLocalizer
+@inject FinanceMessageLocalizer MessageLocalizer
+@model Aiursoft.FMC.Models.ProjectsViewModels.ProjectDashboardViewModel
+@{
+    var d = Model.Dashboard;
+    var hasUnlockedLines = d.BudgetLines.Any(l => !l.LockedAtUtc.HasValue);
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <div class="d-flex align-items-center gap-2">
+            <span class="d-inline-block rounded-circle" style="width:14px;height:14px;background:@d.ColorHex;"></span>
+            <h3 class="mb-0">@d.Code — @d.Name</h3>
+            <span class="badge bg-primary">@EnumLocalizer.Localize(d.Stage)</span>
+        </div>
+        <div class="text-muted small mt-1">
+            @Localizer["Customer"]: @(d.CustomerName ?? "—")
+            @if (!string.IsNullOrWhiteSpace(d.ExternalContractNo))
+            {
+                <span> · @Localizer["Contract No."]: @d.ExternalContractNo</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(d.ManagerDisplayName))
+            {
+                <span> · @Localizer["Manager"]: @d.ManagerDisplayName</span>
+            }
+        </div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        @if (Model.CanCreateVoucherDrafts)
+        {
+            <a asp-controller="Vouchers" asp-action="CreateFromTemplate" asp-route-projectTagId="@d.ProjectTagId" class="btn btn-sm btn-primary">
+                <i class="align-middle me-1" data-lucide="file-plus"></i> @Localizer["Record Project Voucher"]
+            </a>
+            <form asp-controller="Reports" asp-action="CarryForwardProjectCogs" method="post" class="d-inline">
+                <input type="hidden" name="projectTagId" value="@d.ProjectTagId" />
+                <button type="submit" class="btn btn-sm btn-outline-warning">@Localizer["Carry Forward 4001 → 5401"]</button>
+            </form>
+        }
+        @if (Model.CanManageProjects)
+        {
+            <a asp-action="Edit" asp-route-id="@d.ProjectTagId" class="btn btn-sm btn-outline-secondary">@Localizer["Edit Project"]</a>
+        }
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@Localizer["Back to Portfolio"]</a>
+    </div>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+
+@foreach (var anomaly in d.Anomalies)
+{
+    <div class="alert @(anomaly.Severity == "danger" ? "alert-danger" : "alert-warning")" role="alert">
+        <strong>@Localizer["Budget & Procurement Alert"]:</strong> @MessageLocalizer.Localize(anomaly)
+    </div>
+}
+
+<div class="row row-cards mb-3 g-3">
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Contract Amount"]</div>
+            <div class="h3 mb-1">@(d.ContractAmount.HasValue ? $"¥{d.ContractAmount.Value.ToString("N2", CultureInfo.InvariantCulture)}" : "—")</div>
+            <div class="small text-muted">@Localizer["Recognized Revenue"]: ¥@d.RecognizedRevenue.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Budget Forecast vs Baseline"]</div>
+            <div class="h3 mb-1">¥@d.BudgetForecast.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Baseline"] ¥@d.BudgetBaseline.ToString("N2", CultureInfo.InvariantCulture) · @Localizer["Revisions"] @(d.BudgetRevisionDelta >= 0 ? "+" : "")¥@d.BudgetRevisionDelta.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Actual Cost (Posted)"]</div>
+            <div class="h3 mb-1">¥@d.ActualCost.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">
+                @Localizer["Pending Drafts"]: ¥@d.PendingDraftCost.ToString("N2", CultureInfo.InvariantCulture)
+                @if (d.SpendingCap.HasValue)
+                {
+                    <span> · @Localizer["Cap"] ¥@d.SpendingCap.Value.ToString("N2", CultureInfo.InvariantCulture)</span>
+                }
+            </div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Project Contribution Margin"]</div>
+            <div class="h3 mb-1 @(d.GrossMargin < 0 ? "text-danger" : "text-success")">¥@d.GrossMargin.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Management basis (revenue less WIP, COGS & tagged expenses)"]: @(d.GrossMarginPercent.HasValue ? $"{d.GrossMarginPercent.Value.ToString("N2", CultureInfo.InvariantCulture)}%" : "—")</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Outstanding Receivable (1122)"]</div>
+            <div class="h3 mb-1">¥@d.OutstandingReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small @(d.OverdueReceivable > 0 ? "text-danger fw-bold" : "text-muted")">@Localizer["Overdue"]: ¥@d.OverdueReceivable.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Cash Received"]</div>
+            <div class="h3 mb-1">¥@d.CashReceived.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Invoiced"]: ¥@d.InvoicedTotal.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Prepayment (1123) & Payable (2202)"]</div>
+            <div class="h3 mb-1">¥@d.OutstandingPayable.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Open Prepayment"]: ¥@d.PrepaymentOpen.ToString("N2", CultureInfo.InvariantCulture) · @Localizer["Cash Paid"]: ¥@d.CashPaid.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@Localizer["Cash Net Flow"]</div>
+            <div class="h3 mb-1 @(d.CashNetFlow < 0 ? "text-danger" : "text-success")">¥@d.CashNetFlow.ToString("N2", CultureInfo.InvariantCulture)</div>
+            <div class="small text-muted">@Localizer["Budget Available"]: ¥@d.BudgetAvailable.ToString("N2", CultureInfo.InvariantCulture)</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <h5 class="card-title mb-0">@Localizer["Three-Layer Budget Baseline & Forecast Revisions"]</h5>
+        @if (Model.CanManageProjects && hasUnlockedLines)
+        {
+            <form asp-action="LockBaseline" asp-route-id="@d.ProjectTagId" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-warning">@Localizer["Lock Baseline (Immutable)"]</button>
+            </form>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Category"]</th>
+                    <th>@Localizer["Item"]</th>
+                    <th class="text-end">@Localizer["Qty × Unit Price"]</th>
+                    <th class="text-end">@Localizer["Locked Baseline"]</th>
+                    <th class="text-end">@Localizer["Revisions"]</th>
+                    <th class="text-end">@Localizer["Forecast Total"]</th>
+                    <th>@Localizer["Status"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!d.BudgetLines.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-3">@Localizer["No baseline budget lines yet."]</td></tr>
+                }
+                @foreach (var line in d.BudgetLines)
+                {
+                    <tr>
+                        <td>@EnumLocalizer.Localize(line.Category)</td>
+                        <td>
+                            <strong>@line.ItemName</strong>
+                            @foreach (var rev in line.Revisions)
+                            {
+                                <div class="small text-muted">
+                                    [@rev.EffectiveDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)] @(rev.DeltaAmount >= 0 ? "+" : "")¥@rev.DeltaAmount.ToString("N2", CultureInfo.InvariantCulture) — @rev.Reason (@rev.CreatedByName)
+                                </div>
+                            }
+                        </td>
+                        <td class="text-end">@line.PlannedQuantity.ToString("N2", CultureInfo.InvariantCulture) × ¥@line.PlannedUnitPrice.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@line.BaselineAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">@(line.RevisionDeltaTotal >= 0 ? "+" : "")¥@line.RevisionDeltaTotal.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end fw-bold">¥@line.ForecastAmount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td>
+                            @if (line.LockedAtUtc.HasValue)
+                            {
+                                <span class="badge bg-secondary">@Localizer["Locked"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info">@Localizer["Editable"]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.CanManageProjects)
+    {
+        <div class="card-body border-top">
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <h6 class="mb-2">@Localizer["Add Baseline Budget Line"]</h6>
+                    <form asp-action="AddBudgetLine" asp-route-id="@d.ProjectTagId" method="post" class="row g-2">
+                        <div class="col-md-4">
+                            <select name="Category" class="form-select form-select-sm">
+                                @foreach (var cat in Enum.GetValues<BudgetCategory>())
+                                {
+                                    <option value="@cat">@EnumLocalizer.Localize(cat)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <input name="ItemName" required maxlength="200" class="form-control form-control-sm" placeholder="@Localizer["Item name (e.g. GPU Server)"]" />
+                        </div>
+                        <div class="col-md-4">
+                            <input name="PlannedQuantity" type="number" step="0.01" min="0.01" value="1" required class="form-control form-control-sm" placeholder="@Localizer["Quantity"]" />
+                        </div>
+                        <div class="col-md-5">
+                            <input name="PlannedUnitPrice" type="text" required class="form-control form-control-sm" data-money-input data-currency="CNY" placeholder="@Localizer["Unit price (CNY)"]" />
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-sm btn-primary w-100">@Localizer["Add Line"]</button>
+                        </div>
+                    </form>
+                </div>
+                @if (d.BudgetLines.Any())
+                {
+                    <div class="col-lg-6">
+                        <h6 class="mb-2">@Localizer["Append Forecast Revision (Forward-Looking)"]</h6>
+                        <form asp-action="AddBudgetRevision" asp-route-id="@d.ProjectTagId" method="post" class="row g-2">
+                            <div class="col-md-6">
+                                <select name="BudgetLineId" class="form-select form-select-sm">
+                                    @foreach (var line in d.BudgetLines)
+                                    {
+                                        <option value="@line.Id">@line.ItemName</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <input name="EffectiveDate" type="date" value="@ChinaCalendar.Today().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-4">
+                                <input name="DeltaAmount" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" data-money-allow-negative="true" placeholder="@Localizer["Delta (+/-)"]" />
+                            </div>
+                            <div class="col-md-4">
+                                <input name="NewForecastUnitPrice" type="text" class="form-control form-control-sm" data-money-input data-currency="CNY" placeholder="@Localizer["New unit price"]" />
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-sm btn-outline-primary w-100">@Localizer["Append Revision"]</button>
+                            </div>
+                            <div class="col-12">
+                                <input name="Reason" required maxlength="500" class="form-control form-control-sm" placeholder="@Localizer["Revision reason (required for audit)"]" />
+                            </div>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">@Localizer["Revenue & Receivables (Posted)"]</h5>
+                @if (Model.CanCreateVoucherDrafts)
+                {
+                    <a asp-controller="Vouchers" asp-action="CreateFromTemplate" asp-route-template="@VoucherTemplateKind.ProjectRevenueRecognition" asp-route-projectTagId="@d.ProjectTagId" class="btn btn-xs btn-outline-primary">@Localizer["+ Revenue"]</a>
+                }
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Voucher"]</th><th>@Localizer["Account"]</th><th>@Localizer["Counterparty / Invoice"]</th><th class="text-end">@Localizer["Amount"]</th></tr></thead>
+                    <tbody>
+                        @if (!d.RevenueAndReceivableTraces.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">@Localizer["No posted revenue or receivable entries."]</td></tr>
+                        }
+                        @foreach (var t in d.RevenueAndReceivableTraces)
+                        {
+                            <tr>
+                                <td>
+                                    @if (t.VoucherId > 0)
+                                    {
+                                        <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@t.VoucherId">@t.WordNo</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["Aggregated"]</span>
+                                    }
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
+                                </td>
+                                <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
+                                <td class="small">
+                                    @(t.Counterparty ?? "—")
+                                    @if (!string.IsNullOrWhiteSpace(t.InvoiceNo)) { <div class="text-muted">@t.InvoiceNo</div> }
+                                    @foreach (var att in t.Attachments)
+                                    {
+                                        <button type="button" class="btn btn-link btn-sm p-0 me-2" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button>
+                                    }
+                                </td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">@Localizer["Procurement, Prepayments & Payables (Posted)"]</h5>
+                @if (Model.CanCreateVoucherDrafts)
+                {
+                    <a asp-controller="Vouchers" asp-action="CreateFromTemplate" asp-route-template="@VoucherTemplateKind.SupplierPrepayment" asp-route-projectTagId="@d.ProjectTagId" class="btn btn-xs btn-outline-primary">@Localizer["+ Prepayment"]</a>
+                }
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Voucher"]</th><th>@Localizer["Account"]</th><th>@Localizer["Supplier / Invoice"]</th><th class="text-end">@Localizer["Amount"]</th></tr></thead>
+                    <tbody>
+                        @if (!d.ProcurementAndPayableTraces.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">@Localizer["No posted procurement, prepayment, or payable entries."]</td></tr>
+                        }
+                        @foreach (var t in d.ProcurementAndPayableTraces)
+                        {
+                            <tr>
+                                <td>
+                                    @if (t.VoucherId > 0)
+                                    {
+                                        <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@t.VoucherId">@t.WordNo</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["Aggregated"]</span>
+                                    }
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
+                                </td>
+                                <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
+                                <td class="small">
+                                    @(t.Counterparty ?? "—")
+                                    @if (!string.IsNullOrWhiteSpace(t.InvoiceNo)) { <div class="text-muted">@t.InvoiceNo</div> }
+                                    @foreach (var att in t.Attachments)
+                                    {
+                                        <button type="button" class="btn btn-link btn-sm p-0 me-2" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button>
+                                    }
+                                </td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["Project Costs & Expenses (Posted, Aggregated Labor)"]</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Voucher"]</th><th>@Localizer["Account"]</th><th>@Localizer["Summary / Evidence"]</th><th class="text-end">@Localizer["Amount"]</th></tr></thead>
+                    <tbody>
+                        @if (!d.CostAndExpenseTraces.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">@Localizer["No posted project costs yet."]</td></tr>
+                        }
+                        @foreach (var t in d.CostAndExpenseTraces)
+                        {
+                            <tr>
+                                <td>
+                                    @if (t.VoucherId > 0)
+                                    {
+                                        <a asp-controller="Vouchers" asp-action="Details" asp-route-id="@t.VoucherId">@t.WordNo</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["Aggregated"]</span>
+                                    }
+                                    <div class="small text-muted">@t.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</div>
+                                </td>
+                                <td class="small">
+                                    @if (t.IsAggregatedPayroll)
+                                    {
+                                        <span>@t.AccountCode @Localizer["Project Fulfillment Cost"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@t.AccountCode @t.AccountName</span>
+                                    }
+                                </td>
+                                <td class="small">
+                                    @if (t.IsAggregatedPayroll)
+                                    {
+                                        @Localizer["Aggregated Capitalized Project Labor (Confidential)"]
+                                    }
+                                    else
+                                    {
+                                        @t.Summary
+                                    }
+                                    @foreach (var att in t.Attachments)
+                                    {
+                                        <div><button type="button" class="btn btn-link btn-sm p-0" data-fmc-preview-url="@Url.Action("Attachment", "Vouchers", new { attachmentId = att.AttachmentId })" data-fmc-preview-title="@att.FileName">@att.FileName</button></div>
+                                    }
+                                </td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">@Localizer["Pending Draft Vouchers (Not Yet Posted)"]</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead><tr><th>@Localizer["Draft"]</th><th>@Localizer["Account"]</th><th>@Localizer["Summary"]</th><th class="text-end">@Localizer["Amount"]</th></tr></thead>
+                    <tbody>
+                        @if (!d.DraftPreviewTraces.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-3">@Localizer["No pending drafts for this project."]</td></tr>
+                        }
+                        @foreach (var t in d.DraftPreviewTraces)
+                        {
+                            <tr class="table-warning">
+                                <td><a asp-controller="Vouchers" asp-action="Details" asp-route-id="@t.VoucherId">@t.WordNo</a></td>
+                                <td class="small">@t.AccountCode @t.AccountName <span class="badge bg-light text-dark">@EnumLocalizer.Localize(t.Direction)</span></td>
+                                <td class="small">@t.Summary</td>
+                                <td class="text-end">¥@t.Amount.ToString("N2", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

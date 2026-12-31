@@ -1,0 +1,32 @@
+@using System.Text.Json
+@{
+    var isZh = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh";
+    var messages = new Dictionary<string, string>
+    {
+        ["amount"] = Localizer["Amount"].Value,
+        ["required"] = Localizer["This amount is required."].Value,
+        ["negative"] = Localizer["Negative amounts are not allowed."].Value,
+        ["oneSeparator"] = Localizer["Use only one decimal separator."].Value,
+        ["decimalOnly"] = Localizer["Enter a decimal amount without letters or scientific notation."].Value,
+        ["commaGroups"] = Localizer["Use commas only as groups of three digits (for example, 10,000)."].Value,
+        ["validAmount"] = Localizer["Enter a valid amount."].Value,
+        ["decimalPlaces"] = Localizer["This currency allows {0} decimal places."].Value,
+        ["oneDecimalPlace"] = Localizer["This currency allows one decimal place."].Value,
+        ["completeAmount"] = Localizer["Enter a complete amount."].Value,
+        ["minimumAmount"] = Localizer["Enter an amount of at least {0}."].Value,
+        ["maximumAmount"] = Localizer["Enter an amount no greater than {0}."].Value,
+        ["confirmTitle"] = Localizer["Confirm amount"].Value,
+        ["verifyAmounts"] = Localizer["Verify the amount before continuing."].Value,
+        ["cancel"] = Localizer["Cancel"].Value,
+        ["confirmSubmit"] = Localizer["Confirm submit"].Value,
+        ["submitQuestion"] = Localizer["Submit this financial transaction?"].Value,
+        ["reference"] = Localizer["Reference"].Value,
+        ["calculatedAmount"] = Localizer["Calculated amount"].Value,
+        ["tenThousand"] = isZh ? Localizer["Ten-thousand unit"].Value : string.Empty,
+        ["hundredMillion"] = isZh ? Localizer["Hundred-million unit"].Value : string.Empty,
+        ["million"] = Localizer["Million unit"].Value,
+        ["billion"] = Localizer["Billion unit"].Value
+    };
+}
+<script type="application/json" id="currency-metadata">{"CNY":{"symbol":"¥","decimals":2}}</script>
+<script type="application/json" id="finance-ui-messages">@Html.Raw(JsonSerializer.Serialize(messages))</script>

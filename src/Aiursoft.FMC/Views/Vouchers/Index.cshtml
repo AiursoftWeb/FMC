@@ -1,0 +1,154 @@
+@using System.Globalization
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@using Aiursoft.FMC.Services.Ledger
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.VouchersViewModels.VoucherIndexViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">
+            @Localizer["Vouchers & Review Queue"]
+            @if (Model.DraftCount > 0)
+            {
+                <span class="badge bg-warning text-dark ms-2">@Localizer["{0} draft(s)", Model.DraftCount]</span>
+            }
+        </h3>
+        <div class="text-muted small">@Localizer["Draft vouchers created manually, via templates, or by the AI assistant wait here for accountant posting."]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        @if (Model.CanCreateVoucherDrafts)
+        {
+            <a asp-action="CreateFromTemplate" class="btn btn-primary">@Localizer["Quick Template"]</a>
+            <a asp-action="Create" class="btn btn-outline-primary">@Localizer["Manual Multi-Line Draft"]</a>
+        }
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Warning"] is string warning) { <div class="alert alert-warning" role="alert">@warning</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" asp-action="Index" class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">@Localizer["All Statuses"]</option>
+                    @foreach (var s in Enum.GetValues<VoucherStatus>())
+                    {
+                        <option value="@s" selected="@(Model.SelectedStatus == s)">@EnumLocalizer.Localize(s)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input name="period" value="@Model.SelectedPeriod" class="form-control form-control-sm" placeholder="@Localizer["Period (YYYY-MM)"]" />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-sm btn-primary">@Localizer["Filter"]</button>
+                <a asp-action="Index" asp-route-status="@VoucherStatus.Draft" class="btn btn-sm btn-outline-warning">@Localizer["Draft Queue"]</a>
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@Localizer["Reset"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Voucher No."]</th>
+                    <th>@Localizer["Date"]</th>
+                    <th>@Localizer["Summary"]</th>
+                    <th>@Localizer["Source"]</th>
+                    <th class="text-end">@Localizer["Debit Total"]</th>
+                    <th>@Localizer["Status"]</th>
+                    <th>@Localizer["Created By"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Vouchers.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">@Localizer["No vouchers found."]</td></tr>
+                }
+                @foreach (var v in Model.Vouchers)
+                {
+                    var debit = v.Entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount);
+                    var badge = v.Status switch
+                    {
+                        VoucherStatus.Draft => "bg-warning text-dark",
+                        VoucherStatus.Posted => "bg-success",
+                        VoucherStatus.Reversed => "bg-secondary",
+                        _ => "bg-light text-dark"
+                    };
+                    <tr>
+                        <td><strong>@v.WordNo</strong></td>
+                        <td>@v.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        <td>
+                            @v.Summary
+                            @if (v.Attachments.Any())
+                            {
+                                <span class="badge bg-info ms-1">@Localizer["{0} file(s)", v.Attachments.Count()]</span>
+                            }
+                        </td>
+                        <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(v.SourceType)</span></td>
+                        <td class="text-end">¥@debit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td><span class="badge @badge">@EnumLocalizer.Localize(v.Status)</span></td>
+                        <td class="small">@v.CreatedByUser.DisplayName</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">@Localizer["Open"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.CanPostVouchers)
+{
+    <div class="card">
+        <div class="card-header"><h5 class="card-title mb-0">@Localizer["Accounting Period Locks"]</h5></div>
+        <div class="card-body">
+            <form asp-action="TogglePeriodLock" method="post" class="row g-2 align-items-center mb-3">
+                <div class="col-md-2">
+                    <input name="period" required pattern="\d{4}-\d{2}" value="@ChinaCalendar.CurrentPeriod()" class="form-control form-control-sm" placeholder="YYYY-MM" />
+                </div>
+                @if (Model.CanReopenClosedPeriod)
+                {
+                    <div class="col-md-4">
+                        <input name="reopenReason" maxlength="500" class="form-control form-control-sm" placeholder="@Localizer["Reopen reason (required only when reopening)"]" />
+                    </div>
+                }
+                <div class="col-auto">
+                    <button type="submit" name="close" value="true" class="btn btn-sm btn-danger">@Localizer["Lock Period"]</button>
+                    @if (Model.CanReopenClosedPeriod)
+                    {
+                        <button type="submit" name="close" value="false" class="btn btn-sm btn-outline-secondary">@Localizer["Reopen Period"]</button>
+                    }
+                </div>
+            </form>
+            @if (Model.PeriodLocks.Any())
+            {
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var pl in Model.PeriodLocks)
+                    {
+                        <span class="badge @(pl.IsClosed ? "bg-danger" : "bg-success")">
+                            @pl.Period — @(pl.IsClosed ? Localizer["Closed"] : Localizer["Open"])
+                            @if (pl.ClosedByUser is not null)
+                            {
+                                <span> (@Localizer["Closed by"] @pl.ClosedByUser.DisplayName)</span>
+                            }
+                            @if (!pl.IsClosed && pl.ReopenedByUser is not null && !string.IsNullOrWhiteSpace(pl.ReopenReason))
+                            {
+                                <span> · @Localizer["Reopened by"] @pl.ReopenedByUser.DisplayName: @pl.ReopenReason</span>
+                            }
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

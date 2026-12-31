@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Aiursoft.FMC.Services;
 using Aiursoft.FMC.Services.FileStorage;
+using Aiursoft.FMC.Services.Ledger;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Aiursoft.FMC;
@@ -62,6 +63,9 @@ public static class ProgramExtends
         
         var settingsService = services.GetRequiredService<GlobalSettingsService>();
         await settingsService.SeedSettingsAsync();
+
+        var coaSeeder = services.GetRequiredService<ChartOfAccountsSeeder>();
+        await coaSeeder.SeedAsync();
 
         var shouldSeed = await ShouldSeedAsync(db);
         if (!shouldSeed)

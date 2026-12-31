@@ -10,8 +10,13 @@ public class SettingsMap
     public const string ProjectLogo = "ProjectLogo";
     public const string AllowUserAdjustNickname = "Allow_User_Adjust_Nickname";
     public const string Icp = "Icp";
-    public const string DummyNumber = "DummyNumber";
-    public const string DummyChoice = "DummyChoice";
+    public const string ProcurementVarianceAlertPercent = "ProcurementVarianceAlertPercent";
+    public const string TaxpayerStatus = "TaxpayerStatus";
+    public const string EnforceMakerCheckerSeparation = "EnforceMakerCheckerSeparation";
+    public const string OpenAiAgentInstance = "OpenAiAgentInstance";
+    public const string OpenAiAgentModel = "OpenAiAgentModel";
+    public const string OpenAiAgentApiToken = "OpenAiAgentApiToken";
+    public const string OpenAiAgentCustomInstruction = "OpenAiAgentCustomInstruction";
 
     public class FakeLocalizer
     {
@@ -75,24 +80,67 @@ public class SettingsMap
         },
         new GlobalSettingDefinition
         {
-            Key = DummyNumber,
-            Name = Localizer["Dummy Number"],
-            Description = Localizer["A dummy number for testing."],
+            Key = ProcurementVarianceAlertPercent,
+            Name = Localizer["Procurement Variance Alert Threshold (%)"],
+            Description = Localizer["Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)."],
             Type = SettingType.Number,
-            DefaultValue = "0"
+            DefaultValue = "5"
         },
         new GlobalSettingDefinition
         {
-            Key = DummyChoice,
-            Name = Localizer["Dummy Choice"],
-            Description = Localizer["A dummy choice for testing."],
+            Key = TaxpayerStatus,
+            Name = Localizer["Taxpayer Status"],
+            Description = Localizer["Entity VAT taxpayer classification under China's Accounting Standards for Small Enterprises."],
             Type = SettingType.Choice,
-            DefaultValue = "A",
+            DefaultValue = "SmallScale",
             ChoiceOptions = new Dictionary<string, string>
             {
-                { "A", "Option A" },
-                { "B", "Option B" }
+                { "SmallScale", Localizer["Small-Scale Taxpayer"] },
+                { "General", Localizer["General Taxpayer"] }
             }
+        },
+        new GlobalSettingDefinition
+        {
+            Key = EnforceMakerCheckerSeparation,
+            Name = Localizer["Enforce Maker-Checker Separation"],
+            Description = Localizer["When enabled, the accountant posting a voucher must be a different user from the draft creator."],
+            Type = SettingType.Bool,
+            DefaultValue = "False"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentInstance,
+            Name = Localizer["Finance AI Agent Endpoint"],
+            Description = Localizer["Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically."],
+            Type = SettingType.Text,
+            DefaultValue = "",
+            Placeholder = "https://api.openai.com/v1/chat/completions"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentModel,
+            Name = Localizer["Finance AI Agent Model"],
+            Description = Localizer["Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)."],
+            Type = SettingType.Text,
+            DefaultValue = "",
+            Placeholder = "gpt-4o-mini"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentApiToken,
+            Name = Localizer["Finance AI Agent API Token"],
+            Description = Localizer["Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication."],
+            Type = SettingType.Secret,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentCustomInstruction,
+            Name = Localizer["Finance AI Custom Instruction"],
+            Description = Localizer["Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)."],
+            Type = SettingType.Text,
+            DefaultValue = "",
+            Placeholder = Localizer["Prefer concise Chinese summaries with CNY amounts."]
         }
     };
 }

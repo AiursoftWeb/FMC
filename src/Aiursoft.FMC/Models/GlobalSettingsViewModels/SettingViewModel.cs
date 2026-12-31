@@ -31,6 +31,9 @@ public class SettingViewModel
     [Display(Name = "Default Value")]
     public required string DefaultValue { get; set; }
 
+    [Display(Name = "Placeholder")]
+    public string? Placeholder { get; set; }
+
     [Display(Name = "Is Overridden By Config")]
     public bool IsOverriddenByConfig { get; set; }
 

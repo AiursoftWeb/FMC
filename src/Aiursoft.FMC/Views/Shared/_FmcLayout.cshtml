@@ -1,0 +1,66 @@
+@using Aiursoft.FMC.Authorization
+@using Aiursoft.FMC.Configuration
+@using Aiursoft.FMC.Controllers
+@using Aiursoft.FMC.Services
+@using Microsoft.AspNetCore.Authorization
+@inject GlobalSettingsService GlobalSettings
+@inject IAuthorizationService AuthorizationService
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    // ReSharper disable once Razor.LayoutNotResolved
+    Layout = "~/Layout/UiStackLayout.cshtml";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isSimplePage = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+                       || string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase)
+                       || string.Equals(currentController, "Error", StringComparison.OrdinalIgnoreCase);
+    var isStandaloneAgentPage = string.Equals(currentController, "Agent", StringComparison.OrdinalIgnoreCase);
+    var isAuthenticatedBusinessPage = !isSimplePage && User.Identity?.IsAuthenticated == true;
+    var showFloatingAssistant = false;
+    if (isAuthenticatedBusinessPage && !isStandaloneAgentPage)
+    {
+        var canUseAgent = (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanUseFinanceAgent)).Succeeded;
+        if (canUseAgent)
+        {
+            var endpoint = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance);
+            var model = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentModel);
+            showFloatingAssistant = AgentController.IsAgentConfigured(endpoint, model);
+        }
+    }
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section head {
+    @await RenderSectionAsync("head", required: false)
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @await RenderSectionAsync("styles", required: false)
+    @if (showFloatingAssistant)
+    {
+        <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+    }
+}
+@RenderBody()
+@if (isAuthenticatedBusinessPage)
+{
+    <partial name="_AttachmentPreviewDialog" />
+}
+@if (showFloatingAssistant)
+{
+    <partial name="_FinanceAssistantWidget" />
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    @if (isAuthenticatedBusinessPage)
+    {
+        <partial name="_FinanceUiMessages" />
+        <script src="~/scripts/money-input.js" asp-append-version="true"></script>
+        <script src="~/scripts/attachment-preview.js" asp-append-version="true"></script>
+    }
+    @if (showFloatingAssistant)
+    {
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+        <script src="~/scripts/agent-widget.js" asp-append-version="true" defer></script>
+    }
+    @await RenderSectionAsync("scripts", required: false)
+}

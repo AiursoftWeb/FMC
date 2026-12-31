@@ -1,0 +1,127 @@
+@using Aiursoft.FMC.Entities
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.AccountsViewModels.AccountIndexViewModel
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Chart of Accounts"]</h3>
+        <div class="text-muted small">@Localizer["Small Enterprise Accounting Standards statutory baseline (including 2221 tax sub-accounts) plus custom sub-accounts."]</div>
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<div class="card mb-3">
+    <div class="card-header"><h5 class="card-title mb-0">@Localizer["Add Custom Account or Sub-Account"]</h5></div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small">@Localizer["Parent Account (Optional)"]</label>
+                <select name="ParentId" class="form-select form-select-sm">
+                    <option value="">@Localizer["Top-level account"]</option>
+                    @foreach (var acc in Model.Accounts.Where(a => a.ParentId == null))
+                    {
+                        <option value="@acc.Id">@acc.Code — @acc.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">@Localizer["Account Code"]</label>
+                <input name="Code" required maxlength="32" class="form-control form-control-sm" placeholder="222105" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small">@Localizer["Account Name"]</label>
+                <input name="Name" required maxlength="128" class="form-control form-control-sm" placeholder="@Localizer["Sub-account name"]" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">@Localizer["Category (Top-Level)"]</label>
+                <select name="Category" class="form-select form-select-sm">
+                    @foreach (var cat in Enum.GetValues<AccountCategory>())
+                    {
+                        <option value="@cat">@EnumLocalizer.Localize(cat)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small">@Localizer["Normal Balance"]</label>
+                <select name="NormalBalance" class="form-select form-select-sm">
+                    @foreach (var dir in Enum.GetValues<EntryDirection>())
+                    {
+                        <option value="@dir">@EnumLocalizer.Localize(dir)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-auto">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="AllowNegativeBalance" value="true" id="allowNegChk" checked />
+                    <label class="form-check-label small" for="allowNegChk">@Localizer["Allow negative/contra balance"]</label>
+                </div>
+            </div>
+            <div class="col-auto ms-auto">
+                <button type="submit" class="btn btn-sm btn-primary">@Localizer["Add Account"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Code"]</th>
+                    <th>@Localizer["Account Name"]</th>
+                    <th>@Localizer["Category"]</th>
+                    <th>@Localizer["Normal"]</th>
+                    <th>@Localizer["Negative Guard"]</th>
+                    <th>@Localizer["Type"]</th>
+                    <th>@Localizer["Status"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var acc in Model.Accounts)
+                {
+                    <tr class="@(!acc.IsEnabled ? "table-secondary text-muted" : "")">
+                        <td>
+                            @if (acc.ParentId.HasValue)
+                            {
+                                <span class="ms-3 text-muted">↳</span>
+                            }
+                            <strong>@acc.Code</strong>
+                        </td>
+                        <td>@acc.Name</td>
+                        <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(acc.Category)</span></td>
+                        <td class="small">@EnumLocalizer.Localize(acc.NormalBalance)</td>
+                        <td class="small">@(acc.AllowNegativeBalance ? Localizer["Allowed"] : Localizer["Blocked"])</td>
+                        <td class="small">@(acc.IsSystemPreset ? Localizer["Preset"] : Localizer["Custom"])</td>
+                        <td>
+                            @if (acc.IsEnabled)
+                            {
+                                <span class="badge bg-success">@Localizer["Enabled"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@Localizer["Disabled"]</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (!acc.IsSystemPreset)
+                            {
+                                <form asp-action="ToggleEnabled" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@acc.Id" />
+                                    <input type="hidden" name="isEnabled" value="@(!acc.IsEnabled ? "true" : "false")" />
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                        @(acc.IsEnabled ? Localizer["Disable"] : Localizer["Enable"])
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

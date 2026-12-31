@@ -1,0 +1,87 @@
+@using System.Globalization
+@using Aiursoft.FMC.Services
+@inject EnumLocalizer EnumLocalizer
+@model Aiursoft.FMC.Models.ReportsViewModels.TrialBalanceViewModel
+@{
+    var r = Model.Report;
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col">
+        <h3 class="mb-0">@Localizer["Trial Balance & Account Balance Sheet"]</h3>
+        <div class="text-muted small">@Localizer["Derived strictly from posted double-entry vouchers for period {0}.", r.Period]</div>
+    </div>
+    <div class="col-auto d-flex gap-2">
+        <form method="get" asp-action="TrialBalance" class="d-flex gap-2 align-items-center">
+            <input name="period" value="@r.Period" pattern="\d{4}-\d{2}" class="form-control form-control-sm" style="width:120px" />
+            <button type="submit" class="btn btn-sm btn-primary">@Localizer["Query"]</button>
+        </form>
+        @if (Model.CanExport)
+        {
+            <a asp-action="ExportExcel" asp-route-startPeriod="@r.Period" asp-route-endPeriod="@r.Period" class="btn btn-sm btn-outline-success">@Localizer["Export .xlsx"]</a>
+            <a asp-action="ExportAttachmentsZip" asp-route-startPeriod="@r.Period" asp-route-endPeriod="@r.Period" class="btn btn-sm btn-outline-secondary">@Localizer["Attachments .zip"]</a>
+        }
+    </div>
+</div>
+
+@if (TempData["Success"] is string success) { <div class="alert alert-success" role="status">@success</div> }
+@if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+<div class="alert @(r.IsBalanced ? "alert-success" : "alert-danger")" role="status">
+    @if (r.IsBalanced)
+    {
+        <strong>@Localizer["Trial Balance Verified"]:</strong>
+        <span>@Localizer["Period Debit (¥{0}) equals Period Credit (¥{1}), and Ending Debit (¥{2}) equals Ending Credit (¥{3}).", r.TotalPeriodDebit.ToString("N2", CultureInfo.InvariantCulture), r.TotalPeriodCredit.ToString("N2", CultureInfo.InvariantCulture), r.TotalEndingDebit.ToString("N2", CultureInfo.InvariantCulture), r.TotalEndingCredit.ToString("N2", CultureInfo.InvariantCulture)]</span>
+    }
+    else
+    {
+        <strong>@Localizer["Out of Balance"]:</strong>
+        <span>@Localizer["Period Debit ¥{0} vs Period Credit ¥{1}.", r.TotalPeriodDebit.ToString("N2", CultureInfo.InvariantCulture), r.TotalPeriodCredit.ToString("N2", CultureInfo.InvariantCulture)]</span>
+    }
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Localizer["Code"]</th>
+                    <th>@Localizer["Account Name"]</th>
+                    <th>@Localizer["Category"]</th>
+                    <th>@Localizer["Normal"]</th>
+                    <th class="text-end">@Localizer["Opening"]</th>
+                    <th class="text-end">@Localizer["Period Debit"]</th>
+                    <th class="text-end">@Localizer["Period Credit"]</th>
+                    <th class="text-end">@Localizer["Ending"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!r.Rows.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">@Localizer["No posted activity up to this period."]</td></tr>
+                }
+                @foreach (var row in r.Rows)
+                {
+                    <tr>
+                        <td><strong>@row.AccountCode</strong></td>
+                        <td>@row.AccountName</td>
+                        <td><span class="badge bg-light text-dark">@EnumLocalizer.Localize(row.Category)</span></td>
+                        <td class="small">@EnumLocalizer.Localize(row.NormalBalance)</td>
+                        <td class="text-end">¥@row.OpeningBalance.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@row.PeriodDebit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">¥@row.PeriodCredit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end fw-bold">¥@row.EndingBalance.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-light fw-bold">
+                    <td colspan="5" class="text-end">@Localizer["Totals"]</td>
+                    <td class="text-end">¥@r.TotalPeriodDebit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    <td class="text-end">¥@r.TotalPeriodCredit.ToString("N2", CultureInfo.InvariantCulture)</td>
+                    <td class="text-end">@(r.IsBalanced ? Localizer["Balanced"] : Localizer["Imbalanced"])</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
