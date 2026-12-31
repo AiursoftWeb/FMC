@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>Une réponse est déjà en cours pour cette conversation.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>Action rejetée. L&apos;opération a été annulée sans modifier la base de données.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>Terminé.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>Impossible d&apos;appliquer la décision d&apos;approbation.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>Demande d&apos;approbation invalide.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>Veuillez approuver ou rejeter l’action en attente sur la base de données avant d’envoyer un nouveau message.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>Veuillez saisir un message d&apos;au maximum 2000 caractères.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>Veuillez téléverser un fichier de 10 Mo maximum.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>Formats de pièces jointes pris en charge : PDF, OFD, XML (facture électronique chinoise), PNG, JPG, WEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>L&apos;assistant n&apos;a pas pu terminer ce tour. Veuillez réessayer.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>L&apos;assistant a atteint sa limite d&apos;étapes avant de terminer. Envoyez un message de suivi pour continuer.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>L&apos;assistant IA financier n&apos;est pas configuré. Configurez le point de terminaison et le modèle dans les paramètres globaux.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>La requête n&apos;a pas pu être démarrée.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>Cette demande d&apos;approbation a déjà été résolue ou expirée.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>Vos autorisations actuelles ne permettent plus d&apos;exécuter cet outil d&apos;écriture.</value>
+  </data>
+
+</root>

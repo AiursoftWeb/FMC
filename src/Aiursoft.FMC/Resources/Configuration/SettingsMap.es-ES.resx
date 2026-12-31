@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Permitir a los usuarios ajustar su apodo en la página de gestión de perfil.</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Clave de API Bearer para el punto de acceso del Agente de IA. Se almacena cifrada; déjela vacía si el punto de acceso no requiere autenticación.</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL de inicio de la marca</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Número de prueba</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>Aplicar la separación entre creador y revisor</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>Clasificación de la entidad como contribuyente del IVA según las Normas Contables de China para Pequeñas Empresas.</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>Token de API del agente de IA de finanzas</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>Endpoint del Agente de IA de Finanzas</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>Modelo del Agente de IA de Finanzas</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Instrucción personalizada de IA de finanzas</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>URL completa de chat completions compatible con OpenAI, incluida /v1/chat/completions (p. ej., https://api.openai.com/v1/chat/completions o http://localhost:11434/v1/chat/completions). Si introduce una URL que termina en /v1, se añade /chat/completions automáticamente.</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>Contribuyente general</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Número ICP</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>Identificador del modelo disponible en el punto de acceso del agente de IA configurado (p. ej., gpt-4o-mini, deepseek-chat o qwen2.5:14b).</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>Orientación opcional complementaria de estilo o política que se añade al prompt del sistema del asistente de IA de FMC (no puede invalidar las restricciones de solo borrador o RBAC).</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>Umbral porcentual sobre el pronóstico presupuestado o el precio unitario que activa una alerta de anomalía en las adquisiciones del proyecto (predeterminado: 5 %).</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>Preferir resúmenes en chino concisos con importes en CNY.</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>Umbral de alerta de desviación de adquisiciones (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logotipo del proyecto</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nombre del proyecto</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>Contribuyente de pequeña escala</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>Estado del contribuyente</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>El número de licencia ICP para usuarios de China continental. Déjelo en blanco para ocultarlo.</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>El nombre del proyecto mostrado en la interfaz de usuario.</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>Cuando está activado, el contable que registra el comprobante debe ser un usuario distinto del creador del borrador.</value>
   </data>
 
 </root>
