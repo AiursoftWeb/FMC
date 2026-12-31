@@ -275,21 +275,46 @@ public sealed class FinanceAgentToolCatalog(
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "query_accounting_regulations",
-                    "Look up authoritative, fixed-version Chinese Accounting Standards for Small Enterprises and PRC tax regulation clauses (original statutory texts and citations).",
+                    "Look up authoritative, fixed-version Chinese Accounting Standards for Small Enterprises and PRC tax regulation clauses (original statutory texts and citations). Supports lookup by exact clauseId, keyword query, or listIndex=true to browse all available topics (such as depreciation timing, revenue recognition & customer advances, WIP-to-COGS matching, employee welfare, advertising & promotion, VAT, prepaid rent, and entertainment rules).",
                     JObject.Parse("""
                     {
                       "type": "object",
                       "properties": {
-                        "clauseId": { "type": "string", "description": "Optional exact clause ID (e.g. CN-VAT-2016-22, CN-ASBE-SE-ART43, CN-CIT-ART60)." },
-                        "query": { "type": "string", "description": "Optional keyword or topic query (e.g. 增值税, 业务招待费, 预付房租, 固定资产折旧, 差旅)." }
+                        "clauseId": { "type": "string", "description": "Optional exact clause ID (e.g. CN-ASBE-SE-ART30, CN-CIT-ART40, CN-CIT-ART44, CN-ASBE-SE-ART59)." },
+                        "query": { "type": "string", "description": "Optional keyword or topic query (e.g. 折旧 当月, 预收账款 定金, 职工福利, 广告 宣传, 结转 成本)." },
+                        "listIndex": { "type": "boolean", "description": "When true, returns the compact index of all registered regulation topics without full clause bodies." }
                       }
                     }
                     """)),
                 (args, _) =>
                 {
+                    var listIndex = args.Value<bool?>("listIndex") ?? false;
+                    if (listIndex)
+                    {
+                        var index = ChinaAccountingRegulationRegistry.GetCatalogIndex();
+                        return Task.FromResult(JToken.FromObject(new
+                        {
+                            registryVersion = ChinaAccountingRegulationRegistry.RegistryVersion,
+                            totalClauses = index.Count,
+                            availableIndex = index
+                        }));
+                    }
+
                     var clauseId = args.Value<string>("clauseId");
                     var queryText = args.Value<string>("query");
                     var matched = ChinaAccountingRegulationRegistry.Search(clauseId, queryText);
+                    if (matched.Count == 0)
+                    {
+                        return Task.FromResult(JToken.FromObject(new
+                        {
+                            registryVersion = ChinaAccountingRegulationRegistry.RegistryVersion,
+                            count = 0,
+                            clauses = Array.Empty<object>(),
+                            hint = "No direct match found. Review availableIndex below and re-query by clauseId or topic keyword.",
+                            availableIndex = ChinaAccountingRegulationRegistry.GetCatalogIndex()
+                        }));
+                    }
+
                     return Task.FromResult(JToken.FromObject(new
                     {
                         registryVersion = ChinaAccountingRegulationRegistry.RegistryVersion,
@@ -465,7 +490,12 @@ public sealed class FinanceAgentToolCatalog(
                     var date = DateOnly.TryParse(args.Value<string>("voucherDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
                         ? parsed
                         : ChinaCalendar.Today();
-                    var draft = await periodClosing.GenerateProjectCogsCarryForwardDraftAsync(args.Value<int>("projectTagId"), date, userContext.UserId, ct);
+                    var draft = await periodClosing.GenerateProjectCogsCarryForwardDraftAsync(
+                        args.Value<int>("projectTagId"),
+                        date,
+                        userContext.UserId,
+                        ct,
+                        sourceType: VoucherSourceType.AiDraft);
                     if (draft is null)
                     {
                         return JToken.FromObject(new { created = false, message = "No remaining 4001 WIP balance to carry forward." });
@@ -476,6 +506,7 @@ public sealed class FinanceAgentToolCatalog(
                         voucherId = draft.Id,
                         wordNo = draft.WordNo,
                         status = draft.Status.ToString(),
+                        sourceType = draft.SourceType.ToString(),
                         detailUrl = $"/Vouchers/Details/{draft.Id}"
                     });
                 }));
@@ -758,13 +789,20 @@ public sealed class FinanceAgentToolCatalog(
                     var date = DateOnly.TryParse(args.Value<string>("deliveryDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
                         ? parsed
                         : ChinaCalendar.Today();
-                    var res = await assetService.DeliverToProjectAsync(args.Value<int>("assetId"), args.Value<int>("projectTagId"), date, userContext.UserId, ct);
+                    var res = await assetService.DeliverToProjectAsync(
+                        args.Value<int>("assetId"),
+                        args.Value<int>("projectTagId"),
+                        date,
+                        userContext.UserId,
+                        ct,
+                        sourceType: VoucherSourceType.AiDraft);
                     return JToken.FromObject(new
                     {
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
                         detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null
                     });
                 }));
@@ -797,13 +835,15 @@ public sealed class FinanceAgentToolCatalog(
                         args.Value<decimal?>("residualValue") ?? 0m,
                         date,
                         userContext.UserId,
-                        ct);
+                        ct,
+                        sourceType: VoucherSourceType.AiDraft);
                     return JToken.FromObject(new
                     {
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
                         detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
                         warnings = res.Warnings
                     });
@@ -837,13 +877,15 @@ public sealed class FinanceAgentToolCatalog(
                         userContext.UserId,
                         args.Value<decimal?>("disposalProceeds") ?? 0m,
                         args.Value<decimal?>("disposalVatAmount") ?? 0m,
-                        ct);
+                        ct,
+                        sourceType: VoucherSourceType.AiDraft);
                     return JToken.FromObject(new
                     {
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
+                        sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
                         detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
                         warnings = res.Warnings
                     });

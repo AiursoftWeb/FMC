@@ -20,7 +20,7 @@ public sealed class ExamRunnerTests
     public void LiveSuiteLoadsCleanlyWithAllThreeDimensionsAndValidRegexes()
     {
         var scenarios = ScenarioLoader.Load(LiveScenarios);
-        Assert.AreEqual(12, scenarios.Count);
+        Assert.AreEqual(14, scenarios.Count);
         Assert.IsTrue(scenarios.All(scenario => scenario.Turns.All(turn => turn.Replay.Count == 0)));
         Assert.IsTrue(scenarios.All(scenario =>
             scenario.Turns.SelectMany(turn => turn.Assertions)

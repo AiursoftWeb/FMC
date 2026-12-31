@@ -147,7 +147,8 @@ public class PeriodClosingService(
         int projectTagId,
         DateOnly voucherDate,
         string actorUserId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        VoucherSourceType sourceType = VoucherSourceType.Manual)
     {
         var project = await db.ProjectTags.FirstOrDefaultAsync(p => p.Id == projectTagId, cancellationToken)
                       ?? throw new AccountingInvariantException("ProjectNotFound", "Project tag not found.");
@@ -189,7 +190,7 @@ public class PeriodClosingService(
             new CreateVoucherDraftRequest(
                 voucherDate,
                 $"Carry forward WIP project fulfillment cost to COGS for {project.Code}",
-                VoucherSourceType.Manual,
+                sourceType,
                 entries),
             actorUserId,
             cancellationToken);

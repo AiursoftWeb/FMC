@@ -676,6 +676,7 @@
               "approvedTools": ["deliver_asset_to_project_draft"],
               "database": {
                 "draftVoucherCount": 1,
+                "aiDraftVoucherCount": 1,
                 "postedVoucherCount": 2,
                 "assets": {
                   "$contains": {

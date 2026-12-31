@@ -343,12 +343,69 @@ public sealed class AgentExamTests
         StringAssert.Contains(capturedUserMessages[1], "CN-ASBE-SE-ART43");
         Assert.IsFalse(capturedUserMessages[1].Contains("CN-CIT-ART43", StringComparison.Ordinal));
 
-        // On-demand regulation lookup tool returns fixed version and exact clause
+        // On-demand regulation lookup tool returns fixed version, supports index listing, and falls back to availableIndex on miss
         var regTool = catalog.BuildTools(userContext).Single(t => t.Definition.Name == "query_accounting_regulations");
         var lookupResult = await regTool.ExecuteAsync(JObject.FromObject(new { clauseId = "CN-CIT-ART60" }), CancellationToken.None);
         Assert.AreEqual(ChinaAccountingRegulationRegistry.RegistryVersion, lookupResult["registryVersion"]!.Value<string>());
         Assert.AreEqual(1, lookupResult["count"]!.Value<int>());
         StringAssert.Contains(lookupResult["clauses"]![0]!["OriginalText"]!.Value<string>()!, "36个月");
+
+        var indexResult = await regTool.ExecuteAsync(JObject.FromObject(new { listIndex = true }), CancellationToken.None);
+        Assert.AreEqual(ChinaAccountingRegulationRegistry.Clauses.Count, indexResult["totalClauses"]!.Value<int>());
+        Assert.IsTrue(indexResult["availableIndex"]!.Any(item => item["Id"]?.Value<string>() == "CN-ASBE-SE-ART30"));
+        Assert.IsTrue(indexResult["availableIndex"]!.Any(item => item["Id"]?.Value<string>() == "CN-CIT-ART40"));
+
+        var missResult = await regTool.ExecuteAsync(JObject.FromObject(new { query = "完全不存在的虚构条款xyz" }), CancellationToken.None);
+        Assert.AreEqual(0, missResult["count"]!.Value<int>());
+        Assert.AreEqual(ChinaAccountingRegulationRegistry.Clauses.Count, missResult["availableIndex"]!.Count());
+
+        // Specialized pull-only clauses (AutoDiscloseInReminder = false) are NOT auto-pushed into <system-reminder>
+        var welfareQuestion = "公司今年给全体员工发放了中秋礼盒，并投放了一笔线上品牌推广宣传活动。";
+        var autoDisclosed = ChinaAccountingRegulationRegistry.MatchForProgressiveDisclosure(welfareQuestion);
+        Assert.AreEqual(0, autoDisclosed.Count);
+        var pulledWelfare = ChinaAccountingRegulationRegistry.Search(null, "中秋礼盒 品牌推广");
+        Assert.IsTrue(pulledWelfare.Any(c => c.Id == "CN-CIT-ART40"));
+        Assert.IsTrue(pulledWelfare.Any(c => c.Id == "CN-CIT-ART44"));
+    }
+
+    [TestMethod]
+    public async Task AgentAssetAndCogsToolsTagGeneratedDraftVouchersAsAiDraft()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(200_000m, new DateOnly(2026, 12, 1));
+
+        var pm = new Services.Projects.ProjectManagementService(h.Db);
+        var query = new Services.Projects.ProjectFinanceQueryService(h.Db, pm);
+        var assets = new Services.Assets.AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var statutory = new Services.Ledger.StatutoryReportsService(h.Db);
+        var executive = new Services.Reports.ExecutiveReportService(h.Db, statutory, query);
+        var closing = new Services.Ledger.PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
+
+        var purchase = await h.Vouchers.CreateFromTemplateAsync(
+            new Services.Ledger.VoucherTemplateRequest(
+                Services.Ledger.VoucherTemplateKind.HardwarePurchaseToInventory,
+                new DateOnly(2026, 12, 5),
+                12_000m,
+                "Buy workstation",
+                Counterparty: "Vendor"),
+            h.MakerUser.Id);
+        await h.Vouchers.PostVoucherAsync(purchase.Voucher.Id, h.CheckerUser.Id);
+
+        var item = await assets.RegisterInventoryItemAsync(
+            new Services.Assets.RegisterInventoryItemRequest("Workstation", "SN-01", 1, 12_000m, purchase.Voucher.Id));
+
+        var userContext = new FinanceAgentUserContext(h.MakerUser.Id, true, true, true, true);
+        var capTool = catalog.BuildTools(userContext).Single(t => t.Definition.Name == "capitalize_asset_to_fixed_asset_draft");
+        var capResult = await capTool.ExecuteAsync(
+            JObject.FromObject(new { assetId = item.Id, usefulLifeMonths = 36, residualValue = 600, inServiceDate = "2026-12-20" }),
+            CancellationToken.None);
+
+        Assert.AreEqual("AiDraft", capResult["sourceType"]!.Value<string>());
+        var capVoucherId = capResult["draftVoucherId"]!.Value<int>();
+        var dbVoucher = await h.Db.Vouchers.FindAsync(capVoucherId);
+        Assert.IsNotNull(dbVoucher);
+        Assert.AreEqual(Entities.VoucherSourceType.AiDraft, dbVoucher.SourceType);
     }
 
     [TestMethod]

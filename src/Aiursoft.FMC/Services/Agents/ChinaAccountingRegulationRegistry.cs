@@ -6,15 +6,23 @@ public sealed record AccountingRegulationClause(
     string Citation,
     string EffectiveDate,
     string OriginalText,
-    IReadOnlyList<string> Keywords);
+    IReadOnlyList<string> Keywords,
+    bool AutoDiscloseInReminder = true);
+
+public sealed record AccountingRegulationIndexItem(
+    string Id,
+    string Topic,
+    string Citation,
+    string EffectiveDate);
 
 /// <summary>
 /// Immutable, versioned registry of authoritative Chinese accounting standards and tax regulation texts
-/// used for progressive disclosure via ephemeral turn-level &lt;system-reminder&gt; blocks and on-demand lookup.
+/// used for tiered progressive disclosure: high-risk daily rules via ephemeral turn-level &lt;system-reminder&gt;
+/// blocks (Push), and full statutory lookup via query_accounting_regulations (Pull).
 /// </summary>
 public static class ChinaAccountingRegulationRegistry
 {
-    public const string RegistryVersion = "CN-FMC-REG-2026.1";
+    public const string RegistryVersion = "CN-FMC-REG-2026.2";
 
     public static IReadOnlyList<AccountingRegulationClause> Clauses { get; } =
     [
@@ -68,7 +76,7 @@ public static class ChinaAccountingRegulationRegistry
 
         new(
             Id: "CN-CIT-ART60",
-            Topic: "fixed_asset_depreciation_and_lifecycle",
+            Topic: "fixed_asset_depreciation_minimum_life",
             Citation: "《中华人民共和国企业所得税法实施条例》第六十条 及 《小企业会计准则》第二十七条至第三十四条",
             EffectiveDate: "2025-01-20",
             OriginalText: "除国务院财政、税务主管部门另有规定外，固定资产计算折旧的最低年限如下：（一）房屋、建筑物，为20年；（二）飞机、火车、轮船、机器、机械和其他生产设备，为10年；（三）与生产经营活动有关的器具、工具、家具等，为5年（60个月）；（四）飞机、火车、轮船以外的运输工具，为4年（48个月）；（五）电子设备，为3年（36个月）。固定资产处置、报废应通过“1606 固定资产清理”核算。",
@@ -88,13 +96,67 @@ public static class ChinaAccountingRegulationRegistry
             Citation: "《小企业会计准则—会计科目、主要账务处理和财务报表》（财会〔2011〕17号）",
             EffectiveDate: "2013-01-01",
             OriginalText: "“2241 其他应付款”核算小企业除应付票据、应付账款、预收账款、应付职工薪酬、应交税费、应付利息等以外的其他各项应付、暂收的款项（含员工个人垫付待报销款项）；“2211 应付职工薪酬”专用于核算应付给职工的各种薪酬，二者法定名称与核算范围应严格区分。",
-            Keywords: ["垫付", "报销", "其他应付款", "2241", "2211", "工资", "薪酬", "advance", "reimburse", "payroll"])
+            Keywords: ["垫付", "报销", "其他应付款", "2241", "2211", "工资", "薪酬", "advance", "reimburse", "payroll"]),
+
+        // Specialized clauses kept out of default <system-reminder> push to avoid context bloat;
+        // retrieved on-demand via query_accounting_regulations (Pull).
+        new(
+            Id: "CN-ASBE-SE-ART30",
+            Topic: "fixed_asset_depreciation_start_stop_timing",
+            Citation: "《小企业会计准则》（财会〔2011〕17号）第三十条",
+            EffectiveDate: "2013-01-01",
+            OriginalText: "小企业应当按月计提折旧，当月增加的固定资产，当月不计提折旧，从下月起计提折旧；当月减少的固定资产，当月仍计提折旧，从下月起不计提折旧。固定资产的折旧方法一经确定，不得随意变更。",
+            Keywords: ["折旧", "当月", "下月", "次月", "起提", "停提", "转固", "投入使用", "depreciation", "timing"],
+            AutoDiscloseInReminder: false),
+
+        new(
+            Id: "CN-ASBE-SE-ART59",
+            Topic: "revenue_recognition_and_customer_advances",
+            Citation: "《小企业会计准则》（财会〔2011〕17号）第五十九条及应用指南",
+            EffectiveDate: "2013-01-01",
+            OriginalText: "小企业通常应当在发出商品且收到货款或取得收款权利时，确认销售商品收入；销售商品采用预收款方式的，在发出商品时确认收入。尚未交付商品或完成验收前提前收到的客户定金或预收款，应计入“2203 预收账款”（负债类科目），不得提前确认“5001 主营业务收入”。",
+            Keywords: ["预收", "定金", "订金", "收入确认", "交付", "验收", "2203", "5001", "advance", "deposit", "revenue"],
+            AutoDiscloseInReminder: false),
+
+        new(
+            Id: "CN-ASBE-SE-ART64",
+            Topic: "project_wip_cost_and_cogs_matching",
+            Citation: "《小企业会计准则》（财会〔2011〕17号）第六十四条及成本配比原则",
+            EffectiveDate: "2013-01-01",
+            OriginalText: "小企业为履行项目合同发生的直接材料、硬件交付及外包实施成本，归集于“4001 生产成本（项目履约成本）”；在项目交付验收并确认相应“5001 主营业务收入”时，应当按照配比原则将对应的未结转成本结转计入“5401 主营业务成本”。",
+            Keywords: ["履约成本", "结转", "主营业务成本", "4001", "5401", "配比", "wip", "cogs"],
+            AutoDiscloseInReminder: false),
+
+        new(
+            Id: "CN-CIT-ART40",
+            Topic: "cit_employee_welfare_deduction_limit",
+            Citation: "《中华人民共和国企业所得税法实施条例》第四十条",
+            EffectiveDate: "2025-01-20",
+            OriginalText: "企业发生的职工福利费支出，不超过工资薪金总额14%的部分，准予扣除。超过14%的部分属于永久性差异，不得在以后纳税年度结转扣除。",
+            Keywords: ["职工福利", "福利费", "中秋", "月饼", "过节", "礼盒", "节日", "14%", "welfare", "gift"],
+            AutoDiscloseInReminder: false),
+
+        new(
+            Id: "CN-CIT-ART44",
+            Topic: "cit_advertising_and_promotion_deduction_limit",
+            Citation: "《中华人民共和国企业所得税法实施条例》第四十四条",
+            EffectiveDate: "2025-01-20",
+            OriginalText: "企业发生的符合条件的广告费和业务宣传费支出，除国务院财政、税务主管部门另有规定外，不超过当年销售（营业）收入15%的部分，准予扣除；超过部分，准予在以后纳税年度结转扣除。",
+            Keywords: ["广告", "宣传", "推广", "品牌", "广宣", "营销", "15%", "advertising", "promotion"],
+            AutoDiscloseInReminder: false)
     ];
 
+    public static IReadOnlyList<AccountingRegulationIndexItem> GetCatalogIndex() =>
+        Clauses
+            .Select(c => new AccountingRegulationIndexItem(c.Id, c.Topic, c.Citation, c.EffectiveDate))
+            .ToArray();
+
     /// <summary>
-    /// Selects the most relevant fixed-version statutory clauses for progressive disclosure in the current turn.
+    /// Selects the most relevant high-frequency statutory clauses for progressive disclosure in the current turn.
+    /// Specialized clauses (AutoDiscloseInReminder = false) are intentionally omitted from automatic push
+    /// and remain available via query_accounting_regulations (Pull).
     /// </summary>
-    public static IReadOnlyList<AccountingRegulationClause> MatchForProgressiveDisclosure(string? userInput, int maxClauses = 4)
+    public static IReadOnlyList<AccountingRegulationClause> MatchForProgressiveDisclosure(string? userInput, int maxClauses = 5)
     {
         if (string.IsNullOrWhiteSpace(userInput) || maxClauses <= 0)
         {
@@ -102,6 +164,7 @@ public static class ChinaAccountingRegulationRegistry
         }
 
         return Clauses
+            .Where(clause => clause.AutoDiscloseInReminder)
             .Select(clause => new
             {
                 Clause = clause,
@@ -116,7 +179,7 @@ public static class ChinaAccountingRegulationRegistry
     }
 
     /// <summary>
-    /// On-demand search for the query_accounting_regulations tool.
+    /// On-demand search for the query_accounting_regulations tool across all registered statutory clauses.
     /// </summary>
     public static IReadOnlyList<AccountingRegulationClause> Search(string? clauseId, string? query)
     {
@@ -133,8 +196,9 @@ public static class ChinaAccountingRegulationRegistry
             return Clauses;
         }
 
-        var tokens = query.Trim()
-            .Split([' ', '　', ',', '，', '、', ';', '；'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var trimmedQuery = query.Trim();
+        var tokens = trimmedQuery
+            .Split([' ', '　', ',', '，', '、', ';', '；', '/', '|'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (tokens.Length == 0)
         {
             return Clauses;
@@ -145,12 +209,12 @@ public static class ChinaAccountingRegulationRegistry
             {
                 Clause = clause,
                 Score = tokens.Sum(token =>
-                    (clause.Id.Contains(token, StringComparison.OrdinalIgnoreCase) ? 3 : 0) +
-                    (clause.Topic.Contains(token, StringComparison.OrdinalIgnoreCase) ? 2 : 0) +
-                    (clause.Citation.Contains(token, StringComparison.OrdinalIgnoreCase) ? 2 : 0) +
+                    (clause.Id.Contains(token, StringComparison.OrdinalIgnoreCase) ? 4 : 0) +
+                    (clause.Topic.Contains(token, StringComparison.OrdinalIgnoreCase) ? 3 : 0) +
+                    (clause.Citation.Contains(token, StringComparison.OrdinalIgnoreCase) ? 3 : 0) +
                     (clause.OriginalText.Contains(token, StringComparison.OrdinalIgnoreCase) ? 2 : 0) +
                     (clause.Keywords.Any(k => k.Contains(token, StringComparison.OrdinalIgnoreCase) ||
-                                              token.Contains(k, StringComparison.OrdinalIgnoreCase)) ? 1 : 0))
+                                              token.Contains(k, StringComparison.OrdinalIgnoreCase)) ? 3 : 0))
             })
             .Where(item => item.Score > 0)
             .OrderByDescending(item => item.Score)

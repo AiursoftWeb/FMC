@@ -75,7 +75,8 @@ public class AssetRegisterService(
         int projectTagId,
         DateOnly deliveryDate,
         string actorUserId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        VoucherSourceType sourceType = VoucherSourceType.Manual)
     {
         var item = await db.AssetRegisterItems
                        .Include(a => a.StateChangedVoucher)
@@ -109,7 +110,7 @@ public class AssetRegisterService(
             new CreateVoucherDraftRequest(
                 deliveryDate,
                 $"Deliver hardware '{item.Name}' (x{item.Quantity}) to project {project.Code}",
-                VoucherSourceType.Manual,
+                sourceType,
                 [
                     new(cogsAcc.Id, EntryDirection.Debit, totalCost, project.Id, project.CustomerName, null, null, $"[Asset#{item.Id}] COGS for {item.Name}"),
                     new(invAcc.Id, EntryDirection.Credit, totalCost, project.Id, project.CustomerName, null, null, $"[Asset#{item.Id}] Inventory relief for {item.Name}")
@@ -130,7 +131,8 @@ public class AssetRegisterService(
         decimal residualValue,
         DateOnly inServiceDate,
         string actorUserId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        VoucherSourceType sourceType = VoucherSourceType.Manual)
     {
         var item = await db.AssetRegisterItems
                        .Include(a => a.StateChangedVoucher)
@@ -170,7 +172,7 @@ public class AssetRegisterService(
             new CreateVoucherDraftRequest(
                 inServiceDate,
                 $"Capitalize self-use fixed asset '{item.Name}' (x{item.Quantity})",
-                VoucherSourceType.Manual,
+                sourceType,
                 [
                     new(accounts[StandardAccountCodes.FixedAssets].Id, EntryDirection.Debit, originalCost, item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Fixed asset capitalization: {item.Name}"),
                     new(accounts[StandardAccountCodes.Inventory].Id, EntryDirection.Credit, originalCost, item.ProjectTagId, null, null, null, $"[Asset#{item.Id}] Inventory transfer to fixed asset: {item.Name}")
@@ -203,7 +205,8 @@ public class AssetRegisterService(
         string actorUserId,
         decimal disposalProceeds = 0m,
         decimal disposalVatAmount = 0m,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        VoucherSourceType sourceType = VoucherSourceType.Manual)
     {
         if (disposalProceeds < 0m || disposalVatAmount < 0m || disposalVatAmount > disposalProceeds)
         {
@@ -327,7 +330,7 @@ public class AssetRegisterService(
             new CreateVoucherDraftRequest(
                 disposalDate,
                 $"Dispose fixed asset '{item.Name}' (x{item.Quantity})",
-                VoucherSourceType.Manual,
+                sourceType,
                 entries),
             actorUserId,
             cancellationToken);

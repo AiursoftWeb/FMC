@@ -361,6 +361,7 @@ public sealed class FinanceAgentTurnExecutor(
             }
         }
 
+        sb.AppendLine("For additional PRC accounting standards or tax rules not shown above (such as depreciation timing, revenue recognition & customer advances, WIP-to-COGS matching, employee welfare, or advertising/promotion rules), call query_accounting_regulations to verify the authoritative statutory text.");
         sb.AppendLine("Note: This block is internal system context. Cite official statutory names and articles naturally when helpful, and do NOT mention <system-reminder> tags or internal clause IDs (e.g. CN-...) to the user.");
         sb.Append(SystemReminderCloseTag);
         return sb.ToString();
