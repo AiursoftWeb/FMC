@@ -244,19 +244,26 @@ public class ViewModelArgsInjector(
         var suppportedCultures = Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures
             .Select(c => new LanguageSelection
             {
-                Link = $"/Culture/Set?culture={c.Key}&returnUrl={context.Request.Path}",
+                Culture = c.Key,
                 Name = c.Value // 中文 - 中国
             })
             .ToArray();
 
+        // Do not reflect untrusted query strings (e.g. rejected returnUrl values) back into error pages.
+        var cultureReturnUrl = context.Request.Path.StartsWithSegments("/Error", StringComparison.OrdinalIgnoreCase)
+            ? context.Request.Path.Value ?? "/"
+            : $"{context.Request.Path}{context.Request.QueryString}";
+
         // ReSharper disable once RedundantNameQualifier
         toInject.Navbar.LanguagesDropdown = new LanguagesDropdownViewModel
         {
+            SetCultureEndpoint = "/Culture/Set",
+            ReturnUrl = cultureReturnUrl,
             Languages = suppportedCultures,
             SelectedLanguage = new LanguageSelection
             {
-                Name = Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures[currentCulture ?? "en-US"],
-                Link = "#",
+                Culture = currentCulture ?? "en-US",
+                Name = Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures[currentCulture ?? "en-US"]
             }
         };
 
