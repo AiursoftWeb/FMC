@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>이 대화에 대한 응답이 이미 진행 중입니다.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>동작이 거부되었습니다. 데이터베이스가 수정되지 않은 상태로 작업이 취소되었습니다.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>완료되었습니다.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>승인 결정을 적용하지 못했습니다.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>유효하지 않은 승인 요청입니다.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>새로운 메시지를 보내기 전에 보류 중인 데이터베이스 작업을 승인하거나 거부하십시오.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>최대 2000자의 메시지를 입력하십시오.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>최대 10MB까지의 파일을 업로드해 주세요.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>지원되는 첨부 파일 형식: PDF, OFD, XML(중국 전자 세금계산서), PNG, JPG, WEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>어시스턴트가 이 턴을 완료하지 못했습니다. 다시 시도해 주세요.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>어시스턴트가 완료 전에 단계 제한에 도달했습니다. 계속하려면 후속 메시지를 보내세요.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>재무 AI 어시스턴트가 구성되어 있지 않습니다. 전역 설정에서 엔드포인트와 모델을 구성하세요.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>요청을 시작할 수 없습니다.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>이 승인 요청은 이미 처리되었거나 만료되었습니다.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>현재 권한으로는 이 쓰기 도구를 실행할 수 없습니다.</value>
+  </data>
+
+</root>

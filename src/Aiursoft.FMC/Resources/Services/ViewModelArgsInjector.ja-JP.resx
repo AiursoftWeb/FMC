@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>AIアシスタント</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>アクセスが拒否されました</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -42,6 +45,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>不正なリクエスト</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>貸借対照表</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>キャッシュランウェイ &amp; 経営陣</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>アバターを変更</value>
   </data>
@@ -50,6 +59,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>プロフィール変更</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>勘定科目表</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>ログインするにはクリック</value>
@@ -81,17 +93,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>ユーザー編集</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>証憑下書きの編集</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>エラー</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>経営判断</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>機能</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>財務</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>財務AIアシスタント</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>グローバル設定</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>ハードウェア・固定資産</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>ホーム</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>損益計算書</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>インデックス</value>
@@ -101,6 +131,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>内部サーバーエラー</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>仕訳帳と伝票</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>ロックアウト</value>
@@ -114,8 +147,20 @@
   <data name="Manage" xml:space="preserve">
     <value>管理</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>給与明細の管理</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>マイ給与明細</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>新規手動伝票下書き</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>見つかりません</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>給与</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>権限の詳細</value>
@@ -132,8 +177,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>プロフィール設定</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>プロジェクト詳細</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>プロジェクト財務ダッシュボード</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>プロジェクト運用</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>プロジェクトポートフォリオ</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>簡易伝票テンプレート</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>売掛金・買掛金</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>登録</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>レポートとコンプライアンス</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>ロール詳細</value>
@@ -156,6 +222,9 @@
   <data name="Template" xml:space="preserve">
     <value>テンプレート</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>貸借対照表</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>権限がありません</value>
   </data>
@@ -164,6 +233,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>ユーザー</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>証憑詳細</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>伝票日誌</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>証憑・レビューキュー</value>
   </data>
 
 </root>

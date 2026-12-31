@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>อนุญาตให้ผู้ใช้ปรับชื่อเล่นของตนเองได้ในหน้าจัดการโปรไฟล์</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>คีย์ API แบบ Bearer สำหรับจุดปลายทาง AI Agent เก็บอย่างเข้ารหัส; ปล่อยว่างไว้หากจุดปลายทางไม่ต้องการการยืนยันตัวตน</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL หน้าหลักของแบรนด์</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>หมายเลขตัวอย่าง</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>บังคับใช้การแยกบทบาทผู้ทำรายการ-ผู้ตรวจสอบ (Maker-Checker)</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>การจำแนกสถานะผู้เสียภาษีมูลค่าเพิ่มของหน่วยงานตามมาตรฐานการบัญชีสำหรับวิสาหกิจขนาดเล็กของจีน</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>โทเคน API ของ AI Agent การเงิน</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>จุดเชื่อมต่อเอเจนต์ AI ด้านการเงิน</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>โมเดล AI Agent ด้านการเงิน</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>คำสั่งกำหนดเอง AI ด้านการเงิน</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>URL เต็มสำหรับ chat completions ที่เข้ากันได้กับ OpenAI ซึ่งรวมถึง /v1/chat/completions (เช่น https://api.openai.com/v1/chat/completions หรือ http://localhost:11434/v1/chat/completions) หากป้อน URL ที่ลงท้ายด้วย /v1 ระบบจะเติม /chat/completions ให้โดยอัตโนมัติ</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>ผู้เสียภาษีแบบทั่วไป</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>เลขที่ ICP</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>ตัวระบุโมเดลที่มีใช้งานได้ที่ AI Agent Endpoint ที่กำหนดค่าไว้ (เช่น gpt-4o-mini, deepseek-chat หรือ qwen2.5:14b)</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>คำแนะนำเพิ่มเติมแบบไม่บังคับเกี่ยวกับรูปแบบหรือนโยบายที่เพิ่มเข้าไปใน system prompt ของผู้ช่วย AI ของ FMC (ไม่สามารถลบล้าง guardrails แบบ Draft-Only หรือ RBAC ได้)</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>เกณฑ์เปอร์เซ็นต์ที่สูงกว่าประมาณการงบประมาณหรือราคาต่อหน่วยซึ่งจะทำให้เกิดการแจ้งเตือนความผิดปกติในการจัดซื้อจัดจ้างของโครงการ (ค่าเริ่มต้น: 5%)</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>โปรดสรุปเป็นภาษาจีนอย่างกระชับ พร้อมระบุจำนวนเงินเป็น CNY</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>เกณฑ์แจ้งเตือนความแปรปรวนของการจัดซื้อจัดจ้าง (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>โลโก้โครงการ</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>ชื่อโปรเจกต์</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>ผู้เสียภาษีขนาดเล็ก</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>สถานะผู้เสียภาษี</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>หมายเลขใบอนุญาต ICP สำหรับผู้ใช้ในแผ่นดินใหญ่จีน ปล่อยว่างไว้เพื่อซ่อน</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>ชื่อโปรเจกต์ที่แสดงในหน้าแสดงผล</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>เมื่อเปิดใช้งาน บัญชีที่บันทึกใบแจ้งหนี้ต้องเป็นผู้ใช้คนละคนกับผู้สร้างฉบับร่าง</value>
   </data>
 
 </root>

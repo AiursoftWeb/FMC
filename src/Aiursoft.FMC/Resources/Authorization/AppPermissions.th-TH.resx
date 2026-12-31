@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>เพิ่มผู้ใช้ใหม่</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>อนุญาตให้เข้าถึงสลิปเงินเดือนที่เป็นความลับและรายการสมุดรายวันเงินเดือนของพนักงานรายบุคคล</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>อนุญาตให้กำหนดหรือลบบทบาทสำหรับผู้ใช้ใดๆ</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>อนุญาตให้สร้างและแก้ไขใบสำคัญบัญชีฉบับร่าง รวมถึงอัปโหลดไฟล์แนบหลักฐานต้นฉบับ</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>อนุญาตให้สร้างและอัปเดตแท็กโครงการ รายการงบประมาณฐาน และงบประมาณคาดการณ์ฉบับแก้ไข</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>อนุญาตให้สร้างใบจ่ายเงินเดือนรายเดือนที่เป็นความลับ และสร้างใบสั่งจ่ายใบแจ้งหนี้และใบจ่ายเงินเดือนสะสมที่เป็นสินทรัพย์ถาวรฉบับร่าง</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>อนุญาตให้ดาวน์โหลดสมุดบัญชี Excel ประจำงวด (.xlsx) และไฟล์แนบเอกสารต้นฉบับแบบอัด (.zip)</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>อนุญาตให้แก้ไขชื่อบทบาทและสิทธิ์ที่กำหนดให้</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>อนุญาตให้แก้ไขรายละเอียดผู้ใช้ เช่น อีเมลและบทบาท และยังสามารถรีเซ็ตรหัสผ่านของผู้ใช้ได้</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>อนุญาตให้บันทึกใบสำคัญที่ยังไม่สมบูรณ์ลงสู่บัญชีใหญ่ กลับรายการใบสำคัญที่บันทึกแล้ว และปิดงวดบัญชี</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>อนุญาตให้สอบถามตัวชี้วัดทางการเงินของโครงการและสร้างใบรับ-ส่งเงินฉบับร่างผ่านผู้ช่วย AI</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>อนุญาตให้ลงทะเบียนฮาร์ดแวร์ในสต็อก จัดส่งรายการไปยังโครงการ ยืนยันสินทรัพย์ถาวร และสร้างร่างค่าเสื่อมราคา</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>อนุญาตให้ผู้ดูแลการเงินระดับอาวุโสเปิดใช้งานรอบการบัญชีที่เคยถูกล็อกไว้แล้วอีกครั้ง</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>อนุญาตให้ลบบทบาทออกอย่างถาวร</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>อนุญาตให้ดูและแก้ไขการตั้งค่าส่วนกลางของแอปพลิเคชัน</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>อนุญาตให้ดูพอร์ตโฟลิโอการเงินของโครงการ แดชบอร์ดรายโครงการ และการติดตามลูกหนี้/เจ้าหนี้/เงินล่วงหน้า</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>อนุญาตให้ดูข้อมูลและการตั้งค่าระดับระบบ</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>อนุญาตให้ดูแดชบอร์ดการตัดสินใจของซีอีโอ ตัวชี้วัดกระแสเงินสด (Cash Runway) และเครื่องมือ AI สำหรับผู้บริหาร</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>อนุญาตให้ดูลำดับชั้นแผนผังบัญชี เพิ่มบัญชีย่อยแบบกำหนดเอง และสลับบัญชีที่ไม่ได้ตั้งค่าไว้ล่วงหน้า</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>อนุญาตให้ดูแดชบอร์ดงานหลังบ้านและจัดการงานต่างๆ</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>อนุญาตให้ดูรายการบทบาทและสิทธิ์ที่กำหนดให้</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>อนุญาตให้ดูงบดุลตามข้อกำหนดทางกฎหมาย งบกำไรขาดทุน งบดุล และสมุดรายวันบันทึก</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>กำหนดบทบาทให้ผู้ใช้</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>สร้างใบสำคัญชั่วคราว</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>ลบบทบาท</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>แก้ไขข้อมูลผู้ใช้</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>ส่งออกชุดตรวจสอบความสอดคล้อง</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>ให้สิทธิ์ในการสร้างบทบาทใหม่</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>ให้สิทธิ์ในการรีสตาร์ทอินสแตนซ์แอปพลิเคชัน อาจทำให้เกิดการขัดจังหวะในการให้บริการ แต่การตั้งค่าและแคชทั้งหมดจะถูกโหลดใหม่</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>จัดการแผนผังบัญชี</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>จัดการใบเงินเดือนลับ</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>จัดการการตั้งค่าส่วนกลาง</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>จัดการฮาร์ดแวร์และสินทรัพย์ถาวร</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>จัดการโครงการและงบประมาณ</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>บันทึกและกลับรายการใบสำคัญ</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>อ่านสิทธิ์</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>รีบูตแอปนี้</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>เปิดใช้งานงวดบัญชีที่ปิดแล้ว</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>ใช้งานผู้ช่วย AI ด้านการเงิน</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>ดูงานเบื้องหลัง</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>ดูข้อมูลเงินเดือนที่เป็นความลับ</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>ดูแดชบอร์ดเงินสดผู้บริหาร</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>ดูการเงินโครงการ</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>ดูรายงานทางการเงินตามกฎหมาย</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>ดูบริบทของระบบ</value>

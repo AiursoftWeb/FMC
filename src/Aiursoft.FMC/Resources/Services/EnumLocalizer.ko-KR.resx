@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>AI 초안</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>자산</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>은행 거래 내역서</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>완료됨</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>계약서</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>비용</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>대부</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>차변</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>프로젝트 납품됨</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>감가상각</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>처분됨</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>초안</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>자본</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>비용</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>유형자산</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>하드웨어</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>재고 보유</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>내부</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>세금계산서</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>인건비</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>리드</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>부채</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>수동</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>외주</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>급여</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>전기됨</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>영수증</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>매출</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>반전</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>반전됨</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>출장</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>수주</value>
+  </data>
+
+</root>

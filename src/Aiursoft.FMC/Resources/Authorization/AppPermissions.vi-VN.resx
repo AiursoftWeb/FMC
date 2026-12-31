@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Thêm Người Dùng Mới</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Cho phép truy cập bảng lương bảo mật và các dòng sổ cái lương của từng nhân viên.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Cho phép gán hoặc gỡ bỏ vai trò cho bất kỳ người dùng nào.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Cho phép tạo và chỉnh sửa phiếu kế toán nháp và tải lên các tệp đính kèm chứng từ gốc.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Cho phép tạo và cập nhật thẻ dự án, các dòng ngân sách cơ sở và các bản sửa đổi ngân sách dự báo.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Cho phép tạo bảng lương hàng tháng bảo mật và tạo bản nháp chứng từ dự phòng và chi trả lương đã vốn hóa.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Cho phép tải xuống sổ cái Excel theo kỳ (.xlsx) và các tệp lưu trữ đính kèm chứng từ gốc (.zip).</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Cho phép sửa đổi tên vai trò và các quyền đã được gán.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Cho phép sửa đổi thông tin chi tiết của người dùng như email và vai trò, đồng thời có thể đặt lại mật khẩu người dùng.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Cho phép đăng ký các chứng từ nháp vào sổ cái, đảo ngược các chứng từ đã đăng ký và khóa các kỳ kế toán.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Cho phép truy vấn các chỉ số tài chính dự án và tạo phiếu kế toán nháp thông qua trợ lý AI.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Cho phép đăng ký phần cứng tồn kho, bàn giao thiết bị cho dự án, ghi tăng tài sản cố định và tạo nháp khấu hao.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Cho phép các quản trị viên tài chính cấp cao mở lại một kỳ kế toán đã bị khóa trước đó.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Cho phép xóa vĩnh viễn các vai trò.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Cho phép xem và chỉnh sửa cài đặt toàn cục của ứng dụng.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Cho phép xem danh mục tài chính dự án, bảng điều khiển của từng dự án, và theo dõi phải thu/phải trả/tạm ứng.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Cho phép xem thông tin và cài đặt ở cấp hệ thống.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>Cho phép xem bảng điều khiển ra quyết định dành cho CEO, các chỉ số dòng tiền khả dụng và công cụ AI dành cho lãnh đạo.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Cho phép xem hệ thống phân cấp Sổ cái, thêm tài khoản con tùy chỉnh và bật/tắt các tài khoản không mặc định.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Cho phép xem bảng điều khiển công việc nền và quản lý các công việc.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Cho phép xem danh sách các vai trò và quyền đã được gán cho chúng.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Cho phép xem Bảng cân đối tài khoản pháp định, Báo cáo kết quả kinh doanh, Bảng cân đối kế toán và Sổ đăng ký chứng từ.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Gán Vai trò cho Người dùng</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Tạo Bản Nháp Chứng Từ</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Xóa Vai trò</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Chỉnh sửa Thông tin Người dùng</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Xuất khẩu Gói Kiểm toán Tuân thủ</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Cấp quyền tạo vai trò mới.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Cấp quyền khởi động lại phiên bản ứng dụng. Có thể gây ra gián đoạn về tính khả dụng nhưng tất cả cài đặt và bộ nhớ đệm sẽ được tải lại.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Quản lý Hệ thống tài khoản kế toán</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Quản lý Bảng lương bảo mật</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Quản lý Cài đặt Toàn cục</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Quản lý Phần cứng và Tài sản cố định</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Quản lý Dự án và Ngân sách</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Đăng ký và Hoàn hủy Chứng từ</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Xem Quyền</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Khởi Động Lại Ứng Dụng Này</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Mở lại kỳ kế toán đã khóa</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Sử dụng Trợ lý AI Tài chính</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Xem các nhiệm vụ nền</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>Xem bảng lương bảo mật</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>Xem Bảng điều khiển dòng tiền của Ban điều hành</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>Xem Tài chính Dự án</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>Xem Báo cáo Tài chính Pháp định</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>Xem Ngữ cảnh Hệ thống</value>
