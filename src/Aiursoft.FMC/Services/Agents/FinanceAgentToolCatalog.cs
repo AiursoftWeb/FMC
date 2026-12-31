@@ -361,7 +361,7 @@ public sealed class FinanceAgentToolCatalog(
             tools.Add(new DelegateAgentTool(
                 new ToolDefinition(
                     "create_voucher_draft",
-                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Requires explicit user approval before writing to the database. Returns voucher WordNo, Id, and any duplicate invoice warnings.",
+                    "Create a DRAFT double-entry voucher using a standard template (always SourceType=AiDraft, Status=Draft; NEVER posts to the ledger). Requires explicit user approval before writing to the database. Returns voucher WordNo, Id, persisted double-entry lines (entries), and any duplicate invoice warnings.",
                     JObject.Parse("""
                     {
                       "type": "object",
@@ -369,6 +369,7 @@ public sealed class FinanceAgentToolCatalog(
                       "properties": {
                         "template": {
                           "type": "string",
+                          "description": "Accounting voucher template. Choose strictly by transaction economics: ProjectRevenueRecognition (recognize revenue: Dr 1122 AR / Cr 5001 Revenue [+ 2221/222102 VAT]); CustomerCollection (receive customer cash: Dr 1002 Bank / Cr 1122 AR); PreSalesReimbursement (record incurred business/sales/admin/travel/entertainment expense reimbursement — use paidByEmployeeAdvance=true when paid personally by an employee: Dr Expense e.g. 5601/560101/5602 / Cr 2241 Other Payables or 1002 Bank); PrepaidRentUpfront (prepay office rent: Dr 1123 <=1yr or 1801 >1yr / Cr 1002 Bank); PrepaidRentAmortization (monthly rent amortization: Dr 5602 / Cr 1123 or 1801); HardwarePurchaseToInventory (purchase hardware into stock: Dr 1405 [+ 222101 VAT if deductible] / Cr 1002 Bank); SupplierPrepayment (prepay supplier: Dr 1123 / Cr 1002); SupplierInvoiceOffset (book supplier invoice & offset prepayment: Dr 4001 or 1405 [+ 222101] / Cr 1123 + 2202); SupplierFinalPayment (pay open supplier payable: Dr 2202 / Cr 1002); EmployeeReimbursementSettlement (ONLY when the company later pays bank cash to settle an ALREADY-BOOKED 2241 employee payable: Dr 2241 Other Payables / Cr 1002 Bank — NEVER use this to record a new expense or employee advance).",
                           "enum": [
                             "ProjectRevenueRecognition",
                             "CustomerCollection",
@@ -392,11 +393,11 @@ public sealed class FinanceAgentToolCatalog(
                         "invoiceNo": { "type": "string" },
                         "taxAmount": { "type": "number", "description": "Optional VAT amount in CNY when splitting VAT (gross total = amount + taxAmount). Leave 0/omitted when VAT is not deductible or not split." },
                         "prepaymentOffsetAmount": { "type": "number" },
-                        "paidByEmployeeAdvance": { "type": "boolean" },
+                        "paidByEmployeeAdvance": { "type": "boolean", "description": "For PreSalesReimbursement: true when an employee paid personally and should be credited in 2241 Other Payables; false when paid directly from 1002 Bank." },
                         "chargeToInventory": { "type": "boolean" },
                         "isLongTermOverOneYear": { "type": "boolean", "description": "For prepaid rent: true only when amortization term exceeds 1 year (1801); false uses 1123." },
                         "isInputVatDeductible": { "type": "boolean", "description": "True ONLY for General Taxpayer holding a legally deductible VAT special invoice (never true for catering, hospitality, welfare, or Small-Scale Taxpayers)." },
-                        "expenseAccountCode": { "type": "string", "description": "Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales expenses." },
+                        "expenseAccountCode": { "type": "string", "description": "For PreSalesReimbursement only: Expense/Cost account code, e.g. 560101 (Sales Entertainment) or 560201 (Admin Entertainment) for business meals, 5601 for general sales expenses, 5602 for admin expenses." },
                         "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat. Omit if no file was uploaded." },
                         "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment. Omit if no file was uploaded." },
                         "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"], "description": "Only provide when attachmentStoragePath is set." }
@@ -408,12 +409,27 @@ public sealed class FinanceAgentToolCatalog(
                 {
                     if (!Enum.TryParse<VoucherTemplateKind>(args.Value<string>("template"), true, out var template))
                     {
-                        return JToken.FromObject(new { error = "Unsupported template name." });
+                        return JToken.FromObject(new { errorCode = "UnsupportedTemplate", error = "Unsupported template name." });
+                    }
+
+                    var paidByEmployeeAdvance = args.Value<bool?>("paidByEmployeeAdvance") ?? false;
+                    var isInputVatDeductible = args.Value<bool?>("isInputVatDeductible") ?? false;
+                    var expenseAccountCode = CleanOptionalText(args.Value<string>("expenseAccountCode"));
+
+                    // Fail-closed guard against silently booking Dr 2241 / Cr 1002 when caller intended an expense reimbursement draft.
+                    if (template == VoucherTemplateKind.EmployeeReimbursementSettlement &&
+                        (expenseAccountCode is not null || paidByEmployeeAdvance || isInputVatDeductible))
+                    {
+                        return JToken.FromObject(new
+                        {
+                            errorCode = "TemplateParameterMismatch",
+                            error = "EmployeeReimbursementSettlement ONLY settles an already-booked 2241 payable via bank payment (Dr 2241 / Cr 1002) and cannot take expenseAccountCode, paidByEmployeeAdvance=true, or isInputVatDeductible=true. To record an incurred expense paid personally by an employee (Dr Expense / Cr 2241 Other Payables), use template='PreSalesReimbursement' with paidByEmployeeAdvance=true."
+                        });
                     }
 
                     if (!DateOnly.TryParse(args.Value<string>("voucherDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var voucherDate))
                     {
-                        return JToken.FromObject(new { error = "Invalid voucherDate. Expected YYYY-MM-DD." });
+                        return JToken.FromObject(new { errorCode = "InvalidVoucherDate", error = "Invalid voucherDate. Expected YYYY-MM-DD." });
                     }
 
                     DateOnly? dueDate = DateOnly.TryParse(args.Value<string>("dueDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDue) ? parsedDue : null;
@@ -428,11 +444,11 @@ public sealed class FinanceAgentToolCatalog(
                         InvoiceNo: CleanOptionalText(args.Value<string>("invoiceNo")),
                         TaxAmount: args.Value<decimal?>("taxAmount") ?? 0m,
                         PrepaymentOffsetAmount: args.Value<decimal?>("prepaymentOffsetAmount") ?? 0m,
-                        PaidByEmployeeAdvance: args.Value<bool?>("paidByEmployeeAdvance") ?? false,
+                        PaidByEmployeeAdvance: paidByEmployeeAdvance,
                         ChargeToInventory: args.Value<bool?>("chargeToInventory") ?? false,
                         IsLongTermOverOneYear: args.Value<bool?>("isLongTermOverOneYear") ?? false,
-                        IsInputVatDeductible: args.Value<bool?>("isInputVatDeductible") ?? false,
-                        ExpenseAccountCode: CleanOptionalText(args.Value<string>("expenseAccountCode")),
+                        IsInputVatDeductible: isInputVatDeductible,
+                        ExpenseAccountCode: expenseAccountCode,
                         EmployeeReimbursementPayee: CleanOptionalText(args.Value<string>("employeeReimbursementPayee")),
                         SourceType: VoucherSourceType.AiDraft);
 
@@ -458,15 +474,19 @@ public sealed class FinanceAgentToolCatalog(
                         allWarnings.AddRange(attWarnings);
                     }
 
+                    var persistedEntries = await LoadVoucherEntriesPayloadAsync(result.Voucher.Id, ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         voucherId = result.Voucher.Id,
                         wordNo = result.Voucher.WordNo,
                         status = result.Voucher.Status.ToString(),
                         sourceType = result.Voucher.SourceType.ToString(),
                         detailUrl = $"/Vouchers/Details/{result.Voucher.Id}",
+                        entries = persistedEntries,
                         attachedFileName,
-                        warnings = allWarnings
+                        warnings = allWarnings,
+                        nextStep = "Draft voucher is already approved and saved in the database. It now awaits accountant review and posting."
                     });
                 }));
 
@@ -500,14 +520,18 @@ public sealed class FinanceAgentToolCatalog(
                     {
                         return JToken.FromObject(new { created = false, message = "No remaining 4001 WIP balance to carry forward." });
                     }
+                    var entries = await LoadVoucherEntriesPayloadAsync(draft.Id, ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         created = true,
                         voucherId = draft.Id,
                         wordNo = draft.WordNo,
                         status = draft.Status.ToString(),
                         sourceType = draft.SourceType.ToString(),
-                        detailUrl = $"/Vouchers/Details/{draft.Id}"
+                        detailUrl = $"/Vouchers/Details/{draft.Id}",
+                        entries,
+                        nextStep = "COGS carry-forward draft is already approved and saved in the database. It now awaits accountant review and posting."
                     });
                 }));
         }
@@ -554,6 +578,7 @@ public sealed class FinanceAgentToolCatalog(
                         ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         projectTagId = created.Id,
                         created.Code,
                         created.Name,
@@ -613,6 +638,7 @@ public sealed class FinanceAgentToolCatalog(
                         ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         projectTagId = updated.Id,
                         updated.Code,
                         updated.Name,
@@ -658,6 +684,7 @@ public sealed class FinanceAgentToolCatalog(
                         ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         budgetLineId = line.Id,
                         line.ProjectTagId,
                         Category = line.Category.ToString(),
@@ -688,6 +715,7 @@ public sealed class FinanceAgentToolCatalog(
                     var lockedCount = await projectManagement.LockBaselineAsync(projectId, ct);
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         projectTagId = projectId,
                         lockedLinesCount = lockedCount,
                         dashboardUrl = $"/Projects/Dashboard/{projectId}"
@@ -729,7 +757,7 @@ public sealed class FinanceAgentToolCatalog(
                         userContext.UserId,
                         expectedProjectTagId: null,
                         cancellationToken: ct);
-                    return JToken.FromObject(new { revisionId = rev.Id, rev.ProjectBudgetLineId, rev.DeltaAmount, rev.Reason });
+                    return JToken.FromObject(new { approvedAndSaved = true, revisionId = rev.Id, rev.ProjectBudgetLineId, rev.DeltaAmount, rev.Reason });
                 }));
         }
 
@@ -765,7 +793,7 @@ public sealed class FinanceAgentToolCatalog(
                             args.Value<int>("purchaseVoucherId"),
                             args.Value<int?>("projectTagId")),
                         ct);
-                    return JToken.FromObject(new { assetId = asset.Id, asset.Name, State = asset.State.ToString(), asset.Quantity, asset.UnitCost });
+                    return JToken.FromObject(new { approvedAndSaved = true, assetId = asset.Id, asset.Name, State = asset.State.ToString(), asset.Quantity, asset.UnitCost });
                 }));
 
             tools.Add(new DelegateAgentTool(
@@ -796,14 +824,20 @@ public sealed class FinanceAgentToolCatalog(
                         userContext.UserId,
                         ct,
                         sourceType: VoucherSourceType.AiDraft);
+                    var entries = res.GeneratedDraftVoucher is not null
+                        ? await LoadVoucherEntriesPayloadAsync(res.GeneratedDraftVoucher.Id, ct)
+                        : null;
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
                         sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
-                        detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null
+                        detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
+                        entries,
+                        nextStep = "COGS delivery draft voucher is already approved and saved in the database. Asset state updates to DeliveredToProject upon accountant posting."
                     });
                 }));
 
@@ -837,15 +871,21 @@ public sealed class FinanceAgentToolCatalog(
                         userContext.UserId,
                         ct,
                         sourceType: VoucherSourceType.AiDraft);
+                    var entries = res.GeneratedDraftVoucher is not null
+                        ? await LoadVoucherEntriesPayloadAsync(res.GeneratedDraftVoucher.Id, ct)
+                        : null;
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
                         sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
                         detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
-                        warnings = res.Warnings
+                        entries,
+                        warnings = res.Warnings,
+                        nextStep = "Fixed-asset capitalization draft voucher is already approved and saved in the database. Asset state updates to FixedAsset upon accountant posting."
                     });
                 }));
 
@@ -879,20 +919,46 @@ public sealed class FinanceAgentToolCatalog(
                         args.Value<decimal?>("disposalVatAmount") ?? 0m,
                         ct,
                         sourceType: VoucherSourceType.AiDraft);
+                    var entries = res.GeneratedDraftVoucher is not null
+                        ? await LoadVoucherEntriesPayloadAsync(res.GeneratedDraftVoucher.Id, ct)
+                        : null;
                     return JToken.FromObject(new
                     {
+                        approvedAndSaved = true,
                         assetId = res.Asset.Id,
                         state = res.Asset.State.ToString(),
                         draftVoucherId = res.GeneratedDraftVoucher?.Id,
                         wordNo = res.GeneratedDraftVoucher?.WordNo,
                         sourceType = res.GeneratedDraftVoucher?.SourceType.ToString(),
                         detailUrl = res.GeneratedDraftVoucher is not null ? $"/Vouchers/Details/{res.GeneratedDraftVoucher.Id}" : null,
-                        warnings = res.Warnings
+                        entries,
+                        warnings = res.Warnings,
+                        nextStep = "Fixed-asset disposal draft voucher is already approved and saved in the database. Asset state updates to Disposed upon accountant posting."
                     });
                 }));
         }
 
         return tools;
+    }
+
+    private async Task<object[]> LoadVoucherEntriesPayloadAsync(int voucherId, CancellationToken cancellationToken)
+    {
+        var lines = await db.VoucherEntries
+            .AsNoTracking()
+            .Include(e => e.Account)
+            .Where(e => e.VoucherId == voucherId)
+            .OrderBy(e => e.LineNo)
+            .Select(e => new
+            {
+                direction = e.Direction.ToString(),
+                accountCode = e.Account.Code,
+                accountName = e.Account.Name,
+                amount = e.Amount,
+                counterparty = e.Counterparty,
+                invoiceNo = e.InvoiceNo
+            })
+            .ToArrayAsync(cancellationToken);
+        return lines.Cast<object>().ToArray();
     }
 
     private static string? CleanOptionalText(string? raw)

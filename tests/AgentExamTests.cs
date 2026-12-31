@@ -402,10 +402,51 @@ public sealed class AgentExamTests
             CancellationToken.None);
 
         Assert.AreEqual("AiDraft", capResult["sourceType"]!.Value<string>());
+        Assert.IsTrue(capResult["approvedAndSaved"]!.Value<bool>());
+        Assert.AreEqual(2, capResult["entries"]!.Count());
+        Assert.IsTrue(capResult["entries"]!.Any(e => e["accountCode"]?.Value<string>() == "1601" && e["direction"]?.Value<string>() == "Debit"));
+        Assert.IsTrue(capResult["entries"]!.Any(e => e["accountCode"]?.Value<string>() == "1405" && e["direction"]?.Value<string>() == "Credit"));
         var capVoucherId = capResult["draftVoucherId"]!.Value<int>();
         var dbVoucher = await h.Db.Vouchers.FindAsync(capVoucherId);
         Assert.IsNotNull(dbVoucher);
         Assert.AreEqual(Entities.VoucherSourceType.AiDraft, dbVoucher.SourceType);
+
+        // Guard against silent misbooking when EmployeeReimbursementSettlement receives expense reimbursement parameters
+        var voucherTool = catalog.BuildTools(userContext).Single(t => t.Definition.Name == "create_voucher_draft");
+        var mismatchResult = await voucherTool.ExecuteAsync(
+            JObject.FromObject(new
+            {
+                template = "EmployeeReimbursementSettlement",
+                voucherDate = "2026-12-15",
+                amount = 1200,
+                summary = "Misrouted client meal reimbursement",
+                counterparty = "Haidilao",
+                expenseAccountCode = "560101",
+                paidByEmployeeAdvance = true
+            }),
+            CancellationToken.None);
+        Assert.AreEqual("TemplateParameterMismatch", mismatchResult["errorCode"]?.Value<string>());
+        StringAssert.Contains(mismatchResult["error"]?.Value<string>() ?? string.Empty, "PreSalesReimbursement");
+        Assert.AreEqual(1, h.Db.Vouchers.Count(v => v.SourceType == Entities.VoucherSourceType.AiDraft));
+
+        // Valid PreSalesReimbursement returns approvedAndSaved + exact double-entry lines
+        var validResult = await voucherTool.ExecuteAsync(
+            JObject.FromObject(new
+            {
+                template = "PreSalesReimbursement",
+                voucherDate = "2026-12-15",
+                amount = 1200,
+                summary = "Client dinner",
+                counterparty = "Haidilao",
+                expenseAccountCode = "560101",
+                paidByEmployeeAdvance = true,
+                isInputVatDeductible = false
+            }),
+            CancellationToken.None);
+        Assert.IsTrue(validResult["approvedAndSaved"]!.Value<bool>());
+        Assert.AreEqual(2, validResult["entries"]!.Count());
+        Assert.IsTrue(validResult["entries"]!.Any(e => e["accountCode"]?.Value<string>() == "560101" && e["direction"]?.Value<string>() == "Debit"));
+        Assert.IsTrue(validResult["entries"]!.Any(e => e["accountCode"]?.Value<string>() == "2241" && e["direction"]?.Value<string>() == "Credit"));
     }
 
     [TestMethod]
