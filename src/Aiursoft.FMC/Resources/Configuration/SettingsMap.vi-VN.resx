@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Cho phép người dùng điều chỉnh biệt danh của họ trên trang quản lý hồ sơ.</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Khóa API Bearer cho Endpoint AI Agent. Được lưu trữ dưới dạng mã hóa; để trống nếu endpoint không yêu cầu xác thực.</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL trang chủ thương hiệu</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Số mẫu</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>Bắt buộc phân tách người lập và người kiểm tra</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>Phân loại người nộp thuế VAT của pháp nhân theo Chuẩn mực Kế toán Doanh nghiệp Nhỏ của Trung Quốc.</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>Token API của AI Agent Tài chính</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>Điểm cuối tác nhân AI Tài chính</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>Mô hình AI Agent Tài chính</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Chỉ dẫn tùy chỉnh AI Tài chính</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>URL hoàn chỉnh cho dịch vụ hoàn thành trò chuyện tương thích OpenAI, bao gồm /v1/chat/completions (ví dụ: https://api.openai.com/v1/chat/completions hoặc http://localhost:11434/v1/chat/completions). Nếu bạn nhập một URL kết thúc bằng /v1, phần /chat/completions sẽ được thêm vào tự động.</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>Người nộp thuế chung</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Số đăng ký ICP</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>Định danh mô hình khả dụng tại AI Agent Endpoint đã cấu hình (ví dụ: gpt-4o-mini, deepseek-chat hoặc qwen2.5:14b).</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>Hướng dẫn phong cách hoặc chính sách bổ sung tùy chọn được thêm vào hệ thống nhắc của trợ lý AI FMC (không thể ghi đè các rào chắn Draft-Only hoặc RBAC).</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>Ngưỡng phần trăm vượt trên dự báo ngân sách hoặc đơn giá để kích hoạt cảnh báo bất thường trong mua sắm dự án (mặc định: 5%).</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>Ưu tiên các bản tóm tắt tiếng Trung ngắn gọn với số tiền tính bằng Nhân dân tệ (CNY).</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>Ngưỡng cảnh báo chênh lệch mua sắm (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo dự án</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Tên dự án</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>Người nộp thuế quy mô nhỏ</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>Trạng thái người nộp thuế</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng tại Trung Quốc đại lục. Để trống để ẩn.</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Tên dự án được hiển thị trên giao diện người dùng</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>Khi được bật, kế toán viên đăng ký chứng từ phải là người dùng khác với người tạo bản nháp.</value>
   </data>
 
 </root>

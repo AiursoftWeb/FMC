@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>Kỳ kế toán {0} đã được mở lại.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>Kỳ kế toán {0} đã được khóa.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>Đã liên kết tệp đính kèm với phiếu kế toán nháp.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>Nhắc nhở tuân thủ: chứng từ {0} đã được hạch toán mà không có hóa đơn gốc, sao kê ngân hàng hoặc hợp đồng đính kèm.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>Đã tạo chứng từ đảo chiều {0}.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>Đã xóa phiếu kế toán dự thảo.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>Đã tạo phiếu dự thảo {0}. Vui lòng xem lại chi tiết và gửi để kế toán ghi sổ.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>Phiếu kế toán nháp {0} đã được cập nhật.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>Đã tạo phiếu kế toán dự thảo thủ công {0}.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>Vui lòng nhập ít nhất hai dòng hợp lệ với số tiền dương.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>Vui lòng tải lên tệp đính kèm trước khi lưu.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Chứng từ đã đăng ký hoặc đã đảo chiều là bất biến. Sử dụng chức năng đảo chiều chứng từ để sửa lỗi.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Các bản nháp khấu hao do hệ thống tạo ra không thể chỉnh sửa thủ công. Hãy xóa bản nháp hoặc điều chỉnh thẻ tài sản thay vào đó.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>Chứng từ {0} đã được hạch toán vào sổ cái.</value>
+  </data>
+
+</root>

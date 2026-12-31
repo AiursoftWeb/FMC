@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>Một phản hồi đang được xử lý cho cuộc trò chuyện này.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>Hành động bị từ chối. Thao tác đã bị hủy mà không làm thay đổi cơ sở dữ liệu.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>Đã hoàn thành.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>Không thể áp dụng quyết định phê duyệt.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>Yêu cầu phê duyệt không hợp lệ.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>Vui lòng phê duyệt hoặc từ chối hành động cơ sở dữ liệu đang chờ xử lý trước khi gửi tin nhắn mới.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>Vui lòng nhập tin nhắn có tối đa 2000 ký tự.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>Vui lòng tải lên tệp có dung lượng tối đa 10 MB.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>Các định dạng tệp đính kèm được hỗ trợ: PDF, OFD, XML (hóa đơn điện tử Trung Quốc), PNG, JPG, WEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>Trợ lý không thể hoàn thành lượt này. Vui lòng thử lại.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>Trợ lý đã đạt đến giới hạn số bước trước khi hoàn thành. Hãy gửi một tin nhắn tiếp theo để tiếp tục.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>Trợ lý AI tài chính chưa được cấu hình. Hãy cấu hình Endpoint và Model trong Cài đặt chung.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>Không thể bắt đầu yêu cầu.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>Yêu cầu phê duyệt này đã được xử lý hoặc đã hết hạn.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>Quyền hiện tại của bạn không còn cho phép thực thi công cụ ghi này.</value>
+  </data>
+
+</root>

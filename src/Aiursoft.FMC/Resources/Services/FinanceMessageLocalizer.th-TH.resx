@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>มีใบสั่งจ่ายเงินเดือนสำหรับงวดนี้แล้ว</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>จำเป็นต้องระบุเหตุผลสำหรับการปรับปรุงประมาณการงบประมาณทุกครั้ง</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>จำเป็นต้องระบุเหตุผลเมื่อเปิดใช้งานงวดบัญชีที่ปิดแล้ว</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>ต้องระบุเหตุผลในการกลับรายการ</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>ใบสำคัญหักล้างไม่สามารถถูกหักล้างได้อีกครั้ง</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>มีใบนำส่งกองทุนประกันสังคมและกองทุนที่อยู่อาศัยสำหรับงวดนี้อยู่แล้ว</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>ใบนำส่งต้องมีรายการอย่างน้อยสองรายการก่อนการบันทึกบัญชี</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>รหัสบัญชี</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>ชื่อบัญชี</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>รหัสบัญชีนี้มีอยู่alreadyแล้ว</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>รหัสบัญชีและชื่อเป็นข้อมูลที่จำเป็น</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>รหัสบัญชีสามารถประกอบด้วยตัวเลข ตัวอักษร จุด หรือขีดกลางเท่านั้น</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>เจ้าหนี้การค้า</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>ลูกหนี้การค้า</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>ค่าเสื่อมราคาสะสมหรือค่าตัดจำหน่ายสะสมต้องไม่เกินฐานค่าเสื่อมราคาของสินทรัพย์</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>ต้นทุนต่อหน่วยของฮาร์ดแวร์จริง (¥{0}) เกินราคาต่อหน่วยที่วางงบประมาณไว้ (¥{1}) ไป {2}%</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>ต้นทุนโครงการจริง (¥{0}) เกินงบประมาณที่คาดการณ์ไว้ (¥{1}) คิดเป็น {2}%</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>บวก: รายได้ที่ไม่ใช่รายได้จากการดำเนินงาน</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>สลิปเงินเดือนทั้งหมดสำหรับงวดดังกล่าวต้องมีใบสำคัญรับทราบล่วงหน้า (accrual voucher) ที่ถูกบันทึกแล้ว ก่อนการจ่ายเงินเดือนหรือการส่งเงิน</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>สินทรัพย์</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>ต้องมีการบันทึกรายการใบสำคัญอย่างน้อยหนึ่งรายการ</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>เส้นทางไฟล์แนบต้องอยู่ในโฟลเดอร์ย่อย Vault เฉพาะของใบสำคัญนี้เท่านั้น</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>เอกสารแนบ</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>สมดุล (ถูกต้อง)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>งบดุล</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>ตรวจ</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>ไม่สามารถปิดเดือนธันวาคมได้หากยังคงมียอดคงเหลือกำไรขาดทุนที่ยังไม่ปิดอยู่ กรุณาบันทึกรายการปิดงบกำไรขาดทุนสิ้นงวดไปยังบัญชี 3103 ก่อน</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>ไม่สามารถปิดงวดบัญชีได้หากยังมีใบสำคัญรับ-จ่ายฉบับร่างที่ยังไม่ได้ลงบัญชี กรุณาบันทึกหรือลบฉบับร่างทั้งหมดก่อน</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>ไม่สามารถปิดงวดบัญชียุคนี้ได้ในขณะที่งวดก่อนหน้าซึ่งมีใบสำคัญยังเปิดอยู่ กรุณาปิดงวดบัญชีตามลำดับเวลา</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>ไม่สามารถยกเลิกการแปลงสินทรัพย์เป็นทุนของสินทรัพย์ที่จำหน่ายแล้ว กรุณายกเลิกการจำหน่ายก่อน</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>ไม่สามารถกลับรายการทุนได้ขณะที่มีการบันทึกค่าเสื่อมราคาแล้ว กรุณากลับรายการคูปองค่าเสื่อมราคาก่อน</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>ไม่สามารถย้อนกลับค่าเสื่อมราคาของสินทรัพย์ที่จำหน่ายแล้วได้ กรุณาย้อนกลับรายการจำหน่ายก่อน</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>หมวดหมู่</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>คู่สัญญา</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>เครดิต</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>วันที่</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>เดบิต</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>ยอดรวมเดบิตต้องเท่ากับยอดรวมเครดิตอย่างเคร่งครัดและมีค่ามากกว่าศูนย์</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>การหักค่าเสื่อมราคาสำหรับสินทรัพย์นี้ในช่วงเวลาที่เลือกได้ถูกจัดทำหรือบันทึกแล้ว</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>ใบสำคัญชั่วคราวยังไม่ได้บันทึกบัญชี; แก้ไขหรือลบใบสำคัญชั่วคราวโดยตรง</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>ตรวจพบไฟล์แนบซ้ำ (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>ตรวจพบหมายเลขใบแจ้งหนี้ซ้ำ: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>การแบ่งสัดส่วนการแปลงเป็นสินทรัพย์แต่ละรายการต้องมีโครงการที่ถูกต้องและสัดส่วนระหว่าง 0 ถึง 1</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>เงินเดือนพนักงานค้างจ่าย</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>ยอดคงเหลือสิ้นงวด ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>เครดิตปลายงวด</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>ยอดคงเหลือเดบิต</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>ส่วนทุน</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>จำนวนเงินของรายการใบสำคัญทุกรายการต้องมากกว่าศูนย์อย่างเด็ดขาด</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>การจำหน่ายสินทรัพย์ถาวร</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>สินทรัพย์ถาวร (มูลค่าสุทธิ)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>งบกำไรขาดทุน</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>สินทรัพย์ไม่มีตัวตน (สุทธิ)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>การเปลี่ยนสถานะวงจรชีวิตของสินทรัพย์ฮาร์ดแวร์ไม่ถูกต้อง</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>สินค้าคงคลัง &amp; ต้นทุนโครงการระหว่างก่อสร้าง</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>เลขที่ใบแจ้งหนี้</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>หัก: ค่าใช้จ่ายในการบริหาร</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>หัก: ค่าใช้จ่ายทางการเงิน</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>หัก: ภาษีเงินได้</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>ลบ: ค่าใช้จ่ายที่ไม่ใช่การดำเนินงานหลัก</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>หัก: ต้นทุนจากการดำเนินงาน</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>หัก: ค่าใช้จ่ายในการขาย</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>หัก: ภาษีและเงินสมทบ</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>หนี้สิน</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>รายการย่อย</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>รายการงบประมาณฐานที่ถูกล็อกไม่สามารถแก้ไขได้ ให้เพิ่มการปรับปรุงงบประมาณในอนาคตแทน</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>ค่าใช้จ่ายรอการตัดบัญชีระยะยาว</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>การแยกหน้าที่ระหว่างผู้จัดทำและผู้ตรวจสอบ (Maker-Checker) ถูกเปิดใช้งาน: นักบัญชีที่บันทึกเอกสารลงบัญชีต้องไม่เป็นคนเดียวกับผู้สร้างร่าง</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>เงินสดและรายการเงิน (เงินสดและธนาคาร)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>กำไรสุทธิ</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>ไม่พบใบสลิปเงินเดือนที่ยังไม่ได้บันทึกสำหรับงวดนี้</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>ไม่สมดุล</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>เฉพาะรายการสินทรัพย์ถาวรเท่านั้นที่สามารถตัดจำหน่ายได้</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>สามารถลงบัญชีได้เฉพาะใบสำคัญฉบับร่างเท่านั้น</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>ยอดเปิด</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>กำไรจากการดำเนินงาน</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>รายได้จากการดำเนินงาน</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>ส่วนของเจ้าของกิจการอื่น (กำหนดเอง)</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>หนี้สินอื่น ๆ ที่กำหนดเอง</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>สินทรัพย์ไม่หมุนเวียนอื่น / สินทรัพย์ที่กำหนดเอง</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>เจ้าหนี้อื่น</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>ลูกหนี้อื่น ๆ</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>ทุนจดทะเบียน</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>ตามมาตรา 30 ของมาตรฐานการบัญชีสำหรับวิสาหกิจขนาดย่อมของจีน ให้บันทึกค่าเสื่อมราคา {0} สำหรับเดือนที่จำหน่ายจ่ายโอนก่อนบันทึกบัญชีการจำหน่าย</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>งวด ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>ยอดติดหนี้ประจำงวด</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>เดบิตงวด</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>ใบสำคัญที่โพสต์แล้วหรือกลับรายการแล้วไม่สามารถแก้ไขได้ ใช้การกลับรายการใบสำคัญเพื่อแก้ไขข้อผิดพลาด</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>ยอดค่าใช้จ่ายที่บันทึกแล้วรวมกับร่างที่ยังไม่บันทึก (¥{0}) จะเกินเพดานการใช้จ่าย (¥{1}) เป็นจำนวน {2}%</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>ยอดค่าใช้จ่ายโครงการที่บันทึกแล้ว (¥{0}) เกินเพดานการใช้จ่าย (¥{1}) ไป {2}%</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>ค่าใช้จ่ายที่บันทึกแล้วได้เข้าถึง {0}% ของเพดานการใช้จ่าย (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>การบันทึกธุรกรรมนี้จะทำให้บัญชีที่ควบคุม (เงินสด ธนาคาร สินค้าคงเหลือ หรือสินทรัพย์) มียอดติดลบ</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>ยอดเงินหักชำระล่วงหน้าไม่สามารถเกินยอดรวมของใบแจ้งหนี้ที่ได้รับการตอบรับทั้งหมด</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>เงินจ่ายล่วงหน้า</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>กำไรก่อนหักภาษี</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>โครงการ</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>รหัสโครงการนี้มีอยู่แล้ว</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>ต้องระบุชื่อโปรเจกต์</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>ไม่พบแท็กโครงการ</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>วันที่ย้อนกลับไม่สามารถก่อนวันที่ใบสำคัญต้นฉบับได้</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>ส่วน</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>รหัสบัญชีย่อยต้องเริ่มต้นด้วยรหัสบัญชีหลัก</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>ไม่สามารถปิดใช้งานบัญชีตามกฎหมายที่ระบบกำหนดไว้ล่วงหน้าได้</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>รายการบันทึกค่าเสื่อมราคาแบบร่างที่ระบบสร้างขึ้นไม่สามารถแก้ไขด้วยตนเองได้ กรุณาลบรายการร่างหรือปรับแต่งบัตรสินทรัพย์แทน</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>รวม</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>ภาษีที่ต้องจ่าย</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>บัญชีที่เลือกไม่ใช่บัญชีค่าใช้จ่ายหรือต้นทุน</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>รายการงบประมาณที่เลือกไม่อยู่ในโปรเจกต์นี้</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>งวดบัญชีที่เลือกได้ปิดและถูกล็อกไว้ไม่ให้แก้ไขแล้ว</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>รายการสินทรัพย์ฮาร์ดแวร์นี้มีร่างการเปลี่ยนสถานะที่รอดำเนินการอยู่ กรุณาโพสต์หรือลบออกก่อน</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>ไฟล์ Vault ที่อัปโหลดนี้ถูกเชื่อมโยงกับใบแจ้งหนี้แล้ว</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>ใบนำส่งรายการนี้ถูกย้อนกลับแล้ว</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>สินทรัพย์รวม</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>รวมสินทรัพย์หมุนเวียน</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>รวมหนี้สิน</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>รวมหนี้สินและส่วนของเจ้าของ</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>สินทรัพย์ไม่หมุนเวียนรวม</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>รวมส่วนของเจ้าของ</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>สัดส่วนการแบ่งเงินทุนโครงการรวมต้องไม่เกิน 1.0</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>งบดุล</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>กำไรสะสม (รวมกำไรขาดทุนที่ยังไม่ได้ปิดบัญชี)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>รายได้ที่ยังไม่ได้รับ (เงินมัดจำจากลูกค้า)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>อายุการใช้งาน ({0} เดือน) สั้นกว่าระยะเวลาขั้นต่ำทางภาษีตามกฎหมาย 36 เดือนสำหรับอุปกรณ์อิเล็กทรอนิกส์ (มาตรา 60); โปรดทราบถึงความเป็นไปได้ของส่วนต่างในการปรับปรุงภาษีเงินได้นิติบุคคล</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>สมุดรายวันคูปอง</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>เลขที่ใบสำคัญ</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>ไม่พบใบสำคัญ</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>ต้องระบุสรุปของใบสำคัญ</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>YTD ({0})</value>
+  </data>
+
+</root>

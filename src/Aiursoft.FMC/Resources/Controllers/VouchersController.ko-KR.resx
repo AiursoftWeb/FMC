@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>회계 기간 {0}이(가) 다시 열렸습니다.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>회계 기간 {0}이(가) 잠금되었습니다.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>첨부 파일이 임시 증빙에 연결되었습니다.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>컴플라이언스 알림: 전표 {0}이(가) 원본 송장, 은행 거래명세서 또는 계약서가 하나도 첨부되지 않은 상태로 전기되었습니다.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>반전 전표 {0}을(를) 생성했습니다.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>임시 증빙이 삭제되었습니다.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>임시 전표 {0}이(가) 생성되었습니다. 세부 내용을 검토한 후 회계사 전기용으로 제출하세요.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>임시 전표 {0}이(가) 업데이트되었습니다.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>수동 임시 전표 {0}이(가) 생성되었습니다.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>금액이 양수인 유효한 라인을 두 줄 이상 입력해 주세요.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>저장하기 전에 첨부 파일을 업로드해 주세요.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>게시되었거나 역분개된 전표는 변경할 수 없습니다. 오류를 수정하려면 전표 역분개 기능을 사용하세요.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>시스템에서 자동 생성된 감가상각 임시전표는 수동으로 편집할 수 없습니다. 임시전표를 삭제하거나 자산 카드에서 수정하십시오.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>전표 {0}이(가) 일반 원장에 기장되었습니다.</value>
+  </data>
+
+</root>

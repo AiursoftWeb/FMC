@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>고정자산 자본화 임시 전표 {0}이(가) 생성되었습니다. 회계사가 전표를 전기하면 자산 상태가 고정자산으로 변경됩니다.</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>고정자산 처분 임시 전표 {0}가 생성되었습니다. 회계 담당자의 기장 시 상태가 업데이트됩니다.</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>하드웨어 항목이 재고에 등록되었습니다.</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>월간 감가상각 임시 전표 {0}이(가) 생성되었습니다.</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>{0} 기간에 감가상각 대상이 없습니다(감가상각은 자본화 다음 달부터 시작됩니다).</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>유효한 하드웨어 이름, 수량, 단가, 연결된 구매 증빙을 입력해 주세요.</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>프로젝트 인도 COGS 초안 전표 {0}가 생성되었습니다. 회계 담당자가 기장하면 자산 상태가 &apos;인도됨&apos;으로 업데이트됩니다.</value>
+  </data>
+
+</root>

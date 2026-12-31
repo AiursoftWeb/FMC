@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Chứng từ chi trả lương cho kỳ này đã tồn tại.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Mỗi lần sửa đổi dự báo ngân sách đều cần có lý do.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Cần phải có lý do khi mở lại một kỳ kế toán đã đóng.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Bắt buộc phải có lý do đảo ngược.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Chứng từ đảo chiều không thể được đảo chiều một lần nữa.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Chứng từ nộp bảo hiểm xã hội và quỹ nhà ở cho kỳ này đã tồn tại.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Chứng từ phải có ít nhất hai bút toán trước khi hạch toán.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Mã tài khoản</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Tên tài khoản</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Mã tài khoản đã tồn tại.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Mã tài khoản và tên tài khoản là bắt buộc.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Mã tài khoản chỉ được chứa chữ số, chữ cái, dấu chấm hoặc dấu gạch ngang.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Phải trả cho người bán</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Các khoản phải thu</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Khấu hao lũy kế hoặc phân bổ không được vượt quá cơ sở khấu hao của tài sản.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Chi phí đơn vị phần cứng thực tế (¥{0}) đã vượt quá đơn giá dự toán (¥{1}) {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Chi phí dự án thực tế (¥{0}) vượt ngân sách dự báo (¥{1}) {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Cộng: Thu nhập ngoài hoạt động</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Tất cả phiếu lương trong kỳ phải có bút toán trích trước đã được ghi sổ trước khi chi trả hoặc chuyển tiền.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Tài sản</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Cần ít nhất một dòng bút toán trên phiếu kế toán.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Đường dẫn tệp đính kèm phải thuộc thư mục con Vault riêng của chứng từ này.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Tệp đính kèm</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>CÂN BẰNG (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bảng cân đối kế toán</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>KIỂM TRA</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Không thể đóng tháng 12 khi vẫn còn các khoản cân đối P&amp;L chưa đóng. Hãy đăng ký chứng từ đóng P&amp;L cuối kỳ vào tài khoản 3103 trước.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Không thể đóng kỳ kế toán khi vẫn tồn tại chứng từ dự thảo chưa được ghi sổ. Vui lòng ghi sổ hoặc xóa tất cả các chứng từ dự thảo trước.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Không thể đóng kỳ này khi một kỳ trước đó có chứng từ vẫn đang mở. Hãy đóng các kỳ theo thứ tự thời gian.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Không thể đảo ngược vốn hóa của tài sản đã thanh lý. Hãy đảo ngược thanh lý trước.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Không thể đảo ngược việc vốn hóa khi đã có khấu hao được ghi sổ. Hãy đảo ngược các phiếu khấu hao trước.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Không thể đảo ngược khấu hao của tài sản đã thanh lý. Hãy đảo ngược việc thanh lý trước.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Đối tác</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Có</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Nợ</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Tổng số Nợ phải bằng chính xác Tổng số Có và phải lớn hơn không.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Khấu hao cho tài sản này trong kỳ đã chọn đã được lập dự thảo hoặc ghi sổ.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Chứng từ nháp chưa được ghi sổ; hãy chỉnh sửa hoặc xóa chứng từ nháp trực tiếp.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Phát hiện tệp đính kèm trùng lặp (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Phát hiện số hóa đơn trùng lặp: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Mỗi phần phân bổ vốn hóa phải có một dự án hợp lệ và tỷ lệ nằm trong khoảng từ 0 đến 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Phải trả người lao động</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Số dư cuối kỳ ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Số dư cuối kỳ bên Có</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Số dư Nợ cuối kỳ</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Vốn chủ sở hữu</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Mọi khoản mục phiếu kế toán phải có giá trị lớn hơn không.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Thanh lý tài sản cố định</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Tài sản cố định (Giá trị còn lại trên sổ sách)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Báo cáo kết quả hoạt động kinh doanh</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Tài sản vô hình (giá trị ròng)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Chuyển đổi vòng đời tài sản phần cứng không hợp lệ.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Hàng tồn kho &amp; Chi phí dự án đang thực hiện</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Số hóa đơn</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Trừ: Chi phí quản lý doanh nghiệp</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Trừ: Chi phí tài chính</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Trừ: Chi phí thuế thu nhập</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Trừ: Chi phí hoạt động khác</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Trừ: Chi phí hoạt động</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Trừ: Chi phí bán hàng</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Trừ: Thuế và các khoản phụ thu</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Nợ phải trả</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Mục chi tiết</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Các dòng ngân sách cơ sở đã khóa là bất biến. Hãy thêm một bản sửa đổi ngân sách dự phóng thay thế.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Chi phí trả chậm dài hạn</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Chế độ phân tách người tạo – người kiểm tra đã được bật: kế toán viên đăng ký chứng từ phải khác người tạo bản nháp.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Tiền tệ (Tiền mặt &amp; Ngân hàng)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Lợi nhuận ròng</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Không tìm thấy phiếu lương chưa hạch toán cho kỳ này.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Thường</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>KHÔNG CÂN ĐỐI</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Chỉ những hạng mục Tài sản cố định mới được khấu hao.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Chỉ có chứng từ nháp mới có thể được hạch toán.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Số dư đầu kỳ</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Lợi nhuận hoạt động</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Doanh thu hoạt động</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Vốn chủ sở hữu tùy chỉnh khác</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Các khoản nợ phải trả tùy chỉnh khác</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Các tài sản dài hạn khác / Tùy chỉnh</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Các khoản phải trả khác</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Các khoản phải thu khác</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Vốn chủ sở hữu đã góp</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Theo Điều 30 của Chuẩn mực Kế toán Doanh nghiệp nhỏ của Trung Quốc, hãy khấu hao {0} cho tháng thanh lý trước khi ghi sổ thanh lý.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Kỳ ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Nợ kỳ</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Nợ kỳ</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Chứng từ đã đăng ký hoặc đã đảo ngược là bất biến. Sử dụng đảo ngược chứng từ để sửa lỗi.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Chi tiêu đã đăng ký cộng với dự thảo đang chờ xử lý (¥{0}) sẽ vượt Ngân sách chi tiêu (¥{1}) {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Chi tiêu dự án đã hạch toán (¥{0}) vượt quá Giới hạn chi tiêu (¥{1}) {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Chi tiêu đã ghi sổ đã đạt {0}% của Mức chi tiêu tối đa (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Việc ghi sổ sẽ khiến tài khoản được bảo vệ (tiền mặt, ngân hàng, hàng tồn kho hoặc tài sản) có số dư âm.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Số tiền bù trừ tạm ứng không được vượt quá tổng số tiền hóa đơn đã được chấp nhận.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Chi phí trả trước</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Lợi nhuận trước thuế</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Dự án</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Mã dự án đã tồn tại.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Tên dự án là bắt buộc.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Không tìm thấy thẻ dự án.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Ngày đảo ngược không được sớm hơn ngày chứng từ gốc.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Phần</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Mã tài khoản phụ phải bắt đầu bằng mã tài khoản cha của nó.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Tóm tắt</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Không thể tắt các tài khoản pháp định có sẵn của hệ thống.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Các bản nháp khấu hao do hệ thống tạo ra không thể chỉnh sửa thủ công. Hãy xóa bản nháp hoặc điều chỉnh thẻ tài sản thay thế.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TỔNG CỘNG</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Thuế và các khoản phải nộp Nhà nước</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Tài khoản đã chọn không phải là tài khoản Chi phí hoặc Giá thành.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Mục ngân sách được chọn không thuộc dự án này.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Kỳ kế toán mục tiêu đã được đóng và khóa chống lại các thay đổi.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Mục phần cứng này đã có một bản nháp chuyển đổi đang chờ xử lý. Hãy đăng hoặc xóa nó trước.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Tệp Vault đã tải lên này đã được liên kết với một chứng từ.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Chứng từ này đã được đảo chiều.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Tổng tài sản</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Tổng tài sản ngắn hạn</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Tổng Nợ Phải Trả</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Tổng Nợ phải trả &amp; Vốn chủ sở hữu</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Tổng tài sản không lưu động</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Tổng Vốn Chủ Sở Hữu</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Tổng tỷ lệ phân bổ vốn hóa dự án không được vượt quá 1.0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Bảng cân đối kế toán</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Lợi nhuận chưa phân phối (kể cả P&amp;L chưa kết chuyển)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Doanh thu chưa thực hiện (Tiền đặt cọc của khách hàng)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Thời gian sử dụng hữu ích ({0} tháng) ngắn hơn mức tối thiểu 36 tháng theo luật thuế áp dụng cho thiết bị điện tử (Điều 60); lưu ý các chênh lệch điều chỉnh thuế TNDN tiềm ẩn.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Nhật ký chứng từ</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Số chứng từ</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Không tìm thấy phiếu kế toán.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Bắt buộc phải có tóm tắt phiếu kế toán.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>Đến nay ({0})</value>
+  </data>
+
+</root>
