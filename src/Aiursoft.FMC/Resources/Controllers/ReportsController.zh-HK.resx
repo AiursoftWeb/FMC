@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account 3103 has zero balance to distribute for year {0}." xml:space="preserve">
+    <value>帳戶 3103 於 {0} 年度沒有可分派之餘額。</value>
+  </data>
+  <data name="No unclosed profit or loss balances remain in period {0}." xml:space="preserve">
+    <value>期間 {0} 已無未結轉的損益結餘。</value>
+  </data>
+  <data name="Period-end P&amp;L closing draft {0} created. Review and post in Vouchers." xml:space="preserve">
+    <value>期末損益結轉草稿 {0} 已建立。請於傳票中覆核並過帳。</value>
+  </data>
+  <data name="This project has no remaining WIP balance on 4001 to carry forward." xml:space="preserve">
+    <value>此項目在4001賬戶沒有剩餘的在製品結餘可供結轉。</value>
+  </data>
+  <data name="WIP-to-COGS carry-forward draft {0} created." xml:space="preserve">
+    <value>WIP 轉 COGS 結轉草稿 {0} 已建立。</value>
+  </data>
+  <data name="Year-end profit distribution draft {0} created." xml:space="preserve">
+    <value>年度利潤分派草稿 {0} 已建立。</value>
+  </data>
+
+</root>

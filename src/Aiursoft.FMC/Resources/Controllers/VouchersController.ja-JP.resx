@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>会計期間 {0} は再開されました。</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>会計期間 {0} はロックされました。</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>添付ファイルを下書き伝票にリンクしました。</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>コンプライアンスに関する注意喚起: 証憑 {0} は、原本の請求書、銀行伝票、または契約書が添付されずに記帳されました。</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>仕訳 {0} の反対振替を作成しました。</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>下書き伝票を削除しました。</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>仕訳伝票 {0} が作成されました。詳細を確認して、会計担当者に仕訳処理を提出してください。</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>ドラフト伝票 {0} を更新しました。</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>手動ドラフト伝票 {0} が作成されました。</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>正の金額を含む有効な行を2行以上入力してください。</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>保存する前に添付ファイルをアップロードしてください。</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>転記済みまたは取消済みの伝票は変更できません。誤りを修正するには、伝票取消をご利用ください。</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>システム生成の減価償却ドラフトは手動で編集できません。ドラフトを削除するか、資産カードを調整してください。</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>伝票 {0} を総勘定元帳に転記しました。</value>
+  </data>
+
+</root>

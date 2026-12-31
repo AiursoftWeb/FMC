@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>この期間の給与支払伝票は既に存在します。</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>予算予測の改訂には、必ず理由が必要です。</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>会計期間を再開する場合は、理由の入力が必須です。</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>振替理由の入力が必須です。</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>反対伝票は再度取り消すことができません。</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>この期間の社会保険料および住宅手当の送金伝票は既に存在します。</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>伝票を転記するには、少なくとも2件の仕訳明細が必要です。</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>勘定科目コード</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>勘定科目名</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>勘定科目コードは既に存在しています。</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>勘定コードと勘定名は必須です。</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>勘定コードには、数字、英字、ドット、ハイフンのみを使用できます。</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>買掛金</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>売掛金</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>累計減価償却費または償却費は、資産の減価償却可能額を超えることはできません。</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>実際のハードウェア単価（¥{0}）が予算単価（¥{1}）を{2}%超過しました。</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>実際のプロジェクトコスト（¥{0}）は予測予算（¥{1}）を{2}%超過しています。</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>加：営業外収益</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>該当期間のすべての給与明細は、支給または送金前に、未払費用の仕訳伝票が記帳済みである必要があります。</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>資産</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>少なくとも1件の伝票明細が必要です。</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>添付ファイルのパスは、この伝票専用のVaultサブフォルダーに属している必要があります。</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>添付書類</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>貸借一致（正常）</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>貸借対照表</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>チェック</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>未処理の損益残高がある間は12月をクローズできません。まず期末損益振替伝票を3103に計上してください。</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>未仕訳の草稿伝票が存在する間は期間をクローズできません。まずすべての草稿を仕訳するか削除してください。</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>前期の伝票が存在する未閉鎖期間があるため、この期間を閉鎖できません。期間を時系列の順に閉鎖してください。</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>廃棄済みの資産の資本化を戻し入力できません。先に廃棄を戻し入力してください。</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>減価償却が計上されている場合、資本化の取り消しはできません。先に減価償却伝票を取り消してください。</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>廃棄済み資産の減価償却は取り消せません。まず廃棄処理を取り消してください。</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>相手先</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>貸方</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>借方</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>借方合計は貸方合計と厳密に一致し、かつゼロより大きくなければなりません。</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>この資産の選択した期間の減価償却は、すでに下書きまたは転記済みです。</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>下書き伝票はまだ転記されていません。下書きを直接編集または削除してください。</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>重複した添付ファイル（SHA-256）が検出されました：{0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>請求書番号の重複が検出されました：{0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>各資本化割当には、有効なプロジェクトと0から1の比率が必要です。</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>従業員給与未払金</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>期末 ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>期末貸方</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>期末借方</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>資本</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>すべての伝票明細の金額は、厳密にゼロより大きい値である必要があります。</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>固定資産の処分</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>固定資産（純簿価）</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>損益計算書</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>無形固定資産（純額）</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>無効なハードウェア資産のライフサイクル移行です。</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>棚卸資産および工事進行基準によるプロジェクト原価</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>請求書番号</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>差引：管理費</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>金融費用</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>控除：法人税等</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>控除：営業外費用</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>控除：営業原価</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>控除：販売費</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>控除：税金および附加税</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>負債</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>明細</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>ロックされたベースライン予算行は変更できません。代わりに、将来を見据えた予算改訂を追加してください。</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>長期前払費用</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>作成者・チェックアパーの分離が有効です：証憑の投稿担当者は、下書き作成者と異なる人物である必要があります。</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>現金及び預金</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>当期純利益</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>この期間の未計上給与明細は見つかりませんでした。</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>通常</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>貸借不一致</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>固定資産項目のみ減価償却の対象となります。</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>下書き状態の伝票のみを記帳できます。</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>期初</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>営業利益</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>営業収益</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>その他のカスタム資本</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>その他のカスタム負債</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>その他非流動資産／カスタム資産</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>その他の未払金</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>その他受取債権</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>資本金</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>中国の小企業会計基準第30条に基づき、廃棄を計上する前に、{0}の廃棄月分の減価償却を計上してください。</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>期間 ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>当期貸方</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>当期借方</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>承認済みまたは差し引き済みの伝票は変更できません。誤りの修正には伝票の差し引きを使用してください。</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>計上済み支出と保留中のドラフト支出（¥{0}）の合計が、支出上限（¥{1}）を{2}%超過する見込みです。</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>プロジェクトの計上支出（¥{0}）が支出上限（¥{1}）を{2}%超過しました。</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>記帳済み支出が支出上限（¥{1}）の{0}%に達しました。</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>記帳により、保護対象の勘定科目（現金、銀行預金、棚卸資産、または固定資産）の残高がマイナスになる可能性があります。</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>前払金の相殺額は、承認済インボイスの合計額を超えることはできません。</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>前払金</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>税引前利益</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>プロジェクトコードは既に存在しています。</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>プロジェクト名は必須です。</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>プロジェクトタグが見つかりません。</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>切替日は元伝票の日付より以前にすることはできません。</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>区分</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>サブアカウントコードは、親アカウントコードで始まる必要があります。</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>システムプリセットの法定勘定は無効にできません。</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>システム生成の減価償却ドラフトは手動で編集できません。ドラフトを削除するか、資産カードを調整してください。</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>合計</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>未払税金</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>選択された勘定は費用勘定または原価勘定ではありません。</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>選択された予算行は、このプロジェクトに属していません。</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>対象の会計期間は閉鎖されており、変更がロックされています。</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>このハードウェア項目には保留中の移行ドラフトが既に存在します。まず投稿または削除してください。</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>アップロードされたVaultファイルはすでに伝票にリンクされています。</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>この伝票はすでに消去処理が完了しています。</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>資産合計</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>流動資産合計</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>負債合計</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>負債・純資産合計</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>非流動資産合計</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>所有者権益合計</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>プロジェクトの資本化分割比率の合計は1.0を超えることはできません。</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>試算表</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>未分配利益（未処理損益を含む）</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>未収金（顧客預り金）</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>耐用年数（{0}か月）は、電子機器の法定税務最低耐用年数36か月（第60条）を下回っています。法人税の税務調整による差異の可能性にご注意ください。</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>仕訳帳</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>証憑番号</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>伝票が見つかりません。</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>伝票の摘要は必須です。</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>YTD（{0}）</value>
+  </data>
+
+</root>

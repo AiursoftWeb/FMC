@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>AI 草稿</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>资产</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>银行回单</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>合同</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>成本</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>贷方</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>借方</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>已交付至项目</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>折旧</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>已处置</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>权益</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>费用</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>固定资产</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>硬件</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>在库存中</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>内部</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>发票</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>人工成本</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>初步接触</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>负债</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>已失去</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>手工</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>外包</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>工资</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>已过账</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>收据</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>收入</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>冲销</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>已冲销</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>差旅</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>已赢得</value>
+  </data>
+
+</root>

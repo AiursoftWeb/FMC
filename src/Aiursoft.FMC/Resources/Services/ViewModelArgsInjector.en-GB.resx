@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>AI Assistant</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Access Denied</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -42,6 +45,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Bad Request</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balance Sheet</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Cash Runway &amp; Executive</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Change Profile Picture</value>
   </data>
@@ -50,6 +59,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Change Profile</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Chart of Accounts</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Click to log in</value>
@@ -81,17 +93,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Edit User</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Edit Voucher Draft</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Error</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Executive Decision</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Features</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finance</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Finance AI Assistant</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Global Settings</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Hardware &amp; Fixed Assets</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Home</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Profit and Loss Statement</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Index</value>
@@ -101,6 +131,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Internal Server Error</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Ledger &amp; Vouchers</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Lockout</value>
@@ -114,8 +147,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Manage</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Manage Payroll Slips</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>My Payslips</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>New Manual Voucher Draft</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Not Found</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Payroll</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Permission Details</value>
@@ -132,8 +177,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Profile Settings</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Project Details</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Project Finance Dashboard</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Project Operations</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Project Portfolio</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Quick Voucher Template</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Receivables &amp; Payables</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Register</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Reports &amp; Compliance</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Role Details</value>
@@ -156,6 +222,9 @@
   <data name="Template" xml:space="preserve">
     <value>Template</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Trial Balance</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Unauthorised</value>
   </data>
@@ -164,6 +233,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Users</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Voucher Details</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Voucher Journal</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Vouchers &amp; Review Queue</value>
   </data>
 
 </root>
