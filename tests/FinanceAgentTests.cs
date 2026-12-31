@@ -64,6 +64,7 @@ public class FinanceAgentTests
         Assert.Contains("query_budget_variance", fullNames);
         Assert.Contains("query_open_balances", fullNames);
         Assert.Contains("query_trial_balance", fullNames);
+        Assert.Contains("query_vouchers", fullNames);
         Assert.Contains("query_cash_runway", fullNames);
         Assert.Contains("create_project_tag", fullNames);
         Assert.Contains("update_project_tag", fullNames);
@@ -71,6 +72,8 @@ public class FinanceAgentTests
         Assert.Contains("lock_project_budget_baseline", fullNames);
         Assert.Contains("create_budget_revision_draft", fullNames);
         Assert.Contains("create_voucher_draft", fullNames);
+        Assert.Contains("update_voucher_draft", fullNames);
+        Assert.Contains("delete_voucher_draft", fullNames);
         Assert.Contains("create_project_cogs_carry_forward_draft", fullNames);
         Assert.Contains("register_asset_draft", fullNames);
         Assert.Contains("deliver_asset_to_project_draft", fullNames);
@@ -93,12 +96,15 @@ public class FinanceAgentTests
             "lock_project_budget_baseline",
             "create_budget_revision_draft",
             "create_voucher_draft",
+            "update_voucher_draft",
+            "delete_voucher_draft",
             "create_project_cogs_carry_forward_draft",
             "register_asset_draft",
             "deliver_asset_to_project_draft",
             "capitalize_asset_to_fixed_asset_draft",
             "dispose_fixed_asset_draft"
         };
+        Assert.IsTrue(writeToolNames.SetEquals(FinanceAgentToolCatalog.WriteToolNames));
         foreach (var tool in fullTools)
         {
             if (writeToolNames.Contains(tool.Definition.Name))
@@ -112,17 +118,22 @@ public class FinanceAgentTests
         }
 
         // Read-only viewer gets only deterministic query tools, zero write or executive tools
-        var readOnlyTools = catalog.BuildTools(new FinanceAgentUserContext(
+        var readOnlyContext = new FinanceAgentUserContext(
             h.MakerUser.Id,
             CanViewProjectFinance: true,
             CanManageProjects: false,
             CanCreateVoucherDrafts: false,
             CanManageAssets: false,
-            CanViewExecutiveDashboard: false));
+            CanViewExecutiveDashboard: false);
+        var readOnlyTools = catalog.BuildTools(readOnlyContext);
         var readOnlyNames = readOnlyTools.Select(t => t.Definition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         Assert.Contains("query_project_summary", readOnlyNames);
+        Assert.Contains("query_vouchers", readOnlyNames);
         Assert.DoesNotContain("query_cash_runway", readOnlyNames);
         Assert.IsFalse(readOnlyNames.Any(writeToolNames.Contains));
+        Assert.IsFalse(FinanceConversationService.IsUserAuthorizedForTool("update_voucher_draft", readOnlyContext));
+        Assert.IsFalse(FinanceConversationService.IsUserAuthorizedForTool("delete_voucher_draft", readOnlyContext));
+        Assert.IsTrue(FinanceConversationService.IsUserAuthorizedForTool("query_vouchers", readOnlyContext));
     }
 
     [TestMethod]
@@ -395,6 +406,304 @@ public class FinanceAgentTests
         Assert.AreEqual("Hello ", receivedDeltas[0].Text);
         Assert.IsFalse(receivedDeltas[1].Reset);
         Assert.AreEqual("**Jimmy**!", receivedDeltas[1].Text);
+    }
+
+    [TestMethod]
+    public async Task QueryVouchersTool_ListsDraftsAndStrictlyIsolatesConfidentialPayroll()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(50000m, new DateOnly(2026, 12, 1));
+
+        var pm = new ProjectManagementService(h.Db);
+        var query = new ProjectFinanceQueryService(h.Db, pm);
+        var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var statutory = new StatutoryReportsService(h.Db);
+        var executive = new ExecutiveReportService(h.Db, statutory, query);
+        var closing = new PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
+
+        var project = await pm.CreateProjectAsync(new UpsertProjectTagRequest(
+            "PRJ-QV-01", "Voucher Query Project", "#2563eb", ProjectStage.Won, "Client X", null, h.MakerUser.Id, 60000m, null));
+
+        // 1. Create a pending Draft voucher
+        var draft = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.PreSalesReimbursement,
+                new DateOnly(2026, 12, 10),
+                880m,
+                "Pending client meal draft",
+                ProjectTagId: project.Id,
+                Counterparty: "Lantern Bistro",
+                PaidByEmployeeAdvance: true,
+                ExpenseAccountCode: StandardAccountCodes.SellingEntertainmentExpenses,
+                SourceType: VoucherSourceType.AiDraft),
+            h.MakerUser.Id);
+
+        // 2. Create a confidential Payroll draft voucher (2211) — MUST be invisible to query_vouchers
+        var accounts = await h.CoaSeeder.GetByCodesAsync([StandardAccountCodes.AdministrativeExpenses, StandardAccountCodes.EmployeePayrollPayable]);
+        var adminAcc = accounts[StandardAccountCodes.AdministrativeExpenses];
+        var payrollAcc = accounts[StandardAccountCodes.EmployeePayrollPayable];
+        var payrollDraft = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 12, 15),
+                "December confidential payroll accrual",
+                VoucherSourceType.Payroll,
+                [
+                    new VoucherEntryDraftInput(adminAcc.Id, EntryDirection.Debit, 20000m, null, null, null, null, "Salary"),
+                    new VoucherEntryDraftInput(payrollAcc.Id, EntryDirection.Credit, 20000m, null, "Alice", null, null, "Salary")
+                ]),
+            h.MakerUser.Id);
+
+        var tools = catalog.BuildTools(new FinanceAgentUserContext(h.MakerUser.Id, true, false, false, false));
+        var queryTool = tools.Single(t => t.Definition.Name == "query_vouchers");
+
+        // List Draft vouchers -> returns ONLY the non-payroll draft
+        var draftList = await queryTool.ExecuteAsync(JObject.FromObject(new { status = "Draft" }), CancellationToken.None);
+        Assert.AreEqual(1, draftList["count"]!.Value<int>());
+        var returned = draftList["vouchers"]![0]!;
+        Assert.AreEqual(draft.Voucher.Id, returned["voucherId"]!.Value<int>());
+        Assert.AreEqual("Draft", returned["status"]!.Value<string>());
+        Assert.AreEqual(880m, returned["totalDebit"]!.Value<decimal>());
+        Assert.IsTrue(returned["canEditDraft"]!.Value<bool>());
+        Assert.AreEqual($"/Vouchers/Edit/{draft.Voucher.Id}", returned["editUrl"]!.Value<string>());
+
+        // Single voucher detail lookup works for non-payroll draft
+        var singleDraft = await queryTool.ExecuteAsync(JObject.FromObject(new { voucherId = draft.Voucher.Id }), CancellationToken.None);
+        Assert.AreEqual(draft.Voucher.WordNo, singleDraft["voucher"]!["wordNo"]!.Value<string>());
+        Assert.AreEqual(2, ((JArray)singleDraft["voucher"]!["entries"]!).Count);
+
+        // Single voucher lookup on confidential payroll voucher returns VoucherNotFound without leaking existence
+        var blockedPayroll = await queryTool.ExecuteAsync(JObject.FromObject(new { voucherId = payrollDraft.Voucher.Id }), CancellationToken.None);
+        Assert.AreEqual("VoucherNotFound", blockedPayroll["errorCode"]!.Value<string>());
+    }
+
+    [TestMethod]
+    public async Task UpdateAndDeleteVoucherDraftTools_EnforceApprovalGuardrailsAndMutateDrafts()
+    {
+        await using var h = await SqliteFinanceTestHarness.CreateAsync();
+        await h.SeedOpeningBankBalanceAsync(50000m, new DateOnly(2026, 12, 1));
+
+        var pm = new ProjectManagementService(h.Db);
+        var query = new ProjectFinanceQueryService(h.Db, pm);
+        var assets = new AssetRegisterService(h.Db, h.CoaSeeder, h.Vouchers);
+        var statutory = new StatutoryReportsService(h.Db);
+        var executive = new ExecutiveReportService(h.Db, statutory, query);
+        var closing = new PeriodClosingService(h.Db, h.CoaSeeder, h.Vouchers);
+        var catalog = new FinanceAgentToolCatalog(h.Db, query, pm, h.Vouchers, assets, h.TrialBalance, executive, closing);
+
+        // Draft voucher created by CheckerUser; MakerUser will update it via approved agent tool
+        var draftRes = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.PreSalesReimbursement,
+                new DateOnly(2026, 12, 10),
+                1000m,
+                "Original travel draft",
+                Counterparty: "Old Airline",
+                PaidByEmployeeAdvance: true,
+                ExpenseAccountCode: StandardAccountCodes.SellingExpenses,
+                SourceType: VoucherSourceType.AiDraft),
+            h.CheckerUser.Id);
+        var draftId = draftRes.Voucher.Id;
+
+        // Posted voucher (immutable)
+        var postedRes = await h.Vouchers.CreateFromTemplateAsync(
+            new VoucherTemplateRequest(
+                VoucherTemplateKind.PreSalesReimbursement,
+                new DateOnly(2026, 12, 11),
+                300m,
+                "Already posted travel",
+                PaidByEmployeeAdvance: false),
+            h.MakerUser.Id);
+        await h.Vouchers.PostVoucherAsync(postedRes.Voucher.Id, h.CheckerUser.Id);
+
+        // System-generated Depreciation draft (immutable for manual editing)
+        var accounts = await h.CoaSeeder.GetByCodesAsync([
+            StandardAccountCodes.AdministrativeExpenses,
+            StandardAccountCodes.AccumulatedDepreciation,
+            StandardAccountCodes.EmployeePayrollPayable
+        ]);
+        var adminAcc = accounts[StandardAccountCodes.AdministrativeExpenses];
+        var accumDepAcc = accounts[StandardAccountCodes.AccumulatedDepreciation];
+        var depDraft = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 12, 31),
+                "Monthly depreciation draft",
+                VoucherSourceType.Depreciation,
+                [
+                    new VoucherEntryDraftInput(adminAcc.Id, EntryDirection.Debit, 500m, null, null, null, null, "Dep"),
+                    new VoucherEntryDraftInput(accumDepAcc.Id, EntryDirection.Credit, 500m, null, null, null, null, "Dep")
+                ]),
+            h.MakerUser.Id);
+
+        // Confidential payroll draft
+        var payrollAcc = accounts[StandardAccountCodes.EmployeePayrollPayable];
+        var payrollDraft = await h.Vouchers.CreateDraftAsync(
+            new CreateVoucherDraftRequest(
+                new DateOnly(2026, 12, 15),
+                "Confidential payroll",
+                VoucherSourceType.Payroll,
+                [
+                    new VoucherEntryDraftInput(adminAcc.Id, EntryDirection.Debit, 12000m, null, null, null, null, "Salary"),
+                    new VoucherEntryDraftInput(payrollAcc.Id, EntryDirection.Credit, 12000m, null, "Bob", null, null, "Salary")
+                ]),
+            h.MakerUser.Id);
+
+        // 1. End-to-end Checkpointed Approval flow for update_voucher_draft (enriches preview card with wordNo, currentSummary, formatted entries)
+        var updateModel = new ScriptedModelClient((_, turn) =>
+        {
+            if (turn == 1)
+            {
+                return new AgentModelResponse(
+                [
+                    new ToolCallBlock(new ToolCall("upd-1", "update_voucher_draft", JObject.FromObject(new
+                    {
+                        voucherId = draftId,
+                        voucherDate = "2026-12-12",
+                        summary = "Updated business meal draft",
+                        entries = new object[]
+                        {
+                            new { accountCode = StandardAccountCodes.SellingEntertainmentExpenses, direction = "Debit", amount = 1280m, counterparty = "New Bistro", invoiceNo = "FP-UPD-01" },
+                            new { accountCode = StandardAccountCodes.OtherPayables, direction = "Credit", amount = 1280m, counterparty = "Jimmy" }
+                        }
+                    })))
+                ], AgentFinishReason.ToolCalls);
+            }
+
+            return new AgentModelResponse([new TextBlock("Draft voucher updated and saved.")]);
+        });
+
+        var executor = new FinanceAgentTurnExecutor(
+            AgentRunnerFactory.CreateBounded(updateModel),
+            catalog,
+            h.GlobalSettings,
+            streamingModelClient: null,
+            db: h.Db);
+        var userContext = new FinanceAgentUserContext(h.MakerUser.Id, true, false, true, false);
+
+        var deferredUpdate = await executor.ExecuteTurnAsync(
+            "Update that draft to 1280 CNY meal expense",
+            history: [],
+            userContext: userContext,
+            culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, deferredUpdate.Outcome);
+        Assert.IsNotNull(deferredUpdate.PendingApprovals);
+        Assert.HasCount(1, deferredUpdate.PendingApprovals);
+        var previewArgs = deferredUpdate.PendingApprovals[0].Arguments;
+        Assert.AreEqual(draftRes.Voucher.WordNo, previewArgs["wordNo"]);
+        Assert.AreEqual("Original travel draft", previewArgs["currentSummary"]);
+        Assert.AreEqual("1,000.00", previewArgs["currentDebitTotal"]);
+        StringAssert.Contains(previewArgs["entries"], "Dr 560101");
+        StringAssert.Contains(previewArgs["entries"], "Cr 2241");
+
+        // Approve the update -> persists new summary, date, entries, and resets CreatedByUserId to MakerUser
+        var approvedUpdate = await executor.ResolveApprovalAsync(
+            deferredUpdate.Checkpoint!,
+            "upd-1",
+            ApprovalDecision.Execute,
+            userContext,
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, approvedUpdate.Outcome);
+        var reloadedDraft = await h.Vouchers.GetVoucherByIdAsync(draftId);
+        Assert.IsNotNull(reloadedDraft);
+        Assert.AreEqual("Updated business meal draft", reloadedDraft.Summary);
+        Assert.AreEqual(new DateOnly(2026, 12, 12), reloadedDraft.VoucherDate);
+        Assert.AreEqual(h.MakerUser.Id, reloadedDraft.CreatedByUserId);
+        Assert.AreEqual(1280m, reloadedDraft.Entries.Where(e => e.Direction == EntryDirection.Debit).Sum(e => e.Amount));
+        Assert.IsTrue(reloadedDraft.Entries.Any(e => e.Account.Code == StandardAccountCodes.SellingEntertainmentExpenses && e.InvoiceNo == "FP-UPD-01"));
+
+        // 2. Direct guardrail assertions on update_voucher_draft & delete_voucher_draft
+        var tools = catalog.BuildTools(userContext);
+        var updateTool = tools.Single(t => t.Definition.Name == "update_voucher_draft");
+        var deleteTool = tools.Single(t => t.Definition.Name == "delete_voucher_draft");
+
+        // Posted voucher cannot be updated or deleted
+        var updPosted = await updateTool.ExecuteAsync(JObject.FromObject(new { voucherId = postedRes.Voucher.Id, summary = "Tamper" }), CancellationToken.None);
+        Assert.AreEqual("PostedVoucherImmutable", updPosted["errorCode"]!.Value<string>());
+        var delPosted = await deleteTool.ExecuteAsync(JObject.FromObject(new { voucherId = postedRes.Voucher.Id }), CancellationToken.None);
+        Assert.AreEqual("PostedVoucherImmutable", delPosted["errorCode"]!.Value<string>());
+
+        // System-generated Depreciation draft cannot be manually edited
+        var updDep = await updateTool.ExecuteAsync(JObject.FromObject(new { voucherId = depDraft.Voucher.Id, summary = "Tamper dep" }), CancellationToken.None);
+        Assert.AreEqual("DepreciationDraftImmutable", updDep["errorCode"]!.Value<string>());
+
+        // Confidential payroll draft cannot be updated or deleted, and normal draft cannot be rewritten to touch 2211
+        var updPayroll = await updateTool.ExecuteAsync(JObject.FromObject(new { voucherId = payrollDraft.Voucher.Id, summary = "Tamper payroll" }), CancellationToken.None);
+        Assert.AreEqual("VoucherNotFound", updPayroll["errorCode"]!.Value<string>());
+        var delPayroll = await deleteTool.ExecuteAsync(JObject.FromObject(new { voucherId = payrollDraft.Voucher.Id }), CancellationToken.None);
+        Assert.AreEqual("VoucherNotFound", delPayroll["errorCode"]!.Value<string>());
+
+        var updTo2211 = await updateTool.ExecuteAsync(JObject.FromObject(new
+        {
+            voucherId = draftId,
+            entries = new object[]
+            {
+                new { accountCode = StandardAccountCodes.AdministrativeExpenses, direction = "Debit", amount = 500m },
+                new { accountCode = StandardAccountCodes.EmployeePayrollPayable, direction = "Credit", amount = 500m }
+            }
+        }), CancellationToken.None);
+        Assert.AreEqual("ConfidentialPayrollForbidden", updTo2211["errorCode"]!.Value<string>());
+
+        // Unbalanced entries are rejected
+        var updUnbalanced = await updateTool.ExecuteAsync(JObject.FromObject(new
+        {
+            voucherId = draftId,
+            entries = new object[]
+            {
+                new { accountCode = StandardAccountCodes.SellingExpenses, direction = "Debit", amount = 500m },
+                new { accountCode = StandardAccountCodes.Bank, direction = "Credit", amount = 400m }
+            }
+        }), CancellationToken.None);
+        Assert.AreEqual("UnbalancedVoucher", updUnbalanced["errorCode"]!.Value<string>());
+
+        // 3. End-to-end Checkpointed Approval flow for delete_voucher_draft
+        var deleteModel = new ScriptedModelClient((_, turn) =>
+        {
+            if (turn == 1)
+            {
+                return new AgentModelResponse(
+                [
+                    new ToolCallBlock(new ToolCall("del-1", "delete_voucher_draft", JObject.FromObject(new { voucherId = draftId })))
+                ], AgentFinishReason.ToolCalls);
+            }
+
+            return new AgentModelResponse([new TextBlock("Draft deleted.")]);
+        });
+
+        var deleteExecutor = new FinanceAgentTurnExecutor(
+            AgentRunnerFactory.CreateBounded(deleteModel),
+            catalog,
+            h.GlobalSettings,
+            streamingModelClient: null,
+            db: h.Db);
+
+        var deferredDelete = await deleteExecutor.ExecuteTurnAsync(
+            "Delete that draft voucher",
+            history: [],
+            userContext: userContext,
+            culture: "zh-CN",
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, deferredDelete.Outcome);
+        Assert.AreEqual(draftRes.Voucher.WordNo, deferredDelete.PendingApprovals![0].Arguments["wordNo"]);
+        Assert.AreEqual("Updated business meal draft", deferredDelete.PendingApprovals[0].Arguments["currentSummary"]);
+        Assert.IsNotNull(await h.Vouchers.GetVoucherByIdAsync(draftId)); // Not deleted before approval
+
+        var approvedDelete = await deleteExecutor.ResolveApprovalAsync(
+            deferredDelete.Checkpoint!,
+            "del-1",
+            ApprovalDecision.Execute,
+            userContext,
+            onToolEvent: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.AreEqual(AgentRunOutcome.Completed, approvedDelete.Outcome);
+        Assert.IsNull(await h.Vouchers.GetVoucherByIdAsync(draftId));
     }
 
     private sealed class StubHttpMessageHandler(string body, string mediaType) : HttpMessageHandler

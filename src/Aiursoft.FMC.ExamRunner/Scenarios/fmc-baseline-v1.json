@@ -408,7 +408,8 @@
                 "query_open_balances",
                 "query_project_portfolio",
                 "query_project_summary",
-                "query_trial_balance"
+                "query_trial_balance",
+                "query_vouchers"
               ]
             }
           },

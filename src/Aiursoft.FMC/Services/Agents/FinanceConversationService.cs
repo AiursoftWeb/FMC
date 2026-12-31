@@ -213,7 +213,8 @@ public sealed class FinanceConversationService(
 
     public static bool IsUserAuthorizedForTool(string toolName, FinanceAgentUserContext ctx) => toolName switch
     {
-        "create_voucher_draft" or "create_project_cogs_carry_forward_draft" => ctx.CanCreateVoucherDrafts,
+        "create_voucher_draft" or "update_voucher_draft" or "delete_voucher_draft"
+            or "create_project_cogs_carry_forward_draft" => ctx.CanCreateVoucherDrafts,
         "create_project_tag" or "update_project_tag" or "add_project_budget_line"
             or "lock_project_budget_baseline" or "create_budget_revision_draft" => ctx.CanManageProjects,
         "register_asset_draft" or "deliver_asset_to_project_draft"

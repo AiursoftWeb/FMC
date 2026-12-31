@@ -176,7 +176,7 @@ public class AgentController(
             var verifiedNames = new List<string>();
             promptBuilder.AppendLine();
             promptBuilder.AppendLine();
-            promptBuilder.AppendLine("[Uploaded attachments available to attach via create_voucher_draft:]");
+            promptBuilder.AppendLine("[Uploaded attachments available to attach via create_voucher_draft or update_voucher_draft:]");
 
             foreach (var att in input.Attachments.Take(3))
             {

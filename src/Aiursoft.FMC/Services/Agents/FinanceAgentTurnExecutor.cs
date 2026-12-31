@@ -326,6 +326,53 @@ public sealed class FinanceAgentTurnExecutor(
                 displayArgs["totalBaselineAmount"] = unlocked.Sum().ToString("N2", CultureInfo.InvariantCulture);
             }
         }
+
+        if (string.Equals(toolName, "update_voucher_draft", StringComparison.Ordinal) ||
+            string.Equals(toolName, "delete_voucher_draft", StringComparison.Ordinal))
+        {
+            var voucherId = obj.Value<int?>("voucherId");
+            if (voucherId.HasValue)
+            {
+                var voucher = await db.Vouchers
+                    .AsNoTracking()
+                    .Include(v => v.ReversedVoucher)
+                    .Include(v => v.Entries)
+                        .ThenInclude(e => e.Account)
+                    .FirstOrDefaultAsync(v => v.Id == voucherId.Value, cancellationToken);
+                if (voucher is not null && !VoucherService.IsConfidentialPayrollVoucher(voucher))
+                {
+                    displayArgs["wordNo"] = voucher.WordNo;
+                    displayArgs["currentVoucherDate"] = voucher.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    displayArgs["currentSummary"] = voucher.Summary;
+                    var debitTotal = voucher.Entries
+                        .Where(e => e.Direction == EntryDirection.Debit)
+                        .Sum(e => e.Amount);
+                    displayArgs["currentDebitTotal"] = debitTotal.ToString("N2", CultureInfo.InvariantCulture);
+                }
+            }
+
+            if (string.Equals(toolName, "update_voucher_draft", StringComparison.Ordinal) &&
+                obj["entries"] is JArray entriesArray &&
+                entriesArray.Count > 0)
+            {
+                var formattedLines = new List<string>(entriesArray.Count);
+                foreach (var item in entriesArray.OfType<JObject>())
+                {
+                    var dir = string.Equals(item.Value<string>("direction"), "Credit", StringComparison.OrdinalIgnoreCase)
+                        ? "Cr"
+                        : "Dr";
+                    var accountId = item.Value<int?>("accountId");
+                    var accountLabel = item.Value<string>("accountCode")
+                        ?? (accountId.HasValue ? $"#{accountId.Value}" : "?");
+                    var amount = item.Value<decimal?>("amount") ?? 0m;
+                    formattedLines.Add(string.Create(CultureInfo.InvariantCulture, $"{dir} {accountLabel} ¥{amount:N2}"));
+                }
+                if (formattedLines.Count > 0)
+                {
+                    displayArgs["entries"] = string.Join("; ", formattedLines);
+                }
+            }
+        }
     }
 
     public static string BuildEphemeralSystemReminder(
@@ -350,7 +397,7 @@ public sealed class FinanceAgentTurnExecutor(
             .OrderBy(n => n, StringComparer.Ordinal)
             .ToArray();
         sb.AppendLine(writeTools.Length == 0
-            ? "Authorized Write Scope: NONE (read-only user; do NOT offer to create drafts, list draft vouchers, or mutate records)."
+            ? "Authorized Write Scope: NONE (read-only user; do NOT offer to create, update, or delete drafts or mutate records)."
             : $"Authorized Write Tools (each requires UI Approval Card confirmation): {string.Join(", ", writeTools)}");
 
         if (userContext.CurrentProjectTagId.HasValue)

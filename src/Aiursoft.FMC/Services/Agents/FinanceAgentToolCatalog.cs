@@ -41,6 +41,7 @@ public sealed class FinanceAgentToolCatalog(
         "query_budget_variance",
         "query_open_balances",
         "query_trial_balance",
+        "query_vouchers",
         "list_accounts_and_assets",
         "query_accounting_regulations",
         "query_cash_runway"
@@ -49,6 +50,8 @@ public sealed class FinanceAgentToolCatalog(
     public static IReadOnlySet<string> WriteToolNames { get; } = new HashSet<string>(StringComparer.Ordinal)
     {
         "create_voucher_draft",
+        "update_voucher_draft",
+        "delete_voucher_draft",
         "create_project_cogs_carry_forward_draft",
         "create_project_tag",
         "update_project_tag",
@@ -232,6 +235,71 @@ public sealed class FinanceAgentToolCatalog(
                     var period = args.Value<string>("period") ?? ChinaCalendar.CurrentPeriod();
                     var tb = await trialBalance.GetTrialBalanceAsync(period, ct);
                     return JToken.FromObject(tb);
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "query_vouchers",
+                    "Query non-payroll accounting vouchers (including pending Draft vouchers awaiting accountant posting, Posted vouchers, or Reversed vouchers), or inspect a single voucher's full double-entry lines and attachments by voucherId. Strictly excludes confidential payroll vouchers and 2211* entries.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "properties": {
+                        "voucherId": { "type": "integer", "description": "Optional exact voucher ID to inspect full details, entries, and attachments." },
+                        "status": { "type": "string", "enum": ["Draft", "Posted", "Reversed"], "description": "Optional status filter when listing vouchers (e.g. 'Draft' for pending unposted drafts)." },
+                        "period": { "type": "string", "description": "Optional accounting period in YYYY-MM format." },
+                        "projectTagId": { "type": "integer", "description": "Optional ProjectTag Id filter." },
+                        "take": { "type": "integer", "description": "Maximum vouchers to return in list mode (default 30, max 100)." }
+                      }
+                    }
+                    """)),
+                async (args, ct) =>
+                {
+                    var voucherId = args.Value<int?>("voucherId");
+                    if (voucherId.HasValue)
+                    {
+                        var single = await voucherService.GetVoucherByIdAsync(voucherId.Value, ct);
+                        if (single is null || VoucherService.IsConfidentialPayrollVoucher(single))
+                        {
+                            return JToken.FromObject(new { errorCode = "VoucherNotFound", error = "Voucher not found." });
+                        }
+
+                        return JToken.FromObject(new { voucher = BuildVoucherDetailPayload(single) });
+                    }
+
+                    VoucherStatus? status = null;
+                    var rawStatus = args.Value<string>("status");
+                    if (!string.IsNullOrWhiteSpace(rawStatus))
+                    {
+                        if (!Enum.TryParse<VoucherStatus>(rawStatus, true, out var parsedStatus))
+                        {
+                            return JToken.FromObject(new { errorCode = "InvalidStatus", error = "Invalid status. Use Draft, Posted, or Reversed." });
+                        }
+                        status = parsedStatus;
+                    }
+
+                    var period = CleanOptionalText(args.Value<string>("period"));
+                    var projectTagId = args.Value<int?>("projectTagId");
+                    var take = Math.Clamp(args.Value<int?>("take") ?? 30, 1, 100);
+                    var list = await voucherService.ListVouchersAsync(
+                        status: status,
+                        period: period,
+                        projectTagId: projectTagId,
+                        includeConfidentialPayroll: false,
+                        take: take,
+                        cancellationToken: ct);
+
+                    return JToken.FromObject(new
+                    {
+                        count = list.Count,
+                        filter = new
+                        {
+                            status = status?.ToString(),
+                            period,
+                            projectTagId
+                        },
+                        vouchers = list.Select(BuildVoucherDetailPayload).ToArray()
+                    });
                 }));
 
             tools.Add(new DelegateAgentTool(
@@ -487,6 +555,308 @@ public sealed class FinanceAgentToolCatalog(
                         attachedFileName,
                         warnings = allWarnings,
                         nextStep = "Draft voucher is already approved and saved in the database. It now awaits accountant review and posting."
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "update_voucher_draft",
+                    "Update an existing unposted DRAFT accounting voucher's date, summary, balanced double-entry lines, or attach an uploaded invoice/receipt. Cannot modify Posted/Reversed vouchers, system-generated Depreciation drafts, or confidential payroll vouchers (2211*). Requires explicit user approval before writing to the database.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["voucherId"],
+                      "properties": {
+                        "voucherId": { "type": "integer", "description": "Existing Draft voucher ID (obtain via query_vouchers first)." },
+                        "voucherDate": { "type": "string", "description": "Optional updated voucher date in YYYY-MM-DD format (omit to keep current date)." },
+                        "summary": { "type": "string", "description": "Optional updated voucher summary (omit to keep current summary)." },
+                        "entries": {
+                          "type": "array",
+                          "description": "Optional full replacement list of balanced double-entry lines (at least 2 lines; total Debit must equal total Credit; omit to keep existing lines unchanged).",
+                          "items": {
+                            "type": "object",
+                            "required": ["direction", "amount"],
+                            "properties": {
+                              "accountCode": { "type": "string", "description": "Statutory account code (e.g. '560101', '2241', '1002'). Preferred over accountId." },
+                              "accountId": { "type": "integer", "description": "Account Id if accountCode is not provided." },
+                              "direction": { "type": "string", "enum": ["Debit", "Credit"] },
+                              "amount": { "type": "number", "description": "Strictly positive amount in CNY." },
+                              "projectTagId": { "type": "integer" },
+                              "counterparty": { "type": "string" },
+                              "dueDate": { "type": "string", "description": "Optional YYYY-MM-DD" },
+                              "invoiceNo": { "type": "string" },
+                              "memo": { "type": "string" }
+                            }
+                          }
+                        },
+                        "attachmentStoragePath": { "type": "string", "description": "Optional Vault staged path returned when the user uploaded an invoice/receipt in chat." },
+                        "attachmentFileName": { "type": "string", "description": "Original filename of the uploaded attachment." },
+                        "attachmentKind": { "type": "string", "enum": ["Invoice", "BankSlip", "Contract", "Receipt", "Other"] }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var voucherId = args.Value<int>("voucherId");
+                    var existing = await voucherService.GetVoucherByIdAsync(voucherId, ct);
+                    if (existing is null || VoucherService.IsConfidentialPayrollVoucher(existing))
+                    {
+                        return JToken.FromObject(new { errorCode = "VoucherNotFound", error = "Voucher not found." });
+                    }
+
+                    if (existing.Status != VoucherStatus.Draft)
+                    {
+                        return JToken.FromObject(new
+                        {
+                            errorCode = "PostedVoucherImmutable",
+                            error = "Posted or reversed vouchers are immutable. Ask an accountant to create a reversing voucher instead."
+                        });
+                    }
+
+                    if (existing.SourceType == VoucherSourceType.Depreciation)
+                    {
+                        return JToken.FromObject(new
+                        {
+                            errorCode = "DepreciationDraftImmutable",
+                            error = "System-generated depreciation draft vouchers cannot be manually edited. Delete the draft or update the asset register instead."
+                        });
+                    }
+
+                    var voucherDate = existing.VoucherDate;
+                    var rawDate = args.Value<string>("voucherDate");
+                    if (!string.IsNullOrWhiteSpace(rawDate))
+                    {
+                        if (!DateOnly.TryParse(rawDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out voucherDate))
+                        {
+                            return JToken.FromObject(new { errorCode = "InvalidVoucherDate", error = "Invalid voucherDate. Expected YYYY-MM-DD." });
+                        }
+                    }
+
+                    var summary = args["summary"] is not null
+                        ? (args.Value<string>("summary") ?? string.Empty).Trim()
+                        : existing.Summary;
+                    if (string.IsNullOrWhiteSpace(summary))
+                    {
+                        return JToken.FromObject(new { errorCode = "SummaryRequired", error = "Voucher summary cannot be empty." });
+                    }
+
+                    List<VoucherEntryDraftInput> entryInputs;
+                    if (args["entries"] is JArray rawEntries)
+                    {
+                        if (rawEntries.Count < 2)
+                        {
+                            return JToken.FromObject(new
+                            {
+                                errorCode = "InsufficientEntries",
+                                error = "A double-entry voucher must contain at least 2 entry lines."
+                            });
+                        }
+
+                        var enabledAccounts = await db.Accounts
+                            .AsNoTracking()
+                            .Where(a => a.IsEnabled)
+                            .ToListAsync(ct);
+                        var accountByCode = enabledAccounts.ToDictionary(a => a.Code, StringComparer.OrdinalIgnoreCase);
+                        var accountById = enabledAccounts.ToDictionary(a => a.Id);
+
+                        entryInputs = new List<VoucherEntryDraftInput>(rawEntries.Count);
+                        decimal totalDebit = 0m;
+                        decimal totalCredit = 0m;
+
+                        foreach (var item in rawEntries)
+                        {
+                            if (item is not JObject lineObj)
+                            {
+                                return JToken.FromObject(new { errorCode = "InvalidEntryFormat", error = "Each entry in 'entries' must be a JSON object." });
+                            }
+
+                            Account? account = null;
+                            var code = CleanOptionalText(lineObj.Value<string>("accountCode"));
+                            var accId = lineObj.Value<int?>("accountId");
+                            if (code is not null)
+                            {
+                                accountByCode.TryGetValue(code, out account);
+                            }
+                            else if (accId.HasValue)
+                            {
+                                accountById.TryGetValue(accId.Value, out account);
+                            }
+
+                            if (account is null)
+                            {
+                                return JToken.FromObject(new
+                                {
+                                    errorCode = "InvalidAccount",
+                                    error = $"Enabled account not found for accountCode='{code}' / accountId='{accId}'. Call list_accounts_and_assets to verify valid codes."
+                                });
+                            }
+
+                            if (StandardAccountCodes.IsPayrollPayable(account.Code))
+                            {
+                                return JToken.FromObject(new
+                                {
+                                    errorCode = "ConfidentialPayrollForbidden",
+                                    error = "Draft vouchers touching confidential 2211 payroll payable accounts cannot be edited via the AI assistant."
+                                });
+                            }
+
+                            if (!Enum.TryParse<EntryDirection>(lineObj.Value<string>("direction"), true, out var direction))
+                            {
+                                return JToken.FromObject(new { errorCode = "InvalidDirection", error = "Entry direction must be 'Debit' or 'Credit'." });
+                            }
+
+                            var amount = decimal.Round(lineObj.Value<decimal?>("amount") ?? 0m, 2, MidpointRounding.AwayFromZero);
+                            if (amount <= 0m)
+                            {
+                                return JToken.FromObject(new { errorCode = "NonPositiveEntryAmount", error = "Every entry amount must be strictly greater than zero." });
+                            }
+
+                            if (direction == EntryDirection.Debit)
+                            {
+                                totalDebit += amount;
+                            }
+                            else
+                            {
+                                totalCredit += amount;
+                            }
+
+                            DateOnly? dueDate = null;
+                            var rawDue = lineObj.Value<string>("dueDate");
+                            if (!string.IsNullOrWhiteSpace(rawDue))
+                            {
+                                if (!DateOnly.TryParse(rawDue, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDue))
+                                {
+                                    return JToken.FromObject(new { errorCode = "InvalidDueDate", error = $"Invalid dueDate '{rawDue}'. Expected YYYY-MM-DD." });
+                                }
+                                dueDate = parsedDue;
+                            }
+
+                            entryInputs.Add(new VoucherEntryDraftInput(
+                                AccountId: account.Id,
+                                Direction: direction,
+                                Amount: amount,
+                                ProjectTagId: lineObj.Value<int?>("projectTagId"),
+                                Counterparty: CleanOptionalText(lineObj.Value<string>("counterparty")),
+                                DueDate: dueDate,
+                                InvoiceNo: CleanOptionalText(lineObj.Value<string>("invoiceNo")),
+                                Memo: CleanOptionalText(lineObj.Value<string>("memo"))));
+                        }
+
+                        if (totalDebit != totalCredit || totalDebit <= 0m)
+                        {
+                            return JToken.FromObject(new
+                            {
+                                errorCode = "UnbalancedVoucher",
+                                error = $"Updated entries must be balanced: total Debit ({totalDebit:0.00}) does not equal total Credit ({totalCredit:0.00})."
+                            });
+                        }
+                    }
+                    else
+                    {
+                        entryInputs = existing.Entries
+                            .OrderBy(e => e.LineNo)
+                            .Select(e => new VoucherEntryDraftInput(
+                                e.AccountId,
+                                e.Direction,
+                                e.Amount,
+                                e.ProjectTagId,
+                                e.Counterparty,
+                                e.DueDate,
+                                e.InvoiceNo,
+                                e.Memo))
+                            .ToList();
+                    }
+
+                    var result = await voucherService.UpdateDraftAsync(
+                        voucherId,
+                        new UpdateVoucherDraftRequest(voucherDate, summary, entryInputs),
+                        ct);
+
+                    // Record the latest editor as the draft maker so Maker-Checker separation stays intact
+                    if (!string.Equals(result.Voucher.CreatedByUserId, userContext.UserId, StringComparison.Ordinal))
+                    {
+                        var trackedVoucher = await db.Vouchers.FirstOrDefaultAsync(v => v.Id == voucherId, ct);
+                        if (trackedVoucher is not null)
+                        {
+                            trackedVoucher.CreatedByUserId = userContext.UserId;
+                            await db.SaveChangesAsync(ct);
+                        }
+                    }
+
+                    var allWarnings = result.Warnings.ToList();
+                    string? attachedFileName = null;
+                    var stagedPath = CleanOptionalText(args.Value<string>("attachmentStoragePath"));
+                    if (stagedPath is not null)
+                    {
+                        var fileName = CleanOptionalText(args.Value<string>("attachmentFileName")) ?? Path.GetFileName(stagedPath);
+                        var kind = Enum.TryParse<AttachmentKind>(args.Value<string>("attachmentKind"), true, out var parsedKind)
+                            ? parsedKind
+                            : AttachmentKind.Invoice;
+                        var (att, attWarnings) = await voucherService.AttachStagedUserFileToDraftAsync(
+                            result.Voucher.Id,
+                            userContext.UserId,
+                            stagedPath,
+                            fileName,
+                            kind,
+                            ct);
+                        attachedFileName = att.FileName;
+                        allWarnings.AddRange(attWarnings);
+                    }
+
+                    var persistedEntries = await LoadVoucherEntriesPayloadAsync(result.Voucher.Id, ct);
+                    return JToken.FromObject(new
+                    {
+                        approvedAndSaved = true,
+                        voucherId = result.Voucher.Id,
+                        wordNo = result.Voucher.WordNo,
+                        voucherDate = result.Voucher.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                        summary = result.Voucher.Summary,
+                        status = result.Voucher.Status.ToString(),
+                        sourceType = result.Voucher.SourceType.ToString(),
+                        detailUrl = $"/Vouchers/Details/{result.Voucher.Id}",
+                        editUrl = $"/Vouchers/Edit/{result.Voucher.Id}",
+                        entries = persistedEntries,
+                        attachedFileName,
+                        warnings = allWarnings,
+                        nextStep = "Draft voucher update is already approved and saved in the database. It still awaits accountant review and posting."
+                    });
+                }));
+
+            tools.Add(new DelegateAgentTool(
+                new ToolDefinition(
+                    "delete_voucher_draft",
+                    "Permanently delete an unposted DRAFT accounting voucher (cannot delete Posted/Reversed vouchers, closed-period drafts, purchase vouchers referenced by asset cards, or confidential payroll vouchers). Requires explicit user approval before deleting from the database.",
+                    JObject.Parse("""
+                    {
+                      "type": "object",
+                      "required": ["voucherId"],
+                      "properties": {
+                        "voucherId": { "type": "integer", "description": "Existing Draft voucher ID to delete (verify via query_vouchers first)." }
+                      }
+                    }
+                    """),
+                    requiresApproval: true),
+                async (args, ct) =>
+                {
+                    var voucherId = args.Value<int>("voucherId");
+                    var existing = await voucherService.GetVoucherByIdAsync(voucherId, ct);
+                    if (existing is null || VoucherService.IsConfidentialPayrollVoucher(existing))
+                    {
+                        return JToken.FromObject(new { errorCode = "VoucherNotFound", error = "Voucher not found." });
+                    }
+
+                    var wordNo = existing.WordNo;
+                    var summary = existing.Summary;
+                    await voucherService.DeleteDraftAsync(voucherId, ct);
+                    return JToken.FromObject(new
+                    {
+                        approvedAndSaved = true,
+                        deleted = true,
+                        voucherId,
+                        wordNo,
+                        summary,
+                        nextStep = "Draft voucher has been permanently deleted from the review queue."
                     });
                 }));
 
@@ -939,6 +1309,55 @@ public sealed class FinanceAgentToolCatalog(
         }
 
         return tools;
+    }
+
+    private static object BuildVoucherDetailPayload(Voucher v)
+    {
+        var orderedEntries = v.Entries.OrderBy(e => e.LineNo).ToList();
+        var totalDebit = orderedEntries
+            .Where(e => e.Direction == EntryDirection.Debit)
+            .Sum(e => e.Amount);
+        var totalCredit = orderedEntries
+            .Where(e => e.Direction == EntryDirection.Credit)
+            .Sum(e => e.Amount);
+        var canEditDraft = v.Status == VoucherStatus.Draft && v.SourceType != VoucherSourceType.Depreciation;
+
+        return new
+        {
+            voucherId = v.Id,
+            wordNo = v.WordNo,
+            voucherDate = v.VoucherDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            accountingPeriod = v.AccountingPeriod,
+            summary = v.Summary,
+            status = v.Status.ToString(),
+            sourceType = v.SourceType.ToString(),
+            canEditDraft,
+            totalDebit,
+            totalCredit,
+            detailUrl = $"/Vouchers/Details/{v.Id}",
+            editUrl = canEditDraft ? $"/Vouchers/Edit/{v.Id}" : null,
+            entries = orderedEntries.Select(e => new
+            {
+                lineNo = e.LineNo,
+                direction = e.Direction.ToString(),
+                accountId = e.AccountId,
+                accountCode = e.Account.Code,
+                accountName = e.Account.Name,
+                amount = e.Amount,
+                projectTagId = e.ProjectTagId,
+                projectCode = e.ProjectTag?.Code,
+                counterparty = e.Counterparty,
+                dueDate = e.DueDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                invoiceNo = e.InvoiceNo,
+                memo = e.Memo
+            }).ToArray(),
+            attachments = v.Attachments.Select(a => new
+            {
+                id = a.Id,
+                fileName = a.FileName,
+                kind = a.Kind.ToString()
+            }).ToArray()
+        };
     }
 
     private async Task<object[]> LoadVoucherEntriesPayloadAsync(int voucherId, CancellationToken cancellationToken)
