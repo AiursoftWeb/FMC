@@ -501,6 +501,25 @@ body[data-theme="dark"] .fmc-assistant-root {
     font-size: 0.75rem;
 }
 
+.fmc-tool-note {
+    font-size: 0.78rem;
+    color: var(--fa-text-muted);
+    padding: 0.3rem 0.5rem;
+    border-left: 2px solid var(--fa-accent-border);
+    background: var(--fa-surface-subtle);
+    border-radius: 0 6px 6px 0;
+}
+
+.fmc-approval-notice {
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background: var(--fa-surface-subtle);
+    border: 1px solid var(--fa-border);
+    color: var(--fa-text);
+}
+
 .fmc-tool-status {
     font-size: 0.68rem;
     padding: 0.05rem 0.35rem;

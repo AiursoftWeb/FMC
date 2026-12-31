@@ -133,10 +133,11 @@
         details.className = "fmc-tool-details";
 
         const summary = document.createElement("summary");
-        const completedCount = traces.filter(t => {
+        const toolOnlyTraces = traces.filter(t => readField(t, "status", "Status") !== "Note");
+        const completedCount = toolOnlyTraces.filter(t => {
             const s = readField(t, "status", "Status");
             return s === "Succeeded" || s === "Failed" || s === "Rejected";
-        }).length || traces.length;
+        }).length || toolOnlyTraces.length;
         summary.textContent = (dataset?.toolsSummary || "Tool calls ({0})").replace("{0}", String(completedCount));
         details.appendChild(summary);
 
@@ -147,8 +148,16 @@
             const status = readField(trace, "status", "Status") || "";
             const args = readField(trace, "argumentsSummary", "ArgumentsSummary");
             const err = readField(trace, "error", "Error");
+            const noteText = readField(trace, "noteText", "NoteText");
 
             const li = document.createElement("li");
+            if (status === "Note" && noteText) {
+                li.className = "fmc-tool-note fmc-assistant-markdown";
+                renderMarkdownSafe(li, noteText);
+                list.appendChild(li);
+                continue;
+            }
+
             li.className = "fmc-tool-item";
 
             const code = document.createElement("code");
@@ -322,7 +331,7 @@
             }
         }
 
-        function renderPendingApprovals(approvals) {
+        function renderPendingApprovals(approvals, noticeText, priorTools) {
             if (!approvalsEl) return;
             approvalsEl.replaceChildren();
             if (!Array.isArray(approvals) || approvals.length === 0) {
@@ -336,6 +345,19 @@
             awaitingApproval = true;
             updateButtons();
             const labels = getUiLabels();
+
+            // Show collapsible prior tool/note trail and the assistant's pre-approval explanation above the approval card
+            const priorDetails = buildCollapsibleToolTraces(priorTools, form.dataset);
+            if (priorDetails) {
+                approvalsEl.appendChild(priorDetails);
+            }
+
+            if (typeof noticeText === "string" && noticeText.trim().length > 0) {
+                const noticeBox = document.createElement("div");
+                noticeBox.className = "fmc-approval-notice fmc-assistant-markdown";
+                renderMarkdownSafe(noticeBox, noticeText.trim());
+                approvalsEl.appendChild(noticeBox);
+            }
 
             for (const item of approvals) {
                 const callId = readField(item, "callId", "CallId") || "";
@@ -558,25 +580,36 @@
             liveEl.appendChild(title);
 
             if (Array.isArray(activeTools) && activeTools.length > 0) {
-                const list = document.createElement("ul");
-                list.className = "fmc-tool-list mt-1 pt-1";
-                for (const t of activeTools.slice(-6)) {
-                    const li = document.createElement("li");
-                    li.className = "fmc-tool-item";
-                    const name = readField(t, "toolName", "ToolName") || "tool";
-                    const status = readField(t, "status", "Status") || "";
-                    const code = document.createElement("code");
-                    code.textContent = name;
-                    li.appendChild(code);
-                    if (status) {
-                        const badge = document.createElement("span");
-                        badge.className = `fmc-tool-status fmc-tool-status-${status.toLowerCase()}`;
-                        badge.textContent = localizeToolStatus(status, form.dataset);
-                        li.appendChild(badge);
-                    }
-                    list.appendChild(li);
+                const latestNote = [...activeTools].reverse().find(t => readField(t, "status", "Status") === "Note" && readField(t, "noteText", "NoteText"));
+                if (latestNote) {
+                    const noteEl = document.createElement("div");
+                    noteEl.className = "fmc-tool-note fmc-assistant-markdown mt-1";
+                    renderMarkdownSafe(noteEl, readField(latestNote, "noteText", "NoteText"));
+                    liveEl.appendChild(noteEl);
                 }
-                liveEl.appendChild(list);
+
+                const toolEvents = activeTools.filter(t => readField(t, "status", "Status") !== "Note").slice(-6);
+                if (toolEvents.length > 0) {
+                    const list = document.createElement("ul");
+                    list.className = "fmc-tool-list mt-1 pt-1";
+                    for (const t of toolEvents) {
+                        const li = document.createElement("li");
+                        li.className = "fmc-tool-item";
+                        const name = readField(t, "toolName", "ToolName") || "tool";
+                        const status = readField(t, "status", "Status") || "";
+                        const code = document.createElement("code");
+                        code.textContent = name;
+                        li.appendChild(code);
+                        if (status) {
+                            const badge = document.createElement("span");
+                            badge.className = `fmc-tool-status fmc-tool-status-${status.toLowerCase()}`;
+                            badge.textContent = localizeToolStatus(status, form.dataset);
+                            li.appendChild(badge);
+                        }
+                        list.appendChild(li);
+                    }
+                    liveEl.appendChild(list);
+                }
             }
             syncWelcomeVisibility();
             scrollToBottom(false);
@@ -650,6 +683,7 @@
             const state = readField(data, "state", "State");
             const activeTools = readField(data, "activeTools", "ActiveTools");
             const pendingApprovals = readField(data, "pendingApprovals", "PendingApprovals") || [];
+            const pendingApprovalNotice = readField(data, "pendingApprovalNotice", "PendingApprovalNotice") || "";
             const snapStreamText = readField(data, "streamingText", "StreamingText");
 
             if (state === "Running" || state === "Cancelling") {
@@ -668,7 +702,7 @@
                 clearStreamingBubble();
                 closeStream();
                 setBusy(false, false);
-                renderPendingApprovals(pendingApprovals);
+                renderPendingApprovals(pendingApprovals, pendingApprovalNotice, activeTools);
                 setStatusBanner("", false);
                 config.onTurnFinished?.(wasBusy, state);
                 return false;

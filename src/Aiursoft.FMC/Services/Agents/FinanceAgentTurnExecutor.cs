@@ -15,7 +15,8 @@ public sealed record FinanceAgentToolTraceItem(
     string ToolName,
     string Status,
     string? ArgumentsSummary = null,
-    string? Error = null);
+    string? Error = null,
+    string? NoteText = null);
 
 public sealed record PendingToolApprovalItem(
     string CallId,
@@ -213,7 +214,13 @@ public sealed class FinanceAgentTurnExecutor(
             Observer: async (evt, ct) =>
             {
                 FinanceAgentToolTraceItem? item = null;
-                if (evt.Kind == AgentRunEventKind.ToolCallProposed && evt.ToolCall is not null)
+                if (evt.Kind == AgentRunEventKind.AssistantContent &&
+                    evt.HasToolCalls == true &&
+                    !string.IsNullOrWhiteSpace(evt.Text))
+                {
+                    item = new FinanceAgentToolTraceItem("assistant_note", "Note", NoteText: evt.Text.Trim());
+                }
+                else if (evt.Kind == AgentRunEventKind.ToolCallProposed && evt.ToolCall is not null)
                 {
                     var argsJson = evt.ToolCall.Arguments.ToString(Formatting.None);
                     if (argsJson.Length > 180) argsJson = argsJson[..180] + "…";

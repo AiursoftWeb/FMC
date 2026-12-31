@@ -472,6 +472,7 @@ public class AgentController(
             state = snapshot.State,
             version = snapshot.Version,
             streamingText = snapshot.StreamingText,
+            pendingApprovalNotice = snapshot.PendingApprovalNotice,
             messages = snapshot.Messages.Select(m => new
             {
                 role = m.Role,
@@ -485,7 +486,8 @@ public class AgentController(
                     toolName = t.ToolName,
                     status = t.Status,
                     argumentsSummary = t.ArgumentsSummary,
-                    error = t.Error
+                    error = t.Error,
+                    noteText = t.NoteText
                 }).ToArray()
             }).ToArray(),
             activeTools = snapshot.ActiveTools.Select(t => new
@@ -493,7 +495,8 @@ public class AgentController(
                 toolName = t.ToolName,
                 status = t.Status,
                 argumentsSummary = t.ArgumentsSummary,
-                error = t.Error
+                error = t.Error,
+                noteText = t.NoteText
             }).ToArray(),
             pendingApprovals = snapshot.PendingApprovals.Select(p => new
             {

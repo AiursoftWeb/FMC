@@ -19,7 +19,8 @@ public sealed record FinanceConversationSnapshot(
     IReadOnlyList<PendingToolApprovalItem> PendingApprovals,
     string? ErrorMessage,
     long Version,
-    string? StreamingText = null);
+    string? StreamingText = null,
+    string? PendingApprovalNotice = null);
 
 public sealed record FinanceConversationSummary(
     Guid ConversationId,
@@ -102,6 +103,7 @@ public sealed class FinanceConversationService(
             conv.TurnToolTraces.Clear();
             conv.PendingApprovals.Clear();
             conv.PendingCheckpoint = null;
+            conv.PendingApprovalNotice = null;
             conv.StreamingBuffer.Clear();
             conv.Messages.Add(new FinanceConversationMessage("user", displayMessage.Trim()));
             conv.Version++;
@@ -165,6 +167,7 @@ public sealed class FinanceConversationService(
                 conv.ActiveTools.Add(rejectedTrace);
                 conv.TurnToolTraces.Add(rejectedTrace);
                 conv.PendingCheckpoint = null;
+                conv.PendingApprovalNotice = null;
                 conv.PendingApprovals.Clear();
                 conv.StreamingBuffer.Clear();
                 conv.Messages.Add(new FinanceConversationMessage("assistant", RejectedActionMarker, conv.TurnToolTraces.ToArray()));
@@ -185,6 +188,7 @@ public sealed class FinanceConversationService(
 
             checkpoint = conv.PendingCheckpoint;
             conv.PendingCheckpoint = null;
+            conv.PendingApprovalNotice = null;
             conv.PendingApprovals.RemoveAll(p => string.Equals(p.CallId, callId, StringComparison.Ordinal));
             conv.IsRunning = true;
             conv.State = "Running";
@@ -271,6 +275,7 @@ public sealed class FinanceConversationService(
                     result.PendingApprovals is { Count: > 0 })
                 {
                     conv.PendingCheckpoint = result.Checkpoint;
+                    conv.PendingApprovalNotice = string.IsNullOrWhiteSpace(result.Answer) ? null : result.Answer.Trim();
                     conv.PendingApprovals.Clear();
                     conv.PendingApprovals.AddRange(result.PendingApprovals);
                     conv.State = "AwaitingApproval";
@@ -279,6 +284,7 @@ public sealed class FinanceConversationService(
                 {
                     conv.Transcript = result.Transcript.ToList();
                     conv.PendingCheckpoint = null;
+                    conv.PendingApprovalNotice = null;
                     conv.PendingApprovals.Clear();
                     if (result.Outcome == AgentRunOutcome.Completed)
                     {
@@ -307,6 +313,7 @@ public sealed class FinanceConversationService(
             {
                 conv.StreamingBuffer.Clear();
                 conv.PendingCheckpoint = null;
+                conv.PendingApprovalNotice = null;
                 conv.PendingApprovals.Clear();
                 conv.State = "Cancelled";
                 conv.Version++;
@@ -321,6 +328,7 @@ public sealed class FinanceConversationService(
             {
                 conv.StreamingBuffer.Clear();
                 conv.PendingCheckpoint = null;
+                conv.PendingApprovalNotice = null;
                 conv.PendingApprovals.Clear();
                 conv.State = "Error";
                 conv.ErrorMessage = "ModelFailure";
@@ -430,6 +438,7 @@ public sealed class FinanceConversationService(
             else if (conv.State == "AwaitingApproval")
             {
                 conv.PendingCheckpoint = null;
+                conv.PendingApprovalNotice = null;
                 conv.PendingApprovals.Clear();
                 conv.State = "Cancelled";
                 conv.Version++;
@@ -466,7 +475,8 @@ public sealed class FinanceConversationService(
             conv.PendingApprovals.ToArray(),
             conv.ErrorMessage,
             conv.Version,
-            conv.IsRunning && conv.StreamingBuffer.Length > 0 ? conv.StreamingBuffer.ToString() : null);
+            conv.IsRunning && conv.StreamingBuffer.Length > 0 ? conv.StreamingBuffer.ToString() : null,
+            conv.State == "AwaitingApproval" ? conv.PendingApprovalNotice : null);
 
     private static void PublishLocked(ConversationState conv, FinanceStreamEvent ev)
     {
@@ -540,6 +550,7 @@ public sealed class FinanceConversationService(
         public List<FinanceAgentToolTraceItem> TurnToolTraces { get; } = [];
         public List<PendingToolApprovalItem> PendingApprovals { get; } = [];
         public AgentRunCheckpoint? PendingCheckpoint { get; set; }
+        public string? PendingApprovalNotice { get; set; }
         public StringBuilder StreamingBuffer { get; } = new();
         public List<Channel<FinanceStreamEvent>> Subscribers { get; } = [];
         public CancellationTokenSource? ActiveTurnCts { get; set; }

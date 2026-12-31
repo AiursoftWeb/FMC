@@ -162,9 +162,10 @@ public class FinanceAgentTests
         {
             if (turn == 1)
             {
-                // Turn 1: model invokes deterministic query tool and draft creation tool (with duplicate invoice no)
+                // Turn 1: model emits an intermediate explanation alongside deterministic query + write tool calls
                 return new AgentModelResponse(
                 [
+                    new TextBlock("Let me check project PRJ-AI-01 and prepare the reimbursement draft for your approval."),
                     new ToolCallBlock(new ToolCall("call-1", "query_project_summary", JObject.FromObject(new { projectTagId = project.Id }))),
                     new ToolCallBlock(new ToolCall("call-2", "create_voucher_draft", JObject.FromObject(new
                     {
@@ -206,6 +207,10 @@ public class FinanceAgentTests
             cancellationToken: CancellationToken.None);
 
         Assert.AreEqual(AgentRunOutcome.ApprovalDeferred, deferredResult.Outcome);
+        Assert.Contains("prepare the reimbursement draft", deferredResult.Answer);
+        Assert.IsTrue(deferredResult.ToolTraces.Any(t =>
+            t.Status == "Note" &&
+            t.NoteText == "Let me check project PRJ-AI-01 and prepare the reimbursement draft for your approval."));
         Assert.IsNotNull(deferredResult.Checkpoint);
         Assert.IsNotNull(deferredResult.PendingApprovals);
         Assert.HasCount(1, deferredResult.PendingApprovals);
