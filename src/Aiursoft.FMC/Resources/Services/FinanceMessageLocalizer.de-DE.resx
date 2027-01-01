@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Für diesen Zeitraum existiert bereits ein Gehaltsauszahlungsvoucher.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Für jede Budgetprognoseänderung ist ein Grund erforderlich.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Beim Wiedereröffnen eines abgeschlossenen Buchungszeitraums ist ein Grund erforderlich.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Ein Reversierungsgrund ist erforderlich.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Ein Storno-Buchungsbeleg kann nicht erneut storniert werden.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Es existiert bereits ein Überweisungsbeleg für Sozialversicherungs- und Wohnungsbaufonds für diesen Zeitraum.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Ein Beleg muss vor der Buchung mindestens zwei Positionen enthalten.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Kontokode</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Kontoname</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Kontokode existiert bereits.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Kontokode und Name sind erforderlich.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Der Kontocode darf nur Ziffern, Buchstaben, Punkte oder Bindestriche enthalten.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Lieferantenkonten</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Forderungen aus Lieferungen und Leistungen</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Die kumulierte Abschreibung oder Amortisation darf die Abschreibungsbasis des Vermögenswerts nicht überschreiten.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Die tatsächlichen Hardware-Einzelkosten (¥{0}) überschritten den budgetierten Einheitspreis (¥{1}) um {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Die tatsächlichen Projektkosten (¥{0}) übersteigen das prognostizierte Budget (¥{1}) um {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Hinzurechnung: Außerordentliche Erträge</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Für alle Gehaltsabrechnungen des Zeitraums muss vor der Auszahlung oder Überweisung ein gebuchter Rückstellungenbeleg vorliegen.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Anlage</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Mindestens ein Belegposten ist erforderlich.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Der Anhangpfad muss zum dedizierten Vault-Unterverzeichnis dieses Belegs gehören.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Belege</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>AUSGEGLICHEN (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bilanz</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>PRÜFUNG</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Dezember kann nicht geschlossen werden, solange noch nicht abgeschlossene GuV-Salden bestehen. Buchen Sie zuerst den Periodenabschlussbeleg für die GuV auf 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Der Zeitraum kann nicht geschlossen werden, solange nicht gebuchte Entwurfsbelege vorhanden sind. Bitte buchen Sie zuerst alle Entwürfe oder löschen Sie diese.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Dieser Zeitraum kann nicht geschlossen werden, solange ein früherer Zeitraum mit Belegen noch offen ist. Schließen Sie die Zeiträume in chronologischer Reihenfolge.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Aktivierung eines abgeschrieben aktivierten Vermögenswerts kann nicht rückgängig gemacht werden. Machen Sie zunächst die Abschreibung rückgängig.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Aktivierung kann nicht rückgängig gemacht werden, während Abschreibungen gebucht sind. Machen Sie zunächst die Abschreibungsvorgänge rückgängig.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Die Abschreibung eines abgeschrieben Assets kann nicht rückgängig gemacht werden. Machen Sie zuerst die Abschreibung rückgängig.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Gegenseitiger Vertragspartner</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Haben</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Die Summe der Sollbeträge muss exakt der Summe der Habensbeträge entsprechen und größer als null sein.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Die Abschreibung für dieses Asset im gewählten Zeitraum wurde bereits als Entwurf erstellt oder gebucht.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Entwürfe wurden noch nicht gebucht; bearbeiten oder löschen Sie den Entwurf direkt.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Doppeltes Anhangdatei (SHA-256) erkannt: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Doppelte Rechnungsnummer erkannt: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Jeder Kapitalisierungsaufteilung muss ein gültiges Projekt und ein Verhältnis zwischen 0 und 1 zugewiesen sein.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Offene Gehaltszahlungen</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Endsaldo ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Schlussguthaben</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Endsaldo Soll</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Eigenkapital</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Der Betrag jedes Belegpostens muss strikt größer als null sein.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Abgang von Anlagevermögen</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Anlagevermögen (Nettobuchwert)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Gewinn- und Verlustrechnung</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Immaterielle Vermögenswerte (netto)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Ungültige Lebenszyklus-Übergang für Hardware-Vermögenswerte.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Lager &amp; WIP-Projektkosten</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Rechnungs-Nr.</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Abzug: Verwaltungsaufwand</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Abzug: Finanzielle Aufwendungen</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Abzüglich: Einkommensteuer</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Abzug: Außerordentliche Aufwendungen</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Abzug: Betriebskosten</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Abzüglich: Vertriebskosten</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Abzüglich: Steuern und Abgaben</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Verbindlichkeit</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Gesperrte Budgetbasiszeilen sind unveränderlich. Fügen Sie stattdessen eine zukunftsgerichtete Budgetrevision hinzu.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Langfristige aktivierte Aufwendungen</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Die Trennung von Ersteller und Prüfer ist aktiviert: Der Buchhalter, der einen Beleg verbucht, muss sich vom Ersteller des Entwurfs unterscheiden.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Geldmittel (Kasse &amp; Bank)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Nettogewinn</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Keine nicht gebuchten Gehaltsabrechnungen für diesen Zeitraum gefunden.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>NICHT AUSGEGLICHEN</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Nur Sachanlagen dürfen abgeschrieben werden.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Nur Entwürfe von Belegen können gebucht werden.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Anfang</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Betriebsergebnis</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Umsatzerlöse</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Sonstige Eigenkapitalposten</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Sonstige individuelle Verbindlichkeiten</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Sonstige langfristige / individuelle Vermögenswerte</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Sonstige Verbindlichkeiten</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Sonstige Forderungen</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Eingezahltes Kapital</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Gemäß Artikel 30 der chinesischen Rechnungslegungsstandards für kleine Unternehmen, schreiben Sie {0} für den Abbuchungsmonat ab, bevor die Abschreibung gebucht wird.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Zeitraum ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Periodenguthaben</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Perioden-Debit</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Gebuchte oder stornierte Belege sind unveränderlich. Verwenden Sie die Belegstorno, um Fehler zu korrigieren.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Buchung plus ausstehender Entwurfsausgaben (¥{0}) wird das Ausgabenlimit (¥{1}) um {2} % überschreiten.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Die gebuchten Projektausgaben (¥{0}) haben die Ausgabenobergrenze (¥{1}) um {2} % überschritten.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Die gebuchten Ausgaben haben {0}% der Ausgabengrenze (¥{1}) erreicht.</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Die Buchung würde ein geschütztes Konto (Kasse, Bank, Lager oder Anlagevermögen) in ein negatives Guthaben führen.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Der Anzahlungsausgleichsbetrag darf den Gesamtbetrag der akzeptierten Rechnung nicht überschreiten.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Vorauszahlungen</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Gewinn vor Steuern</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Der Projektcodes existiert bereits.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Der Projektname ist erforderlich.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Projekttag nicht gefunden.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Das Storno-Datum darf nicht vor dem Datum des ursprünglichen Belegs liegen.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Abschnitt</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Der Subkontokode muss mit dem Kontokode des übergeordneten Kontos beginnen.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Zusammenfassung</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Systemvorgegebene gesetzliche Konten können nicht deaktiviert werden.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Systemgenerierte Abschreibungsentwürfe können nicht manuell bearbeitet werden. Löschen Sie den Entwurf oder passen Sie stattdessen die Anlagenkarte an.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>SUMME</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Steuerliche Verbindlichkeiten</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Das ausgewählte Konto ist kein Aufwands- oder Kostenkonto.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Die ausgewählte Budgetposition gehört nicht zu diesem Projekt.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Der Zielbuchungszeitraum ist geschlossen und vor Änderungen gesperrt.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Für diesen Hardwareartikel liegt bereits ein ausstehender Übergangsentwurf vor. Bitte buchen oder löschen Sie diesen zuerst.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Diese hochgeladene Vault-Datei ist bereits mit einem Beleg verknüpft.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Dieser Beleg wurde bereits umgekehrt.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Gesamtvermögen</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Summe der Umlaufvermögen</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Gesamtpassiva</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Gesamte Verbindlichkeiten &amp; Eigenkapital</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Summe der nichtflüssigen Vermögenswerte</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Gesamt Eigenkapital</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Das Gesamtprojekt-Kapitalisierungsaufteilung Verhältnis darf 1,0 nicht überschreiten.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Saldenvorschlag</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Nicht ausgeschüttete Gewinne (inkl. nicht abgeschlossener GuV)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Nicht erbrachte Leistungen (Kundenanzahlungen)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Die Nutzungsdauer ({0} Monate) ist kürzer als das gesetzliche Mindestmaß von 36 Monaten für elektronische Ausrüstung (Artikel 60); beachten Sie mögliche steuerliche Anpassungen bei der Körperschaftsteuer.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Belegjournal</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Beleg Nr.</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Beleg nicht gefunden.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Belegzusammenfassung ist erforderlich.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>JTD ({0})</value>
+  </data>
+
+</root>
