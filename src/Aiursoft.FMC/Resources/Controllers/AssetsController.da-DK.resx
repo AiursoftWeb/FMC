@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>Udkast til bevilling til kapitalisering af anlægsaktiver {0} oprettet. Aktivestatus opdateres til Anlægsaktive ved bogholderens bogføring.</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>Udkast til afskrivningsvokselseddel {0} oprettet. Status opdateres ved bogholderens bogføring.</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>Hardwarepost registreret på lageret.</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>Kladdebilag til månedlig afskrivning {0} oprettet.</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>Ingen afskrivning til for perioden {0} (afskrivning starter den måned, der følger kapitaliseringen).</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>Angiv venligst et gyldigt udstyrsnavn, antal, stykpris og tilknyttet købsbilag.</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>Udkast til COGS-voucher {0} for projektlevering oprettet. Aktivatestatus opdateres til Leveret ved bogholderens bogføring.</value>
+  </data>
+
+</root>

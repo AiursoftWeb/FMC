@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>توجد استجابة قيد التنفيذ بالفعل لهذه المحادثة.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>تم رفض الإجراء. تم إلغاء العملية دون إجراء أي تعديل على قاعدة البيانات.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>تم.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>تعذّر تطبيق قرار الموافقة.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>طلب الموافقة غير صالح.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>يرجى الموافقة على إجراء قاعدة البيانات المعلّق أو رفضه قبل إرسال رسالة جديدة.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>يرجى إدخال رسالة لا تتجاوز 2000 حرف.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>يرجى تحميل ملف بحجم يصل إلى 10 ميغابايت.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>صيغ المرفقات المدعومة: PDF وOFD وXML (الفاتورة الإلكترونية الصينية) وPNG وJPG وWEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>لم يتمكن المساعد من إكمال هذا الرد. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>وصل المساعد إلى الحد الأقصى من الخطوات قبل إكمال المهمة. أرسل رسالة متابعة للمتابعة.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>مساعد الذكاء الاصطناعي المالي غير مُهيأ. يُرجى تكوين نقطة النهاية (Endpoint) والنموذج (Model) في الإعدادات العامة.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>تعذّر بدء الطلب.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>تم حل طلب الموافقة هذا بالفعل أو انتهت صلاحيته.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>لم تعد أذوناتك الحالية تسمح بتنفيذ أداة الكتابة هذه.</value>
+  </data>
+
+</root>

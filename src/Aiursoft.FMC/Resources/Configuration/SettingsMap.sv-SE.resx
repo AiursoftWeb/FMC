@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Tillåt användare att ändra sitt smeknamn på sidan för profilhantering.</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Bearer-API-nyckel för AI-agent-slutpunkten. Lagras krypterat; lämna tomt om slutpunkten inte kräver autentisering.</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Hemsida för varumärke</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Dummynummer</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>Tvinga åtgärd- och kontrollseparation</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>Klassificering av entitetens momsskattskyldighet enligt Kinas redovisningsstandarder för små företag.</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>API-token för ekonomi-AI-agent</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>Slutpunkt för finans AI-agent</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>Modell för ekonomi-AI-agent</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Anpassad instruktion för finans AI</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>Fullständig OpenAI-kompatibel chattfullständighets-URL inklusive /v1/chat/completions (t.ex. https://api.openai.com/v1/chat/completions eller http://localhost:11434/v1/chat/completions). Om du anger en URL som slutar med /v1 läggs /chat/completions till automatiskt.</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>Allmän skattskyldig</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP-nummer</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>Modellidentifierare tillgängligt på den konfigurerade AI-agentändpunkten (t.ex. gpt-4o-mini, deepseek-chat eller qwen2.5:14b).</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>Valfri kompletterande stil- eller policyvägledning som läggs till i FMC AI-assistentens systemprompt (kan inte åsidosätta Draft-Only- eller RBAC-skyddsregler).</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>Procentuell tröskelvärde över budgeterad prognos eller enhetspris som utlöser ett projektinköpsanomalialarm (standard: 5 %).</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>Föredra koncisa sammanfattningar på kinesiska med belopp i CNY.</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>Tröskel för inköpsavvikelsesvarning (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektlogotyp</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Projektnamn</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>Småskalabetalare</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>Skattebetalarestatus</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensnummer för användare i Kina. Lämna tomt för att dölja.</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Projektets namn som visas i frontend</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>När aktiverad måste den bokföringsansvarige som bokför en kvittens vara en annan användare än den som skapade utkastet.</value>
   </data>
 
 </root>

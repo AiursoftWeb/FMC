@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>En löneutbetalningskvitto för denna period finns redan.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>En anledning krävs för varje revision av budgetprognos.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>En anledning krävs när en stängd redovisningsperiod öppnas igen.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>En återbetalningsskäl krävs.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>En motbokningsverifikation kan inte motbokas igen.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>En remitteringsverifikation för socialförsäkring och bostadsfond för denna period finns redan.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>En verifikation måste ha minst två poster innan den bokförs.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Kontokod</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Kontonamn</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Kontokoden finns redan.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Kontokod och namn krävs.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Kontokoden får endast innehålla siffror, bokstäver, punkter eller bindestreck.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Leverantörsskulder</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Omsättningsskulder</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Ackumulerad avskrivning eller avskrivning (amortisering) får inte överstiga tillgångens avskrivningsbara underlag.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Faktisk enhetskostnad för hårdvara (¥{0}) översteg budgeterad enhetspris (¥{1}) med {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Faktiska projektkostnader (¥{0}) överskrider den prognostiserade budgeten (¥{1}) med {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Tillägg: Övriga intäkter</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Alla lönespecar för perioden måste ha ett bokfört ackumuleringsbevis innan utbetalning eller överföring.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Tillgång</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Minst en verifikationsrad krävs.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Bilagets sökväg måste tillhöra denna kvittos dedikerade Vault-undermapp.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Bilagor</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>BALANSERAT (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balansräkning</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>KONTROLL</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Kan inte stänga december medan det finns olutslutna resultaträkningssaldon. Bokför periodslutets resultaträkningsslutningskvitto till 3103 först.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Perioden kan inte stängas medan det finns obokade utkastverifikationer. Bokför eller radera alla utkast först.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Det går inte att stänga denna period medan en tidigare period med kvitton fortfarande är öppen. Stäng perioder i kronologisk ordning.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Kan inte återföra aktiveringen av en avyttrad tillgång. Återför avyttringen först.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Kan inte reversera kapitalisering medan avskrivningar är bokförda. Reversera avskrivningskvitton först.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Det går inte att reversera avskrivning för en avyttrad tillgång. Reversera avyttringen först.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Kontrapart</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debet</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Debitsumman måste exakt motsvara kreditsumman och vara större än noll.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Avskrivning för denna tillgång under den valda perioden har redan utkastats eller bokförs.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Utkastskvitton har inte bokförts; redigera eller ta bort utkastet direkt.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Dubble bilagfil (SHA-256) upptäckt: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Dubble fakturanummer upptäckt: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Varje kapitaliseringsfördelning måste ha ett giltigt projekt och en andel mellan 0 och 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Lön och sociala avgifter</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Slutsaldo ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Slutande kredit</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Slutande debet</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Aktiekapital</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Varje kvittoposts belopp måste vara strikt större än noll.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Förvärvstillgångar (avskrivning)</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Anläggningstillgångar (Netto bokfört värde)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Resultaträkning</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Immateriella tillgångar (Netto)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Ogiltig livscykelövergång för hårdvaruaktiva.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Lager &amp; projekt kostnader för pågående arbete</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Fakturanr.</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Minus: Administrativa utgifter</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Minus: Finansiella kostnader</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Mindre: Inkomstskattekostnad</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Mindre: Övriga kostnader</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Minus: Driftskostnader</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Minus: Försäljningskostnader</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Minus: Skatter och tillägsskatter</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Skulder</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Radpost</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Låsta budgetbaser är oföränderliga. Lägg till en framtidsinriktad budgetrevision istället.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Långfristiga uppskjutna kostnader</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Maker-checker-separation är aktiverad: den redovisare som bokför en kvitto måste skilja sig från utkastets skapare.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Kassa och bank (Kassa &amp; Bank)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Nettoresultat</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Inga obokförda lönesedlar hittades för denna period.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>UR BALANS</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Endast fasta tillgångar kan avskrivnas.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Endast utkastskedjor kan bokföras.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Öppningsbelopp</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Driftsresultat</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Överdriftsintäkter</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Övrigt anpassat eget kapital</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Övriga anpassade skulder</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Övriga anläggningstillgångar / Anpassade tillgångar</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Övriga skulder</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Övriga fordringar</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Inbetald kapital</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Enligt artikel 30 i Kinas bokföringsstandarder för små företag, avskriv {0} för avskrivningsmånaden innan avskrivning postas.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Period ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Periodkredit</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Perioddebet</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Bokförda eller återförda verifikationer är oföränderliga. Använd verifikationsåterföring för att rätta fel.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Bokförd plus väntande utkastutgift (¥{0}) kommer att överskrida utgiftsgränsen (¥{1}) med {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Bokförd projektutgift (¥{0}) översteg utgiftsgränsen (¥{1}) med {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Bokförd utgift har nått {0}% av utgiftsgränsen (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Bokföring skulle leda ett skyddat konto (kassa, bank, lager eller tillgång) till ett negativt saldo.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Förskottsrabatteringsbeloppet får inte överstiga det totala godkända fakturabeloppet.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Förskott</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Resultat före skatt</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Projektkoden finns redan.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Projektnamn krävs.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Projekttaggen hittades inte.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Återföringsdatumet får inte vara tidigare än originalbevisets datum.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Avsnitt</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Kontokoden för delkontot måste börja med kontokoden för överordnade kontot.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Sammanfattning</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Systemförinställda lagstadgade konton kan inte inaktiveras.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Systemgenererade avskrivningsutkast kan inte redigeras manuellt. Ta bort utkastet eller justera tillgångskortet istället.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Utbetalningsbara skatter</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Det valda kontot är inte ett kostnads- eller utgiftskonto.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Den valda budgetposten tillhör inte detta projekt.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Målperioden för redovisning är stängd och låst för ändringar.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Denna hårdvarupost har redan ett väntande utkast för livscykelövergång. Bokför eller ta bort det först.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Denna uppladdade Vault-fil är redan kopplad till en verifikation.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Denna kvittens har redan återdragits.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Totalt tillgångar</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Summa av omsättningstillgångar</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Totala skulder</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Summa skulder &amp; eget kapital</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Totala anläggningstillgångar</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Totalt eget kapital</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Den totala fördelningskvoten för projektkapitalisering får inte överstiga 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Kontrollsumma</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Omfördelad vinst (inkl. oboksluten resultaträkning)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Ointjänade intäkter (kundförskott)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Nyttjandetiden ({0} månader) är kortare än det lagstadgade skatteminimumet på 36 månader för elektronisk utrustning (artikel 60); observera eventuella skillnader vid skattejustering av bolagsskatt (CIT).</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Kvitensjournal</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Kvitto nr.</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Kvitens hittades inte.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Kvitansesammanfattning krävs.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>ÅTD ({0})</value>
+  </data>
+
+</root>

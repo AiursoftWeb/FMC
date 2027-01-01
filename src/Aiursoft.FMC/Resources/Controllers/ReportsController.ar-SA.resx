@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account 3103 has zero balance to distribute for year {0}." xml:space="preserve">
+    <value>الحساب 3103 له رصيد صفري للتوزيع عن سنة {0}.</value>
+  </data>
+  <data name="No unclosed profit or loss balances remain in period {0}." xml:space="preserve">
+    <value>لا توجد أرصدة أرباح أو خسائر غير مقفلة متبقية في الفترة {0}.</value>
+  </data>
+  <data name="Period-end P&amp;L closing draft {0} created. Review and post in Vouchers." xml:space="preserve">
+    <value>تم إنشاء مسودة إقفال الأرباح والخسائر في نهاية الفترة {0}. يُرجى مراجعتها وترحيلها في قسم القيود.</value>
+  </data>
+  <data name="This project has no remaining WIP balance on 4001 to carry forward." xml:space="preserve">
+    <value>لا يوجد رصيد متبقٍ للأعمال تحت التنفيذ (WIP) في الحساب 4001 لهذا المشروع لترحيله إلى الفترة التالية.</value>
+  </data>
+  <data name="WIP-to-COGS carry-forward draft {0} created." xml:space="preserve">
+    <value>مسودة ترحيل أعمال تحت التنفيذ إلى تكلفة البضاعة المباعة {0} تم إنشاؤها.</value>
+  </data>
+  <data name="Year-end profit distribution draft {0} created." xml:space="preserve">
+    <value>تم إنشاء مسودة توزيع أرباح نهاية السنة {0}.</value>
+  </data>
+
+</root>

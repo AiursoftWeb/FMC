@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>Okres rozliczeniowy {0} został ponownie otwarty.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>Okres księgowy {0} został właśnie zablokowany.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>Załącznik powiązany z notą księgową w wersji roboczej.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>Przypomnienie o zgodności: voucher {0} został opublikowany bez załączonej oryginalnej faktury, wyciągu bankowego ani umowy.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>Utworzono voucher korygujący {0}.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>Usunięto szkic voucheru.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>Utworzono projektowy voucher {0}. Przeglądaj szczegóły i przekaż do księgowania.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>Szkicowy voucher {0} został zaktualizowany.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>Utworzono ręczny szkic voucheru {0}.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>Wprowadź co najmniej dwie prawidłowe pozycje z kwotami dodatnimi.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>Proszę wgrać załącznik przed zapisaniem.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Zaksięgowane lub odwrócone dokumenty są niezmiennne. Użyj odwrócenia dokumentu, aby skorygować błędy.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Zautomatyzowane zapisy amortyzacji wygenerowane przez system nie mogą być edytowane ręcznie. Zamiast tego usuń zapis lub zmodyfikuj kartę środka trwałego.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>Dowód księgowy {0} został zaksięgowany w księdze głównej.</value>
+  </data>
+
+</root>

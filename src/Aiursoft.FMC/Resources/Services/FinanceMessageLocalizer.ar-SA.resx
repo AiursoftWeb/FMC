@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>يوجد بالفعل سند صرف رواتب لهذه الفترة.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>يجب إدخال سبب لكل مراجعة لموازنة التوقعات.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>يجب إدخال السبب عند إعادة فتح فترة محاسبية مغلقة.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>مطلوب سبب لعملية الإلغاء (الاسترداد).</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>لا يمكن عكس سند العكس مرة أخرى.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>توجد بالفعل سند حوالة لاشتراكات التأمينات الاجتماعية وصندوق الإسكان الخاصة بهذه الفترة.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>يجب أن يحتوي سند القيد على قيدين على الأقل قبل الترحيل.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>رمز الحساب</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>اسم الحساب</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>رمز الحساب موجود مسبقاً.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>كود الحساب واسمه مطلوبان.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>يجب أن يحتوي رمز الحساب على أرقام أو أحرف أو نقاط أو شرطات فقط.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>الحسابات الدائنة</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>الحسابات المدينة</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز مجمع الإهلاك أو الاستهلاك أساس إهلاك الأصل.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>تجاوزت التكلفة الفعلية لوحدة الأجهزة (¥{0}) سعر الوحدة المدرج في الموازنة (¥{1}) بنسبة {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>التكلفة الفعلية للمشروع (¥{0}) تتجاوز الموازنة التقديرية (¥{1}) بنسبة {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>يُضاف: الدخل غير التشغيلي</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>يجب أن تكون جميع مسيّرات الرواتب الخاصة بالفترة قد تم ترحيل قيد استحقاقها قبل الصرف أو التحويل.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>أصل</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>يجب إدخال قيد سند واحد على الأقل.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>يجب أن ينتمي مسار المرفق إلى مجلد Vault الفرعي المخصص لهذا السند.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>المرفقات</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>متوازن (سليم)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>الميزانية العمومية</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>لا يمكن إغلاق شهر ديسمبر بينما توجد أرصدة أرباح وخسائر غير مقفلة. قم بترحيل قيد إقفال الأرباح والخسائر لآخر الفترة إلى الحساب 3103 أولاً.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>لا يمكن إغلاق الفترة في وجود سندات مسودة غير مرحّلة. يجب ترحيل جميع المسودات أو حذفها أولاً.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>لا يمكن إغلاق هذه الفترة بينما لا تزال فترة سابقة تحتوي على سندات مفتوحة. يجب إغلاق الفترات بالترتيب الزمني.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>لا يمكن عكس رسملة أصل تم بيعه. قم بعكس البيع أولاً.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>لا يمكن عكس رسملة الأصل أثناء ترحيل الإهلاك. قم بعكس قيود الإهلاك المُرحّلة أولاً.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>لا يمكن عكس إهلاك أصل تمت تصفيته. قم بعكس التصريف أولاً.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>الفئة</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>الطرف المقابل</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>دائن</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>مدين</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>يجب أن يساوي إجمالي المدين إجمالي الدائن تمامًا وأن يكون أكبر من صفر.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>تمت صياغة أو ترحيل إهلاك هذا الأصل في الفترة المحددة مسبقًا.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>لم يتم ترحيل سندات القيود المسودة؛ يمكنك تعديل المسودة أو حذفها مباشرةً.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>تم اكتشاف ملف مرفق مكرر (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>تم اكتشاف رقم فاتورة مكرر: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>يجب أن يتضمن كل توزيع للرسملة مشروعًا صالحًا ونسبة بين 0 و1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>رواتب الموظفين المستحقة</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>الختامي ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>دائن ختامي</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>مدين الختامي</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>حقوق الملكية</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>يجب أن يكون مبلغ كل قيد في السند أكبر من الصفر بشكل صارم.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>تصفية الأصول الثابتة</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>الأصول الثابتة (صافي القيمة الدفترية)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>قائمة الدخل</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>الأصول غير الملموسة (صافي)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>انتقال غير صالح في دورة حياة الأصل المادي.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>تكاليف المخزون والمشاريع تحت التنفيذ</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>رقم الفاتورة</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>يُخصم: المصاريف الإدارية</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>ناقصًا: المصاريف المالية</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>ناقص: مصروف ضريبة الدخل</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>يُخصم: المصروفات غير التشغيلية</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>يُطرح: تكلفة التشغيل</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>يُخصم: مصروفات البيع</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>يُخصم: الضرائب والرسوم الإضافية</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>الالتزامات</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>بند السطر</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>بنود الموازنة الأساسية المقفلة غير قابلة للتعديل. أضف مراجعة موازنة استشرافية بدلاً من ذلك.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>مصروفات مؤجلة طويلة الأجل</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>فصل صانع السندات عن المراجع مُفعّل: يجب أن يختلف المحاسب الذي يرحّل السند عن منشئ المسودة.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>الأموال النقدية (النقد والبنوك)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>صافي الربح</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>لا توجد قيود رواتب غير مُسجّلة لهذه الفترة.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>غير متوازن</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>يمكن إهلاك أصناف الأصول الثابتة فقط.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>يمكن ترحيل مسودات القيود فقط.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>الرصيد الافتتاحي</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>الربح التشغيلي</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>الإيرادات التشغيلية</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>حقوق ملكية مخصصة أخرى</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>التزامات مخصصة أخرى</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>أصول غير متداولة أخرى / أصول مخصصة</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>ذمم دائنة أخرى</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>مستحقات أخرى</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>رأس المال المدفوع</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>وفقًا للمادة 30 من معايير المحاسبة للمؤسسات الصغيرة في الصين، يجب إهلاك {0} عن شهر التخلص قبل ترحيل عملية التخلص.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>الفترة ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>الدائن للفترة</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>مدين الفترة</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>السندات المرحّلة أو المعكوسة غير قابلة للتعديل. استخدم عكس السند لتصحيح الأخطاء.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>الإجمالي المنشور بالإضافة إلى المصروفات المعلقة في المسودات (¥{0}) سيتجاوز سقف الإنفاق (¥{1}) بنسبة {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>تجاوز الإنفاق المرحّل للمشروع (¥{0}) سقف الإنفاق (¥{1}) بنسبة {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>بلغ الإنفاق المرحّل {0}% من سقف الإنفاق (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>سيؤدي الترحيل إلى دفع حساب محمي (النقدية، البنك، المخزون، أو الأصول) إلى رصيد سالب.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز مبلغ مقاصة الدفعة المقدمة إجمالي مبلغ الفاتورة المقبولة.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>الدفعات المقدمة</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>الربح قبل الضريبة</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>مشروع</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>رمز المشروع موجود مسبقاً.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>اسم المشروع مطلوب.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>لم يتم العثور على وسم المشروع.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ الاست reversal مبكرًا من تاريخ السند الأصلي.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>يجب أن يبدأ رمز الحساب الفرعي برمز الحساب الأب.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>لا يمكن تعطيل الحسابات النظامية المحددة مسبقًا في النظام.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>مسودات الإهلاك المُنشأة تلقائيًا بواسطة النظام لا يمكن تعديلها يدويًا. بدلاً من ذلك، احذف المسودة أو عدّل بطاقة الأصل.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>الضرائب المستحقة</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>الحساب المحدد ليس حساب مصروفات أو تكاليف.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>سطر الموازنة المحدد لا ينتمي إلى هذا المشروع.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>الفترة المحاسبية المستهدفة مغلقة ومقفلة ضد أي تعديلات.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>هذا العنصر المادي لديه بالفعل مسودة انتقال معلقة. قم بنشرها أو حذفها أولاً.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>ملف Vault المرفوع مرتبط بالفعل بسند.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>تم عكس هذا السند مسبقًا.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>إجمالي الأصول</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>إجمالي الأصول المتداولة</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>إجمالي الالتزامات</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>إجمالي الالتزامات وحقوق الملكية</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>إجمالي الأصول غير المتداولة</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>إجمالي حقوق الملكية</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز إجمالي نسبة توزيع رسملة المشروع 1.0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>ميزان المراجعة</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>الأرباح غير الموزعة (بما في ذلك أرباح وخسائر الفترة غير المقفلة)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>إيرادات غير مكتسبة (ودائع العملاء)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>العمر الإنتاجي ({0} شهرًا) أقصر من الحد الأدنى الضريبي النظامي البالغ 36 شهرًا للمعدات الإلكترونية (المادة 60)؛ يُرجى ملاحظة احتمال وجود فروقات في تسويات ضريبة دخل الشركات.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>دفتر يومية السندات</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>رقم السند</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>لم يتم العثور على سند القيد.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>ملخص سند القيد مطلوب.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>من بداية العام ({0})</value>
+  </data>
+
+</root>

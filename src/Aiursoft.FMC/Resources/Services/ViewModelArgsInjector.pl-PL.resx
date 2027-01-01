@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>Asystent AI</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Dostęp zabroniony</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Błędne żądanie</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bilans</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Dostępność gotówki i zarząd</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Zmień awatar</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Zmień Profil</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Plan kont</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Kliknij, aby się zalogować</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Edytuj użytkownika</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Edytuj szkic dowodu księgowego</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Błąd</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Decyzje zarządu</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Funkcje</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finanse</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Asystent AI finansowy</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Ustawienia globalne</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Sprzęt i środki trwałe</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Strona główna</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Rachunek zysków i strat</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Indeks</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Wewnętrzny błąd serwera</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Księga główna i dowody księgowe</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Blokada</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Zarządzaj</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Zarządzaj listami płac</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Moje paski płacowe</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Nowy szkic ręcznego vouchera</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Nie znaleziono</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Wynagrodzenia</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Szczegóły uprawnień</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Ustawienia profilu</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Szczegóły projektu</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Pulpit finansowy projektu</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Operacje projektowe</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Portfel projektów</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Szybki szablon dowodu księgowego</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Należności i zobowiązania</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Zarejestruj</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Raporty i zgodność</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Szczegóły roli</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Szablon</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Rachunek sprawdzający</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Nieautoryzowany</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Użytkownicy</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Szczegóły vouchera</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Dziennik voucherów</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Vouchery i kolejka do weryfikacji</value>
   </data>
 
 </root>
