@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Er bestaat al een salarisuitbetalingsbon voor deze periode.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Voor elke herziening van de begrotingsschatting is een reden vereist.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Er is een reden vereist bij het heropenen van een gesloten boekhoudperiode.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Een reden voor de reversering is vereist.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Een tegenboekingsvoucher kan niet opnieuw worden tegengeboekt.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Er bestaat al een stortingbon voor sociale zekerheid en woningfonds voor deze periode.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Een bon moet minimaal twee posten bevatten voordat deze wordt geboekt.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Rekeningcode</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Rekeningnaam</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Accountcode bestaat al.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Rekeningcode en -naam zijn verplicht.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Accountcode mag alleen cijfers, letters, punten of koppeltekens bevatten.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Leveranciers</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Debiteuren</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Cumulatieve afschrijving of amortisatie mag de afschrijfbasis van het activum niet overschrijden.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>De daadwerkelijke eenheidshardwarekosten (¥{0}) overstegen de begrote eenheidsprijs (¥{1}) met {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Werkelijke projectkosten (¥{0}) overschrijden het prognosebudget (¥{1}) met {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Bij: Buitengewone opbrengsten</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Alle loonstroken voor de periode moeten een geboekt accretiestukje hebben voordat er uitbetaling of overmaking plaatsvindt.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Vaste activa</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Er is minimaal één boekingsregel vereist.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>De bijlagepad moet zich in de toegewezen Vault-submap van deze voucher bevinden.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Bijlagen</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>GEBALANCEERD (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balans</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>CHECK</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>December kan niet worden afgesloten terwijl ongebalanceerde winst-en-verliesposities overblijven. Boek eerst het periodeslot-boekingsstuk voor winst en verlies op 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>De periode kan niet worden afgesloten zolang er niet-geboekte concept-bonussen bestaan. Boek of verwijder eerst alle concepten.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Deze periode kan niet worden gesloten terwijl een eerdere periode met journaalposten nog open is. Sluit periodes in chronologische volgorde.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Kapitalisatie van een afgestoten activum kan niet worden teruggedraaid. Draai eerst de afstoting terug.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Kapitalisatie kan niet worden teruggedraaid terwijl er afschrijvingen zijn geboekt. Draai eerst de afschrijvingsbonnen terug.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Afschrijving van een gerechtigd asset kan niet worden omgekeerd. Keer eerst de afstoting om.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categorie</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Tegenpartij</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debet</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Het debet-totaal moet exact gelijk zijn aan het credit-totaal en groter dan nul zijn.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Afschrijving voor deze activiteit in de geselecteerde periode is al opgesteld of geboekt.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Concepten zijn niet geboekt; bewerk of verwijder het concept direct.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Dubbele bijlage (SHA-256) gedetecteerd: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Dubbel factuurnummer gedetecteerd: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Elke kapitalisatieverdeling moet een geldig project hebben en een verhouding tussen 0 en 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Salarissen te betalen</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Einde ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Eindsaldo credit</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Einde Debet</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Eigen vermogen</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Elk journaalpostingsbedrag moet strikt groter zijn dan nul.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Liquidatie van vaste activa</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Vaste activa (netto boekwaarde)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Resultatenrekening</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Immateriële activa (netto)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Ongeldige levenscyclusovergang van hardware-asset.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Voorraad &amp; WIP-projectkosten</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Factuurnummer</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Wan: Administratieve kosten</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Minder: Financiële kosten</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Vervallen: Inkomstenbelasting</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Minder: Niet-uitgevoerde kosten</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Wan: Exploitatiekosten</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Waarvan: Verkoopkosten</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Aftrek: Belastingen en heffingen</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Schulden</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Regelitem</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Vergrendelde basisbegrotingsregels zijn onveranderlijk. Voeg in plaats daarvan een toekomstgerichte begrotingsherziening toe.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Langlopende uitgestelde kosten</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Maker-checker-scheiding is ingeschakeld: de accountant die een journaalpost verwerkt, moet verschillen van de maker van het concept.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Geldmiddelen (Contant &amp; Bank)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Nettowinst</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Geen ongeboekte loonstroken gevonden voor deze periode.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>NIET IN BALANS</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Alleen vaste-activa-items kunnen worden afgeschreven.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Alleen conceptbonnen kunnen worden geboekt.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Beginsaldo</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Exploitewinst</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Operationele omzet</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Overig eigen vermogen (aangepast)</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Overige aangepaste verplichtingen</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Overige niet-heden vorderingen / aangepaste activa</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Overige schulden</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Overige vorderingen</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Ingelogd Kapitaal</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Overeenkomstig artikel 30 van de Chinese Boekhoudnormen voor kleine ondernemingen moet {0} worden afgeschreven voor de afstotingsmaand voordat de afstoting wordt geboekt.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Periode ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Periodcredit</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Perioddebet</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Geboekte of omgekeerde vouchers zijn onwijzigbaar. Gebruik voucher-omkering om fouten te corrigeren.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Geposte plus uitstaande concept-uitgaven (¥{0}) zullen de Bestedingslimiet (¥{1}) met {2}% overschrijden.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>De geboekte projectuitgaven (¥{0}) overschrijden de uitgavenlimiet (¥{1}) met {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Geposte uitgaven hebben {0}% van de uitgavenlimiet (¥{1}) bereikt.</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Boeking zou een beveiligd rekening (cash, bank, voorraad of asset) in een negatief saldo brengen.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Het voorschotverrekeningbedrag mag het totale geaccepteerde factuurbedrag niet overschrijden.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Vooruitbetalingen</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Winst voor belasting</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Projectcode bestaat al.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Projectnaam is verplicht.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Projecttag niet gevonden.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>De omkeerdatum kan niet vóór de oorspronkelijke bonendatum liggen.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Sectie</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>De code van een subrekening moet beginnen met de code van de bovenliggende rekening.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Samenvatting</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Systeemvoorgedefinieerde wettelijke rekeningen kunnen niet worden uitgeschakeld.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Systeemgegenereerde afschrijvingsconcepten kunnen niet handmatig worden bewerkt. Verwijder het concept of pas in plaats daarvan de activa-kaart aan.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAAL</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Belastingen te betalen</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Het geselecteerde rekening is geen kosten- of kostrekening.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>De geselecteerde budgetregel hoort niet bij dit project.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>De doelboekhoudperiode is gesloten en vergrendeld tegen wijzigingen.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Dit hardware-item heeft al een openstaande overgangsklad. Boek of verwijder dit eerst.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Dit geüploade Vault-bestand is al gekoppeld aan een bon.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Deze journaalpost is al omgekeerd.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Totale activa</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Totale lopende activa</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Totaal schulden</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Totale schulden &amp; eigen vermogen</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Totaal niet-liquide activa</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Totale eigen vermogen</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>De totale verhouding van de projectkapitalisatieverdeling mag 1,0 niet overschrijden.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Proefbalans</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Niet-uitgekeerd winst (incl. ongecloseerde winst-/verliesrekening)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Nog te verwerken omzet (Klantstorteringen)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Gebruiksduur ({0} maanden) is korter dan het wettelijke belastingminimum van 36 maanden voor elektronische apparatuur (Artikel 60); let op mogelijke verschillen in winstbelasting-aanpassingen.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Voucherjournal</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Vouchernr.</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Voucher niet gevonden.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>De voucherbeschrijving is verplicht.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>YTD ({0})</value>
+  </data>
+
+</root>

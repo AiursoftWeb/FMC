@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>Ett svar är redan igång för detta samtal.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>Åtgärd avvisad. Operationen avbröts utan att databasen ändrades.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>Slutförd.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>Kunde inte tillämpa godkännandebeslutet.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>Ogiltigt godkännandeförfrågan.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>Vänligen godkänn eller avvisa den väntande databasåtgärden innan du skickar ett nytt meddelande.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>Ange ett meddelande på högst 2000 tecken.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>Vänligen ladda upp en fil på högst 10 MB.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>Stödda bilagformat: PDF, OFD, XML (kinesisk e-faktura), PNG, JPG, WEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>Assistenten kunde inte slutföra detta varv. Försök igen.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>Assistenten nådde sitt steggräns innan den var klar. Skicka ett uppföljningsmeddelande för att fortsätta.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>Den ekonomiska AI-assistenten är inte konfigurerad. Konfigurera slutpunkt och modell i globala inställningar.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>Begäran kunde inte startas.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>Den här godkännandeansökan har redan hanterats eller löpt ut.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>Dina aktuella behörigheter tillåter inte längre att köra det här skrivverktyget.</value>
+  </data>
+
+</root>

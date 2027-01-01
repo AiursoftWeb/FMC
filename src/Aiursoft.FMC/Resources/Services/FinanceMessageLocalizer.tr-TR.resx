@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Bu dönem için bir maaş ödeme fişi zaten mevcut.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Her bütçe tahmin revizyonu için bir gerekçe zorunludur.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Kapalı bir muhasebe dönemini yeniden açarken bir gerekçe belirtilmelidir.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Ters kayıt nedeni zorunludur.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Mevduat fişi tekrar iptal edilemez.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Bu dönem için sosyal güvenlik ve konut fonu ödemesi fişi zaten mevcut.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Bir fişin muhasebeleştirilmeden önce en az iki satırı olmalıdır.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Hesap Kodu</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Hesap Adı</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Hesap kodu zaten mevcut.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Hesap kodu ve adı zorunludur.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Hesap kodu yalnızca rakamlar, harfler, noktalar veya tireler içerebilir.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Ticari Borçlar</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Alacaklar</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Birikmiş amortisman veya itfa, varlığın itfaya tabi tutulabilir değerini aşamaz.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Gerçek donanım birim maliyeti (¥{0}), bütçelenen birim fiyatı (¥{1})&apos;nin %{2} üzerinde gerçekleşti.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Gerçek proje maliyeti (¥{0}), tahmini bütçeyi (¥{1}) %{2} oranında aşıyor.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Ekle: Faaliyet Dışı Gelirler</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Ödeme veya remitans öncesinde, dönemdeki tüm bordro pusulalarının muhasebeleştirilmiş (kayıtlı) bir tahakkuk fişi bulunmalıdır.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Varlık</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>En az bir fiş kaydı gereklidir.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Ek dosya yolu, bu fişin ayrılmış Vault alt klasörüne ait olmalıdır.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Ekler</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>DENGELİ (TAMAM)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bilanço</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>KONTROL</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Kapanmamış kâr/zarar bakiyeleri varken Aralık ayı kapatılamaz. Önce dönem sonu kâr/zarar kapatma fişini 3103 hesabına işleyin.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Kaydedilmemiş taslak fişler varken dönemi kapatılamaz. Önce tüm taslakları kaydedin veya silin.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Bu dönem, fişli daha önceki bir dönem hâlâ açıkken kapatılamaz. Dönemleri kronolojik sırayla kapatın.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Tertip edilmiş bir varlığın sermayeleştirilmesi geri alınamaz. Önce tertibi geri alın.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Amortisman kaydedilirken sermayeye ekleme işlemi tersine çevrilemez. Önce amortisman fişlerini tersine çevirin.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Tertip edilmiş bir varlığın amortismanı geri alınamaz. Önce tertibi geri alın.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Karşı Taraf</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Borç</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Borç</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Borç toplamı, alacak toplamına kesin olarak eşit olmalı ve sıfırdan büyük olmalıdır.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Seçilen dönemde bu varlık için amortisman zaten taslak olarak oluşturulmuş veya kaydedilmiştir.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Taslak fişler muhasebe kaydı yapılmamıştır; taslağı doğrudan düzenleyin veya silin.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Mükerrer ek dosyası (SHA-256) algılandı: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Mükerrer fatura numarası algılandı: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Her sermayeleştirme bölünmesi geçerli bir proje ve 0 ile 1 arasında bir oran içermelidir.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Personel Maaş Borcu</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Kapanış ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Kapanış Alacak</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Dönem Sonu Borç</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Özkaynak</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Her fiş kalemi tutarı kesin olarak sıfırdan büyük olmalıdır.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Sabit Varlık Likidasyonu</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Duran Varlıklar (Net Defter Değeri)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Gelir Tablosu</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Maddi Olmayan Varlıklar (Net)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Geçersiz donanım varlığı yaşam döngüsü geçişi.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Stok ve YIP Proje Maliyetleri</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Fatura No.</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Eksi: Yönetim Giderleri</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Eksi: Finansal Giderler</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Daha az: Gelir Vergisi Gideri</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Daha az: Faaliyet Dışı Giderler</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Düşer: Faaliyet Giderleri</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Eksint: Satış Giderleri</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Daha az: Vergiler ve Ek Vergiler</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Yükümlülük</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Satır Kalemi</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Kilitli temel bütçe satırları değiştirilemez. Bunun yerine ileriye dönük bir bütçe revizyonu ekleyin.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Uzun Vadeli Ertelenmiş Giderler</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Hazırlayan-onaylayan ayrımı etkinleştirilmiştir: fiş kaydeden muhasebeci, taslak oluşturucusundan farklı olmalıdır.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Para (Nakit ve Banka)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Net Kâr</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Bu dönem için henüz muhasebe kaydı yapılmamış bordro fişi bulunamadı.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>DENGEDE DEĞİL</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Yalnızca Sabit Varlık kalemleri amortismana tabi tutulabilir.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Yalnızca taslak fişler deftere aktarılabilir.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Açılış</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Faaliyet Kârı</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Faaliyet Gelirleri</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Diğer Özel Özkaynak</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Diğer Özel Yükümlülükler</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Diğer Dönen Dışı / Özel Varlıklar</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Diğer Borçlar</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Diğer Alacaklar</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Ödenmiş Sermaye</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Çin&apos;in Küçük İşletme Muhasebe Standartları&apos;nın 30. maddesi uyarınca, elden çıkarmanın kaydedilmesinden önce {0} için elden çıkarma ayına ait amortismanı kaydedin.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Dönem ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Dönem Alacak</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Dönem Borç</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Kayıt edilmiş veya iptal edilmiş fişler değiştirilemez. Hataları düzeltmek için fiş iptal işlemi kullanın.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Kayıtlı ve bekleyen taslak harcamaların toplamı (¥{0}), Harcama Tavanını (¥{1}) %{2} oranında aşacaktır.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Kayıtlı proje harcaması (¥{0}), Harcama Tavanını (¥{1}) %{2} oranında aştı.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Kaydedilen harcama, Harcama Tavanının (¥{1}) %{0}&apos;ına ulaştı.</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Fiş, korunmuş bir hesabı (nakit, banka, envanter veya varlık) negatif bakiyeye düşürür.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Ön ödeme mahsuplaştırma tutarı, kabul edilen fatura tutarının toplamını aşamaz.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Peşin Ödemeler</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Vergi Öncesi Kâr</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Proje kodu zaten mevcut.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Proje adı zorunludur.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Proje etiketi bulunamadı.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Muhasebe fişi tarihi, orijinal fiş tarihinden önce olamaz.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Bölüm</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Alt hesap kodu, üst hesap koduyla başlamalıdır.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Sistem tarafından önceden tanımlanmış yasal hesaplar devre dışı bırakılamaz.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Sistem tarafından oluşturulan amortisman taslakları manuel olarak düzenlenemez. Taslağı silin veya bunun yerine varlık kartını ayarlayın.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOPLAM</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Ödenecek Vergiler</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Seçilen hesap bir Gider veya Maliyet hesabı değildir.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Seçilen bütçe kalemi bu projeye ait değildir.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Hedef muhasebe dönemi kapatılmış ve değişikliklere karşı kilitlenmiştir.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Bu donanım kaleminin zaten bekleyen bir geçiş taslağı var. Önce gönderin veya silin.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Bu yüklenen Vault dosyası zaten bir fişe bağlı.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Bu fiş zaten ters kayda alınmış.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Toplam Varlıklar</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Toplam Dönen Varlıklar</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Toplam Yükümlülükler</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Toplam Borçlar ve Öz Sermaye</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Toplam Durmayan Varlıklar</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Toplam Öz Sermaye</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Toplam proje sermayeleştirme bölüşüm oranı 1,0&apos;ı geçemez.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Mizan-ı Müstakil</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Dağıtılmamış Kâr (Kapanmamış Kâr/Zarar Dahil)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Hizmet Karşılığı Alınan Avanslar (Müşteri Alacakları)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Faydalı ömür ({0} ay), elektronik ekipman için yasal vergi asgari süresi olan 36 aydan daha kısa (Madde 60); olası Kurumlar Vergisi (KVK) vergi düzeltmesi farklarına dikkat edin.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Fiş Yevmiye Defteri</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Fiş No.</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Fiş bulunamadı.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Fiş özeti zorunludur.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>Yıl Toplamı ({0})</value>
+  </data>
+
+</root>

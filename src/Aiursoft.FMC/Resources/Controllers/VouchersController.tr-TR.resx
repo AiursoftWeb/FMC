@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>{0} muhasebe dönemi yeniden açıldı.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>Muhasebe dönemi {0} artık kilitlendi.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>Ek, taslak makbuzla ilişkilendirildi.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>Uyum hatırlatması: {0} numaralı fiş, ekli orijinal fatura, banka dekontu veya sözleşme olmadan muhasebeleştirildi.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>Muhasebe fişi {0} oluşturuldu.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>Taslak fiş silindi.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>Taslak fiş {0} oluşturuldu. Ayrıntıları inceleyin ve muhasebeci kaydı için gönderin.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>Taslak fiş {0} güncellendi.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>Manuel taslak fiş {0} oluşturuldu.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>Lütfen en az iki geçerli satır ve pozitif tutar girin.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>Kaydetmeden önce bir ek dosya yükleyin.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Kaydedilmiş veya tersten çevrilmiş fişler değiştirilemez. Hataları düzeltmek için fiş tersten çevirme işlemini kullanın.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Sistem tarafından oluşturulan amortisman taslakları elle düzenlenemez. Bunun yerine taslağı silin veya varlık kartını güncelleyin.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>{0} numaralı fiş genel muhasebeye işlendi.</value>
+  </data>
+
+</root>

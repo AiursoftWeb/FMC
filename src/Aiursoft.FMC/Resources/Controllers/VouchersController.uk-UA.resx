@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>Обліковий період {0} знову відкрито.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>Бухгалтерський період {0} тепер заблоковано.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>Вкладення пов&apos;язано з чернеткою ваучера.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>Нагадування про відповідність: ваучер {0} було проведено без жодного прикріпленого оригінального рахунка-фактури, банківської квитанції чи договору.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>Створено коригувальний документ {0}.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>Чернетку ваучера видалено.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>Створено чернетку ваучера {0}. Перегляньте деталі та надішліть для оприлюднення бухгалтером.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>Чорновий ваучер {0} оновлено.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>Створено ручний чернетковий ваучер {0}.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>Будь ласка, введіть щонайменше два дійсні рядки з позитивними сумами.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>Будь ласка, завантажте файл вкладення перед збереженням.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Проведені або сторновані ваучери є незмінними. Для виправлення помилок використовуйте сторнування ваучера.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Чорновики амортизації, створені системою, не можна редагувати вручну. Видаліть чернетку або замість цього скоригуйте картку активу.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>Платіжне доручення {0} оприлюднено в головній бухгалтерії.</value>
+  </data>
+
+</root>

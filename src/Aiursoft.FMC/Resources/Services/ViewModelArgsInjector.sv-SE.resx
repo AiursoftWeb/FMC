@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>AI-assistent</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Åtkomst nekad</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Felaktig begäran</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balansräkning</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Kassalikviditet &amp; Exekutiv</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Byt avatar</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Ändra profil</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Kontoplan</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Klicka för att logga in</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Redigera användare</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Redigera kvittokladd</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Fel</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Ledningsbeslut</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Funktioner</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Ekonomi</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Ekonomi-AI-assistent</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Globala inställningar</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Hårdvara och anläggningstillgångar</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Hem</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Resultaträkning</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Index</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Internt serverfel</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Kontoplan &amp; kvitenser</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Utelåsning</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Hantera</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Hantera lönebeslipp</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Mina lönespecifikationer</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Ny manuell kvittoskiss</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Hittades inte</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Löner</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Behörighetsdetaljer</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Profilinställningar</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Projektinformation</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Projektfinansdashboard</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Projektoperationer</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Projektportfölj</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Snabbkvittomall</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Kreditor &amp; Debitorer</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Registrera</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Rapporter &amp; efterlevnad</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Rollinformation</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Mall</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Saldobalans</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Obehörig</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Användare</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Kvitensdetaljer</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Kvitensjournal</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Verifikat &amp; granskningskö</value>
   </data>
 
 </root>

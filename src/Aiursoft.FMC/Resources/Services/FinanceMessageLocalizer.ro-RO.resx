@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Există deja un bon de plată pentru salarii pentru această perioadă.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Este obligatoriu să se specifice un motiv pentru orice revizuire a previziunii bugetare.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Este necesar un motiv la redeschiderea unei perioade contabile închise.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Este obligatorie o motiv pentru inversare.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Un voucher de storno nu poate fi stornat din nou.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Un bon de remitere pentru fondul de securitate socială și fondul de locuințe pentru această perioadă există deja.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Un bon trebuie să aibă cel puțin două intrări înainte de a fi înregistrat.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Cod cont</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Denumire cont</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Codul contului există deja.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Codul și numele contului sunt obligatorii.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Codul contului poate conține doar cifre, litere, puncte sau cratime.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Furnizori de plătit</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Creanțe</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Amortizările sau amortizările acumulate nu pot depăși baza amortizabilă a activului.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Costul unitar real al echipamentelor hardware (¥{0}) a depășit prețul unitar bugetat (¥{1}) cu {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Costul real al proiectului (¥{0}) depășește bugetul previzualizat (¥{1}) cu {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Adaugă: Venituri din activități neoperaționale</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Toate talioanele de salarizare pentru perioada respectivă trebuie să aibă un voucher de provizion contabilizat înainte de plată sau virament.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Activ</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Este necesară cel puțin o înregistrare de bon.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Calea atașamentului trebuie să aparțină subdosarului Vault dedicat acestui voucher.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Anexate</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>ECHILIBRAT (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bilanț</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>VERIFICARE</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Nu se poate închide decembrie dacă există solduri de profit și pierdere neînchise. Introduceți mai întâi bonul de închidere a P&amp;L pentru sfârșitul perioadei în contul 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Nu se poate închide perioada cât timp există note contabile nefinalizate nepostate. Postați sau ștergeți mai întâi toate notele nefinalizate.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Nu se poate închide această perioadă dacă o perioadă anterioară cu bonuri este încă deschisă. Închideți perioadele în ordine cronologică.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Nu se poate inversa capitalizarea unui activ dispus. Inversați mai întâi dispunerea.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Nu se poate anula capitalizarea cât timp amortizarea este contabilizată. Anulați mai întâi voucherele de amortizare.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Nu se poate inversa deprecierea unui activ vândut. Inversați mai întâi vânzarea.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categorie</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Contraparte</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Totalul de debit trebuie să fie strict egal cu totalul de credit și să fie mai mare decât zero.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Amortizarea pentru acest activ în perioada selectată a fost deja redactată sau înregistrată.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Bona decontare nu au fost înregistrate; editați sau ștergeți direct bura decontare.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Fișier atașat duplicat (SHA-256) detectat: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Număr de factură duplicat detectat: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Fiecare împărțire de capitalizare trebuie să aibă un proiect valid și un raport între 0 și 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Salarii de personal de plată</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Soldare final ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Soldare finală credit</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Debit final</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Capital propriu</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Fiecare sumă dintr-o mișcare de buletin de cont trebuie să fie strict mai mare decât zero.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Lichidarea activelor fixe</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Active fixe (Valoare netă contabilă)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Cont de profit și pierdere</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Active imateriale (net)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Tranziție invalidă a ciclului de viață al activității hardware.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Stocuri și costuri de proiect în curs de execuție</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Nr. factură</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Dedus: Cheltuieli administrative</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Dedus: Cheltuieli financiare</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Din: Cheltuiala cu impozitul pe profit</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Dedus: Cheltuieli neoperaționale</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Dedus: Costul operațional</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Mai puțin: Cheltuieli comerciale</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Dedus: Impozite și taxe</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Pasiv</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Punct de linie</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Liniile de buget de bază blocate sunt imuabile. Adăugați în schimb o revizuire a bugetului orientată spre viitor.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Cheltuieli amortizabile pe termen lung</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Separarea „maker-checker” este activată: contabilul care postează un bon fiscal trebuie să fie diferit de creatorul schiței.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Disponibilități (Cash &amp; Bank)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Profit net</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Nu s-au găsit fișe de salariu neevidențiate pentru această perioadă.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>NEECHILIBRAT</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Doar articolele de imobilizări corporale pot fi depreciate.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Doar chitanțele în stadiu de proiect pot fi înregistrate.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Soldare inițială</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Profit operațional</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Venituri din exploatare</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Alte capitaluri proprii personalizate</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Alte datorii personalizate</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Alte active necurente / active personalizate</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Alte datorii</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Alte creanțe</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Capital social vârsat</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Conform articolului 30 din Standardele de Contabilitate pentru Întreprinderile Mici din China, înregistrați amortizarea pentru {0} din luna desființării înainte de a posta desființarea.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Perioadă ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Credit pe perioadă</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Debit pe perioadă</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Voucherele înregistrate sau stornate sunt imuabile. Utilizați stornarea voucherului pentru a corecta erorile.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Cheltuielile postate plus cele din proiecte în așteptare (¥{0}) vor depăși plafonul de cheltuieli (¥{1}) cu {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Cheltuielile postate pentru proiect (¥{0}) au depășit plafonul de cheltuieli (¥{1}) cu {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Cheltuielile înregistrate au atins {0}% din Plafonul de cheltuieli (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Înregistrarea ar duce un cont protejat (casă, bancă, stoc sau activ) într-un sold negativ.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Suma de compensare din avans nu poate depăși suma totală a facturii acceptate.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Plăți în avans</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Profit înainte de impozitare</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Proiect</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Codul proiectului există deja.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Numele proiectului este obligatoriu.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Eticheta proiectului nu a fost găsită.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Data de anulare nu poate fi anterioară datei bonului original.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Secțiune</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Codul subcontului trebuie să înceapă cu codul contului părinte.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Rezumat</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Conturile statutare predefinite de sistem nu pot fi dezactivate.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Bornele de depreciere generate de sistem nu pot fi editate manual. Ștergeți boroul sau ajustați fișa activului în schimb.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Impozite de plată</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Contul selectat nu este un cont de cheltuieli sau costuri.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Linia bugetară selectată nu aparține acestui proiect.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Perioada contabilă țintă este închisă și blocată împotriva modificărilor.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Acest articol de echipament are deja o schiță de tranziție în așteptare. Publicați-o sau ștergeți-o mai întâi.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Acest fișier Vault încărcat este deja asociat cu un bon.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Acest bon a fost deja inversat.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Total active</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Total active circulante</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Total datorie</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Total Datorii și Capitaluri proprii</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Total active imobilizate</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Totalul capitalurilor proprii</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Raportul total de repartizare a capitalizării pe proiect nu poate depăși 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Situație de verificare</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Profit nerepartizat (inclusiv P&amp;L neînchis)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Venituri încasate anticipat (Avansuri de la clienți)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Durata de viață utilă ({0} luni) este mai scurtă decât minimul fiscal statutar de 36 de luni pentru echipamentele electronice (Articolul 60); rețineți posibilele diferențe de ajustare fiscală ale impozitului pe profit (CIT).</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Jurnal de bonuri</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Nr. voucher</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Voucherul nu a fost găsit.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Rezumatul voucherului este obligatoriu.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>De la începutul anului ({0})</value>
+  </data>
+
+</root>

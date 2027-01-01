@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Dodawanie nowych użytkowników</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Umożliwia dostęp do poufnych poświadczeń wynagrodzeń oraz indywidualnych pozycji księgowych wynagrodzeń pracowników.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Pozwala na przypisywanie lub usuwanie ról dla dowolnego użytkownika.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Umożliwia tworzenie i edytowanie szkiców voucherów księgowych oraz wgrywanie załączników z oryginalnymi dowodami.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Umożliwia tworzenie i aktualizowanie znaczników projektów, wierszy budżetu bazowego oraz rewizji budżetu prognozowanego.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Umożliwia tworzenie poufnych miesięcznych list płac oraz generowanie projektów dokumentów księgowych dotyczących skapitalizowanych rezerw na wynagrodzenia i wypłat.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Umożliwia pobieranie okresowych ksiąg Excel (.xlsx) oraz archiwów załączników do oryginalnych voucherów (.zip).</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Pozwala na modyfikację nazw ról i przypisanych im uprawnień.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Pozwala na modyfikację danych użytkownika, takich jak adres e-mail i role, a także umożliwia resetowanie haseł użytkowników.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Umożliwia księgowanie szkiców voucherów do księgi głównej, odwracanie zaksięgowanych voucherów oraz blokowanie okresów rozliczeniowych.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Umożliwia odpytywanie o wskaźniki finansowe projektów oraz tworzenie roboczych zapisów księgowych za pośrednictwem asystenta AI.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Umożliwia rejestrowanie sprzętu magazynowego, dostarczanie przedmiotów do projektów, kapitalizację środków trwałych oraz generowanie szkiców amortyzacji.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Pozwala starszym administratorom finansowym na ponowne otwarcie wcześniej zablokowanego okresu rozliczeniowego.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Pozwala na trwałe usunięcie ról.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Umożliwia przeglądanie i modyfikowanie globalnych ustawień aplikacji.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Umożliwia przeglądanie portfeli finansowych projektów, pulpitów nawigacyjnych pojedynczych projektów oraz śledzenie należności, zobowiązań i zaliczek.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Pozwala na przeglądanie informacji i ustawień na poziomie systemu.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>Umożliwia wyświetlanie tablicy decyzyjnej CEO, metryk płynności finansowej oraz narzędzi AI dla kadry zarządzającej.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Umożliwia przeglądanie hierarchii planu kont, dodawanie niestandardowych subkont oraz przełączanie kont niestandardowych.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Zezwala na przeglądanie panelu zarządzania zadaniami w tle i zarządzanie zadaniami.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Pozwala na przeglądanie listy ról i przypisanych im uprawnień.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Umożliwia przeglądanie statutowego bilansu próbnego, rachunku zysków i strat, bilansu oraz dziennika dowodów księgowych.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Przypisywanie ról użytkownikom</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Tworzenie szkiców voucherów</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Usuń role</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Edytuj informacje o użytkowniku</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Eksport pakietu audytu zgodności</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Przyznaje uprawnienie do tworzenia nowych ról.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Przyznaje uprawnienie do ponownego uruchomienia instancji aplikacji. Może powodować przerwy w dostępności, ale wszystkie ustawienia i pamięć podręczna zostaną przeładowane.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Zarządzanie planem kont</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Zarządzanie poufnymi paskami płac</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Zarządzaj ustawieniami globalnymi</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Zarządzanie sprzętem i środkami trwałymi</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Zarządzanie projektami i budżetami</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Księgowanie i stornowanie dowodów księgowych</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Odczytaj Uprawnienia</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Uruchom ponownie tę aplikację</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Wznawianie zamkniętych okresów rozliczeniowych</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Użyj asystenta AI finansów</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Wyświetl zadania w tle</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>Podgląd poufnych wynagrodzeń</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>Podgląd panelu wykonywczego dotyczącego horyzontu płynności gotówkowej</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>Wyświetl finanse projektu</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>Wyświetlaj ustawowe sprawozdania finansowe</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>Wyświetl kontekst systemu</value>

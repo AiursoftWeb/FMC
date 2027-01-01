@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Nieuwe gebruikers toevoegen</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Geeft toegang tot vertrouwelijke salarisstroken en individuele salarisgrootboekregels van medewerkers.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Stelt in staat om rollen toe te wijzen of te verwijderen voor elke gebruiker.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Maakt het mogelijk om concept-boekstukken te maken en te bewerken en originele bewijsstukken als bijlage te uploaden.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Maakt het aanmaken en bijwerken van projecttags, basisbudgetregels en prognosebudgetherzieningen mogelijk.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Maakt het mogelijk om vertrouwelijke maandelijkse salarisstroken te maken en gekapitaliseerde salarisopbouw- en uitbetalingsvoucherconcepten te genereren.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Maakt het mogelijk om periodieke Excel-grootboeken (.xlsx) en archieven (.zip) met originele bonbijlagen te downloaden.</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Staat aanpassing van rolnamen en hun toegewezen machtigingen toe.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Staat aanpassing van gebruikersgegevens zoals e-mailadres en rollen toe, en kan ook gebruikerswachtwoorden opnieuw instellen.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Maakt het mogelijk om conceptboekingsstukken naar het grootboek te boeken, geboekte boekingsstukken terug te boeken en boekingsperioden af te sluiten.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Maakt het mogelijk om via de AI-assistent projectfinanciële metrieken op te vragen en concept-bonussen aan te maken.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Maakt het registreren van inventarishardware, het leveren van artikelen aan projecten, het kapitaliseren van vaste activa en het genereren van afschrijvingsconcepten mogelijk.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Geeft senior financiële beheerders de mogelijkheid om een eerder afgesloten boekhoudperiode te heropenen.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Staat het permanent verwijderen van rollen toe.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Staat het bekijken en wijzigen van globale toepassingsinstellingen toe.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Biedt inzicht in financiële projectportfolio&apos;s, dashboards voor afzonderlijke projecten en het volgen van debiteuren, crediteuren en vooruitbetalingen.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Staat het bekijken van systeeminformatie en -instellingen toe.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>Geeft toegang tot het beslissingsdashboard van de CEO, cash runway-metrics en executive AI-tools.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Geeft toegang tot het bekijken van de hiërarchie van het rekeningschema, het toevoegen van aangepaste subrekeningen en het in- of uitschakelen van niet-voorgedefinieerde rekeningen.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Staat het bekijken van het dashboard voor achtergrondtaken en het beheren van taken toe.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Maakt het mogelijk de lijst met rollen en hun toegewezen machtigingen te bekijken.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Geeft toegang tot het bekijken van de wettelijke proefbalans, winst-en-verliesrekening, balans en bonjournaal.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Rollen toewijzen aan gebruikers</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Conceptboekingsstukken maken</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Rollen verwijderen</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Gebruikersinformatie bewerken</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Compliance-auditpakket exporteren</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Verleent toestemming om nieuwe rollen aan te maken.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Verleent toestemming om de applicatie-instantie opnieuw op te starten. Kan beschikbaarheidsonderbrekingen veroorzaken, maar alle instellingen en cache worden opnieuw geladen.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Grootboekschema beheren</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Vertrouwelijke loonstroken beheren</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Algemene instellingen beheren</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Hardware en vaste activa beheren</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Projecten en budgetten beheren</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Boekstukken boeken en tegenboeken</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Machtigingen lezen</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Herstart deze app</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Gesloten boekhoudperioden heropenen</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Financiële AI-assistent gebruiken</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Achtergrondtaken weergeven</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>Vertrouwelijke loonlijst bekijken</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>Bekijk Executive Cash Runway-dashboard</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>Projectfinanciën bekijken</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>Wettelijke financiële rapporten bekijken</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>Systeemcontext weergeven</value>

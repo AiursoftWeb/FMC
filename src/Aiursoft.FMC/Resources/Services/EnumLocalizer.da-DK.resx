@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>AI-udkast</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>Bankudtræk</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Kontrakt</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Omkostning</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debet</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>Leveret til projekt</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>Afskrivning</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>Afsluttet</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Udkast</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Egenkapital</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Udgifter</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>Fast ejendel</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>På lager</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Faktura</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>Arbejdskraft</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Forpligtelse</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Tabt</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manuel</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Andet</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>Eksternt</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Løn</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Bogført</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Kvittering</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Omsætning</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>Modpostering</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Omvendt</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Rejser</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Ukendt</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Vundet</value>
+  </data>
+
+</root>

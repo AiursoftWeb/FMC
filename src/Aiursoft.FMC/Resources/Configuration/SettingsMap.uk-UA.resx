@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Дозволити користувачам змінювати свій нікнейм на сторінці керування профілем.</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Ключ API Bearer для кінцевої точки AI Agent. Зберігається у зашифрованому вигляді; залиште порожнім, якщо кінцева точка не потребує автентифікації.</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL домашньої сторінки бренду</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Фіктивне число</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>Примусове розділення ролей виконавця та перевіряча</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>Класифікація платника ПДВ суб&apos;єкта господарювання згідно з китайськими Стандартами бухгалтерського обліку для малих підприємств.</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>API-токен фінансового AI-агента</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>Точка доступу фінансового AI-агента</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>Модель фінансового AI-агента</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Користувацька інструкція фінансового ШІ</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>Повний URL-адрес для завершення чату, сумісний з OpenAI, що містить /v1/chat/completions (наприклад, https://api.openai.com/v1/chat/completions або http://localhost:11434/v1/chat/completions). Якщо ви введете URL-адрес, що закінчується на /v1, /chat/completions буде додано автоматично.</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>Загальний платник податків</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Номер ICP</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>Ідентифікатор моделі, доступний на налаштованому кінцевому пункті AI Agent (напр. gpt-4o-mini, deepseek-chat або qwen2.5:14b).</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>Необов&apos;язкові додаткові вказівки щодо стилю або політики, які додаються до системного запитання ШІ-асистента FMC (не можуть перевизначити обмеження Draft-Only або RBAC).</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>Відсотковий поріг відхилення від бюджетного прогнозу або ціни за одиницю, який активує сповіщення про аномалію в закупівлях проєкту (типово: 5%).</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>Надавайте перевагу стислим китайським резюме з сумами в юанях (CNY).</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>Поріг сповіщення про відхилення в закупівлях (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Логотип проекту</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Назва проекту</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>Податковий агент малого масштабу</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>Статус платника податків</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер ліцензії ICP для користувачів материкового Китаю. Залиште порожнім, щоб приховати.</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Назва проекту, що відображається на фронтенді.</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>Якщо увімкнено, бухгалтер, який проводить облік ваучера, має бути іншим користувачем, ніж автор чернетки.</value>
   </data>
 
 </root>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All budget lines are already locked." xml:space="preserve">
+    <value>جميع بنود الموازنة مقفلة بالفعل.</value>
+  </data>
+  <data name="Baseline budget line added." xml:space="preserve">
+    <value>تمت إضافة بند الموازنة الأساسية.</value>
+  </data>
+  <data name="Forward-looking budget forecast revision appended." xml:space="preserve">
+    <value>تمت إضافة تعديل توقعات الموازنة المستقبلية.</value>
+  </data>
+  <data name="Locked {0} baseline budget line(s). Baseline numbers are now immutable." xml:space="preserve">
+    <value>تم قفل {0} من بنود الموازنة الأساسية. أصبحت الأرقام الأساسية غير قابلة للتغيير.</value>
+  </data>
+  <data name="Please enter a valid item name, positive quantity, and positive unit price." xml:space="preserve">
+    <value>الرجاء إدخال اسم صنف صالح، وكمية موجبة، وسعر وحدة موجب.</value>
+  </data>
+  <data name="Please provide a valid revision reason and amount." xml:space="preserve">
+    <value>يرجى تقديم سبب مراجعة صالح ومبلغ صالح.</value>
+  </data>
+  <data name="Project created successfully." xml:space="preserve">
+    <value>تم إنشاء المشروع بنجاح.</value>
+  </data>
+  <data name="Project updated successfully." xml:space="preserve">
+    <value>تم تحديث المشروع بنجاح.</value>
+  </data>
+
+</root>

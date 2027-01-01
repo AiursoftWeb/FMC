@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>Створено чернетку облікового документа капіталізації основних засобів {0}. Стан активу оновлюється до Основний засіб після оприлюднення бухгалтером.</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>Чернетковий ваучер ліквідації основного засобу {0} створено. Статус буде оновлено після проведення бухгалтером.</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>Програмне забезпечення зареєстровано в інвентарі.</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>Чорновий ваучер щомісячної амортизації {0} створено.</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>Амортизація за період {0} не нараховується (амортизація починається з місяця, наступного за капіталізацією).</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>Будь ласка, вкажіть коректну назву обладнання, кількість, собівартість одиниці та пов&apos;язаний видатковий документ на закупівлю.</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>Створено чернетку ваучера витрат на проєктну доставку (COGS) {0}. Стан активу оновлюється до «Доставлено» після опублікування бухгалтером.</value>
+  </data>
+
+</root>

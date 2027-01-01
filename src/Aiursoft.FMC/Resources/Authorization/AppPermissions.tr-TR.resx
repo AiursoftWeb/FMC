@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Yeni Kullanıcı Ekle</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Gizli bordro fişlerine ve bireysel çalışan bordro defter kayıtlarına erişim sağlar.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Herhangi bir kullanıcıya rol atanmasına veya kaldırılmasına izin verir.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Taslak muhasebe fişlerinin oluşturulup düzenlenmesine ve orijinal kanıt eklerinin yüklenmesine izin verir.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Proje etiketleri, temel bütçe kalemleri ve tahmini bütçe revizyonlarının oluşturulmasına ve güncellenmesine izin verir.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Gizli aylık bordro pusulaları oluşturmaya ve sermayelenmiş bordro tahakkuk ve ödeme fişi taslakları oluşturmaya olanak tanır.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Dönem Excel defterlerinin (.xlsx) ve orijinal fiş ek arşivlerinin (.zip) indirilmesine izin verir.</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Rol isimlerinin ve atanmış izinlerin değiştirilmesine izin verir.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Kullanıcı detaylarını (e-posta ve roller gibi) değiştirmeye izin verir ve ayrıca kullanıcı şifrelerini sıfırlayabilir.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Taslak fişlerin genel muhasebeye aktarılmasına, kaydedilmiş fişlerin tersine çevrilmesine ve muhasebe dönemlerinin kilitlenmesine olanak tanır.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Yapay zeka asistanı aracılığıyla proje finans metriklerini sorgulamaya ve taslak fişler oluşturmaya izin verir.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Envanter donanımının kaydedilmesine, kalemlerin projelere teslim edilmesine, sabit varlıkların aktifleştirilmesine ve amortisman taslaklarının oluşturulmasına izin verir.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Üst düzey mali yöneticilerin daha önce kilitlenmiş bir muhasebe dönemini yeniden açmasına izin verir.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Rollerin kalıcı olarak silinmesine izin verir.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Genel uygulama ayarlarını görüntüleme ve değiştirme izni verir.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Proje finans portföylerini, tek proje panolarını ve AR/AP/ön ödeme takibini görüntülemeye izin verir.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Sistem düzeyindeki bilgileri ve ayarları görüntülemeye izin verir.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>CEO karar paneli, nakit akışı metrikleri ve üst düzey yapay zeka araçlarını görüntülemeye izin verir.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Hesap Planı hiyerarşisini görüntülemeye, özel alt hesaplar eklemeye ve önceden tanımlı olmayan hesapları etkinleştirip devre dışı bırakmaya izin verir.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Arka plan işi panosunu görüntülemeye ve işleri yönetmeye izin verir.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Rollerin listesini ve atanmış izinlerini görüntülemeye izin verir.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Yasal Denge Tablosu, Kâr-Zarar Tablosu, Bilanço ve Fiş Günlüğü&apos;nün görüntülenmesine izin verir.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Kullanıcılara Rol Atama</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Fiş Taslakları Oluştur</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Rolleri Sil</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Kullanıcı Bilgilerini Düzenle</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Uyumluluk Denetim Paketini Dışa Aktarma</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Yeni roller oluşturma izni verir.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Uygulama örneğini yeniden başlatma iznini verir. Kullanılabilirlik kesintilerine neden olabilir ancak tüm ayarlar ve önbellek yeniden yüklenecektir.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Hesap Planı Yönetimi</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Gizli Maaş Bordrolarını Yönet</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Genel Ayarları Yönet</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Donanım ve Sabit Varlıkları Yönet</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Projeleri ve Bütçeleri Yönet</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Fişleri Onayla ve Tersine Çevir</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>İzinleri Oku</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Bu Uygulamayı Yeniden Başlat</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Kapatılmış Muhasebe Dönemlerini Yeniden Aç</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Mali Yapay Zeka Asistanını Kullan</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Arka Plan İşlerini Görüntüle</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>Gizli Bordroyu Görüntüle</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>Yönetici Nakit Çalışma Süresi Panelini Görüntüle</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>Proje Finansını Görüntüle</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>Yasal Finansal Raporları Görüntüle</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>Sistem Bağlamını Görüntüle</value>

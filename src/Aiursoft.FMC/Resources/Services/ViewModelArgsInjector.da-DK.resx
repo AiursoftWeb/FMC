@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>AI-assistent</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Adgang nægtet</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Forkert anmodning</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balanse</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Cash Runway &amp; Direktion</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Skift avatar</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Rediger profil</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Kontoplan</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Klik for at logge ind</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Rediger bruger</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Rediger bilagskladde</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Fejl</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Ledelsesmæssig beslutning</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Funktioner</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finans</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Finansiel AI-assistent</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Globale indstillinger</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Hardware &amp; fast ejendele</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Hjem</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Resultatopgørelse</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Indeks</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Intern serverfejl</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Hovedbog &amp; Vouchers</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Låst ud</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Administrer</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Administrér lønsedler</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Mine lønsedler</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Ny manuel kvitteringsudkast</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Ikke fundet</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Løn</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Tilladelsesdetaljer</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Profilindstillinger</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Projektdetaljer</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Projektfinansdashboard</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Projektoperationer</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Projektportefølje</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Hurtig kvitteringsskabelon</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Debitorer &amp; kreditorer</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Registrer</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Rapporter &amp; Compliance</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Rolledetaljer</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Skabelon</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Saldoopstilling</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Uautoriseret</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Brugere</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Voucherdetaljer</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Voucherjournal</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Bilag &amp; Gennemgangskø</value>
   </data>
 
 </root>
