@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Izinkan pengguna menyesuaikan nama panggilan mereka di halaman pengelolaan profil.</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Kunci API Bearer untuk Endpoint AI Agent. Disimpan secara terenkripsi; biarkan kosong jika endpoint tidak memerlukan autentikasi.</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL Halaman Utama Merek</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>Angka Contoh</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>Terapkan Pemisahan Pembuat-Pemeriksa</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>Klasifikasi wajib pajak PPN entitas berdasarkan Standar Akuntansi Keuangan Entitas Kecil di Tiongkok.</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>Token API Agen AI Keuangan</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>Endpoint Agen AI Keuangan</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>Model Agen AI Keuangan</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>Instruksi Kustom AI Keuangan</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>URL lengkap untuk chat completions yang kompatibel dengan OpenAI, termasuk /v1/chat/completions (misalnya https://api.openai.com/v1/chat/completions atau http://localhost:11434/v1/chat/completions). Jika Anda memasukkan URL yang diakhiri dengan /v1, /chat/completions akan ditambahkan secara otomatis.</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>Wajib Pajak Umum</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Nomor ICP</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>Pengenal model yang tersedia pada AI Agent Endpoint yang dikonfigurasi (mis. gpt-4o-mini, deepseek-chat, atau qwen2.5:14b).</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>Panduan gaya atau kebijakan tambahan opsional yang dilampirkan ke system prompt asisten AI FMC (tidak dapat menimpa pembatas Draft-Only atau RBAC).</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>Ambang batas persentase di atas perkiraan anggaran atau harga satuan yang memicu peringatan anomali pengadaan proyek (default: 5%).</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>Utamakan ringkasan bahasa Mandarin yang ringkas dengan jumlah dalam CNY.</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>Ambang Batas Peringatan Varians Pengadaan (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo Proyek</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nama Proyek</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>Pajak Skala Kecil</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>Status Wajib Pajak</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Nomor izin ICP untuk pengguna daratan Tiongkok. Biarkan kosong untuk menyembunyikan.</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Nama proyek yang ditampilkan di antarmuka pengguna depan</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>Ketika diaktifkan, akuntan yang memposting voucer harus menjadi pengguna yang berbeda dari pembuat draf.</value>
   </data>
 
 </root>

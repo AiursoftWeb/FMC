@@ -33,6 +33,9 @@
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>प्रोफ़ाइल प्रबंधन पृष्ठ पर उपयोगकर्ताओं को अपना निकनेम समायोजित करने की अनुमति दें।</value>
   </data>
+  <data name="Bearer API key for the AI Agent Endpoint. Stored encrypted; leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AI एजेंट एंडपॉइंट के लिए Bearer API कुंजी। एन्क्रिप्टेड रूप से संग्रहीत की जाती है; यदि एंडपॉइंट को प्रमाणीकरण की आवश्यकता नहीं है, तो इसे खाली छोड़ दें।</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ब्रांड होम URL</value>
   </data>
@@ -45,14 +48,59 @@
   <data name="Dummy Number" xml:space="preserve">
     <value>डमी नंबर</value>
   </data>
+  <data name="Enforce Maker-Checker Separation" xml:space="preserve">
+    <value>मेकर-चेकर पृथकता लागू करें</value>
+  </data>
+  <data name="Entity VAT taxpayer classification under China&apos;s Accounting Standards for Small Enterprises." xml:space="preserve">
+    <value>चीन के लघु उद्यमों के लिए लेखांकन मानकों के अंतर्गत संस्था का VAT करदाता वर्गीकरण।</value>
+  </data>
+  <data name="Finance AI Agent API Token" xml:space="preserve">
+    <value>वित्त AI एजेंट API टोकन</value>
+  </data>
+  <data name="Finance AI Agent Endpoint" xml:space="preserve">
+    <value>वित्त AI एजेंट एंडपॉइंट</value>
+  </data>
+  <data name="Finance AI Agent Model" xml:space="preserve">
+    <value>वित्त AI एजेंट मॉडल</value>
+  </data>
+  <data name="Finance AI Custom Instruction" xml:space="preserve">
+    <value>वित्त AI कस्टम निर्देश</value>
+  </data>
+  <data name="Full OpenAI-compatible chat completions URL including /v1/chat/completions (e.g. https://api.openai.com/v1/chat/completions or http://localhost:11434/v1/chat/completions). If you enter a URL ending with /v1, /chat/completions is appended automatically." xml:space="preserve">
+    <value>पूरा OpenAI-संगत chat completions URL, जिसमें /v1/chat/completions शामिल है (जैसे https://api.openai.com/v1/chat/completions या http://localhost:11434/v1/chat/completions)। यदि आप /v1 पर समाप्त होने वाला URL दर्ज करते हैं, तो /chat/completions स्वतः जोड़ दिया जाता है।</value>
+  </data>
+  <data name="General Taxpayer" xml:space="preserve">
+    <value>सामान्य करदाता</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP संख्या</value>
+  </data>
+  <data name="Model identifier available at the configured AI Agent Endpoint (e.g. gpt-4o-mini, deepseek-chat, or qwen2.5:14b)." xml:space="preserve">
+    <value>संरचित AI एजेंट एंडपॉइंट पर उपलब्ध मॉडल पहचानकर्ता (उदाहरण के लिए gpt-4o-mini, deepseek-chat, या qwen2.5:14b)।</value>
+  </data>
+  <data name="Optional supplemental style or policy guidance appended to the FMC AI assistant system prompt (cannot override Draft-Only or RBAC guardrails)." xml:space="preserve">
+    <value>FMC AI असिस्टेंट सिस्टम प्रॉम्प्ट में जोड़ा गया वैकल्पिक अतिरिक्त शैली या नीति मार्गदर्शन (Draft-Only या RBAC गार्डरेल को ओवरराइड नहीं कर सकता)।</value>
+  </data>
+  <data name="Percentage threshold above budgeted forecast or unit price that triggers a project procurement anomaly alert (default: 5%)." xml:space="preserve">
+    <value>बजटीय पूर्वानुमान या इकाई मूल्य से ऊपर वह प्रतिशत सीमा जो परियोजना खरीद अपरिणाम अलर्ट को ट्रिगर करती है (डिफ़ॉल्ट: 5%)।</value>
+  </data>
+  <data name="Prefer concise Chinese summaries with CNY amounts." xml:space="preserve">
+    <value>CNY राशि के साथ संक्षिप्त चीनी सारांश को प्राथमिकता दें।</value>
+  </data>
+  <data name="Procurement Variance Alert Threshold (%)" xml:space="preserve">
+    <value>खरीद विचलन अलर्ट सीमा (%)</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>प्रोजेक्ट लोगो</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>प्रोजेक्ट नाम</value>
+  </data>
+  <data name="Small-Scale Taxpayer" xml:space="preserve">
+    <value>छोटे पैमाने का करदाता</value>
+  </data>
+  <data name="Taxpayer Status" xml:space="preserve">
+    <value>करदाता स्थिति</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>
@@ -65,6 +113,9 @@
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>फ्रंटएंड में प्रदर्शित प्रोजेक्ट का नाम।</value>
+  </data>
+  <data name="When enabled, the accountant posting a voucher must be a different user from the draft creator." xml:space="preserve">
+    <value>जब सक्षम किया जाता है, तो वॉचर पोस्ट करने वाले लेखाकार को ड्राफ्ट के निर्माता से भिन्न उपयोगकर्ता होना चाहिए।</value>
   </data>
 
 </root>

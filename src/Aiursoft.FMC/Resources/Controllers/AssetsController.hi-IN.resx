@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>स्थिर संपत्ति पूंजीकरण ड्राफ्ट वचन {0} बनाया गया। लेखाकार द्वारा पोस्टिंग पर संपत्ति की स्थिति स्थिर संपत्ति में अपडेट हो जाती है।</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>स्थिर संपत्ति निष्कासन ड्राफ्ट वॉउचर {0} बनाया गया। लेखापाल द्वारा पोस्टिंग पर स्थिति अपडेट होती है।</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>हार्डवेयर आइटम इन्वेंटरी में पंजीकृत किया गया।</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>मासिक मूल्यह्रास ड्राफ्ट वाउचर {0} बनाया गया।</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>अवधि {0} के लिए कोई मूल्यह्रास देय नहीं है (मूल्यह्रास पूंजीकरण के बाद के महीने से शुरू होता है).</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>कृपया मान्य हार्डवेयर नाम, मात्रा, इकाई लागत और जुड़ा हुआ खरीद वाउचर प्रदान करें।</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>प्रोजेक्ट डिलीवरी COGS ड्राफ्ट वॉचर {0} बनाया गया। लेखाकार द्वारा पोस्टिंग के बाद संपत्ति की स्थिति Delivered में अपडेट हो जाती है।</value>
+  </data>
+
+</root>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A response is already in progress for this conversation." xml:space="preserve">
+    <value>Μια απάντηση βρίσκεται ήδη σε εξέλιξη για αυτή τη συνομιλία.</value>
+  </data>
+  <data name="Action rejected. The operation was cancelled without modifying the database." xml:space="preserve">
+    <value>Η ενέργεια απορρίφθηκε. Η λειτουργία ακυρώθηκε χωρίς να γίνει τροποποίηση της βάσης δεδομένων.</value>
+  </data>
+  <data name="Completed." xml:space="preserve">
+    <value>Ολοκληρώθηκε.</value>
+  </data>
+  <data name="Could not apply the approval decision." xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εφαρμογή της απόφασης έγκρισης.</value>
+  </data>
+  <data name="Invalid approval request." xml:space="preserve">
+    <value>Μη έγκυρο αίτημα έγκρισης.</value>
+  </data>
+  <data name="Please approve or reject the pending database action before sending a new message." xml:space="preserve">
+    <value>Παρακαλώ εγκρίνετε ή απορρίψτε την εκκρεμή ενέργεια στη βάση δεδομένων πριν στείλετε ένα νέο μήνυμα.</value>
+  </data>
+  <data name="Please enter a message of at most 2000 characters." xml:space="preserve">
+    <value>Εισαγάγετε ένα μήνυμα έως 2000 χαρακτήρες.</value>
+  </data>
+  <data name="Please upload a file up to 10 MB." xml:space="preserve">
+    <value>Παρακαλώ ανεβάστε ένα αρχείο έως 10 MB.</value>
+  </data>
+  <data name="Supported attachment formats: PDF, OFD, XML (China e-invoice), PNG, JPG, WEBP." xml:space="preserve">
+    <value>Υποστηριζόμενες μορφές συνημμένων: PDF, OFD, XML (ηλεκτρονικό τιμολόγιο Κίνας), PNG, JPG, WEBP.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again." xml:space="preserve">
+    <value>Ο βοηθός δεν μπόρεσε να ολοκληρώσει αυτή τη σειρά. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="The assistant reached its step limit before finishing. Send a follow-up message to continue." xml:space="preserve">
+    <value>Ο βοηθός έφτασε στο όριο βημάτων του πριν ολοκληρωθεί. Στείλτε ένα μήνυμα συνέχεια για να συνεχίσετε.</value>
+  </data>
+  <data name="The finance AI assistant is not configured. Configure Endpoint and Model in Global Settings." xml:space="preserve">
+    <value>Ο βοηθός Τέχνης Τεχνητής Νοημοσύνης για τις οικονομικές υποθέσεις δεν έχει ρυθμιστεί. Ρυθμίστε το Endpoint και το Model στις Εφαρμοστικές Ρυθμίσεις.</value>
+  </data>
+  <data name="The request could not be started." xml:space="preserve">
+    <value>Δεν ήταν δυνατή η έναρξη του αιτήματος.</value>
+  </data>
+  <data name="This approval request has already been resolved or expired." xml:space="preserve">
+    <value>Αυτό το αίτημα έγκρισης έχει ήδη επιλυθεί ή έχει λήξει.</value>
+  </data>
+  <data name="Your current permissions no longer allow executing this write tool." xml:space="preserve">
+    <value>Οι τρέχουσες άδειές σας δεν επιτρέπουν πλέον την εκτέλεση του εργαλείου εγγραφής αυτού.</value>
+  </data>
+
+</root>

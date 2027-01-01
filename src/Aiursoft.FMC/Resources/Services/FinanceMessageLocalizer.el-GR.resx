@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Υπάρχει ήδη voucher πληρωμής μισθών για αυτή την περίοδο.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Απαιτείται αιτιολόγηση για κάθε αναθεώρηση προβλέψεων προϋπολογισμού.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Απαιτείται αιτιολογία κατά την επανάνοιγμα μιας κλειστής λογιστικής περιόδου.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Απαιτείται αιτία αναστροφής.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Ένα ανασταλτικό πιστοποιητικό δεν μπορεί να ανασταλεί ξανά.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Υπάρχει ήδη εντάλμα αποστολής στον ταμείο κοινωνικής ασφάλισης και στέγασης για αυτή την περίοδο.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Μια απόδειξη πρέπει να έχει τουλάχιστον δύο καταχωρήσεις πριν τη δημοσίευση.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Κωδικός Λογαριασμού</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Ονομα Λογαριασμου</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Ο κωδικός λογαριασμού υπάρχει ήδη.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Ο κωδικός και το όνομα του λογαριασμού είναι υποχρεωτικά.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Ο κωδικός λογαριασμού μπορεί να περιέχει μόνο ψηφία, γράμματα, τελείες ή παύλες.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Προμηθευτές</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Απαιτήσεις από πελάτες</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Το σωρευμένο απόσβεση ή αποσβέσεις δεν μπορεί να υπερβαίνει τη βάση απόσβεσης του περιουσιακού στοιχείου.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Το πραγματικό μοναδιαίο κόστος υλικού (¥{0}) υπερβήκε την προϋπολογισμένη μοναδιαία τιμή (¥{1}) κατά {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Το πραγματικό κόστος του έργου (¥{0}) υπερβαίνει τον προϋπολογισμό πρόβλεψης (¥{1}) κατά {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Συν: Μη λειτουργικά έσοδα</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Όλα τα εκκαθαριστικά μισθοδοσίας της περιόδου πρέπει να διαθέτουν καταχωρημένο δελτίο δεδουλευμένων πριν από την πληρωμή ή την απόδοση.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Πόσο</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Απαιτείται τουλάχιστον μία εγγραφή στο περικόλαιο.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Η διαδρομή του συνημμένου αρχείου πρέπει να ανήκει στον εξειδικευμένο υποφάκελο Vault του συγκεκριμένου τιμολογίου.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Συνημμένα</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>ΙΣΟΡΡΟΠΗ (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Ισολογισμός</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>ΕΛΕΓΧΟΣ</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Δεν είναι δυνατή η κλείσιμο του Δεκεμβρίου εφόσον υπάρχουν ανοιχτά υπόλοιπα κερδών και ζημιών. Καταχωρίστε πρώτα το ελεγκτικό σημείωμα κλείσιμο κερδών και ζημιών για το τέλος της περιόδου στον λογαριασμό 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Δεν είναι δυνατή η κλείσιμο της περιόδου ενώ υπάρχουν μη δημοσιευμένα σκίτσα κβόλ. Δημοσιεύστε ή διαγράψτε όλα τα σκίτσα πρώτα.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Δεν είναι δυνατή η κλείσιμο αυτής της περιόδου ενώ μια προηγούμενη περίοδος με κενά παραμένει ανοιχτή. Κλείστε τις περιόδους με χρονολογική σειρά.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Δεν είναι δυνατή η αντιστροφή κεφαλαιοποίησης για περιουσιακό στοιχείο που έχει αποσυρθεί. Αντιστρέψτε πρώτα την αποσυρθείσα κατάσταση.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Δεν είναι δυνατή η αντιστροφή της κεφαλαιοποίησης ενώ έχει λογιστεί απόσβεση. Πρώτα αντιστρέψτε τα κουπόνια απόσβεσης.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Δεν είναι δυνατή η αναστροφή της απόσβεσης ενός αποποιημένου περιουσιακού στοιχείου. Επαναφέρετε πρώτα την αποποίηση.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Κατηγορία</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Αντιμερόν</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Πίστωση</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Ημερομηνία</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Δάνειο</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Το σύνολο των χρεωστικών εγγραφών πρέπει να ισούται ακριβώς με το σύνολο των πιστωτικών εγγραφών και να είναι μεγαλύτερο από μηδέν.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Η αποσβέση για αυτό το περιουσιακό στοιχείο στην επιλεγμένη περίοδο έχει ήδη συνταχθεί ή καταχωρηθεί.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Τα προσχέδια σιγελίων δεν έχουν καταχωρηθεί· επεξεργαστείτε ή διαγράψτε το προσχέδιο απευθείας.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Αναγνωρίστηκε διπλό αρχείο συνημμένου (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Αναγνωρίστηκε διπλός αριθμός τιμολογίου: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Κάθε διαίρεση κεφαλαιοποίησης πρέπει να έχει έγκυρο έργο και λόγο μεταξύ 0 και 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Απαιτήσεις μισθοδοσίας προσωπικού</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Υπόλοιπο λήξης ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Πιστωτικό Υπόλοιπο Λήξης</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Τελικό Δάνειο</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Ιδία Μέσα</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Το ποσό κάθε εγγραφής στο περιληπτικό πρέπει να είναι αυστηρά μεγαλύτερο του μηδενός.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Εκκαθάριση Σταθερών Περιουσιακών Στοιχείων</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Σταθετά Ενεργητικά (Καθαρή Λογιστική Αξία)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Κατάσταση Αποτελεσμάτων</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Άυλλα Ενεργητικά (Καθαρή Αξία)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Μη έγκυρη μετάβαση κύκλου ζωής υλικού περιουσιακού στοιχείου.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Αποθέματα &amp; Κόστος Έργων Υπό Εξέλιξη</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Αρ. Τιμολογίου</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Μείον: Διοικητικά Έξοδα</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Μείον: Χρηματοοικονομικά Έξοδα</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Μείον: Τέλος εισοδήματος</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Μείον: Μη Λειτουργικά Έξοδα</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Μείον: Λειτουργικό Κόστος</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Μείον: Έξοδα Πώλησης</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Μείον: Φόροι και Πρόσθετοι Φόροι</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Υποχρεώσεις</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Στοιχείο γραμμής</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Οι κλειδωμένες γραμμές βασικού προϋπολογισμού είναι αμετάβλητες. Προσθέστε αντίθετα μια προοπτική αναθεώρηση προϋπολογισμού.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Προβλεπόμενα Πληρωτέα Μήνες</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Ενεργοποιείται ο διαχωρισμός δημιουργού-ελεγκτή: ο λογιστής που καταχωρεί το πιστωτικό εντάσσειμα πρέπει να διαφέρει από τον δημιουργό του προσχεδίου.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Διαθέσιμοι Χρηματικοί Πόροι (Μετρητά &amp; Τράπεζα)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Καθαρό Κέρδος</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Δεν βρέθηκαν μη διαχειριστικά εκκαθαριστικά μισθοδοσίας για αυτή την περίοδο.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Κανονικό</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>ΕΚΤΟΣ ΙΣΟΡΡΟΠΙΑΣ</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Μόνο τα στοιχεία σταθερού εξοπλισμού μπορούν να αποσβηστούν.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Μόνο τα χαρτιά σε κατάσταση προσχέδιου μπορούν να καταχωρηθούν.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Αρχικό</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Λειτουργικό Κέρδος</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Λειτουργικά Έσοδα</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Λοιπά προσαρμοσμένα ίδια κεφάλαια</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Λοιπές προσαρμοσμένες υποχρεώσεις</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Λοιπά Μη Ρευστά / Προσαρμοσμένα Ενεργητικά</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Λοιπές Υποχρεώσεις</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Λοιπές απαιτήσεις</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Εγγεγραμμένο Κεφάλαιο</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Σύμφωνα με το Άρθρο 30 των Κινεζικών Προτύπων Λογιστικής για Μικρές Επιχειρήσεις, καταγράψτε την απόσβεση για το {0} για τον μήνα διάθεσης πριν από τη δημοσίευση της διάθεσης.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Περίοδος ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Πιστωτικά Περιόδου</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Χρέωση Περιόδου</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Τα καταχωρημένα ή αναστρεφόμενα παραστατικά είναι αμετάβλητα. Χρησιμοποιήστε αναστροφή παραστατικού για τη διόρθωση σφαλμάτων.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Οι καταχωρημένες δαπάνες μαζί με τις εκκρεμείς δαπάνες προσχεδίων (¥{0}) θα υπερβούν το Ανώτατο Όριο Δαπανών (¥{1}) κατά {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Τα καταχωρημένα έξοδα έργου (¥{0}) υπερβήκαν το Όριο Δαπανών (¥{1}) κατά {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Τα καταχωρημένα έξοδα έχουν φτάσει στο {0}% του Ορίου Δαπανών (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Η καταχώριση θα οδηγούσε έναν προστατευόμενο λογαριασμό (ταμείο, τράπεζα, αποθέματα ή πάγιο) σε αρνητικό υπόλοιπο.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Το ποσό προπληρωμής που αντιστοιχίζεται δεν μπορεί να υπερβαίνει το συνολικό ποσό του αποδεκτού τιμολογίου.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Προπληρωμές</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Κέρδος πριν από Φόρους</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Έργο</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Ο κωδικός έργου υπάρχει ήδη.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Το όνομα του έργου είναι υποχρεωτικό.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Δεν βρέθηκε η ετικέτα έργου.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Η ημερομηνία αναστροφής δεν μπορεί να είναι νωρίτερη από την ημερομηνία του αρχικού τιμολογίου.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Τμήμα</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Ο κωδικός υπολογαρχίου πρέπει να ξεκινά με τον κωδικό του γονικού λογαριασμού.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Σύνοψη</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Οι λογαριασμοί που έχουν προκαθοριστεί από το σύστημα σύμφωνα με τη νομοθεσία δεν μπορούν να απενεργοποιηθούν.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Τα προσχέδια απόσβεσης που δημιουργούνται αυτόματα από το σύστημα δεν μπορούν να επεξεργαστούν χειροκίνητα. Διαγράψτε το προσχέδιο ή προσαρμόστε αντί αυτού την κάρτα πάγιου στοιχείου.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>ΣΥΝΟΛΟ</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Φόροι Πληρωτέοι</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Ο επιλεγμένος λογαριασμός δεν είναι λογαριασμός Εξόδου ή Κόστους.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Η επιλεγμένη γραμμή προϋπολογισμού δεν ανήκει σε αυτό το έργο.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Η περίοδος λογιστικής που στοχεύεται έχει κλείσει και είναι κλειδωμένη έναντι αλλαγών.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Αυτό το αντικείμενο υλικού έχει ήδη ένα εκκρεμές προσχέδιο μετάβασης. Δημοσιεύστε ή διαγράψτε το πρώτα.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Το μεταφορτωμένο αρχείο Vault είναι ήδη συνδεδεμένο με κάποιο παραστατικό.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Αυτό το παραστατικό έχει ήδη αντιστραφεί.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Σύνολο Ενεργητικού</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Σύνολο Τρεχουσών Περιουσιακών Στοιχείων</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Σύνολο Υποχρεώσεων</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Σύνολο Υποχρεώσεων &amp; Ιδιοχρησιμοποιούμενων Κεφαλαίων</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Σύνολο Μη Ρευστών Ενεργητικών</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Συνολικό Ιδιοκτητήριο</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Ο συνολικός λόγος κατανομής κεφαλαιοποίησης του έργου δεν μπορεί να υπερβαίνει το 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Προβόλλοι</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Μη κατανεμημένο Κέρδος (συμπεριλαμβανομένου Μη κλεισμένου Κ&amp;Ζ)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Μη Αποκτεθέντα Έσοδα (Καταθέσεις Πελατών)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Η ωφέλιμη διάρκεια ζωής ({0} μήνες) είναι μικρότερη από το ελάχιστο νόμιμο φορολογικό όριο 36 μηνών για ηλεκτρονικό εξοπλισμό (Άρθρο 60); παρακαλώ σημειώστε πιθανές διαφορές φορολογικής προσαρμογής ΦΠΑ.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Καταχώρηση Στοιχείων</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Αρ. Δελτίου</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Δεν βρέθηκε voucher.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Απαιτείται σύνοψη παραστατικού.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>Από την έναρξη ({0})</value>
+  </data>
+
+</root>

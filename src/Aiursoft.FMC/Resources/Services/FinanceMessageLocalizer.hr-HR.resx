@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Voucher za isplatu plaće za ovo razdoblje već postoji.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Za svaku reviziju proračunske prognoze obavezan je razlog.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Prilikom ponovnog otvaranja zatvarenog računskog razdoblja obavezno je navesti razlog.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Razlog za poništenje je obavezan.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Knjiga za opovrganje ne može se ponovno opovrgnuti.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Temeljnica za uplatu doprinosa za socijalno osiguranje i fond za stanovanje za ovo razdoblje već postoji.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Temeljnica mora imati najmanje dvije stavke prije knjiženja.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Kôd računa</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Naziv računa</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Računski kod već postoji.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Kod i naziv računa su obavezni.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Kôd računa smije sadržavati samo znamenke, slova, točke ili crte.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Potraživanja dobavljača</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Potraživanja</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Nakupljena amortizacija ili otuđenje ne smije premašiti amortizacijsku osnovu imovine.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Stvarna jedinična troškova hardvera (¥{0}) premašila je proračunsku jediničnu cijenu (¥{1}) za {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Stvarni trošak projekta (¥{0}) premašuje predviđeni proračun (¥{1}) za {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Dodatak: Vanposlovni prihodi</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Sve plaćne listice za razdoblje moraju imati evidentiran obračunski zapis prije isplate ili uplate.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Imovina</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Potrebna je barem jedna stavka knjižnice.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Put priloga mora pripadati namenskoj Vault podmapi ove temeljnice.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Prilozi</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>URAVNOTEŽENO (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Bilanca</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>PROVJERA</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Nije moguće zatvoriti prosinac dok postoje nezatvoreni saldi RDG-a (P&amp;L). Prvo knjižite zaključnu temeljnicu RDG-a za kraj razdoblja na račun 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Nije moguće zatvoriti razdoblje ako postoje nepostavljeni nacrti knjižnica. Prvo objavite ili obrišite sve nacrte.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Ne možete zatvoriti ovo razdoblje dok je ranije razdoblje s knjižnicama još uvijek otvoreno. Zatvarajte razdoblja u kronološkom redoslijedu.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Nije moguće poništiti kapitalizaciju otpisanog sredstva. Prvo poništite otpis sredstva.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Kapitalizaciju nije moguće poništiti dok je amortizacija evidentirana. Prvo poništite knjižnice amortizacije.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Amortizacija otpisane imovine ne može se poništiti. Prvo poništite otpis.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Kontrpartija</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Potražuje</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Dugovno</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Ukupni debit mora strogo biti jednak ukupnom kreditu i mora biti veći od nule.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Amortizacija za ovaj imovinski predmet u odabranom razdoblju već je skicirana ili evidentirana.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Nacrti knjižnički zapisi nisu evidentirani; izravno uredite ili obrišite nacrt.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Otkrivena duplicirana priložena datoteka (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Otkriven duplikat broja fakture: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Svaka podjela kapitalizacije mora imati valjani projekt i omjer između 0 i 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Obveza za plaće zaposlenika</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Zatvarno stanje ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Krajnji kredit</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Završno duguje</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Vlastiti kapital</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Iznos svake stavke knjižnice mora biti strogo veći od nule.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Likvidacija nekretnog imovine</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Neoporemetna imovina (neto knjigovodstvena vrijednost)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Izvještaj o prihodima i rashodima</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Nematerijalna imovina (neto)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Neispravna tranzicija životnog ciklusa hardverske imovine.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Zaliha i troškovi projekata u izradi</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Broj fakture</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Manj: Upravni troškovi</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Manje: Financijski troškovi</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Manje: Rashod poreza na dobit</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Manje: Izvanredni rashodi</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Manje: Operativni troškovi</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Manje: Troškovi prodaje</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Manje: Porezi i doprinosi</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Obveza</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Stavka</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Zaključane osnovne proračunske stavke su nepromjenjive. Umjesto toga dodajte reviziju proračuna usmjerenu na budućnost.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Dugotrajni odgođeni troškovi</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Odvojena uloga izrađivača i provjeravača je aktivna: računovođa koji evidentira knjižnicu mora biti drugačija osoba od osobe koja je izradila nacrt.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Novčana sredstva (gotovina i bankovni računi)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Neto dobit</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Za ovo razdoblje nije pronađen nijedan neknjiževni platni list.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normalno</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>NERAVNOTEŽA</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Samo stavke fiksne imovine mogu se amortizirati.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Knjižiti se mogu samo nacrti temeljnica.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Početno stanje</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Operativni dobitak</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Poslovnih prihoda</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Ostali prilagođeni kapital</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Ostale prilagođene obveze</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Ostale neutjecajne / prilagođene imovine</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Ostali potraživanja</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Ostala potraživanja</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Uplaćeni kapital</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>U skladu s člankom 30. Kineskih računovodstvenih standarda za mala poduzeća, amortizirajte {0} za mjesec otpisa prije knjiženja otpisa.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Razdoblje ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Povremensko knjiženjem</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Debit perioda</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Objavljeni ili poništeni knjižni zapisi nemjenjivi su. Za ispravku pogrešaka koristite poništavanje knjižnog zapisa.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Obaviještena plus zadržana trošenja u nacrtu (¥{0}) premašit će gornju granicu trošenja (¥{1}) za {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Evidirani troškovi projekta (¥{0}) premašili su gornju granicu troškova (¥{1}) za {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Knjižano trošenje je doseglo {0}% limita trošenja (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Knjovodenje bi dovelo do negativnog stanja na zaštićenom računu (gotovina, banka, zalihe ili imovina).</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Iznos kompenzacije unaprijed plaćenog iznosa ne smije premašiti ukupan prihvaćeni iznos fakture.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Unaprijeđene obveze</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Dobitak prije oporezivanja</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Kod projekta već postoji.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Naziv projekta je obavezan.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Projektna oznaka nije pronađena.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Datum opovijesti ne smije biti ranije od datuma izvornog knjižničkog zapisa.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Sekcija</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Kôd podračuna mora počinjati s kôdom nadređenog računa.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Sažetak</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Predefinirani zakonski računi sustava ne mogu se onemogućiti.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Sustavi generirane skice amortizacije ne mogu se ručno uređivati. Izbrišite skicu ili umjesto toga prilagodite karticu imovine.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>UKUPNO</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Porezi na naplati</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Odabrani račun nije račun troška ili troška poslovanja.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Odabrana stavka proračuna ne pripada ovom projektu.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Ciljano računovodstveno razdoblje je zatvoreno i zaključano za izmjene.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Ova hardverska stavka već ima nacrt prijelaza koji čeka obradu. Prvo ga knjižite ili izbrišite.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Ovaj učitani Vault datoteka već je povezan s knjižnicom.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Ovaj vaučer je već storniran.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Ukupna imovina</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Ukupna kratkotrajna imovina</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Ukupne obveze</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Ukupna obveza i vlasnička kapitala</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Ukupna nefinancijska imovina</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Ukupni vlasnički kapital</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Ukupni omjer podjele kapitalizacije projekta ne smije premašiti 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Ispitni bilans</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Nedodijeljena dobit (uklj. nepotpvrđani P&amp;L)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Neostvareni prihodi (Depoziti kupaca)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Korisni vijek ({0} mjeseci) kraći je od zakonskog poreskog minimuma od 36 mjeseci za elektroničku opremu (članak 60); obratite pažnju na moguće razlike u poreznoj prilagodbi poreza na dobit pravnih osoba (CIT).</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Dnevnik vaučera</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Broj knjižnice</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Knjiga nije pronađena.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Sažetak vaučera je obavezan.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>ODPOČETKA GODINE ({0})</value>
+  </data>
+
+</root>

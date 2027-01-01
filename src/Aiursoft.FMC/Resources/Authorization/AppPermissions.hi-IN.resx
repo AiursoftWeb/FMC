@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>नए उपयोगकर्ता जोड़ें</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>गोपनीय वेतन पर्चियों और प्रत्येक कर्मचारी की वेतन बही प्रविष्टियों तक पहुँचने की अनुमति देता है।</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>किसी भी उपयोगकर्ता को भूमिकाएँ सौंपने या हटाने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>ड्राफ्ट लेखा वॉचर बनाने और संपादित करने की अनुमति देता है, साथ ही मूल प्रमाण संलग्नक अपलोड करने की भी।</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>प्रोजेक्ट टैग, बेसलाइन बजट लाइनों और फ़ोरकास्ट बजट संशोधनों को बनाने और अपडेट करने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>गुप्त मासिक वेतन पर्ची बनाने और पूंजीकरण किए गए वेतन बकाया और भुगतान वॉचर ड्राफ्ट बनाने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>अवधि-वार Excel बहीखाते (.xlsx) और मूल वाउचर संलग्नक संग्रहार्काइव (.zip) डाउनलोड करने की अनुमति देता है।</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>भूमिका नामों और उन्हें सौंपी गई अनुमतियों में संशोधन की अनुमति देता है।</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>उपयोगकर्ता के विवरण जैसे ईमेल और भूमिकाओं में संशोधन की अनुमति देता है, और उपयोगकर्ता के पासवर्ड को रीसेट भी कर सकता है।</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>मैन लेजर में ड्राफ्ट वॉचर पोस्ट करने, पोस्ट किए गए वॉचर को रिवर्स करने और लेखा अवधि को लॉक करने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>AI सहायक के माध्यम से परियोजना वित्तीय मेट्रिक्स के लिए पूछताछ करना और ड्राफ्ट वॉचर बनाना संभव बनाता है।</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>इससे इन्वेंटरी हार्डवेयर पंजीकृत करना, प्रोजेक्ट्स में आइटम पहुंचाना, निश्चल संपत्तियों को पूंजीगत बनाना, और मूल्यह्रास (डिप्रिशिएशन) ड्राफ्ट बनाने की अनुमति मिलती है।</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>वरिष्ठ वित्त प्रशासकों को पहले से लॉक की गई लेखा अवधि को पुनः खोलने की अनुमति देता है।</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>भूमिकाओं को स्थायी रूप से हटाने की अनुमति देता है।</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>सभी अनुप्रयोग सेटिंग्स को देखने और संशोधित करने की अनुमति देता है।</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>परियोजना वित्तीय पोर्टफोलियो, एकल-परियोजना डैशबोर्ड, और AR/AP/पूर्व भुगतान ट्रैकिंग देखने की अनुमति देता है।</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>सिस्टम-स्तरीय जानकारी और सेटिंग्स देखने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>सीईओ निर्णय डैशबोर्ड, कैश रनवे मेट्रिक्स और निदेशक स्तर के AI टूल्स को देखने की अनुमति देता है।</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>खातों की शृंखला (Chart of Accounts) को देखने, कस्टम उप-खातों जोड़ने और गैर-प्रीसेट खातों को चालू/बंद करने की अनुमति देता है।</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>पृष्ठभूमि कार्य डैशबोर्ड देखने और कार्यों के प्रबंधन की अनुमति देता है।</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>भूमिकाओं की सूची और उन्हें सौंपी गई अनुमतियों को देखने की अनुमति देता है।</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>नियामक Trial Balance, आय विवरण, बैलेंस शीट और वॉचर जर्नल को देखने की अनुमति देता है।</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>उपयोगकर्ताओं को भूमिकाएँ नियत करें</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>भौचर प्रतिलिपियाँ बनाएँ</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>भूमिकाएँ हटाएँ</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>उपयोगकर्ता जानकारी संपादित करें</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>कॉम्प्लायंस ऑडिट पैकेज निर्यात करें</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>नई भूमिकाएँ बनाने की अनुमति प्रदान करता है।</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>एप्लिकेशन इंस्टेंस को पुनरारंभ करने की अनुमति प्रदान करता है। इससे उपलब्धता में व्यवधान हो सकता है, लेकिन सभी सेटिंग्स और कैश पुनः लोड हो जाएंगे।</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>खाता प्रणाली प्रबंधित करें</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>गोपनीय वेतन पर्चियों का प्रबंधन</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>ग्लोबल सेटिंग्स प्रबंधित करें</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>हार्डवेयर और स्थिर संपत्तियाँ प्रबंधित करें</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>परियोजनाओं और बजटों का प्रबंधन</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>चालान पोस्ट और रिवर्स करें</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>अनुमतियाँ पढ़ें</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>इस ऐप को पुनरारंभ करें</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>बंद लेखा अवधियों को फिर से खोलें</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>फाइनेंस AI असिस्टेंट का उपयोग करें</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>बैकग्राउंड जॉब्स देखें</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>गोपनीय वेतन देखें</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>व्यावसायिक नकद रास्ता डैशबोर्ड देखें</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>प्रोजेक्ट वित्त देखें</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>कानूनी वित्तीय रिपोर्ट देखें</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>सिस्टम संदर्भ देखें</value>

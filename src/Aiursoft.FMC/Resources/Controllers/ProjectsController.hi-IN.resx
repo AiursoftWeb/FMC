@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All budget lines are already locked." xml:space="preserve">
+    <value>सभी बजट पंक्तियाँ पहले से ही लॉक हैं।</value>
+  </data>
+  <data name="Baseline budget line added." xml:space="preserve">
+    <value>बेसलाइन बजट पंक्ति जोड़ी गई।</value>
+  </data>
+  <data name="Forward-looking budget forecast revision appended." xml:space="preserve">
+    <value>अग्रेमुखी बजट पूर्वानुमान संशोधन जोड़ा गया।</value>
+  </data>
+  <data name="Locked {0} baseline budget line(s). Baseline numbers are now immutable." xml:space="preserve">
+    <value>{0} बेसलाइन बजट पंक्ति(यें) लॉक कर दी गईं। बेसलाइन संख्याएँ अब अपरिवर्तनीय हैं।</value>
+  </data>
+  <data name="Please enter a valid item name, positive quantity, and positive unit price." xml:space="preserve">
+    <value>कृपया एक मान्य आइटम नाम, धनात्मक मात्रा और धनात्मक इकाई मूल्य दर्ज करें।</value>
+  </data>
+  <data name="Please provide a valid revision reason and amount." xml:space="preserve">
+    <value>कृपया एक मान्य संशोधन कारण और राशि प्रदान करें।</value>
+  </data>
+  <data name="Project created successfully." xml:space="preserve">
+    <value>प्रोजेक्ट सफलतापूर्वक बनाया गया।</value>
+  </data>
+  <data name="Project updated successfully." xml:space="preserve">
+    <value>परियोजना सफलतापूर्वक अपडेट की गई।</value>
+  </data>
+
+</root>

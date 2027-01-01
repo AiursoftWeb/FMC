@@ -24,14 +24,41 @@
   <data name="Add New Users" xml:space="preserve">
     <value>Dodaj nove korisnike</value>
   </data>
+  <data name="Allows accessing confidential payroll slips and individual employee payroll ledger lines." xml:space="preserve">
+    <value>Omogućuje pristup povjerljivim plašnim listovima i pojedinačnim redovima plašne evidencije zaposlenika.</value>
+  </data>
   <data name="Allows assigning or removing roles for any user." xml:space="preserve">
     <value>Omogućuje dodjeljivanje ili uklanjanje uloga za bilo kojeg korisnika.</value>
+  </data>
+  <data name="Allows creating and editing draft accounting vouchers and uploading original evidence attachments." xml:space="preserve">
+    <value>Omogućuje stvaranje i uređivanje prijedloga računovodstvenih zapisa te učitavanje izvornih dokaznih priložaka.</value>
+  </data>
+  <data name="Allows creating and updating project tags, baseline budget lines, and forecast budget revisions." xml:space="preserve">
+    <value>Omogućuje stvaranje i ažuriranje oznaka projekata, početnih stavki proračuna i revizija proračuna po procjeni.</value>
+  </data>
+  <data name="Allows creating confidential monthly payroll slips and generating capitalized payroll accrual and payout voucher drafts." xml:space="preserve">
+    <value>Omogućuje izradu povjerljivih mjesečnih plaćanih listova i generiranje kapitaliziranih pripremnih i isplatačkih prijenosa za plaće.</value>
+  </data>
+  <data name="Allows downloading period Excel ledgers (.xlsx) and original voucher attachment archives (.zip)." xml:space="preserve">
+    <value>Omogućuje preuzimanje razdobljskih Excel knjiga (.xlsx) i arhiva izvornih priložaka knjižnica (.zip).</value>
   </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Omogućuje izmjenu imena uloga i njihovih dodijeljenih dozvola.</value>
   </data>
   <data name="Allows modification of user details like email and roles, and can also reset user passwords." xml:space="preserve">
     <value>Omogućuje izmjenu korisničkih podataka poput e-pošte i uloga, te omogućuje i ponovno postavljanje korisničkih lozinki.</value>
+  </data>
+  <data name="Allows posting draft vouchers to the general ledger, reversing posted vouchers, and locking accounting periods." xml:space="preserve">
+    <value>Omogućuje evidentiranje nacrta knjižnica u glavnu knjigu, poništavanje evidentiranih knjižnica i zaključavanje računskih razdoblja.</value>
+  </data>
+  <data name="Allows querying project finance metrics and creating draft vouchers through the AI assistant." xml:space="preserve">
+    <value>Omogućuje upit financijskih pokazatelja projekta i izradu nacrtova knjižnica putem AI asistenta.</value>
+  </data>
+  <data name="Allows registering inventory hardware, delivering items to projects, capitalizing fixed assets, and generating depreciation drafts." xml:space="preserve">
+    <value>Omogućuje registraciju skladišne opreme, isporuku stavki projektima, kapitalizaciju dugotrajne imovine i generiranje nacrta amortizacije.</value>
+  </data>
+  <data name="Allows senior finance administrators to reopen a previously locked accounting period." xml:space="preserve">
+    <value>Omogućuje starijim financijskim administratorima ponovno otvaranje prethodno zaključanog računovodstvenog razdoblja.</value>
   </data>
   <data name="Allows the permanent deletion of roles." xml:space="preserve">
     <value>Omogućuje trajno brisanje uloga.</value>
@@ -42,8 +69,17 @@
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>Omogućuje pregled i izmjenu globalnih postavki aplikacije.</value>
   </data>
+  <data name="Allows viewing project financial portfolios, single-project dashboards, and AR/AP/prepayment tracking." xml:space="preserve">
+    <value>Omogućuje pregled financijskih portfelja projekata, nadzornih ploča pojedinačnih projekata te praćenje potraživanja, obveza i predujmove.</value>
+  </data>
   <data name="Allows viewing system-level information and settings." xml:space="preserve">
     <value>Omogućuje pregled informacija i postavki na razini sustava.</value>
+  </data>
+  <data name="Allows viewing the CEO decision dashboard, cash runway metrics, and executive AI tools." xml:space="preserve">
+    <value>Omogućuje pregled upravljačke ploče za odluke CEO-a, pokazatelja dostupne gotovine (cash runway) i AI alata za rukovoditelje.</value>
+  </data>
+  <data name="Allows viewing the Chart of Accounts hierarchy, adding custom sub-accounts, and toggling non-preset accounts." xml:space="preserve">
+    <value>Omogućuje pregled hijerarhije plana konti, dodavanje prilagođenih potkonti i uključivanje/isključivanje nepredpostavljenih konti.</value>
   </data>
   <data name="Allows viewing the background job dashboard and managing jobs." xml:space="preserve">
     <value>Omogućuje pregled nadzorne ploče pozadinskih poslova i upravljanje poslovima.</value>
@@ -57,8 +93,14 @@
   <data name="Allows viewing the list of roles and their assigned permissions." xml:space="preserve">
     <value>Omogućuje pregled popisa uloga i njihovih dodijeljenih dopuštenja.</value>
   </data>
+  <data name="Allows viewing the statutory Trial Balance, Income Statement, Balance Sheet, and Voucher Journal." xml:space="preserve">
+    <value>Omogućuje pregled zakonskog Bilansa stanja, Izvještaja o dobiti i gubitku, Bilansa uspjeha i Dnevnika knjižnica.</value>
+  </data>
   <data name="Assign Roles to Users" xml:space="preserve">
     <value>Dodijeli uloge korisnicima</value>
+  </data>
+  <data name="Create Voucher Drafts" xml:space="preserve">
+    <value>Kreiranje skica knjižnica</value>
   </data>
   <data name="Delete Roles" xml:space="preserve">
     <value>Brisanje uloga</value>
@@ -72,6 +114,9 @@
   <data name="Edit User Information" xml:space="preserve">
     <value>Uređivanje korisničkih informacija</value>
   </data>
+  <data name="Export Compliance Audit Package" xml:space="preserve">
+    <value>Izvoz paketa za reviziju usklađenosti</value>
+  </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
     <value>Daje dopuštenje za stvaranje novih uloga.</value>
   </data>
@@ -81,8 +126,23 @@
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
     <value>Dodjeljuje dopuštenje za ponovno pokretanje instance aplikacije. Može uzrokovati prekide dostupnosti, ali će se sve postavke i predmemorija ponovno učitati.</value>
   </data>
+  <data name="Manage Chart of Accounts" xml:space="preserve">
+    <value>Upravljanje planom konta</value>
+  </data>
+  <data name="Manage Confidential Payroll Slips" xml:space="preserve">
+    <value>Upravljanje povjerenim isplatnicama</value>
+  </data>
   <data name="Manage Global Settings" xml:space="preserve">
     <value>Upravljanje globalnim postavkama</value>
+  </data>
+  <data name="Manage Hardware and Fixed Assets" xml:space="preserve">
+    <value>Upravljanje hardverskom opremom i trajnim imovinom</value>
+  </data>
+  <data name="Manage Projects and Budgets" xml:space="preserve">
+    <value>Upravljanje projektima i budžetima</value>
+  </data>
+  <data name="Post and Reverse Vouchers" xml:space="preserve">
+    <value>Knjiženje i storniranje temeljnica</value>
   </data>
   <data name="Read Permissions" xml:space="preserve">
     <value>Čitanje dopuštenja</value>
@@ -96,8 +156,26 @@
   <data name="Reboot This App" xml:space="preserve">
     <value>Ponovno pokreni ovu aplikaciju</value>
   </data>
+  <data name="Reopen Closed Accounting Periods" xml:space="preserve">
+    <value>Ponovno otvaranje zatvorenih računovodstvenih razdoblja</value>
+  </data>
+  <data name="Use Finance AI Assistant" xml:space="preserve">
+    <value>Koristi AI pomoćnika za financije</value>
+  </data>
   <data name="View Background Jobs" xml:space="preserve">
     <value>Pregled pozadinskih poslova</value>
+  </data>
+  <data name="View Confidential Payroll" xml:space="preserve">
+    <value>Pregled povjerljivih plaća</value>
+  </data>
+  <data name="View Executive Cash Runway Dashboard" xml:space="preserve">
+    <value>Pregled izvedbenog nadzornog okvira za gotovinsku likvidnost</value>
+  </data>
+  <data name="View Project Finance" xml:space="preserve">
+    <value>Pregled financijskih podataka projekta</value>
+  </data>
+  <data name="View Statutory Financial Reports" xml:space="preserve">
+    <value>Prikaz zakonskih financijskih izvješća</value>
   </data>
   <data name="View System Context" xml:space="preserve">
     <value>Pregled konteksta sustava</value>
