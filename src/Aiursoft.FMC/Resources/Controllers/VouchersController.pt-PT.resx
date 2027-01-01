@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting period {0} has been reopened." xml:space="preserve">
+    <value>O período contabilístico {0} foi reaberto.</value>
+  </data>
+  <data name="Accounting period {0} is now locked." xml:space="preserve">
+    <value>O período contabilístico {0} está agora bloqueado.</value>
+  </data>
+  <data name="Attachment linked to draft voucher." xml:space="preserve">
+    <value>Anexo associado ao comprovativo provisório.</value>
+  </data>
+  <data name="Compliance reminder: voucher {0} was posted without any attached original invoice, bank slip, or contract." xml:space="preserve">
+    <value>Lembrete de conformidade: o comprovativo {0} foi lançado sem qualquer fatura original, comprovativo bancário ou contrato anexado.</value>
+  </data>
+  <data name="Created reversing voucher {0}." xml:space="preserve">
+    <value>Foi criado o comprovativo de estorno {0}.</value>
+  </data>
+  <data name="Draft voucher deleted." xml:space="preserve">
+    <value>Rascunho de documento eliminado.</value>
+  </data>
+  <data name="Draft voucher {0} created. Review details and submit for accountant posting." xml:space="preserve">
+    <value>Rascunho de comprovativo {0} criado. Reveja os detalhes e submeta para lançamento pelo contabilista.</value>
+  </data>
+  <data name="Draft voucher {0} updated." xml:space="preserve">
+    <value>Rascunho de comprovativo {0} atualizado.</value>
+  </data>
+  <data name="Manual draft voucher {0} created." xml:space="preserve">
+    <value>Rascunho de comprovativo manual {0} criado.</value>
+  </data>
+  <data name="Please enter at least two valid lines with positive amounts." xml:space="preserve">
+    <value>Introduza pelo menos duas linhas válidas com montantes positivos.</value>
+  </data>
+  <data name="Please upload an attachment file before saving." xml:space="preserve">
+    <value>Carregue um ficheiro anexo antes de guardar.</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Os comprovativos lançados ou estornados são imutáveis. Utilize o estorno de comprovativo para corrigir erros.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Os rascunhos de depreciação gerados pelo sistema não podem ser editados manualmente. Elimine o rascunho ou ajuste a ficha do ativo em vez disso.</value>
+  </data>
+  <data name="Voucher {0} posted to the general ledger." xml:space="preserve">
+    <value>Comprovativo {0} lançado no razão geral.</value>
+  </data>
+
+</root>

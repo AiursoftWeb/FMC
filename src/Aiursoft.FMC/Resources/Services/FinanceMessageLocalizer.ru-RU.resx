@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Ведомость выплаты заработной платы за этот период уже существует.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Для каждого изменения бюджета прогноза необходимо указать причину.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Для повторного открытия закрытого бухгалтерского периода необходимо указать причину.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Требуется указать причину сторнирования.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Корректировочный проводок не может быть скорректирован повторно.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Платёжное поручение на перечисление средств в Фонд социального страхования и жилищный фонд за этот период уже существует.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Перед проведением проводки в ней должно быть не менее двух записей.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Код счёта</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Наименование счёта</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Код счёта уже существует.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Код и название счёта обязательны.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Код счёта может содержать только цифры, буквы, точки или дефисы.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Кредиторская задолженность</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Дебиторская задолженность</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Накопленная амортизация или гашение не может превышать амортизируемую базу актива.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Фактическая себестоимость единицы оборудования (¥{0}) превысила бюджетную цену единицы (¥{1}) на {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Фактическая стоимость проекта (¥{0}) превышает прогнозируемый бюджет (¥{1}) на {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Плюс: Внереализационные доходы</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Для всех расчётных ведомостей за период должен быть проведён документ начисления до выплаты или перечисления.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Актив</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Требуется как минимум одна запись в платёжном документе.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Путь к вложению должен находиться в выделенной подпапке Vault для данного проводника.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Вложения</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>СБАЛАНСИРОВАНО (ОК)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Бухгалтерский баланс</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>КОНТРОЛЬ</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Невозможно закрыть декабрь при наличии незакрытых остатков по прибыли и убыткам. Сначала проведите проводку закрытия счёта прибылей и убытков за период на счёт 3103.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Нельзя закрыть период, пока существуют неопубликованные черновики проводок. Сначала опубликуйте или удалите все черновики.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Невозможно закрыть этот период, пока более ранний период с ваучерами остаётся открытым. Закрывайте периоды в хронологическом порядке.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Невозможно отменить капитализацию списанного актива. Сначала отмените списание.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Невозможно отменить капитализацию, пока начислена амортизация. Сначала отмените документы по амортизации.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Невозможно отменить амортизацию выбывшего актива. Сначала отмените выбытие.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Контрагент</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Кредит</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Дебет</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Сумма дебетовых записей должна строго равняться сумме кредитовых записей и быть больше нуля.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Амортизация для этого актива за выбранный период уже была составлена или проведена.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Черновики документов не проведены; отредактируйте или удалите черновик напрямую.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Обнаружен дубликат файла вложения (SHA-256): {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Обнаружен дублирующийся номер счёта-фактуры: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Каждый раздел капитализации должен иметь действующий проект и коэффициент в диапазоне от 0 до 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Кредиторская задолженность по заработной плате</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Остаток ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Сальдо кредитовое</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Сальдо на конец периода (Дебет)</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Капитал</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Сумма каждой строки первичного документа должна быть строго больше нуля.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Ликвидация основных средств</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Основные средства (чистая балансовая стоимость)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Отчёт о прибылях и убытках</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Нематериальные активы (нетто)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Недопустимый переход в жизненном цикле материально-технического актива.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Запасы и затраты по незавершённым проектам</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>№ счёта</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>В том числе: Административные расходы</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>В том числе: Финансовые расходы</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Меньше: Расходы на налог на прибыль</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Минус: Внереализационные расходы</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>В том числе: Себестоимость продаж</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Минус: Коммерческие расходы</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Меньше: Налоги и сборы</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Обязательства</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Строка</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Строки заблокированного базового бюджета неизменяемы. Вместо этого добавьте перспективную ревизию бюджета.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Долгосрочные отложенные расходы</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Разделение функций «создатель-проверяющий» включено: бухгалтер, проводящий проводку, должен отличаться от создателя черновика.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Денежные средства (наличные и банковские счета)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Чистая прибыль</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Не найдено необработанных расчётных листов по заработной плате за данный период.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Обычная</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>НЕ СБАЛАНСИРОВАНО</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Налогу на добавленную стоимость подлежат только основные средства.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Опубликовать можно только черновые проводки.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Начальный</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Операционная прибыль</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Выручка от основной деятельности</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Прочие собственные средства (пользовательские)</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Прочие пользовательские обязательства</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Прочие внеоборотные / пользовательские активы</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Прочие кредиторы</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Прочая дебиторская задолженность</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Уставный капитал</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>В соответствии со статьёй 30 «Стандартов бухгалтерского учёта для малых предприятий КНР», начислите амортизацию {0} за месяц выбытия перед проведением операции выбытия.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Период ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Кредит за период</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Дебет за период</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Проведённые или сторнированные ваучеры неизменяемы. Для исправления ошибок используйте сторнирование ваучера.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Опубликованные и ожидающие утверждения расходы (¥{0}) превысят лимит расходов (¥{1}) на {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Опубликованные расходы по проекту (¥{0}) превысили лимит расходов (¥{1}) на {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Опубликованные расходы достигли {0}% от лимита расходов (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Проведение операции приведёт к отрицательному сальдо на защищённом счёте (наличные, банк, запасы или актив).</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Сумма зачёта аванса не может превышать общую сумму принятых счетов-фактур.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Предоплаты</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Прибыль до налогообложения</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Проект</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Код проекта уже существует.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Название проекта обязательно для заполнения.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Метка проекта не найдена.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Дата отмены не может быть раньше даты исходного проводка.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Раздел</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Код субсчёта должен начинаться с кода родительского счёта.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Сводка</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Системные предустановленные статутные счета нельзя отключить.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Системно сгенерированные черновики амортизации не могут быть отредактированы вручную. Удалите черновик или скорректируйте карточку актива.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>ИТОГО</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Налоговые обязательства</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Выбранная учётная запись не является счётом расходов или затрат.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Выбранная строка бюджета не относится к этому проекту.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Целевой учётный период закрыт и заблокирован от изменений.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Для данного объекта основных средств уже существует черновик перехода в ожидающем состоянии. Сначала проведите или удалите его.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Этот загруженный файл Vault уже привязан к проводке.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Этот документ уже был аннулирован.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Итого активы</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Итого оборотные активы</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Итого обязательства</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Итого обязательства и собственный капитал</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Итого внеоборотные активы</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Итого: Собственный капитал</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Суммарное соотношение распределения капитализации по проектам не может превышать 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Опроверочный баланс</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Нераспределенная прибыль (вкл. не закрытый счет прибылей и убытков)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Нереализованный доход (авансы от покупателей)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Срок полезного использования ({0} мес.) короче установленного законом минимального налогового срока в 36 месяцев для электронного оборудования (статья 60); обратите внимание на возможные налоговые корректировки по налогу на прибыль организаций (НПО).</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Журнал проводок</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Номер платёжки</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Платёжное поручение не найдено.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Требуется указать сводку по ваучеру.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>С начала года ({0})</value>
+  </data>
+
+</root>

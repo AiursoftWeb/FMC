@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>Rascunho de IA</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>Extrato bancário</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Contrato</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Custo</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Crédito</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Débito</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>Entregue ao Projeto</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>Amortização</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>Dado de Baixa</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Rascunho</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Capital Próprio</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Despesa</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>Ativo Fixo</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>Em Inventário</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Interno</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Fatura</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>Mão de obra</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Prospeto</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Passivo</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Perdido</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>Subcontratação</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Remunerações</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Publicado</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Recibo</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Receita</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>Reversão</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Reversado</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Deslocações</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Desconhecido</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Ganho</value>
+  </data>
+
+</root>

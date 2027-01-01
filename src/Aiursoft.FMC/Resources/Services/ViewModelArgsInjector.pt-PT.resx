@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>Assistente de IA</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Acesso Negado</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Pedido Inválido</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balanço</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Pista de Caixa &amp; Executivo</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Alterar Avatar</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Alterar Perfil</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Plano de Contas</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Clique para iniciar sessão</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Editar Utilizador</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Editar Rascunho de Lançamento</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Erro</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Decisão Executiva</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Funcionalidades</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Finanças</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Assistente de IA Financeira</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Definições Globais</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Hardware e Ativos Fixos</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Início</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Demonstração de Resultados</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Índice</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Erro Interno do Servidor</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Diário &amp; Comprovativos</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Bloqueio</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Gerir</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Gerir Recibos de Salário</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Os Meus Recibos de Salário</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Novo Rascunho de Comprovativo Manual</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Não Encontrado</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Processamento Salarial</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Detalhes da Permissão</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Definições de Perfil</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Detalhes do Projeto</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Painel de Finanças de Projetos</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Operações de Projeto</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Portefólio de Projetos</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Modelo Rápido de Lançamento</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Contas a Receber &amp; Contas a Pagar</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Registar</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Relatórios e Conformidade</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalhes do Cargo</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Modelo</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Balancete</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Não Autorizado</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Utilizadores</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Detalhes do Comprovativo</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Diário de Comprovativos</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Comprovativos &amp; Fila de Revisão</value>
   </data>
 
 </root>

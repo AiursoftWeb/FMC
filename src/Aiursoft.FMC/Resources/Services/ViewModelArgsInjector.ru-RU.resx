@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>ИИ-ассистент</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Доступ запрещён</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Неверный запрос</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Баланс</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Денежная подушка и руководство</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Сменить аватар</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Изменить профиль</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>План счетов</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Нажмите для входа</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Редактировать пользователя</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Редактировать черновик ваучера</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Ошибка</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Решения руководства</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Возможности</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Финансы</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Финансовый ИИ-ассистент</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Глобальные настройки</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Аппаратное обеспечение и основные средства</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Главная</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Отчёт о прибылях и убытках</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Главная</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Внутренняя ошибка сервера</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Журнал и первичные документы</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Блокировка</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Управление</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Управление расчётными листами</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Мои расчётные листы</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Черновик новой ручной бухгалтерской записи</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Не найдено</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Заработная плата</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Сведения о разрешениях</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Настройки профиля</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Сведения о проекте</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Финансовая панель проекта</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Операции проекта</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Портфель проектов</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Быстрый шаблон проводки</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Дебиторская и кредиторская задолженность</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Зарегистрироваться</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Отчёты и соответствие требованиям</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Детали роли</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Шаблон</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Оборотно-сальдовая ведомость</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Неавторизованный</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Пользователи</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Детали первичного документа</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Журнал ваучеров</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Платёжные поручения и очередь проверки</value>
   </data>
 
 </root>
