@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Capitalized payroll accrual draft {0} created. Review and post in Vouchers." xml:space="preserve">
+    <value>Rascunho de provisão de salários capitalizado {0} criado. Revise e publique em Vouchers.</value>
+  </data>
+  <data name="Confidential payroll slip saved." xml:space="preserve">
+    <value>Recibo de vencimento confidencial guardado.</value>
+  </data>
+  <data name="Payroll disbursement draft {0} created. Review and post in Vouchers." xml:space="preserve">
+    <value>Rascunho de pagamento de salários {0} criado. Revise e publique em Vouchers.</value>
+  </data>
+  <data name="Please provide valid employee name and salary amounts." xml:space="preserve">
+    <value>Por favor, forneça um nome de colaborador e valores de salário válidos.</value>
+  </data>
+  <data name="Social security &amp; housing fund remittance draft {0} created." xml:space="preserve">
+    <value>Rascunho de remessa de segurança social e fundo de habitação {0} criado.</value>
+  </data>
+
+</root>

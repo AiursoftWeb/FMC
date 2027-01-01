@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>Черновик ИИ</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Актив</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>Банковская выписка</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Завершён</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Договор</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Расходы</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Кредит</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Дебет</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>Передан в проект</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>Амортизация</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>Списано</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Черновик</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Капитал</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Расход</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>Основные средства</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Оборудование</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>В инвентаре</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Внутренний</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Счёт-фактура</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>Труд</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Лид</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Обязательство</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Проигран</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Ручной</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>Аутсорсинг</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Заработная плата</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Проведено</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Чек</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Выручка</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>Корректировка</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Аннулирован</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Командировки</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Выигран</value>
+  </data>
+
+</root>

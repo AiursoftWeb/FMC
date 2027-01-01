@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All budget lines are already locked." xml:space="preserve">
+    <value>Tutte le voci di budget sono già bloccate.</value>
+  </data>
+  <data name="Baseline budget line added." xml:space="preserve">
+    <value>Voce di budget di base aggiunta.</value>
+  </data>
+  <data name="Forward-looking budget forecast revision appended." xml:space="preserve">
+    <value>Revisione della previsione di bilancio prospettica aggiunta.</value>
+  </data>
+  <data name="Locked {0} baseline budget line(s). Baseline numbers are now immutable." xml:space="preserve">
+    <value>Righe di budget di baseline bloccate: {0}. I numeri di baseline sono ora immutabili.</value>
+  </data>
+  <data name="Please enter a valid item name, positive quantity, and positive unit price." xml:space="preserve">
+    <value>Immettere un nome articolo valido, una quantità positiva e un prezzo unitario positivo.</value>
+  </data>
+  <data name="Please provide a valid revision reason and amount." xml:space="preserve">
+    <value>Fornire un motivo di revisione e un importo validi.</value>
+  </data>
+  <data name="Project created successfully." xml:space="preserve">
+    <value>Progetto creato con successo.</value>
+  </data>
+  <data name="Project updated successfully." xml:space="preserve">
+    <value>Progetto aggiornato con successo.</value>
+  </data>
+
+</root>
