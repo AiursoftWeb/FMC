@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="+ Add Entry Line" xml:space="preserve">
+    <value>+ 新增明細列</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金額</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>交易對手</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票號碼</value>
+  </data>
+  <data name="Multi-debit / multi-credit double-entry draft with line-level project tagging." xml:space="preserve">
+    <value>支援多借方／多貸方複式傳票草稿，並可在分錄層級標記專案標籤。</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>新增手動憑證草稿</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>專案標籤</value>
+  </data>
+  <data name="Save Draft Voucher" xml:space="preserve">
+    <value>儲存草稿憑證</value>
+  </data>
+  <data name="Select account" xml:space="preserve">
+    <value>請選擇會計科目</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>憑單日期</value>
+  </data>
+
+</root>

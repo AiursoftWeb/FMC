@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Name" xml:space="preserve">
+    <value>帳戶名稱</value>
+  </data>
+  <data name="Attachments .zip" xml:space="preserve">
+    <value>附件 .zip</value>
+  </data>
+  <data name="Balanced" xml:space="preserve">
+    <value>平衡</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>代碼</value>
+  </data>
+  <data name="Derived strictly from posted double-entry vouchers for period {0}." xml:space="preserve">
+    <value>嚴格取自 {0} 期間已過帳之雙式記帳憑證。</value>
+  </data>
+  <data name="Ending" xml:space="preserve">
+    <value>結餘</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>匯出 .xlsx</value>
+  </data>
+  <data name="Imbalanced" xml:space="preserve">
+    <value>不平衡</value>
+  </data>
+  <data name="No posted activity up to this period." xml:space="preserve">
+    <value>截至本期並無過帳交易。</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>期初</value>
+  </data>
+  <data name="Out of Balance" xml:space="preserve">
+    <value>帳目不平衡</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>本期貸方</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>本期借方</value>
+  </data>
+  <data name="Period Debit (¥{0}) equals Period Credit (¥{1}), and Ending Debit (¥{2}) equals Ending Credit (¥{3})." xml:space="preserve">
+    <value>本期借方（¥{0}）等於本期貸方（¥{1}），且期末借方（¥{2}）等於期末貸方（¥{3}）。</value>
+  </data>
+  <data name="Period Debit ¥{0} vs Period Credit ¥{1}." xml:space="preserve">
+    <value>本期借方 ¥{0} 對比本期貸方 ¥{1}。</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>查詢</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>總計</value>
+  </data>
+  <data name="Trial Balance &amp; Account Balance Sheet" xml:space="preserve">
+    <value>試算表及帳戶餘額表</value>
+  </data>
+  <data name="Trial Balance Verified" xml:space="preserve">
+    <value>試算表已核實</value>
+  </data>
+
+</root>

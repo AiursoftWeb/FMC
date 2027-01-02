@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting Equation Verified" xml:space="preserve">
+    <value>会計等式が検証されました</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>買掛金</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>売掛金</value>
+  </data>
+  <data name="As of end of period {0} (Small Enterprise Accounting Standards)." xml:space="preserve">
+    <value>{0}期末時点（小企業会計基準）。</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>資産</value>
+  </data>
+  <data name="Assets ¥{0} vs Liabilities &amp; Equity ¥{1}." xml:space="preserve">
+    <value>資産 ¥{0} 対 負債・純資産 ¥{1}。</value>
+  </data>
+  <data name="Balance Sheet Imbalance" xml:space="preserve">
+    <value>貸借対照表の不一致</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>コード</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>従業員給与未払金</value>
+  </data>
+  <data name="Ending Balance" xml:space="preserve">
+    <value>期末残高</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>.xlsx をエクスポート</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>固定資産清算</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>固定資産（純簿価）</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>無形固定資産（純額）</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>棚卸資産及び工事仮勘定</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>勘定科目</value>
+  </data>
+  <data name="Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>負債・資本</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>長期前払費用</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>現金及び預金</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>その他のカスタム資本</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>その他のカスタム負債</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>その他非流動資産／カスタム資産</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>その他未払金</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>その他未収入金</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>資本金</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>前払費用</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Statutory Balance Sheet" xml:space="preserve">
+    <value>法定貸借対照表</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>未払税金</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>総資産</value>
+  </data>
+  <data name="Total Assets (¥{0}) = Total Liabilities &amp; Equity (¥{1})." xml:space="preserve">
+    <value>資産総計（¥{0}）＝負債及び純資産合計（¥{1}）。</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>流動資産合計</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>負債合計</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>負債合計・所有者資本合計</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>固定資産合計</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>純資産合計</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>未分配利益（未確定損益を含む）</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>未収入金（顧客預り金）</value>
+  </data>
+
+</root>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Projects" xml:space="preserve">
+    <value>全部專案</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>套用</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>交易對手</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票編號</value>
+  </data>
+  <data name="Latest Voucher" xml:space="preserve">
+    <value>最新憑證</value>
+  </data>
+  <data name="Live open balances derived directly from posted double-entry ledger lines (1122 / 2202 / 1123)." xml:space="preserve">
+    <value>直接取自已過帳複式分錄（1122 / 2202 / 1123）的即時未清餘額。</value>
+  </data>
+  <data name="No open balances found." xml:space="preserve">
+    <value>找不到未結清的期初餘額。</value>
+  </data>
+  <data name="Offset Invoice" xml:space="preserve">
+    <value>沖銷發票</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>原幣</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>未結清</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Overdue Amount" xml:space="preserve">
+    <value>逾期金額</value>
+  </data>
+  <data name="Payables (2202)" xml:space="preserve">
+    <value>應付帳款 (2202)</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="Receivables (1122)" xml:space="preserve">
+    <value>應收帳款 (1122)</value>
+  </data>
+  <data name="Receivables, Payables &amp; Prepayments" xml:space="preserve">
+    <value>應收、應付與預付款項</value>
+  </data>
+  <data name="Record Collection" xml:space="preserve">
+    <value>登記收款</value>
+  </data>
+  <data name="Record Payment" xml:space="preserve">
+    <value>記錄付款</value>
+  </data>
+  <data name="Settled" xml:space="preserve">
+    <value>已結清</value>
+  </data>
+  <data name="Supplier Prepayments (1123)" xml:space="preserve">
+    <value>供應商預付款 (1123)</value>
+  </data>
+  <data name="Total Outstanding" xml:space="preserve">
+    <value>未結總額</value>
+  </data>
+  <data name="{0}d overdue" xml:space="preserve">
+    <value>逾期{0}天</value>
+  </data>
+
+</root>

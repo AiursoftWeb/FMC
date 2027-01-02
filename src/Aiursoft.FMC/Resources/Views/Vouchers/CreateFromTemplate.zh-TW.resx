@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="1. Project Revenue Recognition (Dr 1122 / Cr 5001 + 2221)" xml:space="preserve">
+    <value>1. 專案營收確認（借方 1122 / 貸方 5001 + 2221）</value>
+  </data>
+  <data name="10. Employee Reimbursement Payout (Dr 2241 / Cr 1002)" xml:space="preserve">
+    <value>10. 員工報銷撥款 (Dr 2241 / Cr 1002)</value>
+  </data>
+  <data name="2. Customer Payment Collection (Dr 1002 / Cr 1122)" xml:space="preserve">
+    <value>2. 客戶款項收訖 (借方 1002 / 貸方 1122)</value>
+  </data>
+  <data name="3. Expense / Pre-Sales Reimbursement (Dr Expense / Cr 1002 or 2241)" xml:space="preserve">
+    <value>3. 費用 / 售前報銷（Dr 費用 / Cr 1002 或 2241）</value>
+  </data>
+  <data name="4. Prepaid Office Rent Upfront (Dr 1123 &lt;=1yr or 1801 &gt;1yr / Cr 1002)" xml:space="preserve">
+    <value>4. 預付辦公室租金（借方 1123 &lt;=1年 或 1801 &gt;1年 / 貸方 1002）</value>
+  </data>
+  <data name="5. Monthly Rent Amortization (Dr 5602 / Cr 1123 or 1801)" xml:space="preserve">
+    <value>5. 每月租金攤銷 (借方 5602 / 貸方 1123 或 1801)</value>
+  </data>
+  <data name="6. Hardware Purchase to Inventory (Dr 1405 / Cr 1002)" xml:space="preserve">
+    <value>6. 硬體購置入庫（借方 1405 / 貸方 1002）</value>
+  </data>
+  <data name="7. Supplier Prepayment (Dr 1123 / Cr 1002)" xml:space="preserve">
+    <value>7. 供應商預付款（借 1123 / 貸 1002）</value>
+  </data>
+  <data name="8. Supplier Acceptance &amp; Prepayment Offset (Dr 4001/1405 / Cr 1123 + 2202)" xml:space="preserve">
+    <value>8. 供應商驗收與預付款沖銷（借 4001/1405 / 貸 1123 + 2202）</value>
+  </data>
+  <data name="9. Supplier Final Payable Settlement (Dr 2202 / Cr 1002)" xml:space="preserve">
+    <value>9. 供應商應付結算 (借 2202 / 貸 1002)</value>
+  </data>
+  <data name="Amount (CNY)" xml:space="preserve">
+    <value>金額（CNY）</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>入帳至存貨（1405）而非專案成本（4001）</value>
+  </data>
+  <data name="Company-wide (No project tag)" xml:space="preserve">
+    <value>全公司（無專案標籤）</value>
+  </data>
+  <data name="Concise business summary (e.g. Phase 1 delivery invoice)" xml:space="preserve">
+    <value>簡要業務摘要（例如：第一期交付發票）</value>
+  </data>
+  <data name="Confirm draft voucher amounts" xml:space="preserve">
+    <value>確認草稿憑證金額</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>交易對象</value>
+  </data>
+  <data name="Create Draft Voucher" xml:space="preserve">
+    <value>建立草稿憑證</value>
+  </data>
+  <data name="Customer, supplier, or invoice merchant" xml:space="preserve">
+    <value>客戶、供應商或發票商家</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>可扣抵營業稅專用發票（僅限一般納稅人；餐飲、交際應酬或員工福利切勿勾選）</value>
+  </data>
+  <data name="Defaults to current signed-in user" xml:space="preserve">
+    <value>預設為目前登入的使用者</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Employee Payee (Optional)" xml:space="preserve">
+    <value>員工收款人（選填）</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>費用科目</value>
+  </data>
+  <data name="Generates a balanced double-entry draft voucher ready for accountant posting." xml:space="preserve">
+    <value>產生平衡的雙式記帳草稿憑證，可供會計人員過帳。</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票編號</value>
+  </data>
+  <data name="Invoice number (duplicate-checked)" xml:space="preserve">
+    <value>發票號碼（已重複檢查）</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>由員工自行墊付（應付予員工）</value>
+  </data>
+  <data name="Prepaid lease exceeds 1 year (use 1801 instead of 1123)" xml:space="preserve">
+    <value>預付租期超過 1 年（請使用 1801 而非 1123）</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>預付款沖抵 (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>專案標籤</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>快速傳票範本</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Switch to Manual Multi-Line Entry" xml:space="preserve">
+    <value>切換至手動多行輸入</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>稅額（CNY）</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>範本</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>傳票日期</value>
+  </data>
+
+</root>
