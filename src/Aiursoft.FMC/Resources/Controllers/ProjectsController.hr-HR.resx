@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All budget lines are already locked." xml:space="preserve">
+    <value>Sve stavke proračuna su već zaključane.</value>
+  </data>
+  <data name="Baseline budget line added." xml:space="preserve">
+    <value>Početna proračunska stavka je dodana.</value>
+  </data>
+  <data name="Forward-looking budget forecast revision appended." xml:space="preserve">
+    <value>Dodana revizija budžetske prognoze za budući period.</value>
+  </data>
+  <data name="Locked {0} baseline budget line(s). Baseline numbers are now immutable." xml:space="preserve">
+    <value>Zaključano {0} stavki(ke) proračuna bazne linije. Bazne brojke su sada nepromjenjive.</value>
+  </data>
+  <data name="Please enter a valid item name, positive quantity, and positive unit price." xml:space="preserve">
+    <value>Unesite ispravno ime stavke, pozitivnu količinu i pozitivnu jediničnu cijenu.</value>
+  </data>
+  <data name="Please provide a valid revision reason and amount." xml:space="preserve">
+    <value>Molimo unesite valjani razlog revizije i iznos.</value>
+  </data>
+  <data name="Project created successfully." xml:space="preserve">
+    <value>Projekt je uspješno kreiran.</value>
+  </data>
+  <data name="Project updated successfully." xml:space="preserve">
+    <value>Projekt je uspješno ažuriran.</value>
+  </data>
+
+</root>

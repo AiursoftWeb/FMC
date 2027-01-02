@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Palkkasuorituksen tosite tälle kaudelle on jo olemassa.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Syy on pakollinen kaikille budjetoennusteen muutoksille.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Syy on pakollinen, kun suljettua kirjanpidon kautta avataan uudelleen.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Palautuksen syy on pakollinen.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Koronavaletta ei voi korjata uudelleen.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Tälle kaudelle on jo olemassa sosiaaliturva- ja asuntovakuutusmaksujen siirto-oikeutus.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Tositteessa on oltava vähintään kaksi tapahtumaa ennen kirjaamista.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Tilin koodi</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Tilinimi</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Tilin koodi on jo olemassa.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Tilin koodi ja nimi ovat pakollisia.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Tilikoodi saa sisältää vain numeroita, kirjaimia, pisteitä tai väliviivoja.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Maksukelpoiset velat</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Myyntisaamiset</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Kertynyt poistuma tai tasoitus ei voi ylittää omaisuuden poistettavaa perustaa.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Todellinen laitteiston yksikköhintä (¥{0}) ylitti budjetoidun yksikköhinnan (¥{1}) {2} %.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Projektin todelliset kustannukset (¥{0}) ylittävät ennustetun budjetin (¥{1}) {2} %.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Lisää: Ei-toiminnallinen tulo</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Kaikilla kauden palkkalaskuilla on oltava kirjaamaton kuluvaikutus kirjanpidossa ennen palkanmaksua tai maksua.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Maksu</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Vaatii vähintään yhden kirjanpitoerämerkinnän.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Liitteen polun on oltava tämän kuitin omassa Vault-alikansiossa.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Liitteet</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>TASAPAINOISSA (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Tase</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>TARKISTUS</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Joulukuuta ei voi sulkea, kunnes avoimet tuloslaskentataseet on käsitelty. Kirjaa kauden lopun tuloslaskentasuljantokirjaus tiliin 3103 ensin.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Kautta ei voi sulkea, kun kirjautamattomia luonnoskuitteja on olemassa. Kirjaa tai poista kaikki luonnokset ensin.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Kauden sulkeminen ei ole mahdollista, kun aiempi kausi, jolla on tositteita, on yhä auki. Sulje kaudet aikajärjestyksessä.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Poistetun omaisuuserän aktivointia ei voi peruuttaa. Peruuta luovutus ensin.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Korvausta ei voi tehdä, kun poistoja on jo kirjattu. Korvaa poistokirjaukset ensin.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Häviäystä ei voi kumota hylätyltä varalta. Kumota ensin hylkäys.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategoria</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Vastapuoli</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Päivämäärä</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Debitoinnin yhteissumman on oltava täsmälleen yhtä suuri kuin kreditoinnin yhteissumma ja positiivinen.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Tälle varalle valitulla kaudella on jo luotu luonnos tai kirjanpito on jo kirjattu.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Luonnostositeitä ei ole kirjattu; muokkaa tai poista luonnos suoraan.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>Kaksoiskirje (SHA-256) havaittu: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Tunnistettu kaksoiskappale laskun numerosta: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Jokaisen kapitalisointijakojennoksen on oltava validi projekti ja suhdeluku välillä 0 ja 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Henkilöstön palkka- ja palkkiovelka</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Loppu ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Loppusaldo (kredit)</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Loppu-debetti</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Oma pääoma</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Jokaisen kirjanpitolauselun kirjaussumman on oltava aidosti nollaa suurempi.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Pysyvien varojen myynti</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Pysyvät varat (kirjanpitomäärä)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Tuloslaskelma</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Aineettomat varat (nettona)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Virheellinen laitteistovara-asetuksen elinkaaren siirtymä.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Varastot ja keskeneräisten projektien kustannukset</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Laskun nro.</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Vähennys: Hallintokulut</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Vähennys: Rahoituskulut</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Vähennys: Tulovero</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Vähennys: Poikkeukselliset menot</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Vähennys: Toimintakustannukset</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Vähennettävä: Myyntikulut</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Vähennys: Verot ja lisäverot</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Vastuu</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Rivi</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Lukitut perustason budjettirivit ovat muuttumattomia. Lisää sen sijaan tulevaisuuteen suuntautuva budjettitarkistus.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Pitkän aikavälin lykätyt kulut</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Maker-checker-erottelu on käytössä: kirjanpitäjän, joka kirjaa kirjanpitoerän, on oltava eri henkilö kuin luonnoksen luonut.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Rahavarat (kassa ja pankkitilit)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Nettovoitto</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Tälle kaudelle ei löytynyt kirjaamattomia palkkalaskuja.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>EI TASAPAINOSSA</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Vain käyttöomaisuuseriä voi poistaa.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Vain luonnostilassa olevat tositteet voidaan kirjata.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Avaa</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Toimintakate</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Liikevaihto</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Muut mukautetut oman pääomanen erät</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Muut mukautetut velat</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Muut pitkäaikaiset / mukautetut varat</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Muut velat</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Muut saamiset</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Oma pääoma</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Kiinan pienyritysten kirjanpitostandardin 30 §:n mukaisesti kirjaa {0} poistot luovutuskuukaudelle ennen luovutuksen kirjaamista.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Kausi ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Kauttuus</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Kauttuinen</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Julkaisut tai peruutetut kirjausliput ovat muuttumattomia. Käytä kirjauslipun peruutusta virheiden korjaamiseen.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Kirjattu ja odottava luonnoskulutus (¥{0}) ylittää kulutusrajan (¥{1}) {2} %.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Kirjattu hankkeen menot (¥{0}) ylittivät kulurajan (¥{1}) {2} %.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Kirjattu meno on saavuttanut {0} % menokattoa (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Kirjaus vie valvotun tilin (kassa, pankki, varastot tai omaisuuserä) negatiiviseen saldoon.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Ennakkomaksun vähennysmäärä ei voi ylittää hyväksytyn laskun kokonaissummaa.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Ennakkomaksut</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Voitto ennen veroja</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Projekti</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Hankekoodi on jo olemassa.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Projektin nimi on pakollinen.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Projektimerkkiä ei löytynyt.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Korjausmerkinnän päivämäärä ei voi olla aiempi kuin alkuperäisen kirjanpitolaskelman päivämäärä.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Osio</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Alitilin koodin on aloitettava sen ylätilin koodilla.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Yhteenveto</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Järjestelmän ennalta määritettyjä lakisääteisiä tilejä ei voi poistaa käytöstä.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Järjestelmän luomia poistumisen luonnoksia ei voi muokata manuaalisesti. Poista luonnos tai säädä varakorttia sen sijaan.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>YHTEENSÄ</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Maksuvero</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Valittu tili ei ole kulu- tai kustannustili.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Valittu budjettirivi ei kuulu tähän hankkeeseen.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Kohdennettu kirjanpitokausi on suljettu ja lukittu muutoksilta.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Tällä laitteistokohteella on jo odottava siirtymälontta. Julkaise tai poista se ensin.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>Tämä ladattu Vault-tiedosto on jo linkitetty tositteeseen.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Tämä tosite on jo kumottu.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Kokonaismäärävarat</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Lyhytaikaiset varat yhteensä</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Velat yhteensä</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Vastuutukset ja omavaraisuus yhteensä</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Pitkäaikaiset varat yhteensä</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Omistajien osakepääoma yhteensä</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Projektin aktivointijaon suhdeosien yhteenlaskettu summa ei saa ylittää arvoa 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Koevirsto</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Jakamaton voitto (sis. sulkematon tulos)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Saamattomat tulot (asiakkaiden talletukset)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Käyttöönottoikä ({0} kuukautta) on lyhyempi kuin sähköisen varusteiden lakisääteinen 36 kuukauden vähimmäisikä verotuksessa (60 §); huomioi mahdolliset eroja yhtiövero-veroajastuksissa.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Voucher Journal</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>Tosite nro.</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Lasketta ei löytynyt.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Tositteen selite on pakollinen.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>Vuoden alusta lähtien ({0})</value>
+  </data>
+
+</root>

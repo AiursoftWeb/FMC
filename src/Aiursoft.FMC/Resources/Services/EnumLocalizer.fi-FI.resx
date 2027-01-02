@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>Tekoälyn luonnos</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Vastuuseen</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>Pankkikuitti</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Sopimus</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Kustannus</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kreditt</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>Toimitettu hankkeelle</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>Poisto</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>Hylätty</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Luonnos</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Oma pääoma</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Kulu</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>Pysyvä omaisuus</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Laitteisto</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>Varastossa</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Sisäinen</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Lasku</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>Työvoima</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Johtaminen</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Vastuut</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Hävinnyt</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manuaalinen</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Muu</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>Alueurakointi</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Palkat</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Kirjattu</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Kuitti</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Liikevaihto</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>Peruutus</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Peruutettu</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Matkustus</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Voitettu</value>
+  </data>
+
+</root>

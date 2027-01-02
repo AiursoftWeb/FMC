@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="A payroll payout voucher for this period already exists." xml:space="preserve">
+    <value>Voucher pembayaran gaji untuk periode ini sudah ada.</value>
+  </data>
+  <data name="A reason is required for every budget forecast revision." xml:space="preserve">
+    <value>Alasan wajib diisi untuk setiap revisi perkiraan anggaran.</value>
+  </data>
+  <data name="A reason is required when reopening a closed accounting period." xml:space="preserve">
+    <value>Alasan diperlukan saat membuka kembali periode akuntansi yang telah ditutup.</value>
+  </data>
+  <data name="A reversal reason is required." xml:space="preserve">
+    <value>Alasan pembalikan diperlukan.</value>
+  </data>
+  <data name="A reversing voucher cannot be reversed again." xml:space="preserve">
+    <value>Voucher pembalik tidak dapat dibalikkan lagi.</value>
+  </data>
+  <data name="A social security and housing fund remittance voucher for this period already exists." xml:space="preserve">
+    <value>Bukti setor dana jaminan sosial dan perumahan untuk periode ini sudah ada.</value>
+  </data>
+  <data name="A voucher must have at least two entries before posting." xml:space="preserve">
+    <value>Sebuah voucher harus memiliki setidaknya dua entri sebelum diposting.</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Kode Akun</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Nama Akun</value>
+  </data>
+  <data name="Account code already exists." xml:space="preserve">
+    <value>Kode akun sudah ada.</value>
+  </data>
+  <data name="Account code and name are required." xml:space="preserve">
+    <value>Kode dan nama akun wajib diisi.</value>
+  </data>
+  <data name="Account code may only contain digits, letters, dots, or hyphens." xml:space="preserve">
+    <value>Kode akun hanya boleh berisi angka, huruf, titik, atau tanda hubung.</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Utang Dagang</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Piutang Usaha</value>
+  </data>
+  <data name="Accumulated depreciation or amortization cannot exceed the asset&apos;s depreciable base." xml:space="preserve">
+    <value>Akumulasi penyusutan atau amortisasi tidak boleh melebihi dasar penyusutan aset.</value>
+  </data>
+  <data name="Actual hardware unit cost (¥{0}) exceeded budgeted unit price (¥{1}) by {2}%." xml:space="preserve">
+    <value>Biaya satuan perangkat keras aktual (¥{0}) melebihi harga satuan anggaran (¥{1}) sebesar {2}%.</value>
+  </data>
+  <data name="Actual project cost (¥{0}) exceeds forecast budget (¥{1}) by {2}%." xml:space="preserve">
+    <value>Biaya proyek aktual (¥{0}) melebihi anggaran perkiraan (¥{1}) sebesar {2}%.</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Tambah: Pendapatan Non-Operasional</value>
+  </data>
+  <data name="All payroll slips for the period must have a posted accrual voucher before payout or remittance." xml:space="preserve">
+    <value>Semua slip penggajian untuk periode tersebut harus memiliki voucher akrual yang telah diposting sebelum pembayaran atau remitansi.</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Aset</value>
+  </data>
+  <data name="At least one voucher entry is required." xml:space="preserve">
+    <value>Setidaknya satu entri voucher diperlukan.</value>
+  </data>
+  <data name="Attachment path must belong to this voucher&apos;s dedicated Vault subfolder." xml:space="preserve">
+    <value>Path lampiran harus berada di subfolder Vault khusus voucher ini.</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>Lampiran</value>
+  </data>
+  <data name="BALANCED (OK)" xml:space="preserve">
+    <value>SEIMBANG (OK)</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Neraca</value>
+  </data>
+  <data name="CHECK" xml:space="preserve">
+    <value>PERIKSA</value>
+  </data>
+  <data name="Cannot close December while unclosed P&amp;L balances remain. Post the period-end P&amp;L closing voucher to 3103 first." xml:space="preserve">
+    <value>Tidak dapat menutup bulan Desember selama masih ada saldo Laba Rugi yang belum ditutup. Posting voucher penutupan Laba Rugi akhir periode ke 3103 terlebih dahulu.</value>
+  </data>
+  <data name="Cannot close the period while unposted draft vouchers exist. Post or delete all drafts first." xml:space="preserve">
+    <value>Periode tidak dapat ditutup selama masih ada voucher draf yang belum diposting. Posting atau hapus semua draf terlebih dahulu.</value>
+  </data>
+  <data name="Cannot close this period while an earlier period with vouchers is still open. Close periods in chronological order." xml:space="preserve">
+    <value>Tidak dapat menutup periode ini selama periode sebelumnya yang memiliki kuitansi masih terbuka. Tutup periode dalam urutan kronologis.</value>
+  </data>
+  <data name="Cannot reverse capitalization of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Tidak dapat membalik kapitalisasi aset yang telah dihapus. Balikan penghapusan terlebih dahulu.</value>
+  </data>
+  <data name="Cannot reverse capitalization while depreciation is posted. Reverse depreciation vouchers first." xml:space="preserve">
+    <value>Tidak dapat membalik kapitalisasi saat depresiasi sudah diposting. Balikkan voucher depresiasi terlebih dahulu.</value>
+  </data>
+  <data name="Cannot reverse depreciation of a disposed asset. Reverse disposal first." xml:space="preserve">
+    <value>Tidak dapat membalik penyusutan aset yang telah dipindahtangankan. Balikan pindahtanganan terlebih dahulu.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Pihak Lawan</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tanggal</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit total must strictly equal credit total and be greater than zero." xml:space="preserve">
+    <value>Total debit harus sama persis dengan total kredit dan harus lebih besar dari nol.</value>
+  </data>
+  <data name="Depreciation for this asset in the selected period has already been drafted or posted." xml:space="preserve">
+    <value>Penyusutan untuk aset ini pada periode yang dipilih telah dibuat draf atau diposting.</value>
+  </data>
+  <data name="Draft vouchers have not been posted; edit or delete the draft directly." xml:space="preserve">
+    <value>Voucher draf belum diposting; edit atau hapus draf secara langsung.</value>
+  </data>
+  <data name="Duplicate attachment file (SHA-256) detected: {0}" xml:space="preserve">
+    <value>File lampiran duplikat (SHA-256) terdeteksi: {0}</value>
+  </data>
+  <data name="Duplicate invoice number detected: {0}" xml:space="preserve">
+    <value>Nomor faktur duplikat terdeteksi: {0}</value>
+  </data>
+  <data name="Each capitalization split must have a valid project and a ratio between 0 and 1." xml:space="preserve">
+    <value>Setiap pemisahan kapitalisasi harus memiliki proyek yang valid dan rasio antara 0 dan 1.</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Gaji Karyawan yang Harus Dibayar</value>
+  </data>
+  <data name="Ending ({0})" xml:space="preserve">
+    <value>Saldo Akhir ({0})</value>
+  </data>
+  <data name="Ending Credit" xml:space="preserve">
+    <value>Kredit Akhir</value>
+  </data>
+  <data name="Ending Debit" xml:space="preserve">
+    <value>Debit Akhir</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Ekuitas</value>
+  </data>
+  <data name="Every voucher entry amount must be strictly greater than zero." xml:space="preserve">
+    <value>Setiap jumlah entri voucher harus lebih besar dari nol.</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Likuidasi Aset Tetap</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Aset Tetap (Nilai Buku Bersih)</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Laporan Laba Rugi</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Aset Tak Berwujud (Neto)</value>
+  </data>
+  <data name="Invalid hardware asset lifecycle transition." xml:space="preserve">
+    <value>Transisi siklus hidup aset perangkat keras tidak valid.</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Persediaan &amp; Biaya Proyek WIP</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>No. Faktur</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Kurangi: Beban Administrasi</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Kurang: Beban Keuangan</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Kurang: Beban Pajak Penghasilan</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Dikurangi: Beban Non-Operasional</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Dikurangi: Beban Usaha</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Kurangi: Beban Penjualan</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Kurang: Pajak dan Retribusi</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Kewajiban</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Item Baris</value>
+  </data>
+  <data name="Locked baseline budget lines are immutable. Append a forward-looking budget revision instead." xml:space="preserve">
+    <value>Baris anggaran dasar yang terkunci tidak dapat diubah. Sebagai gantinya, tambahkan revisi anggaran yang bersifat proyeksi ke depan.</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Beban Tangguhan Jangka Panjang</value>
+  </data>
+  <data name="Maker-checker separation is enabled: the accountant posting a voucher must differ from the draft creator." xml:space="preserve">
+    <value>Pemisahan pembuat-pemeriksa diaktifkan: akuntan yang memposting voucher harus berbeda dari pembuat draf.</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Dana Kas (Kas &amp; Bank)</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Laba Bersih</value>
+  </data>
+  <data name="No unbooked payroll slips found for this period." xml:space="preserve">
+    <value>Tidak ditemukan slip penggajian yang belum dibukukan untuk periode ini.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="OUT OF BALANCE" xml:space="preserve">
+    <value>TIDAK SEIMBANG</value>
+  </data>
+  <data name="Only Fixed Asset items may be depreciated." xml:space="preserve">
+    <value>Hanya item Aset Tetap yang dapat disusutkan.</value>
+  </data>
+  <data name="Only draft vouchers can be posted." xml:space="preserve">
+    <value>Hanya voucher berstatus draf yang dapat diposting.</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Saldo Awal</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Laba Operasional</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Pendapatan Operasional</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Ekuitas Kustom Lainnya</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Kewajiban Kustom Lainnya</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Aset Non- Lancar / Kustom Lainnya</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Utang Usaha Lainnya</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Piutang Lain-lain</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Modal Disetor</value>
+  </data>
+  <data name="Per Article 30 of China&apos;s Small Enterprise Accounting Standards, depreciate {0} for the disposal month before posting disposal." xml:space="preserve">
+    <value>Sesuai Pasal 30 Standar Akuntansi Perusahaan Kecil Tiongkok, depresiasi {0} untuk bulan penghapusan sebelum penghapusan diposting.</value>
+  </data>
+  <data name="Period ({0})" xml:space="preserve">
+    <value>Periode ({0})</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Kredit Periode</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Debit Periode</value>
+  </data>
+  <data name="Posted or reversed vouchers are immutable. Use voucher reversal to correct errors." xml:space="preserve">
+    <value>Kuitansi yang sudah diposting atau dibalik bersifat tidak dapat diubah. Gunakan pembalikan kuitansi untuk memperbaiki kesalahan.</value>
+  </data>
+  <data name="Posted plus pending draft spend (¥{0}) will exceed the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Pengeluaran proyek yang diposting ditambah draf yang tertunda (¥{0}) akan melampaui Batas Pengeluaran (¥{1}) sebesar {2}%.</value>
+  </data>
+  <data name="Posted project spend (¥{0}) exceeded the Spending Cap (¥{1}) by {2}%." xml:space="preserve">
+    <value>Pengeluaran proyek yang telah diposting (¥{0}) melebihi Batas Pengeluaran (¥{1}) sebesar {2}%.</value>
+  </data>
+  <data name="Posted spend has reached {0}% of the Spending Cap (¥{1})." xml:space="preserve">
+    <value>Pengeluaran yang telah diposting telah mencapai {0}% dari Batas Pengeluaran (¥{1}).</value>
+  </data>
+  <data name="Posting would drive a guarded account (cash, bank, inventory, or asset) into a negative balance." xml:space="preserve">
+    <value>Pencatatan akan membuat akun yang dijaga (tunai, bank, persediaan, atau aset) menjadi saldo negatif.</value>
+  </data>
+  <data name="Prepayment offset amount cannot exceed the total accepted invoice amount." xml:space="preserve">
+    <value>Jumlah kompensasi prabayar tidak boleh melebihi total jumlah faktur yang telah diterima.</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Pembayaran di Muka</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Laba Sebelum Pajak</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Proyek</value>
+  </data>
+  <data name="Project code already exists." xml:space="preserve">
+    <value>Kode proyek sudah ada.</value>
+  </data>
+  <data name="Project name is required." xml:space="preserve">
+    <value>Nama proyek wajib diisi.</value>
+  </data>
+  <data name="Project tag not found." xml:space="preserve">
+    <value>Tag proyek tidak ditemukan.</value>
+  </data>
+  <data name="Reversal date cannot be earlier than the original voucher date." xml:space="preserve">
+    <value>Tanggal pembalikan tidak boleh lebih awal dari tanggal voucher asli.</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Bagian</value>
+  </data>
+  <data name="Sub-account code must start with its parent account code." xml:space="preserve">
+    <value>Kode sub-akun harus diawali dengan kode akun induknya.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Ringkasan</value>
+  </data>
+  <data name="System preset statutory accounts cannot be disabled." xml:space="preserve">
+    <value>Akun yang ditetapkan sistem berdasarkan peraturan tidak dapat dinonaktifkan.</value>
+  </data>
+  <data name="System-generated depreciation drafts cannot be edited manually. Delete the draft or adjust the asset card instead." xml:space="preserve">
+    <value>Draf penyusutan yang dibuat oleh sistem tidak dapat diedit secara manual. Hapus draf tersebut atau sesuaikan kartu aset sebagai gantinya.</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Pajak Yang Harus Dibayar</value>
+  </data>
+  <data name="The selected account is not an Expense or Cost account." xml:space="preserve">
+    <value>Akun yang dipilih bukan akun Beban atau Biaya.</value>
+  </data>
+  <data name="The selected budget line does not belong to this project." xml:space="preserve">
+    <value>Baris anggaran yang dipilih tidak termasuk dalam proyek ini.</value>
+  </data>
+  <data name="The target accounting period is closed and locked against modifications." xml:space="preserve">
+    <value>Periode akuntansi target telah ditutup dan dikunci terhadap modifikasi.</value>
+  </data>
+  <data name="This hardware item already has a pending transition draft. Post or delete it first." xml:space="preserve">
+    <value>Item perangkat keras ini sudah memiliki draf transisi yang tertunda. Posting atau hapus terlebih dahulu.</value>
+  </data>
+  <data name="This uploaded Vault file is already linked to a voucher." xml:space="preserve">
+    <value>File Vault yang diunggah ini sudah terhubung ke sebuah voucher.</value>
+  </data>
+  <data name="This voucher has already been reversed." xml:space="preserve">
+    <value>Voucher ini sudah dibalikkan.</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Total Aset</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Total Aset Lancar</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Total Kewajiban</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Total Liabilitas &amp; Ekuitas Pemilik</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Total Aset Non-Lancar</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Total Ekuitas Pemilik</value>
+  </data>
+  <data name="Total project capitalization split ratio cannot exceed 1.0." xml:space="preserve">
+    <value>Rasio total pembagian kapitalisasi proyek tidak boleh melebihi 1,0.</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Neraca Saldo</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Laba Belum Dibagikan (termasuk Laba/Rugi Belum Ditutup)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Pendapatan Belum Diakui (Deposito Pelanggan)</value>
+  </data>
+  <data name="Useful life ({0} months) is shorter than the 36-month statutory tax minimum for electronic equipment (Article 60); note potential CIT tax-adjustment differences." xml:space="preserve">
+    <value>Umur manfaat ({0} bulan) lebih pendek dari batas minimum pajak statutori 36 bulan untuk peralatan elektronik (Pasal 60); perhatikan potensi perbedaan penyesuaian pajak CIT.</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Jurnal Voucher</value>
+  </data>
+  <data name="Voucher No." xml:space="preserve">
+    <value>No. Voucher</value>
+  </data>
+  <data name="Voucher not found." xml:space="preserve">
+    <value>Voucher tidak ditemukan.</value>
+  </data>
+  <data name="Voucher summary is required." xml:space="preserve">
+    <value>Ringkasan voucher diperlukan.</value>
+  </data>
+  <data name="YTD ({0})" xml:space="preserve">
+    <value>YTD ({0})</value>
+  </data>
+
+</root>

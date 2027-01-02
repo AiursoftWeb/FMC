@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>名稱</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>預設文字</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>子資料夾</value>
   </data>

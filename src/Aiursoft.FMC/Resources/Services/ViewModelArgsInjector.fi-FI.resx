@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Access Denied" xml:space="preserve">
+      <data name="AI Assistant" xml:space="preserve">
+    <value>Tekoälyavustaja</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
     <value>Pääsy estetty</value>
   </data>
   <data name="Admin" xml:space="preserve">
@@ -39,6 +42,12 @@
   <data name="Bad Request" xml:space="preserve">
     <value>Väärä pyyntö</value>
   </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Tase</value>
+  </data>
+  <data name="Cash Runway &amp; Executive" xml:space="preserve">
+    <value>Kassavirta &amp; johtajuus</value>
+  </data>
   <data name="Change Avatar" xml:space="preserve">
     <value>Vaihda avataria</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Change Profile" xml:space="preserve">
     <value>Muokkaa profiilia</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Tilikartta</value>
   </data>
   <data name="Click to login" xml:space="preserve">
     <value>Klikkaa kirjautuaksesi</value>
@@ -78,17 +90,35 @@
   <data name="Edit User" xml:space="preserve">
     <value>Muokkaa käyttäjää</value>
   </data>
+  <data name="Edit Voucher Draft" xml:space="preserve">
+    <value>Muokkaa kuitin luonnosta</value>
+  </data>
   <data name="Error" xml:space="preserve">
     <value>Virhe</value>
+  </data>
+  <data name="Executive Decision" xml:space="preserve">
+    <value>Johtajan päätös</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Ominaisuudet</value>
   </data>
+  <data name="Finance" xml:space="preserve">
+    <value>Rahoitus</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>Rahoituksen tekoälyavustaja</value>
+  </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Yleiset asetukset</value>
   </data>
+  <data name="Hardware &amp; Fixed Assets" xml:space="preserve">
+    <value>Laitteisto ja pysyvät varat</value>
+  </data>
   <data name="Home" xml:space="preserve">
     <value>Koti</value>
+  </data>
+  <data name="Income Statement" xml:space="preserve">
+    <value>Tuloslaskelma</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Etusivu</value>
@@ -98,6 +128,9 @@
   </data>
   <data name="Internal Server Error" xml:space="preserve">
     <value>Sisäinen palvelinvirhe</value>
+  </data>
+  <data name="Ledger &amp; Vouchers" xml:space="preserve">
+    <value>Kirjanpito &amp; kirjeet</value>
   </data>
   <data name="Lockout" xml:space="preserve">
     <value>Lukitus</value>
@@ -111,8 +144,20 @@
   <data name="Manage" xml:space="preserve">
     <value>Hallinnoi</value>
   </data>
+  <data name="Manage Payroll Slips" xml:space="preserve">
+    <value>Palkkalaskelmien hallinta</value>
+  </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>Omat palkkalaskelmat</value>
+  </data>
+  <data name="New Manual Voucher Draft" xml:space="preserve">
+    <value>Uusi manuaalisen tositteen luonnos</value>
+  </data>
   <data name="Not Found" xml:space="preserve">
     <value>Ei löytynyt</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Palkanlaskenta</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Oikeuksien tiedot</value>
@@ -129,8 +174,29 @@
   <data name="Profile Settings" xml:space="preserve">
     <value>Profiilin asetukset</value>
   </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>Projektin tiedot</value>
+  </data>
+  <data name="Project Finance Dashboard" xml:space="preserve">
+    <value>Hankkeen rahoitusnäkymä</value>
+  </data>
+  <data name="Project Operations" xml:space="preserve">
+    <value>Projektin toiminta</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Projektisalkku</value>
+  </data>
+  <data name="Quick Voucher Template" xml:space="preserve">
+    <value>Pika-vakuuteen malline</value>
+  </data>
+  <data name="Receivables &amp; Payables" xml:space="preserve">
+    <value>Myyntisaamiset ja ostovelat</value>
+  </data>
   <data name="Register" xml:space="preserve">
     <value>Rekisteröidy</value>
+  </data>
+  <data name="Reports &amp; Compliance" xml:space="preserve">
+    <value>Raportit ja vaatimustenmukaisuus</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Roolin tiedot</value>
@@ -153,6 +219,9 @@
   <data name="Template" xml:space="preserve">
     <value>Malli</value>
   </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Koejälki</value>
+  </data>
   <data name="Unauthorized" xml:space="preserve">
     <value>Luvaton</value>
   </data>
@@ -161,6 +230,15 @@
   </data>
   <data name="Users" xml:space="preserve">
     <value>Käyttäjät</value>
+  </data>
+  <data name="Voucher Details" xml:space="preserve">
+    <value>Vaskin tiedot</value>
+  </data>
+  <data name="Voucher Journal" xml:space="preserve">
+    <value>Tositepäiväkirja</value>
+  </data>
+  <data name="Vouchers &amp; Review Queue" xml:space="preserve">
+    <value>Tositteet ja tarkistusjono</value>
   </data>
 
 </root>

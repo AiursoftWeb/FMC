@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>एआई ड्राफ्ट</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>संपत्ति</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>बैंक स्लिप</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>अनुबंध</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>लागत</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>क्रेडिट</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>डेबिट</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>परियोजना में प्रदान किया गया</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>मूल्यह्रास</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>उपयोग से हटाया गया</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>प्रारूप</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>सामान्य पूँजी</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>खर्च</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>स्थिर संपत्ति</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>हार्डवेयर</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>इन्वेंटरी में</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>आंतरिक</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>चालान</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>श्रम</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>लीड</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>दायित्व</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>हारा हुआ</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>मैनुअल</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>आउटसोर्सिंग</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>वेतन</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>पोस्ट किया गया</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>रसीद</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>राजस्व</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>उलट</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>उलटा गया</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>यात्रा</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>अज्ञात</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>जित गया</value>
+  </data>
+
+</root>

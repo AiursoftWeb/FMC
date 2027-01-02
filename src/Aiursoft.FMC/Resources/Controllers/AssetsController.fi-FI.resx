@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Fixed asset capitalization draft voucher {0} created. Asset state updates to Fixed Asset upon accountant posting." xml:space="preserve">
+    <value>Kiinteän perusvaran kapitalisoinnin luonnoskappale {0} luotu. Varan tila päivittyy kiinteäksi perusvaraksi kirjanpitäjän kirjaamisen yhteydessä.</value>
+  </data>
+  <data name="Fixed asset liquidation draft voucher {0} created. State updates upon accountant posting." xml:space="preserve">
+    <value>Kiinteän omaisuuden luovutuksen luonnostosite {0} luotu. Tila päivittyy, kun kirjanpitäjä kirjaa tositteen.</value>
+  </data>
+  <data name="Hardware item registered into inventory." xml:space="preserve">
+    <value>Laitetavara rekisteröity varastoon.</value>
+  </data>
+  <data name="Monthly depreciation draft voucher {0} created." xml:space="preserve">
+    <value>Kuukausittaisen poiston luonnoskuponki {0} luotu.</value>
+  </data>
+  <data name="No depreciation due for period {0} (depreciation starts the month following capitalization)." xml:space="preserve">
+    <value>Ei poistoja kaudelle {0} (poistot alkavat kuukautta kapitalisoinnin jälkeen).</value>
+  </data>
+  <data name="Please provide valid hardware name, quantity, unit cost, and linked purchase voucher." xml:space="preserve">
+    <value>Anna kelvollinen laitenimi, määrä, yksikköhinta ja linkitetty ostotosite.</value>
+  </data>
+  <data name="Project delivery COGS draft voucher {0} created. Asset state updates to Delivered upon accountant posting." xml:space="preserve">
+    <value>Projektitoimituksen COGS-luonnoskirjanpito {0} luotu. Vastaanoton tila päivittyy toimitetuksi kirjanpitäjän kirjauksen jälkeen.</value>
+  </data>
+
+</root>

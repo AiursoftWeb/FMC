@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="AI Draft" xml:space="preserve">
+    <value>Draf AI</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Aset</value>
+  </data>
+  <data name="Bank Slip" xml:space="preserve">
+    <value>Slip Bank</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Kontrak</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Biaya</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Kredit</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Delivered to Project" xml:space="preserve">
+    <value>Dikirim ke Proyek</value>
+  </data>
+  <data name="Depreciation" xml:space="preserve">
+    <value>Penyusutan</value>
+  </data>
+  <data name="Disposed" xml:space="preserve">
+    <value>Dibuang</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draf</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Ekuitas</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>Beban</value>
+  </data>
+  <data name="Fixed Asset" xml:space="preserve">
+    <value>Aset Tetap</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Perangkat Keras</value>
+  </data>
+  <data name="In Inventory" xml:space="preserve">
+    <value>Dalam Inventaris</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Internal</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Faktur</value>
+  </data>
+  <data name="Labor" xml:space="preserve">
+    <value>Tenaga Kerja</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Prospek</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>Liabilitas</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="Outsource" xml:space="preserve">
+    <value>Outsourcing</value>
+  </data>
+  <data name="Payroll" xml:space="preserve">
+    <value>Penggajian</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Diposting</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Kuitansi</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Pendapatan</value>
+  </data>
+  <data name="Reversal" xml:space="preserve">
+    <value>Pembalikan</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Dibalik</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Perjalanan</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Tidak Diketahui</value>
+  </data>
+  <data name="Won" xml:space="preserve">
+    <value>Dimenangkan</value>
+  </data>
+
+</root>
