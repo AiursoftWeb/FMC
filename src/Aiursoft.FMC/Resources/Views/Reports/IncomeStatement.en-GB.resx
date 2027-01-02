@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Ref" xml:space="preserve">
+    <value>Account Ref</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>Add: Non-Operating Income</value>
+  </data>
+  <data name="Aligned with China&apos;s Accounting Standards for Small Enterprises ({0})." xml:space="preserve">
+    <value>Aligned with China&apos;s Accounting Standards for Small Enterprises ({0}).</value>
+  </data>
+  <data name="Current Period ({0})" xml:space="preserve">
+    <value>Current Period ({0})</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>Export .xlsx</value>
+  </data>
+  <data name="Generate P&amp;L Closing Draft" xml:space="preserve">
+    <value>Generate P&amp;L Closing Draft</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>Less: Administrative Expenses</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>Less: Finance Costs</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>Less: Income Tax Expense</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>Less: Non-Operating Expenses</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>Less: Operating Costs</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>Less: Selling Expenses</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>Less: Taxes and Surcharges</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>Line Item</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Net Profit</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>Operating Profit</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>Operating Revenue</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>Profit Before Tax</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Statutory Income Statement" xml:space="preserve">
+    <value>Statutory Profit and Loss Account</value>
+  </data>
+  <data name="Year-End Close 3103 → 3104" xml:space="preserve">
+    <value>Year-End Close 3103 → 3104</value>
+  </data>
+  <data name="Year-to-Date ({0})" xml:space="preserve">
+    <value>Year-to-Date ({0})</value>
+  </data>
+
+</root>

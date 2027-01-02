@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>Bedrag (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>Boeken op voorraad (1405) in plaats van projectkosten (4001)</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Tegenpartij</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>Aftrekbare BTW-speciaalfactuur (alleen voor algemene belastingplichtigen; nooit aanvinken voor catering, gastvrijheid of personeelsvoorzieningen)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Vervaldatum</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>Kostenrekening</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Factuurnr.</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>Persoonlijk betaald door medewerker (uit te keren aan medewerker)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>Voorbetaalde huurtermijn duurt langer dan 1 jaar (gebruik 1801 Langlopende Uitgestelde Kosten in plaats van 1123 Vooruitbetalingen)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>Voorschotcompensatie (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>Projectlabel</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>Ontheffingsontvanger medewerker (standaard: huidige gebruiker)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Samenvatting</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>Belastingbedrag (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Sjabloon</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Het {0}-veld is vereist.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>Het veld {0} moet positief zijn.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>Bondate</value>
+  </data>
+
+</root>

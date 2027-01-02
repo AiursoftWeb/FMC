@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>จำนวนเงิน (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>บันทึกเป็นสินค้าคงเหลือ (1405) แทนต้นทุนโครงการ (4001)</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>คู่สัญญา</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>ใบกำกับภาษีเฉพาะที่หักภาษีซื้อได้ (เฉพาะผู้เสียภาษีอัตราทั่วไปเท่านั้น; ห้ามติ๊กเลือกสำหรับค่าอาหาร ค่าเลี้ยงรับรอง หรือสวัสดิการ)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>วันครบกำหนด</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>บัญชีค่าใช้จ่าย</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>เลขที่ใบกำกับภาษี</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>พนักงานออกเงินส่วนตัว (จ่ายให้พนักงาน)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>ระยะเวลาเช่าที่จ่ายล่วงหน้าเกิน 1 ปี (ใช้บัญชี 1801 ค่าใช้จ่ายรอตัดบัญชีระยะยาว แทนบัญชี 1123 เงินจ่ายล่วงหน้า)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>หักเงินชำระล่วงหน้า (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>แท็กโครงการ</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>ผู้รับเงินเบิกจ่ายค่าตอบแทนพนักงาน (ค่าเริ่มต้นคือผู้ใช้ปัจจุบัน)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>จำนวนภาษี (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>เทมเพลต</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>ฟิลด์ {0} จำเป็นต้องกรอก</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>ฟิลด์ {0} ต้องเป็นค่าบวก</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>วันที่ใบสำคัญ</value>
+  </data>
+
+</root>

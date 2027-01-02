@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Card Color" xml:space="preserve">
+    <value>Колір картки</value>
+  </data>
+  <data name="Contract Amount (CNY)" xml:space="preserve">
+    <value>Сума контракту (CNY)</value>
+  </data>
+  <data name="Customer Name" xml:space="preserve">
+    <value>Ім&apos;я клієнта</value>
+  </data>
+  <data name="External Contract No." xml:space="preserve">
+    <value>Зовнішній номер договору</value>
+  </data>
+  <data name="Item Name" xml:space="preserve">
+    <value>Назва позиції</value>
+  </data>
+  <data name="Project Code (Optional)" xml:space="preserve">
+    <value>Код проєкту (необов&apos;язково)</value>
+  </data>
+  <data name="Project Manager" xml:space="preserve">
+    <value>Менеджер проєкту</value>
+  </data>
+  <data name="Project Name" xml:space="preserve">
+    <value>Назва проєкту</value>
+  </data>
+  <data name="Spending Cap Alert Threshold (CNY)" xml:space="preserve">
+    <value>Поріг сповіщення про ліміт витрат (CNY)</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Етап</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Поле {0} є обов&apos;язковим.</value>
+  </data>
+  <data name="The {0} field must be non-negative." xml:space="preserve">
+    <value>Поле {0} має бути невід&apos;ємним.</value>
+  </data>
+
+</root>

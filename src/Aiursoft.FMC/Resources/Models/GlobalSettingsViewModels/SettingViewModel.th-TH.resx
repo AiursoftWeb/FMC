@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>ชื่อ</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>ค่าที่แสดงเป็นตัวอย่าง</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>โฟลเดอร์ย่อย</value>
   </data>

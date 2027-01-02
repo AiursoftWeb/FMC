@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Back to List" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Counterparty</value>
+  </data>
+  <data name="Create Reversing Voucher" xml:space="preserve">
+    <value>Create Reversing Voucher</value>
+  </data>
+  <data name="Created By" xml:space="preserve">
+    <value>Created By</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit total (¥{0}) does not equal credit total (¥{1}). Posting is blocked until balanced." xml:space="preserve">
+    <value>Debit total (¥{0}) does not equal credit total (¥{1}). Posting is blocked until the voucher is balanced.</value>
+  </data>
+  <data name="Delete Draft" xml:space="preserve">
+    <value>Delete Draft</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>Due</value>
+  </data>
+  <data name="Edit Draft" xml:space="preserve">
+    <value>Edit Draft</value>
+  </data>
+  <data name="Explain why this voucher is being reversed" xml:space="preserve">
+    <value>Explain why this voucher is being reversed</value>
+  </data>
+  <data name="File upload failed." xml:space="preserve">
+    <value>File upload failed.</value>
+  </data>
+  <data name="Invoice / Due Date" xml:space="preserve">
+    <value>Invoice / Due Date</value>
+  </data>
+  <data name="Link Uploaded Evidence" xml:space="preserve">
+    <value>Link Uploaded Evidence</value>
+  </data>
+  <data name="Linked Reversal" xml:space="preserve">
+    <value>Linked Reversal</value>
+  </data>
+  <data name="Memo" xml:space="preserve">
+    <value>Memo</value>
+  </data>
+  <data name="No original invoices, bank slips, or contracts attached yet." xml:space="preserve">
+    <value>No original invoices, bank slips, or contracts attached yet.</value>
+  </data>
+  <data name="Original Evidence Attachments (Vault)" xml:space="preserve">
+    <value>Original Evidence Attachments (Vault)</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Post to Ledger" xml:space="preserve">
+    <value>Post to Ledger</value>
+  </data>
+  <data name="Posted By" xml:space="preserve">
+    <value>Posted By</value>
+  </data>
+  <data name="Posted vouchers are immutable. To correct an error, generate an offsetting reversing voucher." xml:space="preserve">
+    <value>Posted vouchers are immutable. To correct an error, generate an offsetting reversing voucher.</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Reason (Required)" xml:space="preserve">
+    <value>Reason (Required)</value>
+  </data>
+  <data name="Reversal Date" xml:space="preserve">
+    <value>Reversal Date</value>
+  </data>
+  <data name="Reverse Posted Voucher" xml:space="preserve">
+    <value>Reverse Posted Voucher</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="Upload Invoice / Receipt / Bank Slip (PDF, OFD, XML, PNG, JPG)" xml:space="preserve">
+    <value>Upload Invoice / Receipt / Bank Slip (PDF, OFD, XML, PNG, JPG)</value>
+  </data>
+
+</root>

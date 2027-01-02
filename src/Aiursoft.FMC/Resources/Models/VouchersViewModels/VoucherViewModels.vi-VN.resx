@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>Số tiền (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>Ghi vào hàng tồn kho (1405) thay vì chi phí dự án (4001)</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Đối tác</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>Hóa đơn GTGT đặc biệt (chỉ dành cho Người nộp thuế chung; không bao giờ chọn cho khoản chi ăn uống, tiếp khách hoặc phúc lợi)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Hạn thanh toán</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>Tài khoản chi phí</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Số hóa đơn</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>Nhân viên tự thanh toán (trả cho nhân viên)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>Kỳ hạn thuê trả trước vượt quá 1 năm (sử dụng tài khoản 1801 Chi phí chờ kết chuyển dài hạn thay vì 1123 Chi phí trả trước)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>Khấu trừ tạm ứng (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>Nhãn dự án</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>Người nhận thanh toán cho nhân viên (mặc định là người dùng hiện tại)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Tóm tắt</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>Số thuế (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Mẫu</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Trường {0} là bắt buộc.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>Trường {0} phải là giá trị dương.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>Ngày chứng từ</value>
+  </data>
+
+</root>

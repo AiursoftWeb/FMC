@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Name" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="Attachments .zip" xml:space="preserve">
+    <value>Attachments .zip</value>
+  </data>
+  <data name="Balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Derived strictly from posted double-entry vouchers for period {0}." xml:space="preserve">
+    <value>Derived strictly from posted double-entry vouchers for the period {0}.</value>
+  </data>
+  <data name="Ending" xml:space="preserve">
+    <value>Closing</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>Export .xlsx</value>
+  </data>
+  <data name="Imbalanced" xml:space="preserve">
+    <value>Out of balance</value>
+  </data>
+  <data name="No posted activity up to this period." xml:space="preserve">
+    <value>No posted activity up to this period.</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Opening</value>
+  </data>
+  <data name="Out of Balance" xml:space="preserve">
+    <value>Out of Balance</value>
+  </data>
+  <data name="Period Credit" xml:space="preserve">
+    <value>Period Credit</value>
+  </data>
+  <data name="Period Debit" xml:space="preserve">
+    <value>Period Debit</value>
+  </data>
+  <data name="Period Debit (¥{0}) equals Period Credit (¥{1}), and Ending Debit (¥{2}) equals Ending Credit (¥{3})." xml:space="preserve">
+    <value>Period Debit (¥{0}) equals Period Credit (¥{1}), and Ending Debit (¥{2}) equals Ending Credit (¥{3}).</value>
+  </data>
+  <data name="Period Debit ¥{0} vs Period Credit ¥{1}." xml:space="preserve">
+    <value>Period Debit ¥{0} vs Period Credit ¥{1}.</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="Trial Balance &amp; Account Balance Sheet" xml:space="preserve">
+    <value>Trial Balance &amp; Account Balance Sheet</value>
+  </data>
+  <data name="Trial Balance Verified" xml:space="preserve">
+    <value>Trial Balance Verified</value>
+  </data>
+
+</root>

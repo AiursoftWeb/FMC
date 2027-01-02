@@ -36,11 +36,35 @@
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>A modern, feature-rich, and highly extensible foundation for your next web application.</value>
   </data>
+  <data name="AI Assistant" xml:space="preserve">
+    <value>AI Assistant</value>
+  </data>
+  <data name="AI drafts" xml:space="preserve">
+    <value>AI drafts</value>
+  </data>
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI-Powered Translations</value>
   </data>
+  <data name="Accounting Period" xml:space="preserve">
+    <value>Accounting Period</value>
+  </data>
+  <data name="Active Projects" xml:space="preserve">
+    <value>Active Projects</value>
+  </data>
+  <data name="Actual / Forecast" xml:space="preserve">
+    <value>Actual / Forecast</value>
+  </data>
+  <data name="Aiursoft FMC Workspace" xml:space="preserve">
+    <value>Aiursoft FMC Workspace</value>
+  </data>
+  <data name="All Projects" xml:space="preserve">
+    <value>All Projects</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>All dependencies are automatically registered and are always available via constructor injection.</value>
+  </data>
+  <data name="All draft vouchers have been posted." xml:space="preserve">
+    <value>All draft vouchers have been posted.</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>Automatic Dark Mode</value>
@@ -57,11 +81,17 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>Automatic, AI-driven translation into 28 languages.</value>
   </data>
+  <data name="Available Cash &amp; Runway" xml:space="preserve">
+    <value>Available Cash &amp; Runway</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>Background Job Processing</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>Integrated User Management</value>
+  </data>
+  <data name="Cash-Flow Positive" xml:space="preserve">
+    <value>Cash-Flow Positive</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Comes with Docker support for simplified and consistent deployments.</value>
@@ -75,6 +105,9 @@
   <data name="Consistency Validation" xml:space="preserve">
     <value>Consistency Validation</value>
   </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone.</value>
   </data>
@@ -83,6 +116,15 @@
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>Dockerised for Easy Deployment</value>
+  </data>
+  <data name="Double-entry accounting, project profitability, receivables tracking, and approval-gated AI finance assistance." xml:space="preserve">
+    <value>Double-entry accounting, project profitability, receivables tracking, and approval-gated AI finance assistance.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Draft Vouchers Awaiting Review" xml:space="preserve">
+    <value>Draft Vouchers Awaiting Review</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dynamic Navigation Bar</value>
@@ -96,6 +138,12 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation.</value>
   </data>
+  <data name="Executive View" xml:space="preserve">
+    <value>Executive View</value>
+  </data>
+  <data name="FMC Finance &amp; Project Workspace" xml:space="preserve">
+    <value>FMC Finance &amp; Project Workspace</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>Features a built-in file management system with automatic avatar compression and privacy protection.</value>
   </data>
@@ -104,6 +152,12 @@
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs.</value>
+  </data>
+  <data name="Health" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Healthy</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>Hello World!</value>
@@ -114,6 +168,15 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>Integrated File Management</value>
   </data>
+  <data name="Key Projects &amp; Health" xml:space="preserve">
+    <value>Key Projects &amp; Health</value>
+  </data>
+  <data name="Learn More" xml:space="preserve">
+    <value>Learn More</value>
+  </data>
+  <data name="Managed by me" xml:space="preserve">
+    <value>Managed by me</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Models are validated on both client and server sides based on data annotations.</value>
   </data>
@@ -123,8 +186,38 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>Multiple Database Support</value>
   </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>My Payslips</value>
+  </data>
+  <data name="New Project" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="No active projects yet. Create one or ask the AI assistant." xml:space="preserve">
+    <value>No active projects yet. Create one or ask the AI assistant.</value>
+  </data>
+  <data name="Open Queue" xml:space="preserve">
+    <value>Open Queue</value>
+  </data>
+  <data name="Open Receivables (1122)" xml:space="preserve">
+    <value>Open Receivables (1122)</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect Integration</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Pending Draft Vouchers" xml:space="preserve">
+    <value>Pending Draft Vouchers</value>
+  </data>
+  <data name="Profile Settings" xml:space="preserve">
+    <value>Profile Settings</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Quick Voucher" xml:space="preserve">
+    <value>Quick Voucher</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC Authorisation</value>
@@ -132,8 +225,14 @@
   <data name="Read the document" xml:space="preserve">
     <value>Read the documentation</value>
   </data>
+  <data name="Receivable" xml:space="preserve">
+    <value>Receivable</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>Responsive Design</value>
+  </data>
+  <data name="Review Queue" xml:space="preserve">
+    <value>Review Queue</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>Robust Integration Testing</value>
@@ -144,6 +243,9 @@
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>Seamlessly integrate with any OpenID Connect provider, with automatic role synchronisation.</value>
   </data>
+  <data name="Sign in to Workspace" xml:space="preserve">
+    <value>Sign in to Workspace</value>
+  </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Smart Configuration Overrides</value>
   </data>
@@ -153,8 +255,17 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>Smart dark mode that automatically adapts to the user&apos;s system settings.</value>
   </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Stage</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>Start a new project</value>
+  </data>
+  <data name="Statutory Reports" xml:space="preserve">
+    <value>Statutory Reports</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Summary</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides.</value>
@@ -165,11 +276,29 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>This is a template project, where we begin the voyage...</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="View Portfolio" xml:space="preserve">
+    <value>View Portfolio</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>Welcome</value>
   </data>
+  <data name="Welcome to Aiursoft FMC" xml:space="preserve">
+    <value>Welcome to Aiursoft FMC</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>Why use the Aiursoft Template?</value>
+  </data>
+  <data name="Your account does not currently have project finance or executive dashboard permissions. You can access your personal payroll slips and profile settings below." xml:space="preserve">
+    <value>Your account does not currently have project finance or executive dashboard permissions. You can access your personal payroll slips and profile settings below.</value>
+  </data>
+  <data name="{0} alert(s)" xml:space="preserve">
+    <value>{0} alert(s)</value>
+  </data>
+  <data name="{0} mo runway" xml:space="preserve">
+    <value>{0} months&apos; runway</value>
   </data>
 
 </root>

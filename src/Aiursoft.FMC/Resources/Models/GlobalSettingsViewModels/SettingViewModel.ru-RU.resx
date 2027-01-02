@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Название</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Место ввода</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Подпапка</value>
   </data>

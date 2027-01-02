@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Tên</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Giá trị giả lập</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Thư mục con</value>
   </data>

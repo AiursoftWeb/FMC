@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Billion unit" xml:space="preserve">
+    <value>Billion unit</value>
+  </data>
+  <data name="Calculated amount" xml:space="preserve">
+    <value>Calculated amount</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Confirm amount" xml:space="preserve">
+    <value>Confirm amount</value>
+  </data>
+  <data name="Confirm submit" xml:space="preserve">
+    <value>Confirm submission</value>
+  </data>
+  <data name="Enter a complete amount." xml:space="preserve">
+    <value>Enter a complete amount.</value>
+  </data>
+  <data name="Enter a decimal amount without letters or scientific notation." xml:space="preserve">
+    <value>Enter a decimal amount without letters or scientific notation.</value>
+  </data>
+  <data name="Enter a valid amount." xml:space="preserve">
+    <value>Enter a valid amount.</value>
+  </data>
+  <data name="Enter an amount no greater than {0}." xml:space="preserve">
+    <value>Enter an amount no greater than {0}.</value>
+  </data>
+  <data name="Enter an amount of at least {0}." xml:space="preserve">
+    <value>Enter an amount of at least {0}.</value>
+  </data>
+  <data name="Hundred-million unit" xml:space="preserve">
+    <value>Hundred-million unit</value>
+  </data>
+  <data name="Million unit" xml:space="preserve">
+    <value>Million unit</value>
+  </data>
+  <data name="Negative amounts are not allowed." xml:space="preserve">
+    <value>Negative amounts are not allowed.</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>Reference</value>
+  </data>
+  <data name="Submit this financial transaction?" xml:space="preserve">
+    <value>Submit this financial transaction?</value>
+  </data>
+  <data name="Ten-thousand unit" xml:space="preserve">
+    <value>Ten-thousand unit</value>
+  </data>
+  <data name="This amount is required." xml:space="preserve">
+    <value>This amount is required.</value>
+  </data>
+  <data name="This currency allows one decimal place." xml:space="preserve">
+    <value>This currency allows one decimal place.</value>
+  </data>
+  <data name="This currency allows {0} decimal places." xml:space="preserve">
+    <value>This currency allows {0} decimal places.</value>
+  </data>
+  <data name="Use commas only as groups of three digits (for example, 10,000)." xml:space="preserve">
+    <value>Use commas only as groups of three digits (for example, 10,000).</value>
+  </data>
+  <data name="Use only one decimal separator." xml:space="preserve">
+    <value>Use only one decimal separator.</value>
+  </data>
+  <data name="Verify the amount before continuing." xml:space="preserve">
+    <value>Verify the amount before continuing.</value>
+  </data>
+
+</root>

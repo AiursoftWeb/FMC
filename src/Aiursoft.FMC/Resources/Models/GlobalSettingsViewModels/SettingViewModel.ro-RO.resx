@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Nume</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Text de umplere</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Subdirector</value>
   </data>

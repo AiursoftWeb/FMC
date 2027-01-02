@@ -36,6 +36,9 @@
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>A modern, feature-rich, and highly extensible foundation for your next web application.</value>
   </data>
+  <data name="AI Draft-Only" xml:space="preserve">
+    <value>AI Draft-Only</value>
+  </data>
   <data name="AI Driven Translation" xml:space="preserve">
     <value>AI-Driven Translation</value>
   </data>
@@ -54,6 +57,12 @@
   <data name="Admin site included" xml:space="preserve">
     <value>Admin site included</value>
   </data>
+  <data name="Aiursoft FMC Workspace Preview" xml:space="preserve">
+    <value>Aiursoft FMC Workspace Preview</value>
+  </data>
+  <data name="Aiursoft FMC combines an immutable accrual-basis double-entry ledger with real-time project profitability dashboards, receivables &amp; payables tracking, hardware asset lifecycle, and an approval-gated AI finance assistant." xml:space="preserve">
+    <value>Aiursoft FMC combines an immutable accrual-basis double-entry ledger with real-time project profitability dashboards, receivables and payables tracking, hardware asset lifecycle, and an approval-gated AI finance assistant.</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -63,11 +72,17 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>All dependencies are automatically registered and always available via constructor injection.</value>
   </data>
+  <data name="All statutory reports, project margins, open receivables, and executive cash runway are derived from the same posted double-entry vouchers." xml:space="preserve">
+    <value>All statutory reports, project margins, open receivables, and executive cash runway are derived from the same posted double-entry vouchers.</value>
+  </data>
   <data name="Anduin" xml:space="preserve">
     <value>Anduin</value>
   </data>
   <data name="Anduin Xue" xml:space="preserve">
     <value>Anduin Xue</value>
+  </data>
+  <data name="Approval-Gated AI Finance Assistant" xml:space="preserve">
+    <value>Approval-Gated AI Finance Assistant</value>
   </data>
   <data name="Artificial Intelligence Translation" xml:space="preserve">
     <value>Artificial Intelligence Translation</value>
@@ -132,6 +147,9 @@
   <data name="Build your next big thing," xml:space="preserve">
     <value>Build your next big thing,</value>
   </data>
+  <data name="Built for Project Managers, Accountants &amp; Leadership." xml:space="preserve">
+    <value>Built for Project Managers, Accountants &amp; Leadership.</value>
+  </data>
   <data name="Built for engineers who care about quality." xml:space="preserve">
     <value>Built for engineers who care about quality.</value>
   </data>
@@ -179,6 +197,12 @@
   </data>
   <data name="Checkstyle or similar needed" xml:space="preserve">
     <value>Checkstyle or similar required</value>
+  </data>
+  <data name="Clear Project Profit." xml:space="preserve">
+    <value>Clear Project Profit.</value>
+  </data>
+  <data name="Code-Enforced Accounting Invariants" xml:space="preserve">
+    <value>Code-Enforced Accounting Invariants</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>Comes with Docker support for simplified and consistent deployments.</value>
@@ -276,6 +300,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>Documentation</value>
   </data>
+  <data name="Double-Entry Ledger" xml:space="preserve">
+    <value>Double-Entry Ledger</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>Dynamic Navigation Bar</value>
   </data>
@@ -311,6 +338,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>Frequently Asked Questions</value>
+  </data>
+  <data name="FIFO overdue aging across 1122 receivables, 2202 supplier payables, and 1123 prepayments with one-click settlement draft creation." xml:space="preserve">
+    <value>FIFO overdue ageing across 1122 receivables, 2202 supplier payables, and 1123 prepayments with one-click settlement draft creation.</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>Feature tests available</value>
@@ -399,6 +429,9 @@
   <data name="Handwritten based on Policies" xml:space="preserve">
     <value>Hand-crafted based on Policies</value>
   </data>
+  <data name="Hardware Lifecycle &amp; Confidential Payroll" xml:space="preserve">
+    <value>Hardware Lifecycle &amp; Confidential Payroll</value>
+  </data>
   <data name="Health Checks &amp; Probes" xml:space="preserve">
     <value>Health Checks &amp; Probes</value>
   </data>
@@ -482,6 +515,9 @@
   </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint Check</value>
+  </data>
+  <data name="Live Receivables, Payables &amp; Prepayments" xml:space="preserve">
+    <value>Live Receivables, Payables &amp; Prepayments</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT Licence</value>
@@ -570,14 +606,29 @@
   <data name="ORM &amp; Migrations" xml:space="preserve">
     <value>ORM &amp; Migrations</value>
   </data>
+  <data name="Occam&apos;s Razor Accounting" xml:space="preserve">
+    <value>Occam&apos;s Razor Accounting</value>
+  </data>
   <data name="Offline Capable" xml:space="preserve">
     <value>Offline Capable</value>
   </data>
   <data name="One Click Start" xml:space="preserve">
     <value>One Click Start</value>
   </data>
+  <data name="One Strict Ledger." xml:space="preserve">
+    <value>One Strict Ledger.</value>
+  </data>
+  <data name="One-click Excel compliance packages (.xlsx) with Trial Balance, Income Statement, Balance Sheet, and organized Vault attachment archives (.zip)." xml:space="preserve">
+    <value>One-click Excel compliance packages (.xlsx) featuring Trial Balance, Income Statement, Balance Sheet, and organised Vault attachment archives (.zip).</value>
+  </data>
+  <data name="One-way inventory-to-COGS or fixed-asset depreciation workflow, paired with RBAC-isolated payroll slips and project labor capitalization splits." xml:space="preserve">
+    <value>One-way inventory-to-COGS or fixed-asset depreciation workflow, paired with RBAC-isolated payroll payslips and project labour capitalisation splits.</value>
+  </data>
   <data name="Open Source" xml:space="preserve">
     <value>Open Source</value>
+  </data>
+  <data name="Open Workspace" xml:space="preserve">
+    <value>Open Workspace</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect Integration</value>
@@ -605,6 +656,12 @@
   </data>
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>Pre-configured pipelines for dev/prod</value>
+  </data>
+  <data name="Project Cockpit &amp; Three-Layer Budgets" xml:space="preserve">
+    <value>Project Cockpit &amp; Three-Layer Budgets</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>Project Portfolio</value>
   </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>Quality Gate</value>
@@ -648,11 +705,17 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>Shift with confidence</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>Simple &amp; Easy</value>
   </data>
   <data name="Single Container" xml:space="preserve">
     <value>Single Container</value>
+  </data>
+  <data name="Small Enterprise Accounting Standards" xml:space="preserve">
+    <value>Small Business Accounting Standards</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>Smart Configuration Overrides</value>
@@ -681,6 +744,9 @@
   <data name="Starts without any configuration" xml:space="preserve">
     <value>Starts without any configuration</value>
   </data>
+  <data name="Statutory Reports &amp; Audit Export" xml:space="preserve">
+    <value>Statutory Reports &amp; Audit Export</value>
+  </data>
   <data name="Stop Coding Boilerplate." xml:space="preserve">
     <value>Stop Coding Boilerplate.</value>
   </data>
@@ -689,6 +755,9 @@
   </data>
   <data name="Strict Unit Testing" xml:space="preserve">
     <value>Strict Unit Testing</value>
+  </data>
+  <data name="Strict debit-credit equality on posting, immutable posted vouchers with paired reversals, chronological period locks, and negative-inventory guards." xml:space="preserve">
+    <value>Strict debit-credit equality on posting, immutable posted vouchers with paired reversals, chronological period locks, and negative-inventory guards.</value>
   </data>
   <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
     <value>Strict linting rules and zero warnings by default.</value>
@@ -747,6 +816,9 @@
   <data name="Timezone-aware fields" xml:space="preserve">
     <value>Timezone-aware fields</value>
   </data>
+  <data name="Track Lead-to-Won projects, immutable locked baselines, forward-looking forecast revisions, SpendingCap alerts, and procurement price variance." xml:space="preserve">
+    <value>Track Lead-to-Won projects, immutable locked baselines, forward-looking forecast revisions, SpendingCap alerts, and procurement price variance.</value>
+  </data>
   <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
     <value>Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it.</value>
   </data>
@@ -755,6 +827,9 @@
   </data>
   <data name="Unified Identity" xml:space="preserve">
     <value>Unified Identity</value>
+  </data>
+  <data name="Upload China digital e-invoice XMLs in chat, query deterministic SQL ledger metrics, and approve every database draft via visual checkpoint cards." xml:space="preserve">
+    <value>Upload Chinese digital e-invoice XMLs in chat, query deterministic SQL ledger metrics, and approve every database draft via visual checkpoint cards.</value>
   </data>
   <data name="Usage" xml:space="preserve">
     <value>Usage</value>

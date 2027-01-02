@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active projects lifetime cumulative basis (compare with YTD net profit above)" xml:space="preserve">
+    <value>Lifetime cumulative basis for active projects (compare with YTD net profit above)</value>
+  </data>
+  <data name="Available Cash (1001 + 1002)" xml:space="preserve">
+    <value>Available Cash (1001 + 1002)</value>
+  </data>
+  <data name="Avg 3M Net Burn" xml:space="preserve">
+    <value>Avg 3M Net Burn</value>
+  </data>
+  <data name="Cash Runway" xml:space="preserve">
+    <value>Cash Runway</value>
+  </data>
+  <data name="Cash-Flow Positive" xml:space="preserve">
+    <value>Cash-Flow Positive</value>
+  </data>
+  <data name="Company Net Profit (YTD)" xml:space="preserve">
+    <value>Company Net Profit (YTD)</value>
+  </data>
+  <data name="Company liquidity, trailing 3-month burn rate, profitability split, and receivable maturity ({0})." xml:space="preserve">
+    <value>Company liquidity, trailing 3-month burn rate, profitability split and receivable maturity ({0}).</value>
+  </data>
+  <data name="Contribution" xml:space="preserve">
+    <value>Contribution</value>
+  </data>
+  <data name="Current Month" xml:space="preserve">
+    <value>Current Month</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Direct Cost" xml:space="preserve">
+    <value>Direct Cost</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="Due in 30d" xml:space="preserve">
+    <value>Due in 30 days</value>
+  </data>
+  <data name="Ending balance as of {0}" xml:space="preserve">
+    <value>Closing balance as at {0}</value>
+  </data>
+  <data name="Executive Decision &amp; Cash Runway" xml:space="preserve">
+    <value>Executive Decision &amp; Cash Runway</value>
+  </data>
+  <data name="Inflow" xml:space="preserve">
+    <value>Inflow</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Invoice No.</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>Net</value>
+  </data>
+  <data name="No active projects yet." xml:space="preserve">
+    <value>No active projects yet.</value>
+  </data>
+  <data name="No open receivables." xml:space="preserve">
+    <value>No open receivables.</value>
+  </data>
+  <data name="Outflow" xml:space="preserve">
+    <value>Outflow</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>Outstanding</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Per-Project Contribution Margin" xml:space="preserve">
+    <value>Per-Project Contribution Margin</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Receivables Pipeline (1122)" xml:space="preserve">
+    <value>Receivables Pipeline (1122)</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Stage</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Trailing 3-Month Cash Flow" xml:space="preserve">
+    <value>Trailing 3-Month Cash Flow</value>
+  </data>
+  <data name="Unallocated Overhead" xml:space="preserve">
+    <value>Unallocated Overhead</value>
+  </data>
+  <data name="Upcoming &amp; Overdue Receivable Maturity Schedule" xml:space="preserve">
+    <value>Upcoming and Overdue Receivables Maturity Schedule</value>
+  </data>
+  <data name="mo" xml:space="preserve">
+    <value>mo</value>
+  </data>
+  <data name="{0} months" xml:space="preserve">
+    <value>{0} months</value>
+  </data>
+  <data name="{0}d overdue" xml:space="preserve">
+    <value>{0} days overdue</value>
+  </data>
+
+</root>
