@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accrual Voucher" xml:space="preserve">
+    <value>應計憑證</value>
+  </data>
+  <data name="Active project IDs" xml:space="preserve">
+    <value>活躍項目 ID</value>
+  </data>
+  <data name="Add Monthly Payroll Slip" xml:space="preserve">
+    <value>新增月度薪資單</value>
+  </data>
+  <data name="Capitalization Split" xml:space="preserve">
+    <value>資本化分拆</value>
+  </data>
+  <data name="Company Benefits" xml:space="preserve">
+    <value>公司福利</value>
+  </data>
+  <data name="Company Housing Fund" xml:space="preserve">
+    <value>公司公積金</value>
+  </data>
+  <data name="Company Social Sec." xml:space="preserve">
+    <value>公司社保</value>
+  </data>
+  <data name="Confidential Payroll Slips" xml:space="preserve">
+    <value>機密薪資單</value>
+  </data>
+  <data name="Deductions &amp; Tax" xml:space="preserve">
+    <value>扣款及稅項</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>員工</value>
+  </data>
+  <data name="Employee Name" xml:space="preserve">
+    <value>員工姓名</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="Generate Accrual Draft (Split)" xml:space="preserve">
+    <value>產生應計草稿（拆分）</value>
+  </data>
+  <data name="Generate Payout Draft" xml:space="preserve">
+    <value>生成派款草稿</value>
+  </data>
+  <data name="Gross" xml:space="preserve">
+    <value>總</value>
+  </data>
+  <data name="Gross Salary" xml:space="preserve">
+    <value>總薪</value>
+  </data>
+  <data name="Income Tax" xml:space="preserve">
+    <value>所得稅</value>
+  </data>
+  <data name="Linked Login Account (Self-Service)" xml:space="preserve">
+    <value>關聯登入帳戶（自助服務）</value>
+  </data>
+  <data name="Net Pay" xml:space="preserve">
+    <value>實發薪金</value>
+  </data>
+  <data name="No payroll slips recorded for this period." xml:space="preserve">
+    <value>此期間並無記錄任何薪資單據。</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>期間</value>
+  </data>
+  <data name="Personal Housing Fund" xml:space="preserve">
+    <value>個人住房公積金</value>
+  </data>
+  <data name="Personal Social Sec." xml:space="preserve">
+    <value>個人社保</value>
+  </data>
+  <data name="Project Capitalization Split JSON" xml:space="preserve">
+    <value>項目資本化分攤 JSON</value>
+  </data>
+  <data name="Remit Social Security &amp; Fund" xml:space="preserve">
+    <value>繳納社保及基金</value>
+  </data>
+  <data name="Save Payroll Slip" xml:space="preserve">
+    <value>儲存糧單</value>
+  </data>
+  <data name="Strictly isolated by RBAC. Generates aggregated project capitalization vouchers (Template 3) without exposing individual salaries in project views." xml:space="preserve">
+    <value>嚴格透過 RBAC 隔離。生成匯總的項目資本化憑證(範本 3),而不會在項目檢視中暴露個別薪金。</value>
+  </data>
+  <data name="Unbooked" xml:space="preserve">
+    <value>未入帳</value>
+  </data>
+
+</root>

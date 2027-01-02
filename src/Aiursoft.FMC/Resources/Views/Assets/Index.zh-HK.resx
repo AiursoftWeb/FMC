@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accum. Depr. / Net Book" xml:space="preserve">
+    <value>累計折舊 / 淨帳面值</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>購入</value>
+  </data>
+  <data name="Deliver (COGS)" xml:space="preserve">
+    <value>交付（銷貨成本）</value>
+  </data>
+  <data name="Depreciate Month" xml:space="preserve">
+    <value>按月折舊</value>
+  </data>
+  <data name="Disposal VAT (CNY)" xml:space="preserve">
+    <value>處置增值稅（CNY）</value>
+  </data>
+  <data name="Dispose" xml:space="preserve">
+    <value>報廢</value>
+  </data>
+  <data name="Gross Disposal Proceeds (CNY)" xml:space="preserve">
+    <value>處置總收益（人民幣）</value>
+  </data>
+  <data name="Hardware Inventory &amp; Fixed Assets" xml:space="preserve">
+    <value>硬件庫存與固定資產</value>
+  </data>
+  <data name="Hardware Item" xml:space="preserve">
+    <value>硬件項目</value>
+  </data>
+  <data name="Hardware name (e.g. ThinkPad X1)" xml:space="preserve">
+    <value>硬件名稱（例如 ThinkPad X1）</value>
+  </data>
+  <data name="Linked Project / Vouchers" xml:space="preserve">
+    <value>關聯項目 / 憑證</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>淨值</value>
+  </data>
+  <data name="No hardware or fixed asset cards found." xml:space="preserve">
+    <value>未找到任何硬件或固定資產卡。</value>
+  </data>
+  <data name="One-way lifecycle: In Inventory → Delivered to Project (COGS) or In Inventory → Fixed Asset → Disposed." xml:space="preserve">
+    <value>單向生命週期：在庫存中 → 交付至項目（銷貨成本）或在庫存中 → 固定資產 → 已報廢。</value>
+  </data>
+  <data name="Proceeds" xml:space="preserve">
+    <value>收益</value>
+  </data>
+  <data name="Purchase Voucher" xml:space="preserve">
+    <value>採購憑證</value>
+  </data>
+  <data name="Qty × Unit Cost" xml:space="preserve">
+    <value>數量 × 單價</value>
+  </data>
+  <data name="Register Purchased Hardware into Inventory" xml:space="preserve">
+    <value>登記已購硬件入庫</value>
+  </data>
+  <data name="Register in Inventory" xml:space="preserve">
+    <value>登記入庫存</value>
+  </data>
+  <data name="Residual Value" xml:space="preserve">
+    <value>殘值</value>
+  </data>
+  <data name="Select project" xml:space="preserve">
+    <value>選擇項目</value>
+  </data>
+  <data name="Spec / Serial" xml:space="preserve">
+    <value>規格 / 序號</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="To Fixed Asset" xml:space="preserve">
+    <value>轉為固定資產</value>
+  </data>
+  <data name="Transition" xml:space="preserve">
+    <value>轉讓</value>
+  </data>
+  <data name="Unassigned stock" xml:space="preserve">
+    <value>未分配存貨</value>
+  </data>
+  <data name="Unit Cost" xml:space="preserve">
+    <value>單價</value>
+  </data>
+  <data name="Useful Life (Months)" xml:space="preserve">
+    <value>使用年限（月）</value>
+  </data>
+  <data name="VAT" xml:space="preserve">
+    <value>增值稅</value>
+  </data>
+
+</root>

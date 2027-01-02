@@ -36,6 +36,9 @@
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>一个现代化、功能丰富且高度可扩展的基础框架，为您的下一个Web应用程序提供强大支持。</value>
   </data>
+  <data name="AI Draft-Only" xml:space="preserve">
+    <value>AI 仅生成草稿</value>
+  </data>
   <data name="AI Driven Translation" xml:space="preserve">
     <value>AI 驱动的翻译</value>
   </data>
@@ -54,6 +57,12 @@
   <data name="Admin site included" xml:space="preserve">
     <value>包含管理站点</value>
   </data>
+  <data name="Aiursoft FMC Workspace Preview" xml:space="preserve">
+    <value>Aiursoft FMC 工作区预览</value>
+  </data>
+  <data name="Aiursoft FMC combines an immutable accrual-basis double-entry ledger with real-time project profitability dashboards, receivables &amp; payables tracking, hardware asset lifecycle, and an approval-gated AI finance assistant." xml:space="preserve">
+    <value>Aiursoft FMC 将不可变的权责发生制复式记账本与实时项目盈利能力仪表盘、应收应付账款跟踪、硬件资产生命周期管理以及需审批的 AI 财务助手相结合。</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -63,11 +72,17 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依赖项均自动注册，并始终可通过构造函数注入方式使用。</value>
   </data>
+  <data name="All statutory reports, project margins, open receivables, and executive cash runway are derived from the same posted double-entry vouchers." xml:space="preserve">
+    <value>所有法定报表、项目利润率、未结应收账款以及高管现金跑道，均源自同一套已过账的双式记账凭证。</value>
+  </data>
   <data name="Anduin" xml:space="preserve">
     <value>Anduin</value>
   </data>
   <data name="Anduin Xue" xml:space="preserve">
     <value>Anduin Xue</value>
+  </data>
+  <data name="Approval-Gated AI Finance Assistant" xml:space="preserve">
+    <value>审批管控的 AI 财务助手</value>
   </data>
   <data name="Artificial Intelligence Translation" xml:space="preserve">
     <value>人工智能翻译</value>
@@ -132,6 +147,9 @@
   <data name="Build your next big thing," xml:space="preserve">
     <value>构建你的下一个伟大项目，</value>
   </data>
+  <data name="Built for Project Managers, Accountants &amp; Leadership." xml:space="preserve">
+    <value>专为项目经理、会计师及管理层打造。</value>
+  </data>
   <data name="Built for engineers who care about quality." xml:space="preserve">
     <value>专为追求卓越的工程师打造。</value>
   </data>
@@ -179,6 +197,12 @@
   </data>
   <data name="Checkstyle or similar needed" xml:space="preserve">
     <value>需要 Checkstyle 或类似工具</value>
+  </data>
+  <data name="Clear Project Profit." xml:space="preserve">
+    <value>项目利润一目了然。</value>
+  </data>
+  <data name="Code-Enforced Accounting Invariants" xml:space="preserve">
+    <value>代码强制的会计不变量</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>自带 Docker 支持，可简化并统一部署流程。</value>
@@ -276,6 +300,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>文档</value>
   </data>
+  <data name="Double-Entry Ledger" xml:space="preserve">
+    <value>复式记账账簿</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>动态导航栏</value>
   </data>
@@ -311,6 +338,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>常见问题解答</value>
+  </data>
+  <data name="FIFO overdue aging across 1122 receivables, 2202 supplier payables, and 1123 prepayments with one-click settlement draft creation." xml:space="preserve">
+    <value>对1122应收账款、2202应付账款及1123预付款项进行先进先出（FIFO）逾期账龄分析，并支持一键生成结算草稿。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>提供功能测试</value>
@@ -399,6 +429,9 @@
   <data name="Handwritten based on Policies" xml:space="preserve">
     <value>基于策略手动编写</value>
   </data>
+  <data name="Hardware Lifecycle &amp; Confidential Payroll" xml:space="preserve">
+    <value>硬件生命周期与机密薪资</value>
+  </data>
   <data name="Health Checks &amp; Probes" xml:space="preserve">
     <value>健康检查与探针</value>
   </data>
@@ -482,6 +515,9 @@
   </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint 检查</value>
+  </data>
+  <data name="Live Receivables, Payables &amp; Prepayments" xml:space="preserve">
+    <value>实时应收、应付与预付款项</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT 许可证</value>
@@ -570,14 +606,29 @@
   <data name="ORM &amp; Migrations" xml:space="preserve">
     <value>ORM 与迁移</value>
   </data>
+  <data name="Occam&apos;s Razor Accounting" xml:space="preserve">
+    <value>奥卡姆剃刀记账</value>
+  </data>
   <data name="Offline Capable" xml:space="preserve">
     <value>离线可用</value>
   </data>
   <data name="One Click Start" xml:space="preserve">
     <value>一键启动</value>
   </data>
+  <data name="One Strict Ledger." xml:space="preserve">
+    <value>一套严格的账簿。</value>
+  </data>
+  <data name="One-click Excel compliance packages (.xlsx) with Trial Balance, Income Statement, Balance Sheet, and organized Vault attachment archives (.zip)." xml:space="preserve">
+    <value>一键生成 Excel 合规报表包（.xlsx），包含试算平衡表、利润表、资产负债表，以及整理有序的 Vault 附件归档（.zip）。</value>
+  </data>
+  <data name="One-way inventory-to-COGS or fixed-asset depreciation workflow, paired with RBAC-isolated payroll slips and project labor capitalization splits." xml:space="preserve">
+    <value>单向的库存转销成本或固定资产折旧流程，配合基于RBAC隔离的工资单及项目人工资本化分摊。</value>
+  </data>
   <data name="Open Source" xml:space="preserve">
     <value>开源</value>
+  </data>
+  <data name="Open Workspace" xml:space="preserve">
+    <value>打开工作台</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 集成</value>
@@ -605,6 +656,12 @@
   </data>
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>预配置的 Dev/Prod 流水线</value>
+  </data>
+  <data name="Project Cockpit &amp; Three-Layer Budgets" xml:space="preserve">
+    <value>项目驾驶舱与三层预算</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>项目组合</value>
   </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>质量门禁</value>
@@ -648,11 +705,17 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>无忧迁移</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>登录</value>
+  </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>简单且易于使用</value>
   </data>
   <data name="Single Container" xml:space="preserve">
     <value>单容器</value>
+  </data>
+  <data name="Small Enterprise Accounting Standards" xml:space="preserve">
+    <value>小企业会计准则</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智能配置优先级</value>
@@ -681,6 +744,9 @@
   <data name="Starts without any configuration" xml:space="preserve">
     <value>无需任何配置即可启动</value>
   </data>
+  <data name="Statutory Reports &amp; Audit Export" xml:space="preserve">
+    <value>法定报表与审计导出</value>
+  </data>
   <data name="Stop Coding Boilerplate." xml:space="preserve">
     <value>告别重复造轮子。</value>
   </data>
@@ -689,6 +755,9 @@
   </data>
   <data name="Strict Unit Testing" xml:space="preserve">
     <value>严格单元测试</value>
+  </data>
+  <data name="Strict debit-credit equality on posting, immutable posted vouchers with paired reversals, chronological period locks, and negative-inventory guards." xml:space="preserve">
+    <value>过账时严格保持借贷相等，已过账凭证不可篡改并配对冲销，按时间顺序的期间锁定，以及负库存防护。</value>
   </data>
   <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
     <value>实施严格的 Lint 规则，默认项目必须达到 0 警告 (Zero Warnings) 标准。</value>
@@ -747,6 +816,9 @@
   <data name="Timezone-aware fields" xml:space="preserve">
     <value>感知时区的字段</value>
   </data>
+  <data name="Track Lead-to-Won projects, immutable locked baselines, forward-looking forecast revisions, SpendingCap alerts, and procurement price variance." xml:space="preserve">
+    <value>追踪从线索到成交的项目、不可变的锁定基线、前瞻性预测修订、SpendingCap 告警以及采购价格差异。</value>
+  </data>
   <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
     <value>深受生产级应用信赖，包括 AnduinOS、StatHub 和 Warp。我们不仅分享代码，我们的核心业务也完全构建于此。</value>
   </data>
@@ -755,6 +827,9 @@
   </data>
   <data name="Unified Identity" xml:space="preserve">
     <value>统一身份</value>
+  </data>
+  <data name="Upload China digital e-invoice XMLs in chat, query deterministic SQL ledger metrics, and approve every database draft via visual checkpoint cards." xml:space="preserve">
+    <value>在聊天中上传中国数字电子发票 XML 文件，查询确定性的 SQL 账本指标，并通过可视化检查点卡片审批每个数据库草稿。</value>
   </data>
   <data name="Usage" xml:space="preserve">
     <value>使用</value>

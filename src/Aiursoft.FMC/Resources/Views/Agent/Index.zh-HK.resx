@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Approval Required: Database Write" xml:space="preserve">
+    <value>需要審批：資料庫寫入</value>
+  </data>
+  <data name="Approve &amp; Execute" xml:space="preserve">
+    <value>核准並執行</value>
+  </data>
+  <data name="Ask a project finance question, attach an e-invoice (.xml/.pdf), or describe an expense to draft…" xml:space="preserve">
+    <value>提出項目財務問題、附加電子發票（.xml/.pdf），或描述開支以草擬…</value>
+  </data>
+  <data name="Ask any project finance, receivable, trial balance, or cash runway question." xml:space="preserve">
+    <value>歡迎提出任何有關項目財務、應收帳款、試算表或現金流動性的問題。</value>
+  </data>
+  <data name="Attach invoice / receipt" xml:space="preserve">
+    <value>附加發票／收據</value>
+  </data>
+  <data name="Attach invoice / receipt (PDF, OFD, XML, image)" xml:space="preserve">
+    <value>附加發票 / 收據（PDF、OFD、XML、圖片）</value>
+  </data>
+  <data name="Awaiting Approval" xml:space="preserve">
+    <value>等待審批</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Draft a pre-sales travel reimbursement of 1200 CNY" xml:space="preserve">
+    <value>草擬一份售前差旅報銷，金額為1200元人民幣</value>
+  </data>
+  <data name="Draft-Only Ledger Assistant" xml:space="preserve">
+    <value>僅限草稿之總帳助手</value>
+  </data>
+  <data name="Draft-only conversational assistant powered by AgentKit with live SSE streaming, safe Markdown rendering, and collapsible tool execution traces." xml:space="preserve">
+    <value>僅供草稿用途的對話式助理，由 AgentKit 驅動，支援即時 SSE 串流、安全的 Markdown 渲染，以及可摺疊的工具執行追蹤記錄。</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Finance AI Assistant" xml:space="preserve">
+    <value>財務 AI 助理</value>
+  </data>
+  <data name="List all overdue receivables (1122) and open supplier payables (2202)" xml:space="preserve">
+    <value>列出所有逾期應收款（1122）及未結供應商應付款（2202）</value>
+  </data>
+  <data name="New Conversation" xml:space="preserve">
+    <value>新對話</value>
+  </data>
+  <data name="Proposed" xml:space="preserve">
+    <value>已建議</value>
+  </data>
+  <data name="Querying ledger tools and drafting response…" xml:space="preserve">
+    <value>正在查詢帳務工具並草擬回應…</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>已拒絕</value>
+  </data>
+  <data name="Request failed. Please retry." xml:space="preserve">
+    <value>請求失敗，請重試。</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Review the parameters below before allowing the assistant to write this record." xml:space="preserve">
+    <value>請在允許助理寫入此記錄前，先檢視以下參數。</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>傳送</value>
+  </data>
+  <data name="Show my active project portfolio and highlight any budget or overdue alerts" xml:space="preserve">
+    <value>顯示我的活躍項目組合，並突出任何預算或逾期警報</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>已停止生成。</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>正在停止目前回合…</value>
+  </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="The finance AI assistant is not configured yet. In Global Settings, set Finance AI Agent Endpoint (e.g. https://api.openai.com/v1/chat/completions) and Finance AI Agent Model (e.g. gpt-4o-mini)." xml:space="preserve">
+    <value>財務 AI 助手尚未設定。請在「全域設定」中設定「Finance AI Agent Endpoint」（例如 https://api.openai.com/v1/chat/completions）及「Finance AI Agent Model」（例如 gpt-4o-mini）。</value>
+  </data>
+  <data name="Tool calls ({0})" xml:space="preserve">
+    <value>工具呼叫（{0}）</value>
+  </data>
+  <data name="Waiting for your approval above before continuing." xml:space="preserve">
+    <value>正在等待您於上方批准後繼續。</value>
+  </data>
+
+</root>

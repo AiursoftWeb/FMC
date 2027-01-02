@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="+ Prepayment" xml:space="preserve">
+    <value>+ 預付款</value>
+  </data>
+  <data name="+ Revenue" xml:space="preserve">
+    <value>+ 收入</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>會計科目</value>
+  </data>
+  <data name="Actual Cost (Posted)" xml:space="preserve">
+    <value>實際成本（已過帳）</value>
+  </data>
+  <data name="Add Baseline Budget Line" xml:space="preserve">
+    <value>新增基準預算項目</value>
+  </data>
+  <data name="Add Line" xml:space="preserve">
+    <value>新增行</value>
+  </data>
+  <data name="Aggregated" xml:space="preserve">
+    <value>已匯總</value>
+  </data>
+  <data name="Aggregated Capitalized Project Labor (Confidential)" xml:space="preserve">
+    <value>匯總資本化項目人工成本（機密）</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金額</value>
+  </data>
+  <data name="Append Forecast Revision (Forward-Looking)" xml:space="preserve">
+    <value>新增預測修訂（前瞻）</value>
+  </data>
+  <data name="Append Revision" xml:space="preserve">
+    <value>新增修訂</value>
+  </data>
+  <data name="Back to Portfolio" xml:space="preserve">
+    <value>返回組合</value>
+  </data>
+  <data name="Baseline" xml:space="preserve">
+    <value>基準</value>
+  </data>
+  <data name="Budget &amp; Procurement Alert" xml:space="preserve">
+    <value>預算及採購警示</value>
+  </data>
+  <data name="Budget Available" xml:space="preserve">
+    <value>可用預算</value>
+  </data>
+  <data name="Budget Forecast vs Baseline" xml:space="preserve">
+    <value>預算預測與基準對比</value>
+  </data>
+  <data name="Cap" xml:space="preserve">
+    <value>上限</value>
+  </data>
+  <data name="Carry Forward 4001 → 5401" xml:space="preserve">
+    <value>結轉 4001 → 5401</value>
+  </data>
+  <data name="Cash Net Flow" xml:space="preserve">
+    <value>現金淨流量</value>
+  </data>
+  <data name="Cash Paid" xml:space="preserve">
+    <value>已付現金</value>
+  </data>
+  <data name="Cash Received" xml:space="preserve">
+    <value>已收現金</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="Contract Amount" xml:space="preserve">
+    <value>合約金額</value>
+  </data>
+  <data name="Contract No." xml:space="preserve">
+    <value>合約編號</value>
+  </data>
+  <data name="Counterparty / Invoice" xml:space="preserve">
+    <value>交易對手 / 發票</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="Delta (+/-)" xml:space="preserve">
+    <value>差額 (+/-)</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Edit Project" xml:space="preserve">
+    <value>編輯項目</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>可編輯</value>
+  </data>
+  <data name="Forecast Total" xml:space="preserve">
+    <value>預測總額</value>
+  </data>
+  <data name="Invoiced" xml:space="preserve">
+    <value>已開票</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="Item name (e.g. GPU Server)" xml:space="preserve">
+    <value>項目名稱（例如：GPU 伺服器）</value>
+  </data>
+  <data name="Lock Baseline (Immutable)" xml:space="preserve">
+    <value>鎖定基準（不可變）</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>已鎖定</value>
+  </data>
+  <data name="Locked Baseline" xml:space="preserve">
+    <value>已鎖定基準</value>
+  </data>
+  <data name="Management basis (revenue less WIP, COGS &amp; tagged expenses)" xml:space="preserve">
+    <value>管理基準（收入減去 WIP、COGS 及已標記開支）</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>經理</value>
+  </data>
+  <data name="New unit price" xml:space="preserve">
+    <value>新單價</value>
+  </data>
+  <data name="No baseline budget lines yet." xml:space="preserve">
+    <value>尚無基線預算項目。</value>
+  </data>
+  <data name="No pending drafts for this project." xml:space="preserve">
+    <value>此項目暫無待處理的草稿。</value>
+  </data>
+  <data name="No posted procurement, prepayment, or payable entries." xml:space="preserve">
+    <value>無已過賬之採購、預付款或應付項目。</value>
+  </data>
+  <data name="No posted project costs yet." xml:space="preserve">
+    <value>暫無已過帳的項目成本。</value>
+  </data>
+  <data name="No posted revenue or receivable entries." xml:space="preserve">
+    <value>無已過賬之收入或應收帳款項目。</value>
+  </data>
+  <data name="Open Prepayment" xml:space="preserve">
+    <value>未結清預付款</value>
+  </data>
+  <data name="Outstanding Receivable (1122)" xml:space="preserve">
+    <value>未結應收帳款 (1122)</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Pending Draft Vouchers (Not Yet Posted)" xml:space="preserve">
+    <value>待審暫存憑單（尚未過帳）</value>
+  </data>
+  <data name="Pending Drafts" xml:space="preserve">
+    <value>待審草稿</value>
+  </data>
+  <data name="Prepayment (1123) &amp; Payable (2202)" xml:space="preserve">
+    <value>預付款 (1123) 及應付款 (2202)</value>
+  </data>
+  <data name="Procurement, Prepayments &amp; Payables (Posted)" xml:space="preserve">
+    <value>採購、預付款及應付款項（已過帳）</value>
+  </data>
+  <data name="Project Contribution Margin" xml:space="preserve">
+    <value>項目貢獻利潤率</value>
+  </data>
+  <data name="Project Costs &amp; Expenses (Posted, Aggregated Labor)" xml:space="preserve">
+    <value>項目成本及開支（已過帳、累計人工）</value>
+  </data>
+  <data name="Project Fulfillment Cost" xml:space="preserve">
+    <value>項目履約成本</value>
+  </data>
+  <data name="Qty × Unit Price" xml:space="preserve">
+    <value>數量 × 單價</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Recognized Revenue" xml:space="preserve">
+    <value>已確認收入</value>
+  </data>
+  <data name="Record Project Voucher" xml:space="preserve">
+    <value>記錄項目憑證</value>
+  </data>
+  <data name="Revenue &amp; Receivables (Posted)" xml:space="preserve">
+    <value>已入帳收入及應收帳款</value>
+  </data>
+  <data name="Revision reason (required for audit)" xml:space="preserve">
+    <value>修訂原因（審計必需）</value>
+  </data>
+  <data name="Revisions" xml:space="preserve">
+    <value>修訂</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Summary / Evidence" xml:space="preserve">
+    <value>摘要／憑證</value>
+  </data>
+  <data name="Supplier / Invoice" xml:space="preserve">
+    <value>供應商 / 發票</value>
+  </data>
+  <data name="Three-Layer Budget Baseline &amp; Forecast Revisions" xml:space="preserve">
+    <value>三層預算基準及預測修訂</value>
+  </data>
+  <data name="Unit price (CNY)" xml:space="preserve">
+    <value>單價（CNY）</value>
+  </data>
+  <data name="Voucher" xml:space="preserve">
+    <value>憑證</value>
+  </data>
+
+</root>

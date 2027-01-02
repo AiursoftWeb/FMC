@@ -36,6 +36,9 @@
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>一個現代化、功能豐富且高度可擴展的基礎，為您的下一個網頁應用程式提供強大支援。</value>
   </data>
+  <data name="AI Draft-Only" xml:space="preserve">
+    <value>AI 僅限草稿</value>
+  </data>
   <data name="AI Driven Translation" xml:space="preserve">
     <value>AI 驅動翻譯</value>
   </data>
@@ -54,6 +57,12 @@
   <data name="Admin site included" xml:space="preserve">
     <value>內置管理網站</value>
   </data>
+  <data name="Aiursoft FMC Workspace Preview" xml:space="preserve">
+    <value>Aiursoft FMC 工作區預覽</value>
+  </data>
+  <data name="Aiursoft FMC combines an immutable accrual-basis double-entry ledger with real-time project profitability dashboards, receivables &amp; payables tracking, hardware asset lifecycle, and an approval-gated AI finance assistant." xml:space="preserve">
+    <value>Aiursoft FMC 結合了不可變的應計制雙式記賬系統，並提供即時項目盈利能力儀表板、應收應付款項追蹤、硬件資產生命週期管理，以及需經審批的 AI 財務助手。</value>
+  </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
@@ -63,11 +72,17 @@
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依賴項都會自動註冊，並可隨時透過構造函數注入使用。</value>
   </data>
+  <data name="All statutory reports, project margins, open receivables, and executive cash runway are derived from the same posted double-entry vouchers." xml:space="preserve">
+    <value>所有法定報告、項目利潤率、未清應收帳款及行政層現金流跑道，均源自同一批已過帳的雙式記帳憑單。</value>
+  </data>
   <data name="Anduin" xml:space="preserve">
     <value>Anduin</value>
   </data>
   <data name="Anduin Xue" xml:space="preserve">
     <value>Anduin Xue</value>
+  </data>
+  <data name="Approval-Gated AI Finance Assistant" xml:space="preserve">
+    <value>審批閘控式 AI 財務助理</value>
   </data>
   <data name="Artificial Intelligence Translation" xml:space="preserve">
     <value>人工智能翻譯</value>
@@ -132,6 +147,9 @@
   <data name="Build your next big thing," xml:space="preserve">
     <value>打造你的下一個大項目，</value>
   </data>
+  <data name="Built for Project Managers, Accountants &amp; Leadership." xml:space="preserve">
+    <value>專為項目經理、會計師及管理層打造。</value>
+  </data>
   <data name="Built for engineers who care about quality." xml:space="preserve">
     <value>為重視質素的工程師而設。</value>
   </data>
@@ -179,6 +197,12 @@
   </data>
   <data name="Checkstyle or similar needed" xml:space="preserve">
     <value>需要 Checkstyle 或類似工具</value>
+  </data>
+  <data name="Clear Project Profit." xml:space="preserve">
+    <value>項目利潤一目了然。</value>
+  </data>
+  <data name="Code-Enforced Accounting Invariants" xml:space="preserve">
+    <value>程式強制之會計不變量</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>內建 Docker 支援，可簡化並確保部署的一致性。</value>
@@ -276,6 +300,9 @@
   <data name="Documentation" xml:space="preserve">
     <value>文件說明</value>
   </data>
+  <data name="Double-Entry Ledger" xml:space="preserve">
+    <value>複式帳簿</value>
+  </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>動態導航欄</value>
   </data>
@@ -311,6 +338,9 @@
   </data>
   <data name="FAQ" xml:space="preserve">
     <value>常見問題</value>
+  </data>
+  <data name="FIFO overdue aging across 1122 receivables, 2202 supplier payables, and 1123 prepayments with one-click settlement draft creation." xml:space="preserve">
+    <value>按 FIFO 計算 1122 應收帳款、2202 供應商應付帳款及 1123 預付款項的逾期賬齡，並支援一鍵生成結算草稿。</value>
   </data>
   <data name="Feature tests available" xml:space="preserve">
     <value>可用功能測試</value>
@@ -399,6 +429,9 @@
   <data name="Handwritten based on Policies" xml:space="preserve">
     <value>基於策略手寫</value>
   </data>
+  <data name="Hardware Lifecycle &amp; Confidential Payroll" xml:space="preserve">
+    <value>硬件生命週期與機密薪酬</value>
+  </data>
   <data name="Health Checks &amp; Probes" xml:space="preserve">
     <value>健康檢查與探測</value>
   </data>
@@ -482,6 +515,9 @@
   </data>
   <data name="Lint Check" xml:space="preserve">
     <value>Lint Check</value>
+  </data>
+  <data name="Live Receivables, Payables &amp; Prepayments" xml:space="preserve">
+    <value>即時應收帳款、應付帳款及預付款項</value>
   </data>
   <data name="MIT Licence" xml:space="preserve">
     <value>MIT 許可證</value>
@@ -570,14 +606,29 @@
   <data name="ORM &amp; Migrations" xml:space="preserve">
     <value>ORM 與資料庫遷移</value>
   </data>
+  <data name="Occam&apos;s Razor Accounting" xml:space="preserve">
+    <value>奧卡姆剃刀會計</value>
+  </data>
   <data name="Offline Capable" xml:space="preserve">
     <value>離線可用</value>
   </data>
   <data name="One Click Start" xml:space="preserve">
     <value>一鍵啟動</value>
   </data>
+  <data name="One Strict Ledger." xml:space="preserve">
+    <value>一套嚴謹的帳簿。</value>
+  </data>
+  <data name="One-click Excel compliance packages (.xlsx) with Trial Balance, Income Statement, Balance Sheet, and organized Vault attachment archives (.zip)." xml:space="preserve">
+    <value>一鍵生成 Excel 合規檔案包（.xlsx），內容包括試算表、損益表、資產負債表，以及整理好的 Vault 附件歸檔（.zip）。</value>
+  </data>
+  <data name="One-way inventory-to-COGS or fixed-asset depreciation workflow, paired with RBAC-isolated payroll slips and project labor capitalization splits." xml:space="preserve">
+    <value>單向庫存轉銷貨成本（COGS）或固定資產折舊工作流程，搭配 RBAC 隔離的工資單據及項目人工資本化分攤。</value>
+  </data>
   <data name="Open Source" xml:space="preserve">
     <value>開源</value>
+  </data>
+  <data name="Open Workspace" xml:space="preserve">
+    <value>開啟工作區</value>
   </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 整合</value>
@@ -605,6 +656,12 @@
   </data>
   <data name="Pre-configured pipelines for dev/prod" xml:space="preserve">
     <value>預設的開發/生產環境管線</value>
+  </data>
+  <data name="Project Cockpit &amp; Three-Layer Budgets" xml:space="preserve">
+    <value>專案駕駛艙與三層預算</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>項目組合</value>
   </data>
   <data name="Quality Gate" xml:space="preserve">
     <value>品質門檻</value>
@@ -648,11 +705,17 @@
   <data name="Shift with confidence" xml:space="preserve">
     <value>放心轉移</value>
   </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>登入</value>
+  </data>
   <data name="Simple &amp; Easy" xml:space="preserve">
     <value>簡單而容易</value>
   </data>
   <data name="Single Container" xml:space="preserve">
     <value>單一容器</value>
+  </data>
+  <data name="Small Enterprise Accounting Standards" xml:space="preserve">
+    <value>小型企業會計準則</value>
   </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智能設定覆蓋</value>
@@ -681,6 +744,9 @@
   <data name="Starts without any configuration" xml:space="preserve">
     <value>無需任何配置即可啟動</value>
   </data>
+  <data name="Statutory Reports &amp; Audit Export" xml:space="preserve">
+    <value>法定報告及審計匯出</value>
+  </data>
   <data name="Stop Coding Boilerplate." xml:space="preserve">
     <value>停止編寫重複代碼。</value>
   </data>
@@ -689,6 +755,9 @@
   </data>
   <data name="Strict Unit Testing" xml:space="preserve">
     <value>嚴格單元測試</value>
+  </data>
+  <data name="Strict debit-credit equality on posting, immutable posted vouchers with paired reversals, chronological period locks, and negative-inventory guards." xml:space="preserve">
+    <value>過帳時嚴格借貸相等、已過帳憑證不可變且配對沖銷、按時間順序鎖定期間，以及負庫存防護。</value>
   </data>
   <data name="Strict linting rules and zero warnings by default." xml:space="preserve">
     <value>嚴格的程式碼檢查規則及預設零警告。</value>
@@ -747,6 +816,9 @@
   <data name="Timezone-aware fields" xml:space="preserve">
     <value>時區感知欄位</value>
   </data>
+  <data name="Track Lead-to-Won projects, immutable locked baselines, forward-looking forecast revisions, SpendingCap alerts, and procurement price variance." xml:space="preserve">
+    <value>追蹤 Lead-to-Won 項目、不可變鎖定基線、前瞻性預測修訂、SpendingCap 警告，以及採購價格差異。</value>
+  </data>
   <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
     <value>由包括 AnduinOS、StatHub 和 Warp 在內的生產級應用程式信賴。我們不僅分享這段程式碼；我們更將整個業務運作於其上。</value>
   </data>
@@ -755,6 +827,9 @@
   </data>
   <data name="Unified Identity" xml:space="preserve">
     <value>統一身分</value>
+  </data>
+  <data name="Upload China digital e-invoice XMLs in chat, query deterministic SQL ledger metrics, and approve every database draft via visual checkpoint cards." xml:space="preserve">
+    <value>於對話中上傳中國數碼電子發票 XML 檔案，查詢確定性 SQL 總帳指標，並透過視覺檢查點卡片核准每個資料庫草稿。</value>
   </data>
   <data name="Usage" xml:space="preserve">
     <value>用法</value>

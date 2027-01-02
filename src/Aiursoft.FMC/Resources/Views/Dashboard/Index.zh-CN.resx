@@ -36,11 +36,35 @@
   <data name="A modern, feature-rich, and highly extensible foundation for your next web application." xml:space="preserve">
     <value>一个现代化、功能丰富且高度可扩展的基础框架，为您的下一个Web应用程序奠定坚实基础。</value>
   </data>
+  <data name="AI Assistant" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="AI drafts" xml:space="preserve">
+    <value>AI 草稿</value>
+  </data>
   <data name="AI-Powered Translations" xml:space="preserve">
     <value>AI驱动翻译</value>
   </data>
+  <data name="Accounting Period" xml:space="preserve">
+    <value>会计期间</value>
+  </data>
+  <data name="Active Projects" xml:space="preserve">
+    <value>进行中项目</value>
+  </data>
+  <data name="Actual / Forecast" xml:space="preserve">
+    <value>实际 / 预测</value>
+  </data>
+  <data name="Aiursoft FMC Workspace" xml:space="preserve">
+    <value>Aiursoft FMC 工作区</value>
+  </data>
+  <data name="All Projects" xml:space="preserve">
+    <value>所有项目</value>
+  </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
     <value>所有依赖项都会自动注册，并始终可通过构造函数注入方式使用。</value>
+  </data>
+  <data name="All draft vouchers have been posted." xml:space="preserve">
+    <value>所有草稿凭证均已过账。</value>
   </data>
   <data name="Automatic Dark Mode" xml:space="preserve">
     <value>自动深色模式</value>
@@ -57,11 +81,17 @@
   <data name="Automatic, AI-driven translation into 28 languages." xml:space="preserve">
     <value>自动、由人工智能驱动的 28 种语言翻译。</value>
   </data>
+  <data name="Available Cash &amp; Runway" xml:space="preserve">
+    <value>可用现金与运营周期</value>
+  </data>
   <data name="Background Job Processing" xml:space="preserve">
     <value>后台任务处理</value>
   </data>
   <data name="Built-in User Management" xml:space="preserve">
     <value>内置用户管理</value>
+  </data>
+  <data name="Cash-Flow Positive" xml:space="preserve">
+    <value>现金流为正</value>
   </data>
   <data name="Comes with Docker support for simplified and consistent deployments." xml:space="preserve">
     <value>自带 Docker 支持，实现简化且一致的部署。</value>
@@ -75,6 +105,9 @@
   <data name="Consistency Validation" xml:space="preserve">
     <value>一致性验证</value>
   </data>
+  <data name="Debit" xml:space="preserve">
+    <value>借方</value>
+  </data>
   <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
     <value>在开发时仅使用 UTC，系统会自动将日期转换并显示为用户的本地时间。</value>
   </data>
@@ -83,6 +116,15 @@
   </data>
   <data name="Dockerized for Easy Deployment" xml:space="preserve">
     <value>支持 Docker，部署更轻松</value>
+  </data>
+  <data name="Double-entry accounting, project profitability, receivables tracking, and approval-gated AI finance assistance." xml:space="preserve">
+    <value>复式记账、项目盈利分析、应收账款跟踪及审批制AI财务辅助。</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="Draft Vouchers Awaiting Review" xml:space="preserve">
+    <value>待审核的草稿凭证</value>
   </data>
   <data name="Dynamic Navigation Bar" xml:space="preserve">
     <value>动态导航栏</value>
@@ -96,6 +138,12 @@
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>轻松编写集成测试，使用内存数据库、临时文件系统、内置模拟功能以及真实的 HTTP 请求模拟。</value>
   </data>
+  <data name="Executive View" xml:space="preserve">
+    <value>高管视图</value>
+  </data>
+  <data name="FMC Finance &amp; Project Workspace" xml:space="preserve">
+    <value>FMC 财务与项目工作区</value>
+  </data>
   <data name="Features a built-in file management system with automatic avatar compression and privacy protection." xml:space="preserve">
     <value>内置文件管理系统，支持自动头像压缩与隐私保护。</value>
   </data>
@@ -104,6 +152,12 @@
   </data>
   <data name="Handle recurring jobs like cleanup and synchronization with a comprehensive GUI for monitoring execution history and logs." xml:space="preserve">
     <value>轻松处理如清理和同步等重复性任务，并通过功能全面的图形界面监控执行历史和日志。</value>
+  </data>
+  <data name="Health" xml:space="preserve">
+    <value>健康度</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>健康</value>
   </data>
   <data name="Hello World!" xml:space="preserve">
     <value>你好，世界！</value>
@@ -114,6 +168,15 @@
   <data name="Integrated File Management" xml:space="preserve">
     <value>集成文件管理</value>
   </data>
+  <data name="Key Projects &amp; Health" xml:space="preserve">
+    <value>重点项目与健康状况</value>
+  </data>
+  <data name="Learn More" xml:space="preserve">
+    <value>了解更多</value>
+  </data>
+  <data name="Managed by me" xml:space="preserve">
+    <value>由我管理</value>
+  </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>模型会根据数据注解在客户端和服务器端进行验证。</value>
   </data>
@@ -123,8 +186,38 @@
   <data name="Multiple Database Support" xml:space="preserve">
     <value>多数据库支持</value>
   </data>
+  <data name="My Payroll Slips" xml:space="preserve">
+    <value>我的工资单</value>
+  </data>
+  <data name="New Project" xml:space="preserve">
+    <value>新建项目</value>
+  </data>
+  <data name="No active projects yet. Create one or ask the AI assistant." xml:space="preserve">
+    <value>暂无进行中的项目。请创建一个或咨询 AI 助手。</value>
+  </data>
+  <data name="Open Queue" xml:space="preserve">
+    <value>打开队列</value>
+  </data>
+  <data name="Open Receivables (1122)" xml:space="preserve">
+    <value>未结应收账款 (1122)</value>
+  </data>
   <data name="OpenID Connect Integration" xml:space="preserve">
     <value>OpenID Connect 集成</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Pending Draft Vouchers" xml:space="preserve">
+    <value>待处理草稿凭证</value>
+  </data>
+  <data name="Profile Settings" xml:space="preserve">
+    <value>个人资料设置</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Quick Voucher" xml:space="preserve">
+    <value>快速凭证</value>
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>基于角色的访问控制 (RBAC) 授权</value>
@@ -132,8 +225,14 @@
   <data name="Read the document" xml:space="preserve">
     <value>阅读文档</value>
   </data>
+  <data name="Receivable" xml:space="preserve">
+    <value>应收款</value>
+  </data>
   <data name="Responsive Design" xml:space="preserve">
     <value>响应式设计</value>
+  </data>
+  <data name="Review Queue" xml:space="preserve">
+    <value>审核队列</value>
   </data>
   <data name="Robust Integration Testing" xml:space="preserve">
     <value>强大的集成测试</value>
@@ -144,6 +243,9 @@
   <data name="Seamlessly integrate with any OpenID Connect provider, with automatic role synchronization." xml:space="preserve">
     <value>无缝集成任何 OpenID Connect 提供商，并自动同步角色信息。</value>
   </data>
+  <data name="Sign in to Workspace" xml:space="preserve">
+    <value>登录工作台</value>
+  </data>
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智能配置覆盖</value>
   </data>
@@ -153,8 +255,17 @@
   <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
     <value>智能深色模式，可自动适应用户系统设置。</value>
   </data>
+  <data name="Stage" xml:space="preserve">
+    <value>阶段</value>
+  </data>
   <data name="Start a new project" xml:space="preserve">
     <value>开始新项目</value>
+  </data>
+  <data name="Statutory Reports" xml:space="preserve">
+    <value>法定报表</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
   </data>
   <data name="Supports both environment variables and database-backed settings, with automatic priority given to environment variables for seamless overrides." xml:space="preserve">
     <value>支持环境变量和数据库配置，环境变量具有自动优先级，可实现无缝覆盖。</value>
@@ -165,11 +276,29 @@
   <data name="This is a template project, where we start the voyager..." xml:space="preserve">
     <value>这是一个模板项目，我们将从这里开启探索之旅...</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>跟踪</value>
+  </data>
+  <data name="View Portfolio" xml:space="preserve">
+    <value>查看项目组合</value>
+  </data>
   <data name="Welcome" xml:space="preserve">
     <value>欢迎</value>
   </data>
+  <data name="Welcome to Aiursoft FMC" xml:space="preserve">
+    <value>欢迎使用 Aiursoft FMC</value>
+  </data>
   <data name="Why use the Aiursoft Template?" xml:space="preserve">
     <value>为何选择 Aiursoft 模板？</value>
+  </data>
+  <data name="Your account does not currently have project finance or executive dashboard permissions. You can access your personal payroll slips and profile settings below." xml:space="preserve">
+    <value>您的账户目前没有项目财务或高管仪表板权限。您可以在下方访问您的个人工资单和个人资料设置。</value>
+  </data>
+  <data name="{0} alert(s)" xml:space="preserve">
+    <value>{0} 条警报</value>
+  </data>
+  <data name="{0} mo runway" xml:space="preserve">
+    <value>{0} 个月资金跑道</value>
   </data>
 
 </root>

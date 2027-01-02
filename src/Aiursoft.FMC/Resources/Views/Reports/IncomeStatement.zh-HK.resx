@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Ref" xml:space="preserve">
+    <value>科目編號</value>
+  </data>
+  <data name="Add: Non-Operating Income" xml:space="preserve">
+    <value>加：非營業收入</value>
+  </data>
+  <data name="Aligned with China&apos;s Accounting Standards for Small Enterprises ({0})." xml:space="preserve">
+    <value>符合中國《小企業會計準則》({0})。</value>
+  </data>
+  <data name="Current Period ({0})" xml:space="preserve">
+    <value>本期 ({0})</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>匯出 .xlsx</value>
+  </data>
+  <data name="Generate P&amp;L Closing Draft" xml:space="preserve">
+    <value>生成損益表結賬草稿</value>
+  </data>
+  <data name="Less: Administrative Expenses" xml:space="preserve">
+    <value>減：行政費用</value>
+  </data>
+  <data name="Less: Financial Expenses" xml:space="preserve">
+    <value>減:財務費用</value>
+  </data>
+  <data name="Less: Income Tax Expense" xml:space="preserve">
+    <value>減：所得稅開支</value>
+  </data>
+  <data name="Less: Non-Operating Expenses" xml:space="preserve">
+    <value>減：非經營開支</value>
+  </data>
+  <data name="Less: Operating Cost" xml:space="preserve">
+    <value>減：營業成本</value>
+  </data>
+  <data name="Less: Selling Expenses" xml:space="preserve">
+    <value>減：銷售費用</value>
+  </data>
+  <data name="Less: Taxes and Surcharges" xml:space="preserve">
+    <value>減：稅項及附加費</value>
+  </data>
+  <data name="Line Item" xml:space="preserve">
+    <value>明細項目</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>淨利潤</value>
+  </data>
+  <data name="Operating Profit" xml:space="preserve">
+    <value>經營溢利</value>
+  </data>
+  <data name="Operating Revenue" xml:space="preserve">
+    <value>營業收入</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Profit Before Tax" xml:space="preserve">
+    <value>除稅前溢利</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>查詢</value>
+  </data>
+  <data name="Statutory Income Statement" xml:space="preserve">
+    <value>法定損益表</value>
+  </data>
+  <data name="Year-End Close 3103 → 3104" xml:space="preserve">
+    <value>年終結賬 3103 → 3104</value>
+  </data>
+  <data name="Year-to-Date ({0})" xml:space="preserve">
+    <value>年初至今 ({0})</value>
+  </data>
+
+</root>

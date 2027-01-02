@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Actual Cost" xml:space="preserve">
+    <value>实际成本</value>
+  </data>
+  <data name="All Stages" xml:space="preserve">
+    <value>所有阶段</value>
+  </data>
+  <data name="Cash Net Flow" xml:space="preserve">
+    <value>净现金流</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>合同</value>
+  </data>
+  <data name="Contribution Margin" xml:space="preserve">
+    <value>贡献毛利</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>仪表盘</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="Forecast Budget" xml:space="preserve">
+    <value>预测预算</value>
+  </data>
+  <data name="Health" xml:space="preserve">
+    <value>健康度</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>经理</value>
+  </data>
+  <data name="My managed projects only" xml:space="preserve">
+    <value>仅显示我负责的项目</value>
+  </data>
+  <data name="New Project" xml:space="preserve">
+    <value>新建项目</value>
+  </data>
+  <data name="No projects match the current filter." xml:space="preserve">
+    <value>没有项目符合当前筛选条件。</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Project Portfolio" xml:space="preserve">
+    <value>项目组合</value>
+  </data>
+  <data name="Quick Voucher" xml:space="preserve">
+    <value>快速凭证</value>
+  </data>
+  <data name="Receivable" xml:space="preserve">
+    <value>应收款</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Search code, name, customer, or contract no." xml:space="preserve">
+    <value>搜索代码、名称、客户或合同号。</value>
+  </data>
+  <data name="Single-ledger project profitability, budget health, receivables, and cash flow." xml:space="preserve">
+    <value>单账簿项目盈利能力、预算健康状况、应收账款及现金流。</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>阶段</value>
+  </data>
+  <data name="draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="{0} alert(s)" xml:space="preserve">
+    <value>{0} 条警报</value>
+  </data>
+
+</root>

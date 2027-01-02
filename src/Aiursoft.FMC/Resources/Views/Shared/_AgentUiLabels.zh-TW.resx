@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Add Project Budget Line" xml:space="preserve">
+    <value>新增專案預算項目</value>
+  </data>
+  <data name="Amount (CNY)" xml:space="preserve">
+    <value>金額（人民幣）</value>
+  </data>
+  <data name="Append Budget Forecast Revision" xml:space="preserve">
+    <value>新增預算預測修訂</value>
+  </data>
+  <data name="Asset ID" xml:space="preserve">
+    <value>資產 ID</value>
+  </data>
+  <data name="Attached Evidence" xml:space="preserve">
+    <value>附件憑證</value>
+  </data>
+  <data name="Attachment Type" xml:space="preserve">
+    <value>附件類型</value>
+  </data>
+  <data name="Attachment upload failed." xml:space="preserve">
+    <value>附件上傳失敗。</value>
+  </data>
+  <data name="Budget Category" xml:space="preserve">
+    <value>預算類別</value>
+  </data>
+  <data name="Budget Line ID" xml:space="preserve">
+    <value>預算明細 ID</value>
+  </data>
+  <data name="Budget Lines to Lock" xml:space="preserve">
+    <value>待鎖定的預算項目</value>
+  </data>
+  <data name="Capitalize Hardware as Fixed Asset Draft" xml:space="preserve">
+    <value>硬體資本化為固定資產（草稿）</value>
+  </data>
+  <data name="Carry Forward Project WIP to COGS Draft" xml:space="preserve">
+    <value>專案在建工程轉銷至銷貨成本草稿</value>
+  </data>
+  <data name="Charge to Inventory (1405)" xml:space="preserve">
+    <value>入庫計價 (1405)</value>
+  </data>
+  <data name="Contract Amount (CNY)" xml:space="preserve">
+    <value>合約金額 (人民幣)</value>
+  </data>
+  <data name="Counterparty / Merchant" xml:space="preserve">
+    <value>交易對象 / 商家</value>
+  </data>
+  <data name="Create Draft Accounting Voucher" xml:space="preserve">
+    <value>建立會計憑證草稿</value>
+  </data>
+  <data name="Create Project Card" xml:space="preserve">
+    <value>建立專案卡片</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="Customer Payment Collection" xml:space="preserve">
+    <value>客戶款項收取</value>
+  </data>
+  <data name="Deductible VAT Special Invoice" xml:space="preserve">
+    <value>可扣抵增值稅專用發票</value>
+  </data>
+  <data name="Deliver Hardware to Project (COGS Draft)" xml:space="preserve">
+    <value>交付硬體至專案（銷貨成本草稿）</value>
+  </data>
+  <data name="Delta Amount (CNY)" xml:space="preserve">
+    <value>差異金額 (CNY)</value>
+  </data>
+  <data name="Disposal Proceeds (CNY)" xml:space="preserve">
+    <value>處分所得（人民幣）</value>
+  </data>
+  <data name="Disposal VAT (CNY)" xml:space="preserve">
+    <value>處置稅金（CNY）</value>
+  </data>
+  <data name="Dispose Fixed Asset (Liquidation Draft)" xml:space="preserve">
+    <value>處置固定資產（清算草稿）</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Effective Date" xml:space="preserve">
+    <value>生效日期</value>
+  </data>
+  <data name="Employee Reimbursement Payout" xml:space="preserve">
+    <value>員工報銷款項支付</value>
+  </data>
+  <data name="Expense / Pre-Sales Reimbursement" xml:space="preserve">
+    <value>費用 / 售前報銷</value>
+  </data>
+  <data name="Expense Account Code" xml:space="preserve">
+    <value>費用科目代碼</value>
+  </data>
+  <data name="External Contract No." xml:space="preserve">
+    <value>外部合約編號</value>
+  </data>
+  <data name="Hardware Purchase to Inventory" xml:space="preserve">
+    <value>硬體採購入庫</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票號碼</value>
+  </data>
+  <data name="Item Name" xml:space="preserve">
+    <value>品項名稱</value>
+  </data>
+  <data name="Lease Term Exceeds 1 Year (1801)" xml:space="preserve">
+    <value>租賃期限超過1年 (1801)</value>
+  </data>
+  <data name="Lock Project Budget Baseline (Immutable)" xml:space="preserve">
+    <value>鎖定專案預算基準（不可變更）</value>
+  </data>
+  <data name="Monthly Rent Amortization" xml:space="preserve">
+    <value>每月租金攤銷</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="New Forecast Unit Price" xml:space="preserve">
+    <value>新預測單價</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Paid by Employee Advance" xml:space="preserve">
+    <value>員工墊付支付</value>
+  </data>
+  <data name="Planned Quantity" xml:space="preserve">
+    <value>計畫數量</value>
+  </data>
+  <data name="Planned Unit Price" xml:space="preserve">
+    <value>預計單價</value>
+  </data>
+  <data name="Prepaid Rent Upfront" xml:space="preserve">
+    <value>預付租金（一次性）</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>預付款沖抵（CNY）</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="Project Code" xml:space="preserve">
+    <value>專案代碼</value>
+  </data>
+  <data name="Project ID" xml:space="preserve">
+    <value>專案 ID</value>
+  </data>
+  <data name="Project Revenue Recognition" xml:space="preserve">
+    <value>專案收入認列</value>
+  </data>
+  <data name="Purchase Voucher ID" xml:space="preserve">
+    <value>採購憑證編號</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Register Hardware Asset into Inventory" xml:space="preserve">
+    <value>將硬體資產登錄至存貨</value>
+  </data>
+  <data name="Reimbursement Payee (Employee)" xml:space="preserve">
+    <value>報銷收款人（員工）</value>
+  </data>
+  <data name="Residual Value (CNY)" xml:space="preserve">
+    <value>殘值（人民幣）</value>
+  </data>
+  <data name="Spending Cap (CNY)" xml:space="preserve">
+    <value>支出上限（CNY）</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>階段</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Supplier Acceptance &amp; Prepayment Offset" xml:space="preserve">
+    <value>供應商驗收與預付款沖銷</value>
+  </data>
+  <data name="Supplier Final Payable Settlement" xml:space="preserve">
+    <value>供應商最終應付款結算</value>
+  </data>
+  <data name="Supplier Prepayment" xml:space="preserve">
+    <value>供應商預付款</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>稅額 (CNY)</value>
+  </data>
+  <data name="Total Locked Baseline (CNY)" xml:space="preserve">
+    <value>鎖定基準總額（CNY）</value>
+  </data>
+  <data name="Unit Cost (CNY)" xml:space="preserve">
+    <value>單價（人民幣）</value>
+  </data>
+  <data name="Update Project Card" xml:space="preserve">
+    <value>更新專案卡片</value>
+  </data>
+  <data name="Uploading attachment…" xml:space="preserve">
+    <value>正在上傳附件…</value>
+  </data>
+  <data name="Useful Life (Months)" xml:space="preserve">
+    <value>耐用年限（月）</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>憑單日期</value>
+  </data>
+  <data name="Voucher Template" xml:space="preserve">
+    <value>傳票範本</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="e-Invoice parsed" xml:space="preserve">
+    <value>電子發票已解析</value>
+  </data>
+
+</root>
