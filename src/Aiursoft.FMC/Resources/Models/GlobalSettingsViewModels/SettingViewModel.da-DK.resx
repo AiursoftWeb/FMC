@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Navn</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Pladsholder</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Undermappe</value>
   </data>

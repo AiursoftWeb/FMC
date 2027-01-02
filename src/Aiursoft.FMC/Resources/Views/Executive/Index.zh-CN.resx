@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Active projects lifetime cumulative basis (compare with YTD net profit above)" xml:space="preserve">
+    <value>在役项目全生命周期累计口径（请对照上方年初至今净利润）</value>
+  </data>
+  <data name="Available Cash (1001 + 1002)" xml:space="preserve">
+    <value>可用现金 (1001 + 1002)</value>
+  </data>
+  <data name="Avg 3M Net Burn" xml:space="preserve">
+    <value>近3个月平均净消耗</value>
+  </data>
+  <data name="Cash Runway" xml:space="preserve">
+    <value>现金跑道</value>
+  </data>
+  <data name="Cash-Flow Positive" xml:space="preserve">
+    <value>现金流为正</value>
+  </data>
+  <data name="Company Net Profit (YTD)" xml:space="preserve">
+    <value>公司净利润（年初至今）</value>
+  </data>
+  <data name="Company liquidity, trailing 3-month burn rate, profitability split, and receivable maturity ({0})." xml:space="preserve">
+    <value>公司流动性、过去3个月燃烧率、盈利构成及应收账款到期情况（{0}）。</value>
+  </data>
+  <data name="Contribution" xml:space="preserve">
+    <value>贡献</value>
+  </data>
+  <data name="Current Month" xml:space="preserve">
+    <value>当月</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>客户</value>
+  </data>
+  <data name="Direct Cost" xml:space="preserve">
+    <value>直接成本</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Due in 30d" xml:space="preserve">
+    <value>30天内到期</value>
+  </data>
+  <data name="Ending balance as of {0}" xml:space="preserve">
+    <value>截至 {0} 的期末余额</value>
+  </data>
+  <data name="Executive Decision &amp; Cash Runway" xml:space="preserve">
+    <value>管理层决策与现金跑道</value>
+  </data>
+  <data name="Inflow" xml:space="preserve">
+    <value>流入</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>发票编号</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>净额</value>
+  </data>
+  <data name="No active projects yet." xml:space="preserve">
+    <value>暂无进行中的项目。</value>
+  </data>
+  <data name="No open receivables." xml:space="preserve">
+    <value>无未结应收账款。</value>
+  </data>
+  <data name="Outflow" xml:space="preserve">
+    <value>流出</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>未清金额</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Per-Project Contribution Margin" xml:space="preserve">
+    <value>单项目贡献毛利</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>期间</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>查询</value>
+  </data>
+  <data name="Receivables Pipeline (1122)" xml:space="preserve">
+    <value>应收账款管道 (1122)</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>收入</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>阶段</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="Trailing 3-Month Cash Flow" xml:space="preserve">
+    <value>近三个月现金流</value>
+  </data>
+  <data name="Unallocated Overhead" xml:space="preserve">
+    <value>未分摊间接费用</value>
+  </data>
+  <data name="Upcoming &amp; Overdue Receivable Maturity Schedule" xml:space="preserve">
+    <value>即将到期与逾期应收账款账期表</value>
+  </data>
+  <data name="mo" xml:space="preserve">
+    <value>mo</value>
+  </data>
+  <data name="{0} months" xml:space="preserve">
+    <value>{0} 个月</value>
+  </data>
+  <data name="{0}d overdue" xml:space="preserve">
+    <value>已逾期{0}天</value>
+  </data>
+
+</root>

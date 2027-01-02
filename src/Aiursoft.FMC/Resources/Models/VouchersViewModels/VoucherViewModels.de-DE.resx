@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>Betrag (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>Auf Lager (1405) statt Projektkosten (4001) buchen</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Geschäftspartner</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>Abziehbare USt-Spezialrechnung (nur für Allgemeine Steuerpflichtige; nie bei Verpflegung, Gastfreundschaft oder Sozialleistungen ankreuzen)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Fälligkeitsdatum</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>Aufwandskonto</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Rechnungsnummer</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>Vom Mitarbeiter persönlich vorausbezahlt (an den Mitarbeiter zu erstatten)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>Vorausbezahlte Mietdauer überschreitet 1 Jahr (1801 Langfristige Vorauszahlungen statt 1123 Vorkasse verwenden)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>Anrechnung von Vorauszahlungen (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>Projekt-Tag</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>Ersatzempfänger (Standardmäßig aktueller Benutzer)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Zusammenfassung</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>Steuerbetrag (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Vorlage</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Das Feld {0} ist erforderlich.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>Das Feld {0} muss positiv sein.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>Belegdatum</value>
+  </data>
+
+</root>

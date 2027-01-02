@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Account Code" xml:space="preserve">
+    <value>Account Code</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="Add Account" xml:space="preserve">
+    <value>Add Account</value>
+  </data>
+  <data name="Add Custom Account or Sub-Account" xml:space="preserve">
+    <value>Add Custom Account or Sub-Account</value>
+  </data>
+  <data name="Allow negative/contra balance" xml:space="preserve">
+    <value>Allow negative/contra balance</value>
+  </data>
+  <data name="Allowed" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Category (Top-Level)" xml:space="preserve">
+    <value>Category (Top-Level)</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Chart of Accounts</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Negative Guard" xml:space="preserve">
+    <value>Negative Guard</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Normal Balance" xml:space="preserve">
+    <value>Normal Balance</value>
+  </data>
+  <data name="Parent Account (Optional)" xml:space="preserve">
+    <value>Parent Account (Optional)</value>
+  </data>
+  <data name="Preset" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="Small Enterprise Accounting Standards statutory baseline (including 2221 tax sub-accounts) plus custom sub-accounts." xml:space="preserve">
+    <value>Small Enterprise Accounting Standards statutory baseline (including 2221 tax sub-accounts) plus custom sub-accounts.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Sub-account name" xml:space="preserve">
+    <value>Sub-account name</value>
+  </data>
+  <data name="Top-level account" xml:space="preserve">
+    <value>Top-level account</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+
+</root>

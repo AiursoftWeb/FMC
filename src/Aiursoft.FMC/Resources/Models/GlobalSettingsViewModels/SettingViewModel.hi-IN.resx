@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>नाम</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>प्लेसहोल्डर</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>उपफ़ोल्डर</value>
   </data>

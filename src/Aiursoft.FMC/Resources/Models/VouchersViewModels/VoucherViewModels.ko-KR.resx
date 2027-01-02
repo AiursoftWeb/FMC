@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>금액 (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>프로젝트 원가(4001) 대신 재고자산(1405)으로 처리</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>상대방</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>공제 가능한 부가가치세 전용 세금계산서 (일반과세자만 해당; 외식, 접대, 복리후생 관련 시 절대 체크하지 않음)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>마감일</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>비용 계정</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>세금계산서 번호</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>직원 개인 부담 (직원에게 지급)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>선급 임대 기간이 1년을 초과함 (1123 선급금 대신 1801 장기미실비용 사용)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>선급금 상계 (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>프로젝트 태그</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>환급 수취 직원 (기본값: 현재 사용자)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>요약</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>세금 금액 (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>템플릿</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>{0} 필드는 필수입니다.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>{0} 필드는 양수여야 합니다.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>전표 일자</value>
+  </data>
+
+</root>

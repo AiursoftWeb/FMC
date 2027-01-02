@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accounting Equation Verified" xml:space="preserve">
+    <value>Accounting Equation Verified</value>
+  </data>
+  <data name="Accounts Payable" xml:space="preserve">
+    <value>Accounts Payable</value>
+  </data>
+  <data name="Accounts Receivable" xml:space="preserve">
+    <value>Trade Receivables</value>
+  </data>
+  <data name="As of end of period {0} (Small Enterprise Accounting Standards)." xml:space="preserve">
+    <value>As at the end of period {0} (Small Enterprise Accounting Standards).</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>Assets</value>
+  </data>
+  <data name="Assets ¥{0} vs Liabilities &amp; Equity ¥{1}." xml:space="preserve">
+    <value>Assets ¥{0} vs Liabilities &amp; Equity ¥{1}.</value>
+  </data>
+  <data name="Balance Sheet Imbalance" xml:space="preserve">
+    <value>Balance Sheet Imbalance</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Employee Payroll Payable" xml:space="preserve">
+    <value>Employee Payroll Payable</value>
+  </data>
+  <data name="Ending Balance" xml:space="preserve">
+    <value>Closing Balance</value>
+  </data>
+  <data name="Export .xlsx" xml:space="preserve">
+    <value>Export .xlsx</value>
+  </data>
+  <data name="Fixed Asset Liquidation" xml:space="preserve">
+    <value>Fixed Asset Disposal</value>
+  </data>
+  <data name="Fixed Assets (Net Book Value)" xml:space="preserve">
+    <value>Fixed Assets (Net Book Value)</value>
+  </data>
+  <data name="Intangible Assets (Net)" xml:space="preserve">
+    <value>Intangible Assets (Net)</value>
+  </data>
+  <data name="Inventory &amp; WIP Project Costs" xml:space="preserve">
+    <value>Inventory &amp; WIP Project Costs</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Liabilities &amp; Owner&apos;s Equity</value>
+  </data>
+  <data name="Long-Term Deferred Expenses" xml:space="preserve">
+    <value>Long-Term Deferred Expenses</value>
+  </data>
+  <data name="Monetary Funds (Cash &amp; Bank)" xml:space="preserve">
+    <value>Monetary Funds (Cash &amp; Bank)</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Other Custom Equity" xml:space="preserve">
+    <value>Other Custom Equity</value>
+  </data>
+  <data name="Other Custom Liabilities" xml:space="preserve">
+    <value>Other Custom Liabilities</value>
+  </data>
+  <data name="Other Non-Current / Custom Assets" xml:space="preserve">
+    <value>Other Non-Current / Custom Assets</value>
+  </data>
+  <data name="Other Payables" xml:space="preserve">
+    <value>Other Payables</value>
+  </data>
+  <data name="Other Receivables" xml:space="preserve">
+    <value>Other Receivables</value>
+  </data>
+  <data name="Paid-In Capital" xml:space="preserve">
+    <value>Paid-Up Capital</value>
+  </data>
+  <data name="Prepayments" xml:space="preserve">
+    <value>Prepayments</value>
+  </data>
+  <data name="Query" xml:space="preserve">
+    <value>Query</value>
+  </data>
+  <data name="Statutory Balance Sheet" xml:space="preserve">
+    <value>Statutory Balance Sheet</value>
+  </data>
+  <data name="Taxes Payable" xml:space="preserve">
+    <value>Taxes Payable</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Total Assets</value>
+  </data>
+  <data name="Total Assets (¥{0}) = Total Liabilities &amp; Equity (¥{1})." xml:space="preserve">
+    <value>Total Assets (¥{0}) = Total Liabilities &amp; Equity (¥{1}).</value>
+  </data>
+  <data name="Total Current Assets" xml:space="preserve">
+    <value>Total Current Assets</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Total Liabilities</value>
+  </data>
+  <data name="Total Liabilities &amp; Owner&apos;s Equity" xml:space="preserve">
+    <value>Total Liabilities &amp; Owner&apos;s Equity</value>
+  </data>
+  <data name="Total Non-Current Assets" xml:space="preserve">
+    <value>Total Non-Current Assets</value>
+  </data>
+  <data name="Total Owner&apos;s Equity" xml:space="preserve">
+    <value>Total Owners&apos; Equity</value>
+  </data>
+  <data name="Undistributed Profit (incl. Unclosed P&amp;L)" xml:space="preserve">
+    <value>Undistributed Profit (incl. Unclosed P&amp;L)</value>
+  </data>
+  <data name="Unearned Revenue (Customer Deposits)" xml:space="preserve">
+    <value>Deferred Income (Customer Deposits)</value>
+  </data>
+
+</root>

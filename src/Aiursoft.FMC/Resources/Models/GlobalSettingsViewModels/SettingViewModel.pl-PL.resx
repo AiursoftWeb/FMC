@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Nazwa</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Miejsce zastępcze</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Podfolder</value>
   </data>

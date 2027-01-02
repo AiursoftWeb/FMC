@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>Nombre</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Texto de relleno</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>Subcarpeta</value>
   </data>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>المبلغ (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>الشحن إلى المخزون (1405) بدلاً من تكلفة المشروع (4001)</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>الطرف المقابل</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>فاتورة ضريبية خاصة قابلة لخصم ضريبة القيمة المضافة (للمكلفين الخاضعين للضريبة العامة فقط؛ لا تُحدد مطلقًا لأغراض التموين أو الضيافة أو المزايا)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>حساب المصروفات</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>رقم الفاتورة</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>دفعها الموظف شخصياً (مستحقة للموظف)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>مدة الإيجار المدفوع مسبقًا تتجاوز سنة واحدة (استخدم 1801 مصروفات مؤجلة طويلة الأجل بدلاً من 1123 مدفوعات مسبقة)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>خصم الدفعة المقدمة (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>وسم المشروع</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>المستفيد من تعويض الموظف (الافتراضي هو المستخدم الحالي)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>ملخص</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>مبلغ الضريبة (يوان صيني)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>القالب</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>الحقل {0} مطلوب.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>يجب أن يكون الحقل {0} موجبًا.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>تاريخ القسيمة</value>
+  </data>
+
+</root>

@@ -48,6 +48,9 @@
   <data name="Name" xml:space="preserve">
     <value>이름</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>플레이스홀더</value>
+  </data>
   <data name="Subfolder" xml:space="preserve">
     <value>하위 폴더</value>
   </data>

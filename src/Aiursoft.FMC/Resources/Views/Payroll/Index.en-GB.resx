@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Accrual Voucher" xml:space="preserve">
+    <value>Accrual Voucher</value>
+  </data>
+  <data name="Active project IDs" xml:space="preserve">
+    <value>Active project IDs</value>
+  </data>
+  <data name="Add Monthly Payroll Slip" xml:space="preserve">
+    <value>Add Monthly Payslip</value>
+  </data>
+  <data name="Capitalization Split" xml:space="preserve">
+    <value>Capitalisation Split</value>
+  </data>
+  <data name="Company Benefits" xml:space="preserve">
+    <value>Company Benefits</value>
+  </data>
+  <data name="Company Housing Fund" xml:space="preserve">
+    <value>Company Housing Fund</value>
+  </data>
+  <data name="Company Social Sec." xml:space="preserve">
+    <value>Company Social Sec.</value>
+  </data>
+  <data name="Confidential Payroll Slips" xml:space="preserve">
+    <value>Confidential Pay Slips</value>
+  </data>
+  <data name="Deductions &amp; Tax" xml:space="preserve">
+    <value>Deductions &amp; Tax</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="Employee Name" xml:space="preserve">
+    <value>Employee Name</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Generate Accrual Draft (Split)" xml:space="preserve">
+    <value>Generate Accrual Draft (Split)</value>
+  </data>
+  <data name="Generate Payout Draft" xml:space="preserve">
+    <value>Generate Payout Draft</value>
+  </data>
+  <data name="Gross" xml:space="preserve">
+    <value>Gross</value>
+  </data>
+  <data name="Gross Salary" xml:space="preserve">
+    <value>Gross Salary</value>
+  </data>
+  <data name="Income Tax" xml:space="preserve">
+    <value>Income Tax</value>
+  </data>
+  <data name="Linked Login Account (Self-Service)" xml:space="preserve">
+    <value>Linked Login Account (Self-Service)</value>
+  </data>
+  <data name="Net Pay" xml:space="preserve">
+    <value>Net Pay</value>
+  </data>
+  <data name="No payroll slips recorded for this period." xml:space="preserve">
+    <value>No payslips recorded for this period.</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Personal Housing Fund" xml:space="preserve">
+    <value>Personal Housing Fund</value>
+  </data>
+  <data name="Personal Social Sec." xml:space="preserve">
+    <value>Personal Social Sec.</value>
+  </data>
+  <data name="Project Capitalization Split JSON" xml:space="preserve">
+    <value>Project Capitalisation Split JSON</value>
+  </data>
+  <data name="Remit Social Security &amp; Fund" xml:space="preserve">
+    <value>Remit National Insurance &amp; Fund</value>
+  </data>
+  <data name="Save Payroll Slip" xml:space="preserve">
+    <value>Save Payslip</value>
+  </data>
+  <data name="Strictly isolated by RBAC. Generates aggregated project capitalization vouchers (Template 3) without exposing individual salaries in project views." xml:space="preserve">
+    <value>Strictly segregated by RBAC. Generates aggregated project capitalisation vouchers (Template 3) without exposing individual salaries in project views.</value>
+  </data>
+  <data name="Unbooked" xml:space="preserve">
+    <value>Unbooked</value>
+  </data>
+
+</root>

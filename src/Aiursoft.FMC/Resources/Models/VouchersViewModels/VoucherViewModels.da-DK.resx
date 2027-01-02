@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Amount (CNY)" xml:space="preserve">
+    <value>Beløb (CNY)</value>
+  </data>
+  <data name="Charge to inventory (1405) instead of project cost (4001)" xml:space="preserve">
+    <value>Bogfør på lager (1405) i stedet for projektomkostninger (4001)</value>
+  </data>
+  <data name="Counterparty" xml:space="preserve">
+    <value>Modpart</value>
+  </data>
+  <data name="Deductible VAT Special Invoice (General Taxpayer only; never check for catering, hospitality, or welfare)" xml:space="preserve">
+    <value>Fradragsberettiget moms-specialfaktura (kun for almindelige skattepligtige; tjek aldrig for catering, forplejning eller velfærd)</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Forfaldelsesdato</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>Udgiftskonto</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>Fakturanr.</value>
+  </data>
+  <data name="Paid personally by employee (payable to employee)" xml:space="preserve">
+    <value>Betalt privat af medarbejder (udbetaling til medarbejder)</value>
+  </data>
+  <data name="Prepaid lease term exceeds 1 year (use 1801 Long-Term Deferred Expenses instead of 1123 Prepayments)" xml:space="preserve">
+    <value>Forudbetalt lejeperiode overstiger 1 år (brug 1801 Langfristede afdragsudgifter i stedet for 1123 Forudbetalinger)</value>
+  </data>
+  <data name="Prepayment Offset (CNY)" xml:space="preserve">
+    <value>Forudbetaling modregning (CNY)</value>
+  </data>
+  <data name="Project Tag" xml:space="preserve">
+    <value>Projektmærke</value>
+  </data>
+  <data name="Reimbursement Employee Payee (defaults to current user)" xml:space="preserve">
+    <value>Erstatningsmodtager (standard: nuværende bruger)</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Resumé</value>
+  </data>
+  <data name="Tax Amount (CNY)" xml:space="preserve">
+    <value>Skattebeløb (CNY)</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Skabelon</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>Feltet {0} er påkrævet.</value>
+  </data>
+  <data name="The {0} field must be positive." xml:space="preserve">
+    <value>Feltet {0} skal være positivt.</value>
+  </data>
+  <data name="Voucher Date" xml:space="preserve">
+    <value>Kvitteringsdato</value>
+  </data>
+
+</root>
